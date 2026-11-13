@@ -7,7 +7,14 @@ import {
   isBasicPreviewSlug,
   type BasicPreviewSlug,
 } from "@/components/docs/previews/basic-component-card-slugs";
+import {
+  getPreviewDistance,
+  registerLivePreviewSlot,
+} from "@/lib/live-preview-slots";
 import { getPreviewDefinition } from "@/lib/preview-contract";
+
+const PREVIEW_ROOT_MARGIN = "100px 0px";
+const PREVIEW_THRESHOLD = 0.01;
 
 const TextMorph = dynamic(
   () =>
@@ -843,6 +850,7 @@ export function ComponentCardLivePreview({
 }: ComponentCardLivePreviewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(false);
+  const [slotAllowed, setSlotAllowed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
@@ -856,19 +864,27 @@ export function ComponentCardLivePreview({
     updateMotionPreference();
     motionQuery.addEventListener("change", updateMotionPreference);
 
+    const slot = registerLivePreviewSlot(slug, () => {
+      setSlotAllowed(slot.isAllowed());
+    });
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShouldRender(Boolean(entry?.isIntersecting));
+        const intersecting = Boolean(entry?.isIntersecting);
+        setShouldRender(intersecting);
+        slot.update(intersecting, intersecting ? getPreviewDistance(host) : Number.POSITIVE_INFINITY);
+        setSlotAllowed(slot.isAllowed());
       },
-      { rootMargin: "300px 0px", threshold: 0.01 },
+      { rootMargin: PREVIEW_ROOT_MARGIN, threshold: PREVIEW_THRESHOLD },
     );
     observer.observe(host);
 
     return () => {
       observer.disconnect();
+      slot.unregister();
       motionQuery.removeEventListener("change", updateMotionPreference);
     };
-  }, []);
+  }, [slug]);
 
   const staticLabel = slug === "fluid-particle-text" ? "INK" : "DAVINCIUI";
   // One shared rulebook for card behavior — sizing, background, assistive
@@ -876,15 +892,23 @@ export function ComponentCardLivePreview({
   // instead of inline slug lists.
   const previewDef = getPreviewDefinition(slug);
 
+  // Contract has no heavy/continuous tier field; with reduced motion, never
+  // mount non-basic live previews in gallery cards (basics are cheap miniatures).
+  const allowLiveWithReducedMotion =
+    !reducedMotion || isBasicPreviewSlug(slug);
+
+  const canMountLive =
+    shouldRender &&
+    slotAllowed &&
+    allowLiveWithReducedMotion;
+
   return (
     <div
       ref={hostRef}
       aria-hidden={previewDef.ariaHidden}
       className={`absolute inset-0 flex items-center justify-center overflow-hidden ${previewDef.cardBackground}`}
     >
-      {slug === "ambient-audio-toggle" &&
-      !shouldRender ? null : !shouldRender ||
-        (reducedMotion && !previewDef.reduceMotionSafe) ? (
+      {slug === "ambient-audio-toggle" && !shouldRender ? null : !canMountLive ? (
         <span className="text-3xl font-black tracking-[-0.055em] text-foreground sm:text-4xl">
           {staticLabel}
         </span>

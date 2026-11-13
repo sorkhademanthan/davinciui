@@ -99,7 +99,9 @@ export function ScrollMediaExpandCardPreview() {
     if (!el || !stage || !media || !inner) return;
 
     let raf = 0;
+    let active = true;
     const render = (progress: number) => {
+      if (!active) return;
       const stageW = stage.clientWidth || 1;
       const stageH = stage.clientHeight || 1;
       const p = clamp(progress, 0, 1);
@@ -142,8 +144,10 @@ export function ScrollMediaExpandCardPreview() {
     };
 
     const onScroll = () => {
+      if (!active) return;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (!active) return;
         const max = el.scrollHeight - el.clientHeight;
         render(max <= 0 ? 0 : el.scrollTop / max);
       });
@@ -153,6 +157,7 @@ export function ScrollMediaExpandCardPreview() {
     el.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      active = false;
       cancelAnimationFrame(raf);
       el.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

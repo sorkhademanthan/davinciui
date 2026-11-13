@@ -22,11 +22,16 @@ _I will do these only when you explicitly command each item/group._
 
 ### A1. Runtime guardrails (stop-the-bleeding, infra only)
 
-- [ ] **A1.1** Reduce mount window in `component-card-live-preview.tsx`: lower `rootMargin` (e.g. `300px` → `0–100px`) and/or require stronger visibility/threshold so far-offscreen cards don’t mount.
-- [ ] **A1.2** Add a **global concurrency cap** for live/mounted previews (e.g. 2–4), prioritizing cards nearest viewport center; overflow falls back to static label/poster/frame.
-- [ ] **A1.3** Enforce “static in gallery” when `prefers-reduced-motion` for continuous/heavy tiers (respect contract and strengthen where needed) without changing component code.
-- [ ] **A1.4** Pause/unmount or stop gallery previews when tab is hidden (`document.visibilityState` / Page Visibility API) if applicable at orchestrator level.
-- [ ] **A1.5** Ensure live preview mounts are fully torn down offscreen (verify timers/RAF/listeners stop via unmount) and that no preview runs outside allowed mount conditions.
+- [x] **A1.1** Reduce mount window in `component-card-live-preview.tsx`: lower `rootMargin` (e.g. `300px` → `0–100px`) and/or require stronger visibility/threshold so far-offscreen cards don’t mount.
+  - Notes: `PREVIEW_ROOT_MARGIN = "100px 0px"`, `PREVIEW_THRESHOLD = 0.01` (named constants) to reduce pre-mount distance while keeping existing intersection sensitivity.
+- [x] **A1.2** Add a **global concurrency cap** for live/mounted previews (e.g. 2–4), prioritizing cards nearest viewport center; overflow falls back to static label/poster/frame.
+  - Notes: `MAX_CONCURRENT_LIVE_PREVIEWS = 4`, `SLOT_HYSTERESIS_MS = 150` in `apps/web/lib/live-preview-slots.ts`; non-basic live previews compete by viewport-center distance, basics (`isBasicPreviewSlug`) are exempt (cheap DOM/CSS miniatures per baseline). Over-cap cards render existing static label.
+- [x] **A1.3** Enforce “static in gallery” when `prefers-reduced-motion` for continuous/heavy tiers (respect contract and strengthen where needed) without changing component code.
+  - Notes: Contract lacks heavy-tier flag; gallery blocks all non-basic live mounts when reduced motion is on (`isBasicPreviewSlug` allowed). Runtime media-query `change` listener already present/kept.
+- [x] **A1.4** Pause/unmount or stop gallery previews when tab is hidden (`document.visibilityState` / Page Visibility API) if applicable at orchestrator level.
+  - Notes: Shared `visibilitychange` listener in `live-preview-slots.ts` (SSR-guarded); when hidden, all slots disallowed and live previews unmount to static fallback, restoring in-view/capped previews on visible.
+- [x] **A1.5** Ensure live preview mounts are fully torn down offscreen (verify timers/RAF/listeners stop via unmount) and that no preview runs outside allowed mount conditions.
+  - Notes: Audited `component-card-live-preview.tsx` and 87 `*-card-preview.tsx` wrappers for timers/RAF/listeners/observers/canvas/video. Orchestrator detaches IO, slot registration, and motion listener on unmount; slot manager disallows/unmounts on tab hidden. Infra-only fixes: `scroll-media-expand-card-preview.tsx` now gates RAF callbacks after teardown; `stacked-scroll-gallery-card-preview.tsx` skips scroll-progress state updates while document hidden. `packages/ui` leaks are out of scope (see audit below).
 - [ ] **A1.6** Harden `previewVideo` path in `experience/components/page.tsx`: lazy/intersection-driven play, `preload="none"` (or minimal), pause/reset when out of view, avoid autoplaying many videos simultaneously.
 
 ### A2. Static-first preview pipeline & data model
@@ -284,3 +289,48 @@ Legend: deps/tech flags are **code-based** (card preview + underlying UI/compone
 
 - **Risk:** In “All”/dense categories, mounted cards may include heavy live previews (WebGL/Three/canvas/video/RAF) until scrolled far away; there is no global concurrency cap.
 
+
+### A1.5 teardown audit (wrappers)
+
+Scope: `apps/web/components/component-card-live-preview.tsx`, `apps/web/components/docs/previews/*-card-preview.tsx`. `packages/ui/src/components/*` not modified.
+
+| Wrapper | Signals found | Cleanup/evidence | Status | Notes |
+|---|---|---|---|---|
+| `ambient-audio-toggle-card-preview.tsx` | addEventListener | removeEventListener | ok | Pointerdown hint listener removed on unmount. |
+| `ambient-strip-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `basic-component-card-preview.tsx` | setTimeout | clearTimeout | ok | 1 timeout cleared. |
+| `cinematic-card-carousel-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `cms-scroll-gallery-card-preview.tsx` | addEventListener, ResizeObserver | removeEventListener, disconnect | ok | Wheel/scroll/resize listeners + RO cleaned up. |
+| `curved-inline-type-card-preview.tsx` | requestAnimationFrame, addEventListener | cancelAnimationFrame, removeEventListener | ok | Pointer listeners removed; RAF cancelled. |
+| `depth-carousel-3d-card-preview.tsx` | ResizeObserver | disconnect | ok | RO disconnected. |
+| `editorial-wipe-preloader-card-preview.tsx` | requestAnimationFrame | cancelAnimationFrame | ok | Animation loop cancelled. |
+| `fill-preloader-card-preview.tsx` | requestAnimationFrame | cancelAnimationFrame | ok | Animation loop cancelled. |
+| `fluid-particle-text-card-preview.tsx` | addEventListener | removeEventListener | ok | Pointer move/leave listeners removed. |
+| `focus-carousel-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `geometric-preloader-card-preview.tsx` | requestAnimationFrame | cancelAnimationFrame | ok | Animation loop cancelled. |
+| `hover-transition-card-preview.tsx` | setInterval, IntersectionObserver | clearInterval, disconnect | ok | IO disconnected; interval cleared. |
+| `interaction-sound-kit-card-preview.tsx` | setInterval, addEventListener, IntersectionObserver | clearInterval, removeEventListener, disconnect | ok | Window + host listeners removed, IO/interval cleaned. |
+| `interactive-media-accordion-card-preview.tsx` | setInterval, addEventListener, IntersectionObserver | clearInterval, removeEventListener, disconnect | ok | Visibility + IO/interval cleaned. |
+| `keyboard-command-sounds-card-preview.tsx` | setInterval, addEventListener, IntersectionObserver | clearInterval, removeEventListener, disconnect | ok | Window + host listeners removed, IO/interval cleaned. |
+| `media-text-hover-card-preview.tsx` | setTimeout, addEventListener, IntersectionObserver | clearTimeout, removeEventListener, disconnect | ok | Recurring timeout and listeners/IO cleaned. |
+| `motion-hamburger-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `pixel-preloader-card-preview.tsx` | requestAnimationFrame, ResizeObserver, getContext | cancelAnimationFrame, disconnect | ok | Canvas/RO/RAF cleaned; no lingering draw after unmount. |
+| `preloader-pro-v1-card-preview.tsx` | ResizeObserver | disconnect | ok | RO disconnected. |
+| `preloader-pro-v4-card-preview.tsx` | ResizeObserver | disconnect | ok | RO disconnected. |
+| `preloader-pro-v5-card-preview.tsx` | ResizeObserver | disconnect | ok | RO disconnected. |
+| `profile-carousel-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `radial-fan-deck-card-preview.tsx` | requestAnimationFrame | cancelAnimationFrame | ok | RAF cancelled. |
+| `rolling-text-card-preview.tsx` | setInterval, IntersectionObserver | clearInterval, disconnect | ok | IO/interval cleaned. |
+| `scroll-media-expand-card-preview.tsx` | requestAnimationFrame, addEventListener, ResizeObserver | cancelAnimationFrame, removeEventListener, disconnect | fixed in A1.5 | Added active guard to prevent queued RAF render after teardown; listeners/RO/RAF cleaned. |
+| `scroll-reveal-image-auto-card-preview.tsx` | setInterval | clearInterval | ok | 1 interval cleared. |
+| `scroll-reveal-image-card-preview.tsx` | addEventListener, ResizeObserver | removeEventListener, disconnect | ok | Wheel/RO/listeners cleaned. |
+| `scroll-timeline-card-preview.tsx` | addEventListener, ResizeObserver | removeEventListener, disconnect | ok | Wheel/RO/listeners cleaned. |
+| `stacked-scroll-gallery-card-preview.tsx` | addEventListener, ResizeObserver | removeEventListener, disconnect | fixed in A1.5 | Added hidden-document guard to scroll progress state updates; wheel/RO/listeners cleaned. |
+| `staircase-preloader-card-preview.tsx` | requestAnimationFrame | cancelAnimationFrame | ok | Animation loop cancelled. |
+| `team-slide-reveal-card-preview.tsx` | setInterval, addEventListener, IntersectionObserver | clearInterval, removeEventListener, disconnect | ok | Visibility + IO/interval cleaned. |
+| `tilt-flip-polaroid-card-preview.tsx` | setInterval, setTimeout, requestAnimationFrame | clearInterval, clearTimeout, cancelAnimationFrame | ok | Timers/RAF cleared on cleanup. |
+| `upload-sound-status-card-preview.tsx` | setTimeout, addEventListener, IntersectionObserver | clearTimeout, removeEventListener, disconnect | ok | Loop timer/listeners/IO cleaned; demo stops on interaction. |
+| `voice-recorder-card-preview.tsx` | addEventListener | removeEventListener | ok | Pointerdown listener removed. |
+| All other `*-card-preview.tsx` wrappers (no timer/RAF/listener/observer/canvas/video signals detected) | none | n/a | ok | No teardown-sensitive resources found in static scan. |
+
+Known out-of-scope leaks (inside `packages/ui/src/components/*`, not edited per A1 rules): `pixel-flow.tsx`, `fluid-particle-text.tsx`, `liquid-chrome-button.tsx`, `glitch-liquid-text.tsx`, `silk-aurora.tsx`, `sunlight-effect.tsx`, `ink-flow.tsx`, `soft-fluid-gradient.tsx`, `character-field.tsx` reported possible global/window listener imbalance by rough scan; gallery impact mitigated by A1.1–A1.4 cap/visibility/unmount but underlying component teardown remains follow-up.

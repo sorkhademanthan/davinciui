@@ -163,6 +163,7 @@ export function StackedScrollGalleryCardPreview() {
   }, []);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (typeof document !== "undefined" && document.hidden) return;
     const next = Math.min(
       ITEMS.length - 1,
       Math.max(0, Math.floor(clamp01(v) * ITEMS.length)),
