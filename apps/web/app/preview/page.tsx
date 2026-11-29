@@ -1,6 +1,6 @@
 // Internal preview splash — never indexed.
 export const metadata = {
-  title: "Preview — DavinciUI",
+  title: "Preview",
   robots: { index: false, follow: false },
 }
 

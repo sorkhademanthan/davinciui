@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Page not found — DavinciUI",
+  title: "Page not found",
   description: "The page you're looking for doesn't exist. Head back to DavinciUI components, docs, or home.",
   robots: { index: false, follow: false },
 };

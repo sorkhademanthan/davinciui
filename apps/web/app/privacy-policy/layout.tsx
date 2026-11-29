@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — DavinciUI",
+  title: "Privacy Policy",
   description:
     "How DavinciUI collects, uses, and safeguards your information, including cookieless analytics and locally stored design systems.",
   alternates: {

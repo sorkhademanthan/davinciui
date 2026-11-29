@@ -50,7 +50,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: "%s | DavinciUI - Design System",
+    // Page-level titles must not repeat the brand; this template appends it
+    // once. Use `title.absolute` for the rare page that needs a custom shape.
+    template: "%s | DavinciUI",
   },
   description: siteConfig.description,
   keywords: [

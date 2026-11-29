@@ -4,7 +4,10 @@ import { SiteHeader } from "@/components/site-header"
 import { ExperienceChrome } from "@/components/experience-chrome"
 
 export const metadata: Metadata = {
-  title: "Components — DavinciUI",
+  title: {
+    default: "Components",
+    template: "%s | DavinciUI",
+  },
   description: "Production-ready components, motion, scroll, blocks and premium experiences.",
 }
 

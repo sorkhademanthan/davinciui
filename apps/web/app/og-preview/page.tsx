@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // Internal screenshot target for OG image generation — never indexed.
 export const metadata: Metadata = {
-  title: "OG Preview — DavinciUI",
+  title: "OG Preview",
   robots: { index: false, follow: false },
 };
 

@@ -8,7 +8,10 @@ import { SiteHeader } from "@/components/site-header";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Blocks",
+  title: {
+    default: "Blocks",
+    template: "%s | DavinciUI",
+  },
   description: "Production-ready DavinciUI blocks for React applications.",
   robots: {
     index: true,
