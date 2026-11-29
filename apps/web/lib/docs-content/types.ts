@@ -32,7 +32,6 @@ export interface DocsContent {
   accessibility?: string;
   motion?: string;
   customization?: DocsCustomization;
-  constraints?: string[];
   related?: DocsLink[];
   changelog?: DocsChangelogEntry[];
 }

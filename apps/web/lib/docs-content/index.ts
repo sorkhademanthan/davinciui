@@ -3,7 +3,6 @@ import { components } from "@/registry";
 import { docsCategoryBySlug } from "./categories";
 import { accessibility } from "./sections/accessibility";
 import { composition } from "./sections/composition";
-import { constraints } from "./sections/constraints";
 import { customization } from "./sections/customization";
 import { motion } from "./sections/motion";
 import { related } from "./sections/related";
@@ -33,10 +32,6 @@ for (const [slug, data] of Object.entries(composition)) {
 
 for (const [slug, data] of Object.entries(customization)) {
   if (data.customization) contentFor(slug).customization = data.customization;
-}
-
-for (const [slug, data] of Object.entries(constraints)) {
-  if (data.constraints) contentFor(slug).constraints = data.constraints;
 }
 
 for (const [slug, data] of Object.entries(related)) {
