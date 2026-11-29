@@ -16,8 +16,8 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `b762cc6` — `chore(launch): clear lint, improve a11y, and add IndexNow` (2026-11-28)
-- Working tree: clean at `b762cc6`; this CONTEXT update is the only pending docs change. The earlier dependency triage, support card, and constraints removal are committed in `00c66d9..7099d50`. Repo is **public**.
+- HEAD: `48e7cda` — `docs(context): record launch QA, lint, and IndexNow work` (2026-11-29)
+- Working tree: pending footer-contrast fix + final launch results update. The earlier dependency triage, support card, constraints removal, and IndexNow work are committed in `00c66d9..48e7cda`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
@@ -28,13 +28,13 @@
   - Pushed `65aa116..7099d50` (8 commits: dependency triage, support card, constraints removal, context). Vercel production deployment succeeded; GitHub `Dependabot`, `validate-registry`, and `verify` checks passed. Dependabot now reports **0 open alerts** (was 55).
   - shadcn: PR `#12799` was closed and folded into `#12850`; `https://ui.shadcn.com/r/registries.json` now includes `"@davinciui"`. Shoogle already lists `@davinciui` on directory page 2; no further Shoogle submission needed.
   - Production smoke (`tmp/prod-smoke.mjs`): `/`, `/docs/components/button`, `/docs/components/focus-carousel`, `/experience/components/shader-text`, `/sitemap.xml` all `200`; no `Known constraints`; support card visible on component pages; no horizontal overflow at 1440/390; canonical URLs correct; 0 page errors. Sitemap = **168 www URLs**.
-  - Lighthouse production: `/docs/components/button` performance **78**, accessibility **100**, best-practices **96**, SEO **100**; `/` performance **45**, accessibility **93**, best-practices **96**, SEO **100**.
-  - A11y/perf fixes: footer dark contrast `dark:text-zinc-400`; design-system theme toggle `aria-label` includes visible Dark/Light; workbench dots now 24×24 hit targets; `VideoPreviewMedia` accepts `priority` and the first home card uses eager/high fetch priority.
+  - Lighthouse production before the a11y batch: `/docs/components/button` performance **78**, accessibility **100**, best-practices **96**, SEO **100**; `/` performance **45**, accessibility **93**, best-practices **96**, SEO **100**. After deploy `48e7cda`: button **93/100/96/100**; home **72/97/96/100** (remaining issue was the footer legal bar `dark:text-zinc-500` contrast at 4.09:1).
+  - A11y/perf fixes: footer headings + legal bar dark contrast `dark:text-zinc-400`; design-system theme toggle `aria-label` includes visible Dark/Light; workbench dots now 24×24 hit targets; `VideoPreviewMedia` accepts `priority` and the first home card uses eager/high fetch priority.
   - Lint: cleared all 7 UI warnings (`curve-wall` ratio dep; `scroll-media-expand` unused symbols + stable `renderFrame` ref) and all 47 web warnings (unused imports/vars/params across docs foundations, design-system editors/tests, previews, audit scripts). `pnpm lint` is now green.
-  - IndexNow: added `apps/web/public/f8c6d6eec751b3f5b94e3391502bb6ea.txt`, `scripts/indexnow.mjs`, and root `"indexnow"` script. `pnpm indexnow --dry-run` reports 168 URLs and key location `https://www.davinciui.com/f8c6d6eec751b3f5b94e3391502bb6ea.txt`; live submission must run after this deploy serves the key file.
+  - IndexNow: added `apps/web/public/f8c6d6eec751b3f5b94e3391502bb6ea.txt`, `scripts/indexnow.mjs`, and root `"indexnow"` script. `pnpm indexnow --dry-run` reports 168 URLs and key location `https://www.davinciui.com/f8c6d6eec751b3f5b94e3391502bb6ea.txt`. Live key file returns `200 text/plain`; `pnpm indexnow` submitted all 168 URLs and received **202** from `api.indexnow.org`.
   - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; `pnpm validate:docs` 144 pages all pass; `pnpm validate:registry` 168 items/144 slugs; `pnpm --filter web build` green (403/403).
   - Blocked/manual: Google Search Console sitemap submission has no API/credentials in this environment; X announcement cannot be posted without X API credentials/CLI. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is present in `apps/web/.env.local` only.
-  - Committed as `b762cc6`; deploy + live IndexNow/Lighthouse re-check are the remaining steps.
+  - Committed as `b762cc6` + `48e7cda`; Vercel production `davinciui-j7rp4ypir` is READY. IndexNow submitted; final footer-contrast deploy + Lighthouse re-check are the remaining steps.
 
 - **Remove “Known constraints” from all component docs — 2026-11-28 — DONE locally / uncommitted.**
   - Goal: remove the constraints section from every component docs page, markdown endpoint, and docs validation surface; do not change component runtime behavior.
