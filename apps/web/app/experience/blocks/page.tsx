@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComingSoon } from "../_components/coming-soon";
+import { NOINDEX } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Blocks — Experience",
   description:
     "Production-ready page sections are on the way — heroes, pricing, testimonials and more. Coming soon to DavinciUI.",
+  robots: NOINDEX,
 };
 
 const TEASERS = [

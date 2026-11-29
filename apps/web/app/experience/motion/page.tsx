@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation"
 
-export const metadata = { title: "Motion — DavinciUI" }
+export const metadata = { title: "Motion" }
 
 // Motion content lives in the live gallery — the stub page redirects there
 // so no dead-end showcase route ever ships.

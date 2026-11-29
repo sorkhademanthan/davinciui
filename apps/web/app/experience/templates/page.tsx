@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComingSoon } from "../_components/coming-soon";
+import { NOINDEX } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Templates — Experience",
   description:
     "Full-page starters are on the way — SaaS, portfolio, docs, blog and dashboard templates. Coming soon to DavinciUI.",
+  robots: NOINDEX,
 };
 
 const TEASERS = [
