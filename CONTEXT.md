@@ -16,12 +16,35 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `be92709` — `fix(sitemap): avoid RSC prefetch 404 for sitemap.xml` (2026-11-28)
-- Working tree: clean after launch-readiness Day 1–3 (18 commits `5ef583f..8d56e54` plus the sitemap fix `be92709`); production deployed and verified. Repo is **public**.
+- HEAD: `65aa116` — `docs(context): record phase 3 production verification` (2026-11-28)
+- Working tree: uncommitted dependency triage + component support card + docs constraints removal (on top of `be92709` production-verified app code). Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Remove “Known constraints” from all component docs — 2026-11-28 — DONE locally / uncommitted.**
+  - Goal: remove the constraints section from every component docs page, markdown endpoint, and docs validation surface; do not change component runtime behavior.
+  - Deleted `apps/web/lib/docs-content/sections/constraints.ts` (16 entries) and its import/merge in `apps/web/lib/docs-content/index.ts`; removed `DocsContent.constraints` from `apps/web/lib/docs-content/types.ts`.
+  - Removed `DocsConstraintsSection` + `TriangleAlert` from `apps/web/components/docs-structured-content.tsx`; removed `constraintsNote` prop/resolution/render from `apps/web/components/docs-page-layout.tsx`; removed the `constraintsNote` override from `apps/web/components/docs/focus-carousel.tsx`.
+  - Removed `constraintsNote` + `## Known constraints` output from `apps/web/lib/docs-page-markdown.ts`; removed constraints source/validation/count from `scripts/validate-docs.mjs`.
+  - Verified: `pnpm --filter web typecheck` clean; `pnpm validate:docs` 144 pages all pass; targeted ESLint `--max-warnings 0` clean; `pnpm --filter web build` green (403/403); built docs HTML contains no `Known constraints`; 0 remaining source references.
+
+- **Component support card (bottom-right) — 2026-11-28 — DONE locally / uncommitted.**
+  - Goal: on every component detail page, show a tasteful bottom-right popup to follow on X and star DavinciUI on GitHub.
+  - Added `apps/web/components/support-card.tsx`: client portal card with DavinciUI mark, "Built in public" copy, `Star on GitHub` primary action, `Follow me on X` secondary action, dismiss button, Escape support, 30-day dismissal/engagement persistence, spring entrance with reduced-motion fallback, theme tokens, and mobile-safe bottom-right sizing.
+  - Mounted in `apps/web/components/docs-page-layout.tsx` (covers documented docs + experience component pages) and `apps/web/components/experience-component-page.tsx` (`ExperienceFallbackPage`, covers registry-only experience pages). Gallery pages do not render it.
+  - Verified: `pnpm --filter web typecheck` clean; targeted ESLint `--max-warnings 0` clean; `pnpm --filter web build` green; Playwright 20/20 (docs/experience, light/dark, 1440/390/320, bottom-right bounds, no horizontal overflow, dismissal persists reload, Escape, reduced motion, gallery absent, 0 page errors). Screenshots in `/tmp/support-card-{light,dark}-settled.png`, `/tmp/support-card-mobile-dark.png`.
+  - Note: the fixed card intentionally overlays the lower-right TOC/content edge; it is dismissible and stored for 30 days. This work is uncommitted alongside the Dependabot dependency changes.
+
+- **Dependency security triage (Dependabot) — 2026-11-28 — DONE locally / uncommitted.**
+  - Starting state: 55 open Dependabot alerts (31 high, 20 moderate, 4 low); all are transitive dev/build-tooling paths; `pnpm audit --prod` was already 0.
+  - Upgraded: `turbo` `2.6.3 → 2.11.13`; `@turbo/gen` `2.5.5 → 2.11.13`; `eslint-plugin-turbo` `2.11.13`; `@next/eslint-plugin-next` `16.4.6`; `@typescript-eslint/*` + `typescript-eslint` `8.74.0`.
+  - Added root `pnpm.overrides` for patched transitive versions: `minimatch` 3.1.5/9.0.9, `brace-expansion` 1.1.22/2.1.8, `flatted` 3.4.4, `js-yaml` 4.3.2, `postcss` 8.5.34, `nanoid` 3.3.20, `picomatch` 2.3.2, `ajv` 6.15.0, `tmp` 0.2.7, `lodash` 4.18.1, `ip-address` 10.7.7, `basic-ftp` 6.2.6, `diff` 4.0.4, `@humanfs/node` 0.16.8; removed the old `basic-ftp` 5.3.1 pin.
+  - `pnpm-workspace.yaml` `onlyBuiltDependencies` now includes `esbuild` (needed by `@turbo/gen` 2.11.13).
+  - Verified: `pnpm install --frozen-lockfile` clean; `pnpm audit` **0 advisories**; `pnpm audit --prod` **0**; `pnpm --filter web typecheck` clean; `pnpm validate:registry` 168 items/144 slugs; `pnpm validate:docs` 144 pages all pass; `eslint . --quiet` clean for web + ui; `pnpm --filter web build` green (`BUILD_ID` written).
+  - Note: `pnpm lint` still exits 1 on 7 pre-existing warnings (`curve-wall.tsx`, `scroll-media-expand.tsx`); CI uses `eslint . --quiet`.
+  - GitHub alerts will remain at 55 until these dependency changes are committed/pushed and Dependabot re-runs against the default branch.
 
 - **Launch-readiness Day 3: SEO/sitemap/canonical QA + production verification — 2026-11-28 — DONE.**
   - `apps/web/lib/sitemap-entries.ts` no longer imports `getDocsSlugs` from `components/docs/lazy-registry`; it uses generated `DOCS_SLUGS` filtered through `isHiddenComponentSlug`, so hidden components are excluded from `/sitemap.xml`.
