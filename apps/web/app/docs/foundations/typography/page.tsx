@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Typography — Foundations | DavinciUI",
-  description: "Typography system for DavinciUI — fonts, scale, and usage.",
+  title: "Typography — Foundations",
+  alternates: canonical("/docs/foundations/typography"),
+  description: metaDescription(
+    "Typography system for DavinciUI — fonts, scale, and usage.",
+  ),
 }
 
 const fontFamilies = [

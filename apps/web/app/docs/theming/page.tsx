@@ -3,10 +3,12 @@ import Link from "next/link"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { ThemingPlayground } from "@/components/theming-playground"
 import { Section, InfoBox } from "@/components/component-layout"
+import { canonical } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Theming — DavinciUI",
+  title: "Theming",
   description: "Theming with CSS variables. Customize colors, radius and semantic tokens.",
+  alternates: canonical("/docs/theming"),
 }
 
 export default function ThemingPage() {

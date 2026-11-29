@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import { canonical } from "@/lib/seo"
 import { ComponentLayout, Section, InfoBox } from "@/components/component-layout"
 import { CopyButton } from "@/components/copy-button"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Breakpoints — Foundations | DavinciUI",
+  title: "Breakpoints — Foundations",
+  alternates: canonical("/docs/foundations/breakpoints"),
   description: "Breakpoint system for DavinciUI — current Tailwind defaults, responsive behavior, container, layout, and visibility.",
 }
 

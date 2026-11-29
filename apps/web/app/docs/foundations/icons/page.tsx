@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { FoundationsRelated } from "@/components/foundations-related"
 import { Search, Heart, Star, Settings, User, Mail, Bell, Home, ArrowRight, Check, X, Plus, Trash, Edit, Save, Download, Upload, Eye, Lock, Shield, Zap, Sparkles, Layers, Grid, Box, Calendar, Clock, FileText, Image as ImageIcon, Video, Music, MapPin, Phone, Globe, Github, Twitter } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Icons — Foundations | DavinciUI",
-  description: "Icon system for DavinciUI — lucide-react.",
+  title: "Icons — Foundations",
+  alternates: canonical("/docs/foundations/icons"),
+  description: metaDescription("Icon system for DavinciUI — lucide-react."),
 }
 
 const iconGroups: { label: string; icons: { icon: React.ComponentType<{ className?: string }>; name: string }[] }[] = [

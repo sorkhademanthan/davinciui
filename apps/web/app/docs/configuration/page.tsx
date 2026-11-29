@@ -2,10 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section, InfoBox } from "@/components/component-layout"
+import { canonical } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Configuration — DavinciUI",
+  title: "Configuration",
   description: "Configuration for DavinciUI — the components.json file for the shadcn CLI.",
+  alternates: canonical("/docs/configuration"),
 }
 
 export default function ConfigurationPage() {

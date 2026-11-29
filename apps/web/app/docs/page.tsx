@@ -4,9 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { components, type ComponentCategory } from "@/registry";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section, InfoBox } from "@/components/component-layout";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
+  title: "Introduction",
+  description:
+    "Learn how to install, configure, and use DavinciUI — a free, open-source React component library built with Tailwind CSS and Framer Motion.",
   alternates: {
     canonical: absoluteUrl("/docs"),
   },
@@ -65,7 +69,14 @@ function getCount(category: string) {
 
 export default function DocsPage() {
   return (
-    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Docs", path: "/docs" },
+        ]}
+      />
+      <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -285,6 +296,7 @@ export default function Page() {
         </div>
 
       </div>
-    </div>
+      </div>
+    </>
   );
 }

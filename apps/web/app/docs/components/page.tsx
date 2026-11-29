@@ -4,11 +4,12 @@ import { components, sortByFeatured, type ComponentCategory } from "@/registry"
 import { docsComponentCategories } from "@/config/docs"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section } from "@/components/component-layout"
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 import { isHiddenComponentSlug } from "@/lib/hidden-components"
 import { absoluteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Components — DavinciUI",
+  title: "Components",
   description: "Browse all DavinciUI components — text animations, premium interactions, hero backgrounds and visual effects.",
   alternates: {
     canonical: absoluteUrl("/docs/components"),
@@ -25,7 +26,15 @@ const SPOTLIGHTS = [
 
 export default function ComponentsIndexPage() {
   return (
-    <div className="w-full max-w-5xl py-6 md:py-8 lg:px-8 lg:py-10">
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Docs", path: "/docs" },
+          { name: "Components", path: "/docs/components" },
+        ]}
+      />
+      <div className="w-full max-w-5xl py-6 md:py-8 lg:px-8 lg:py-10">
       <div className="max-w-[648px] space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">Components</h1>
@@ -108,7 +117,7 @@ export default function ComponentsIndexPage() {
                 {items.map((c) => (
                   <Link
                     key={c.slug}
-                    href={`/experience/components/${c.slug}`}
+                    href={`/docs/components/${c.slug}`}
                     className="group rounded-lg border bg-card p-4 transition-colors hover:bg-accent"
                   >
                     <h3 className="text-sm font-medium group-hover:underline underline-offset-4">
@@ -125,6 +134,7 @@ export default function ComponentsIndexPage() {
           )
         })}
       </div>
-    </div>
+      </div>
+    </>
   )
 }

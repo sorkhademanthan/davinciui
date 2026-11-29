@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
+import { canonical } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { CopyButton } from "@/components/copy-button"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Colors — Foundations | DavinciUI",
+  title: "Colors — Foundations",
+  alternates: canonical("/docs/foundations/colors"),
   description: "Color system for DavinciUI — current light/dark variables from globals.css.",
 }
 

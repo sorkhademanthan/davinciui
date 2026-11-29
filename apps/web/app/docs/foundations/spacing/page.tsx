@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { CopyButton } from "@/components/copy-button"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Spacing — Foundations | DavinciUI",
-  description: "Spacing scale for DavinciUI — current Tailwind defaults.",
+  title: "Spacing — Foundations",
+  alternates: canonical("/docs/foundations/spacing"),
+  description: metaDescription(
+    "Spacing scale for DavinciUI — current Tailwind defaults.",
+  ),
 }
 
 const spacingScale: { v: number; rem: string; px: string; cls: string }[] = [

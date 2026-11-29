@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Typeset — DavinciUI",
+  title: "Typeset",
   description:
     "Prose styling for rendered markdown. Install one CSS file you own, wrap content in a preset, and tune three values.",
+  alternates: canonical("/docs/typeset"),
 };
 
 const scale = [

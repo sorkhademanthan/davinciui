@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { CopyButton } from "@/components/copy-button"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Shadows — Foundations | DavinciUI",
-  description: "Shadow system for DavinciUI — card, hover, and panel shadows.",
+  title: "Shadows — Foundations",
+  alternates: canonical("/docs/foundations/shadows"),
+  description: metaDescription(
+    "Shadow system for DavinciUI — card, hover, and panel shadows.",
+  ),
 }
 
 const shadows: { name: string; varName: string; description: string; usage: string }[] = [

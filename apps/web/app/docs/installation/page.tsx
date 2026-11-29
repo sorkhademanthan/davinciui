@@ -3,11 +3,13 @@ import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Step, Steps } from "@/components/mdx/mdx-components";
 import { Section, InfoBox } from "@/components/component-layout";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Installation — DavinciUI",
+  title: "Installation",
   description:
     "How to install DavinciUI in Next.js or Vite. Add components with the shadcn CLI.",
+  alternates: canonical("/docs/installation"),
 };
 
 export default function InstallationPage() {

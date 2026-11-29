@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { CopyButton } from "@/components/copy-button"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Borders — Foundations | DavinciUI",
-  description: "Border system for DavinciUI — widths, colors, and dividers.",
+  title: "Borders — Foundations",
+  alternates: canonical("/docs/foundations/borders"),
+  description: metaDescription(
+    "Border system for DavinciUI — widths, colors, and dividers.",
+  ),
 }
 
 export default function BordersPage() {

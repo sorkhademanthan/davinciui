@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section, InfoBox } from "@/components/component-layout";
+import { canonical, metaDescription } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Skills — DavinciUI",
-  description:
+  title: "Skills",
+  description: metaDescription(
     "Teach your AI assistant DavinciUI. Install the skill once and describe what you want in plain words — it finds, installs, and composes the right animated components.",
+  ),
+  alternates: canonical("/docs/skills"),
 };
 
 const PROMPTS = [

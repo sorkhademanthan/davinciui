@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Border Radius — Foundations | DavinciUI",
-  description: "Radius system for DavinciUI — current --radius and Tailwind scale.",
+  title: "Border Radius — Foundations",
+  alternates: canonical("/docs/foundations/border-radius"),
+  description: metaDescription(
+    "Radius system for DavinciUI — current --radius and Tailwind scale.",
+  ),
 }
 
 const radii: { label: string; value: string; className: string; note: string; isVar?: boolean }[] = [

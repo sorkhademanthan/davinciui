@@ -7,8 +7,13 @@ import rehypeSlug from "rehype-slug"
 
 import { mdxComponents } from "@/components/mdx/mdx-components"
 import { PageContextMenu } from "@/components/page-context-menu"
+import {
+  BreadcrumbJsonLd,
+  TechArticleJsonLd,
+} from "@/components/seo/breadcrumb-json-ld"
 import { dvDark, dvLight } from "@/lib/code-themes"
 import { getDoc, getDocSlugs } from "@/lib/docs-mdx"
+import { metaDescription } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
 
 type Params = { slug: string[] }
@@ -53,13 +58,16 @@ export async function generateMetadata({
       eyebrow: doc.frontmatter.eyebrow ?? "Documentation",
     }).toString()}`,
   )
+  const description = doc.frontmatter.description
+    ? metaDescription(doc.frontmatter.description)
+    : undefined
   return {
     title: doc.frontmatter.title,
-    description: doc.frontmatter.description,
+    description,
     alternates: { canonical: url },
     openGraph: {
       title: doc.frontmatter.title,
-      description: doc.frontmatter.description,
+      description,
       url,
       type: "article",
       images: [{ url: ogUrl, width: 1200, height: 630 }],
@@ -67,7 +75,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: doc.frontmatter.title,
-      description: doc.frontmatter.description,
+      description,
     },
     robots: { index: true, follow: true },
   }
@@ -89,9 +97,23 @@ export default async function DocsMdxPage({
     "",
     doc.content,
   ].join("\n")
+  const path = `/docs/${slug.join("/")}`
 
   return (
-    <div className="docs-prose w-full py-6 md:py-8 lg:px-8 lg:py-10">
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Docs", path: "/docs" },
+          { name: doc.frontmatter.title, path },
+        ]}
+      />
+      <TechArticleJsonLd
+        title={doc.frontmatter.title}
+        description={doc.frontmatter.description ?? ""}
+        path={path}
+      />
+      <div className="docs-prose w-full py-6 md:py-8 lg:px-8 lg:py-10">
       <div className="flex items-start justify-between gap-4">
         <p className="docs-eyebrow">{doc.frontmatter.eyebrow ?? "Docs"}</p>
         <PageContextMenu content={pageMarkdown} className="shrink-0" />
@@ -118,6 +140,7 @@ export default async function DocsMdxPage({
           },
         }}
       />
-    </div>
+      </div>
+    </>
   )
 }

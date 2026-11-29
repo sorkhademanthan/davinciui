@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
+import { canonical, metaDescription } from "@/lib/seo"
 import { ComponentLayout, Section } from "@/components/component-layout"
 import { FoundationsRelated } from "@/components/foundations-related"
 
 export const metadata: Metadata = {
-  title: "Sizing — Foundations | DavinciUI",
-  description: "Sizing conventions for DavinciUI — widths, heights, and containers.",
+  title: "Sizing — Foundations",
+  alternates: canonical("/docs/foundations/sizing"),
+  description: metaDescription(
+    "Sizing conventions for DavinciUI — widths, heights, and containers.",
+  ),
 }
 
 const controlSizes: { label: string; h: string; cls: string; px: string }[] = [

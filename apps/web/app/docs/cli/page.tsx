@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section } from "@/components/component-layout";
+import { canonical, metaDescription } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "CLI — DavinciUI",
-  description:
+  title: "CLI",
+  description: metaDescription(
     "Use the shadcn CLI to add DavinciUI components to your project.",
+  ),
+  alternates: canonical("/docs/cli"),
 };
 
 export default function CliPage() {

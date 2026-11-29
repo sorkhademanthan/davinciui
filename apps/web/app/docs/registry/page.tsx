@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section } from "@/components/component-layout";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Registry — DavinciUI",
+  title: "Registry",
   description:
     "How the DavinciUI registry works. Browse registry.json, install any item with the shadcn CLI, and pin the @davinciui namespace.",
+  alternates: canonical("/docs/registry"),
 };
 
 export default function RegistryPage() {

@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section, InfoBox } from "@/components/component-layout"
+import { canonical } from "@/lib/seo"
 
 export const metadata: Metadata = {
-  title: "Changelog — DavinciUI",
+  title: "Changelog",
   description:
     "Latest updates and announcements from DavinciUI. New components, agent skills, docs, and distribution improvements.",
+  alternates: canonical("/docs/changelog"),
 }
 
 const ARCHIVE = [
