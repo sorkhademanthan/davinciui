@@ -11,7 +11,6 @@ export interface DocsPageMarkdownInput {
   accessibilityNote?: string
   motionNote?: string
   customizationNote?: string
-  constraintsNote?: string
 }
 
 export function buildDocsPageMarkdown(props: DocsPageMarkdownInput): string {
@@ -86,13 +85,6 @@ export function buildDocsPageMarkdown(props: DocsPageMarkdownInput): string {
     lines.push("## Customization")
     lines.push("")
     lines.push(props.customizationNote)
-    lines.push("")
-  }
-
-  if (props.constraintsNote) {
-    lines.push("## Known constraints")
-    lines.push("")
-    lines.push(props.constraintsNote)
     lines.push("")
   }
 
