@@ -23,6 +23,29 @@
 
 ## Active task
 
+- **SEO Phase 2: structured data + meta descriptions — 2026-11-29 — DONE / verified; uncommitted.**
+  - Goal: fix schema correctness (wrong site-wide breadcrumb, invalid `SearchAction`) and bring every meta description into the 70–155 character window.
+  - `components/seo/json-ld.tsx`: removed the site-wide `BreadcrumbList` (it emitted Home→Components on every URL) and the invalid `SearchAction` (`/docs?search=` is not a real search endpoint).
+  - New `components/seo/breadcrumb-json-ld.tsx`: `BreadcrumbJsonLd` (per-page trail) and `TechArticleJsonLd` (headline/description/url/author/publisher).
+  - Per-page breadcrumbs now on all component docs (`DocsComponentPage`), all MDX docs (`TechArticle`), `/docs`, `/docs/components`, and `/experience/components`.
+  - `lib/seo.ts`: new `metaDescription(input, max=155, min=70)` — trims long copy at a sentence/word boundary and pads short copy with "Part of DavinciUI, a free and open-source React design system."
+  - Applied to component + experience metadata, MDX frontmatter, docs layout default, `/docs`, `/experience/components`, `/docs/skills`, `/docs/cli`, `/sitemap`, `/docs/mcp`, and all short foundations descriptions (icons/spacing/typography/borders/shadows/border-radius/sizing).
+  - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; both validators pass; `pnpm --filter web build` green. Built HTML: **394** descriptions all 70–155 chars, **0** JSON-LD parse errors, `SearchAction` gone, no `BreadcrumbList` on non-component pages (home/sponsors/sitemap/privacy/terms), and component/MDX/hub pages carry their own breadcrumbs.
+  - Next SEO steps (not started): visible E-E-A-T (author byline / real last-updated / About), dedicated category hub pages, comparison/tutorial content, and home LCP/CWV.
+
+- **SEO Phase 1: titles, canonicals, duplicate consolidation, thin pages, sitemap — 2026-11-29 — DONE / verified; uncommitted.**
+  - Goal: fix the highest-impact technical SEO issues found in the audit: duplicate `/docs` ↔ `/experience` component pages, double-branded titles, missing canonicals, thin/utility pages in the index, and sitemap accuracy.
+  - New `apps/web/lib/seo.ts`: `canonical(path)` helper and `NOINDEX` (`{ index: false, follow: true }`).
+  - Titles: root template is now `"%s | DavinciUI"` (was `"%s | DavinciUI - Design System"`); stripped the brand from 34 page titles so nothing double-brands. Because Next only applies a template to immediate child segments, added `title.template` to `docs`, `experience`, `blocks`, and `design-system` layouts. All component docs titles are now ≤60 chars. `/docs` gets `title: "Introduction"`.
+  - Duplicate pages: `experienceMetadata` now canonicalises documented `/experience/components/[slug]` pages to `/docs/components/[slug]` and sets `noindex,follow` for registry-only fallbacks. Added per-slug OG/Twitter images to experience pages.
+  - Internal links now point at canonical docs URLs: `config/docs.ts` component links, `/docs/components` index, and `docs-page-layout.tsx` related links. This also fixed prev/next pagination (`lib/component-pagination.ts` only collects `/docs/components/*` hrefs).
+  - Canonicals added to all standalone docs pages (installation/configuration/theming/cli/typeset/skills/registry/changelog), all 10 foundations pages (plus a `docs/foundations/motion/layout.tsx`), and `/experience/components`. `/experience/scroll/animations`, `/experience/templates`, `/experience/blocks`, and the whole `/design-system` subtree are `noindex,follow` (thin/duplicate/interactive app).
+  - `/blocks` is now a real index (3 available blocks + category links) instead of a "coming soon" stub; real block pages are linked and sitemapped.
+  - `robots.ts` disallows `/capture/` and `/capture-component/`.
+  - `lib/sitemap-entries.ts`: 177 URLs; adds `/experience/components`, `/privacy-policy`, `/terms-of-service`, and the real block category/detail pages; excludes noindex pages; removed `<lastmod>` (build timestamps were a fake freshness signal). `app/sitemap.xml/route.ts` updated accordingly.
+  - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; `pnpm validate:registry` 168 OK; `pnpm validate:docs` all pass; `pnpm --filter web build` green. Built HTML confirms single-brand titles, docs canonicals, experience→docs canonical, noindex on thin pages, and 177 sitemap URLs.
+  - Next SEO steps (not started): per-page structured data (replace the site-wide Home→Components BreadcrumbList, add TechArticle/FAQ), fix the invalid `SearchAction` (`/docs?search=`), improve meta descriptions (18 >160 chars, 21 <70), E-E-A-T (author bylines/last-updated/About), category hub pages, comparison/guide content, and home LCP/CWV.
+
 - **Launch follow-through: production QA, lint/a11y, IndexNow, indexing checks — 2026-11-28 — DONE / committed.**
   - Goal: finish the remaining launch tasks after the 8-commit launch batch: production smoke, Dependabot verification, Shoogle/indexing, optional lint/Lighthouse/docs performance, and final context/deploy.
   - Pushed `65aa116..7099d50` (8 commits: dependency triage, support card, constraints removal, context). Vercel production deployment succeeded; GitHub `Dependabot`, `validate-registry`, and `verify` checks passed. Dependabot now reports **0 open alerts** (was 55).
