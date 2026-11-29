@@ -144,14 +144,12 @@ export async function DocsPageLayout({
     : typeof customizationNote === "string"
       ? { note: customizationNote }
       : undefined;
-  const resolvedRelated = (
+  // Related links point at the canonical docs pages so internal links
+  // consolidate on the same URLs that the sitemap and canonicals advertise.
+  const resolvedRelated =
     relatedLinks.length > 0
       ? relatedLinks
-      : (content?.related ?? getRelatedComponents(installPackageName))
-  ).map((link) => ({
-    ...link,
-    href: link.href.replace("/docs/components/", "/experience/components/"),
-  }));
+      : (content?.related ?? getRelatedComponents(installPackageName));
 
   const pageMarkdown = buildDocsPageMarkdown({
     title,

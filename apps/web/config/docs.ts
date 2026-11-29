@@ -70,7 +70,7 @@ function componentCategoryGroups(): NavGroup[] {
           !isHiddenComponentSlug(c.slug) &&
           (c.category === category || c.extraCategories?.includes(category as ComponentCategory)),
       ),
-    ).map((c) => ({ title: c.title, href: `/experience/components/${c.slug}` }));
+    ).map((c) => ({ title: c.title, href: `/docs/components/${c.slug}` }));
     const anchor = `/docs/components#${category.toLowerCase().replace(/\s+/g, "-")}`;
     return links.length > 0 ? [{ title: category, href: anchor, items: links } satisfies NavItem] : [];
   });
