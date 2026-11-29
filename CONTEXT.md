@@ -16,8 +16,8 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `48e7cda` — `docs(context): record launch QA, lint, and IndexNow work` (2026-11-29)
-- Working tree: pending footer-contrast fix + final launch results update. The earlier dependency triage, support card, constraints removal, and IndexNow work are committed in `00c66d9..48e7cda`. Repo is **public**.
+- HEAD: `5dba3fc` — `fix(web): raise footer legal-bar contrast` (2026-11-29)
+- Working tree: pending final launch-results update to this file. Dependency triage, support card, constraints removal, IndexNow, and footer contrast are committed in `00c66d9..5dba3fc`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
@@ -34,30 +34,30 @@
   - IndexNow: added `apps/web/public/f8c6d6eec751b3f5b94e3391502bb6ea.txt`, `scripts/indexnow.mjs`, and root `"indexnow"` script. `pnpm indexnow --dry-run` reports 168 URLs and key location `https://www.davinciui.com/f8c6d6eec751b3f5b94e3391502bb6ea.txt`. Live key file returns `200 text/plain`; `pnpm indexnow` submitted all 168 URLs and received **202** from `api.indexnow.org`.
   - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; `pnpm validate:docs` 144 pages all pass; `pnpm validate:registry` 168 items/144 slugs; `pnpm --filter web build` green (403/403).
   - Blocked/manual: Google Search Console sitemap submission has no API/credentials in this environment; X announcement cannot be posted without X API credentials/CLI. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is present in `apps/web/.env.local` only.
-  - Committed as `b762cc6` + `48e7cda`; Vercel production `davinciui-j7rp4ypir` is READY. IndexNow submitted; final footer-contrast deploy + Lighthouse re-check are the remaining steps.
+  - Committed as `b762cc6` + `48e7cda` + `5dba3fc`; Vercel production `davinciui-6hyrzmpzq` is READY. Final Lighthouse: button **93/100/96/100**; home **79/100/96/100** (a11y back to 100 after the footer fix). IndexNow submitted all 168 URLs with **202**.
 
-- **Remove “Known constraints” from all component docs — 2026-11-28 — DONE locally / uncommitted.**
+- **Remove “Known constraints” from all component docs — 2026-11-28 — DONE / committed.**
   - Goal: remove the constraints section from every component docs page, markdown endpoint, and docs validation surface; do not change component runtime behavior.
   - Deleted `apps/web/lib/docs-content/sections/constraints.ts` (16 entries) and its import/merge in `apps/web/lib/docs-content/index.ts`; removed `DocsContent.constraints` from `apps/web/lib/docs-content/types.ts`.
   - Removed `DocsConstraintsSection` + `TriangleAlert` from `apps/web/components/docs-structured-content.tsx`; removed `constraintsNote` prop/resolution/render from `apps/web/components/docs-page-layout.tsx`; removed the `constraintsNote` override from `apps/web/components/docs/focus-carousel.tsx`.
   - Removed `constraintsNote` + `## Known constraints` output from `apps/web/lib/docs-page-markdown.ts`; removed constraints source/validation/count from `scripts/validate-docs.mjs`.
   - Verified: `pnpm --filter web typecheck` clean; `pnpm validate:docs` 144 pages all pass; targeted ESLint `--max-warnings 0` clean; `pnpm --filter web build` green (403/403); built docs HTML contains no `Known constraints`; 0 remaining source references.
 
-- **Component support card (bottom-right) — 2026-11-28 — DONE locally / uncommitted.**
+- **Component support card (bottom-right) — 2026-11-28 — DONE / committed.**
   - Goal: on every component detail page, show a tasteful bottom-right popup to follow on X and star DavinciUI on GitHub.
   - Added `apps/web/components/support-card.tsx`: client portal card with DavinciUI mark, "Built in public" copy, `Star on GitHub` primary action, `Follow me on X` secondary action, dismiss button, Escape support, 30-day dismissal/engagement persistence, spring entrance with reduced-motion fallback, theme tokens, and mobile-safe bottom-right sizing.
   - Mounted in `apps/web/components/docs-page-layout.tsx` (covers documented docs + experience component pages) and `apps/web/components/experience-component-page.tsx` (`ExperienceFallbackPage`, covers registry-only experience pages). Gallery pages do not render it.
   - Verified: `pnpm --filter web typecheck` clean; targeted ESLint `--max-warnings 0` clean; `pnpm --filter web build` green; Playwright 20/20 (docs/experience, light/dark, 1440/390/320, bottom-right bounds, no horizontal overflow, dismissal persists reload, Escape, reduced motion, gallery absent, 0 page errors). Screenshots in `/tmp/support-card-{light,dark}-settled.png`, `/tmp/support-card-mobile-dark.png`.
-  - Note: the fixed card intentionally overlays the lower-right TOC/content edge; it is dismissible and stored for 30 days. This work is uncommitted alongside the Dependabot dependency changes.
+  - Note: the fixed card intentionally overlays the lower-right TOC/content edge; it is dismissible and stored for 30 days. Committed in the launch batch (`00c66d9..7099d50`).
 
-- **Dependency security triage (Dependabot) — 2026-11-28 — DONE locally / uncommitted.**
+- **Dependency security triage (Dependabot) — 2026-11-28 — DONE / committed.**
   - Starting state: 55 open Dependabot alerts (31 high, 20 moderate, 4 low); all are transitive dev/build-tooling paths; `pnpm audit --prod` was already 0.
   - Upgraded: `turbo` `2.6.3 → 2.11.13`; `@turbo/gen` `2.5.5 → 2.11.13`; `eslint-plugin-turbo` `2.11.13`; `@next/eslint-plugin-next` `16.4.6`; `@typescript-eslint/*` + `typescript-eslint` `8.74.0`.
   - Added root `pnpm.overrides` for patched transitive versions: `minimatch` 3.1.5/9.0.9, `brace-expansion` 1.1.22/2.1.8, `flatted` 3.4.4, `js-yaml` 4.3.2, `postcss` 8.5.34, `nanoid` 3.3.20, `picomatch` 2.3.2, `ajv` 6.15.0, `tmp` 0.2.7, `lodash` 4.18.1, `ip-address` 10.7.7, `basic-ftp` 6.2.6, `diff` 4.0.4, `@humanfs/node` 0.16.8; removed the old `basic-ftp` 5.3.1 pin.
   - `pnpm-workspace.yaml` `onlyBuiltDependencies` now includes `esbuild` (needed by `@turbo/gen` 2.11.13).
   - Verified: `pnpm install --frozen-lockfile` clean; `pnpm audit` **0 advisories**; `pnpm audit --prod` **0**; `pnpm --filter web typecheck` clean; `pnpm validate:registry` 168 items/144 slugs; `pnpm validate:docs` 144 pages all pass; `eslint . --quiet` clean for web + ui; `pnpm --filter web build` green (`BUILD_ID` written).
   - Note: `pnpm lint` still exits 1 on 7 pre-existing warnings (`curve-wall.tsx`, `scroll-media-expand.tsx`); CI uses `eslint . --quiet`.
-  - GitHub alerts will remain at 55 until these dependency changes are committed/pushed and Dependabot re-runs against the default branch.
+  - After push, Dependabot re-ran against `main` and reports **0 open alerts**.
 
 - **Launch-readiness Day 3: SEO/sitemap/canonical QA + production verification — 2026-11-28 — DONE.**
   - `apps/web/lib/sitemap-entries.ts` no longer imports `getDocsSlugs` from `components/docs/lazy-registry`; it uses generated `DOCS_SLUGS` filtered through `isHiddenComponentSlug`, so hidden components are excluded from `/sitemap.xml`.
@@ -475,15 +475,11 @@ Run these before claiming the repo is green.
 - `npx next build` passes (Turbopack, Next 16.0.10); route table includes `/docs/[...slug]`, `/llms.txt`, `/llms-full.txt`, `/sitemap`, `/sitemap.xml`.
 - Fixes: `scroll-media-expand.tsx` (`overlay.tabIndex`, `playFontSize`), `blocks/[category]/[name]/page.tsx` explicit return type, `orbit-spiral-gallery.tsx` ref casts for duplicate `@types/three`, and the `/sitemap` page vs `app/sitemap.ts` metadata conflict (XML moved to `app/sitemap.xml/route.ts` + `lib/sitemap-entries.ts`).
 
-## Suggested next steps (pick one, then update this file)
+## Suggested next steps
 
-1. Review/commit the docs-site rebuild (uncommitted); all validators, `next build`, and Playwright QA are green.
-2. ~~Fix `validate:docs` failures~~ — done (2026-11-22).
-3. ~~Fix `validate:registry`~~ — done (2026-11-22).
-4. ~~Commit the verified DialKit changes~~ — done (`9ce2acb`).
-5. ~~Fix the `next build` type errors~~ — done; `next build` is green (2026-11-22).
-6. Continue the `docs/preview-scalability-checklist.md` A1+ items (all unchecked; large planned effort).
-7. Optional fidelity follow-ups: generate props tables from TS types, add "Last updated" from a real source, per-component OG theme tokens, Lighthouse run.
+1. Manual launch actions only: submit `https://www.davinciui.com/sitemap.xml` in Google Search Console (the verification meta is present in production) and post the X announcement.
+2. Optional performance follow-up: reduce home LCP (4.4s mobile) with an image/asset policy pass; all component detail pages are already under the 550 kB JS bar.
+3. Optional docs fidelity/scalability work remains in `docs/preview-scalability-checklist.md`.
 
 ## Useful commands
 
@@ -498,12 +494,11 @@ pnpm build
 
 ## Open questions
 
-- Which paused task should be resumed first? (validator cleanup vs preview-scalability checklist vs customize-panel polish)
-- Should `bun.lock` be removed in favor of `pnpm-lock.yaml`?
-- Should this `CONTEXT.md` be committed to `main`?
+- None blocking. Only external credentials are missing: Google Search Console API access and X posting API/CLI.
 
 ## Completed / verified
 
+- (2026-11-29) Launch follow-through complete: production smoke passed; Dependabot **0** open alerts; Shoogle/shadcn registry visible; IndexNow **202** for 168 URLs; Lighthouse button **93/100/96/100**, home **79/100/96/100**; `pnpm lint`, web typecheck, docs/registry validators, and production build all green. Deployed `5dba3fc`.
 - (2026-11-22) Docs-site rebuild implemented and verified: MDX pages, `.md`/`llms` endpoints, assistant/feedback stubs, copy menu, mobile 24px padding; `next build` green; `/sitemap.xml` 148 URLs.
 - (2026-11-22) Prompt-fidelity pass implemented and verified: brand active states, 4-column props tables, standard footer on component pages, central mobile TOC dropdown, streaming assistant, search headings/recents/highlighting, PM persistence + AI code actions, preview toolbar controls, per-page MDX OG/canonical, theming playground, starter-content sections; `tsc`, targeted ESLint, both validators, `next build`, and Playwright 11/11 all green.
 - (2026-11-21) Glitch Liquid Text Studio Lumio implementation QA passed: clean/no-overflow/no-console-error runs and tuned hover defaults completed.
