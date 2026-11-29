@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, TriangleAlert } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Section } from "@/components/component-layout";
 import { DocsSnippet } from "@/components/docs-snippet";
@@ -180,32 +180,6 @@ export function DocsCustomizationSection({
           </p>
         ) : null}
       </div>
-    </Section>
-  );
-}
-
-export function DocsConstraintsSection({
-  constraints,
-}: {
-  constraints: string[];
-}) {
-  return (
-    <Section
-      title="Known constraints"
-      className={sectionClass}
-      id="known-constraints"
-    >
-      <ul className="space-y-2.5">
-        {constraints.map((constraint) => (
-          <li
-            key={constraint}
-            className="flex gap-3 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm leading-6 text-muted-foreground"
-          >
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <span>{constraint}</span>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

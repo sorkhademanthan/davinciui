@@ -26,7 +26,6 @@ import { getDocsContent, getRelatedComponents } from "@/lib/docs-content";
 import {
   DocsChangelogSection,
   DocsCompositionSection,
-  DocsConstraintsSection,
   DocsCustomizationSection,
   DocsProseSection,
   DocsRelatedSection,
@@ -82,8 +81,6 @@ export interface DocsPageLayoutProps {
   motionNote?: React.ReactNode;
   /** Customization guidance — rendered as its own section when provided. */
   customizationNote?: React.ReactNode;
-  /** Known constraints — rendered as their own section when provided. */
-  constraintsNote?: React.ReactNode;
   /** Related components or foundations — rendered as link pills when provided. */
   relatedLinks?: { title: string; href: string }[];
 }
@@ -125,7 +122,6 @@ export async function DocsPageLayout({
   accessibilityNote,
   motionNote,
   customizationNote,
-  constraintsNote,
   relatedLinks = [],
 }: DocsPageLayoutProps) {
   const content = getDocsContent(installPackageName);
@@ -147,10 +143,6 @@ export async function DocsPageLayout({
     : typeof customizationNote === "string"
       ? { note: customizationNote }
       : undefined;
-  const resolvedConstraints =
-    typeof constraintsNote === "string"
-      ? [constraintsNote]
-      : content?.constraints;
   const resolvedRelated = (
     relatedLinks.length > 0
       ? relatedLinks
@@ -176,9 +168,6 @@ export async function DocsPageLayout({
     ...(resolvedMotion ? { motionNote: resolvedMotion } : {}),
     ...(resolvedCustomization?.note
       ? { customizationNote: resolvedCustomization.note }
-      : {}),
-    ...(resolvedConstraints?.length
-      ? { constraintsNote: resolvedConstraints.join(" ") }
       : {}),
   });
 
@@ -450,10 +439,6 @@ export async function DocsPageLayout({
 
             {resolvedCustomization ? (
               <DocsCustomizationSection customization={resolvedCustomization} />
-            ) : null}
-
-            {resolvedConstraints?.length ? (
-              <DocsConstraintsSection constraints={resolvedConstraints} />
             ) : null}
 
             {resolvedRelated.length > 0 ? (

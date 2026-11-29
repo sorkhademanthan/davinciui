@@ -253,16 +253,6 @@ import {FocusCarousel, type FocusCarouselItem} from "@/components/ui/focus-carou
         },
       ]}
       customizationNote={mechanicNote}
-      constraintsNote={
-        <p>
-          The reference viewport is 1455×749 CSS px. Below 700px container
-          width, activeWidth, sideWidth, and gap scale down together while the
-          toggle and caption keep their fixed type sizes. The strip needs a
-          height context: the root fills its parent and falls back to a minimum
-          height derived from the active card plus the caption. Images that fail
-          to load keep a neutral #EEE 3:4 surface, so layout never jumps.
-        </p>
-      }
     />
   );
 }
