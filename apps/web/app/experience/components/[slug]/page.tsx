@@ -20,7 +20,7 @@ export async function generateMetadata({
     const slug = SLUG_ALIASES[raw] ?? raw;
 
     if (isHiddenComponentSlug(slug)) {
-        return { title: "Components — DavinciUI" };
+        return { title: "Components" };
     }
     if (!getComponent(slug)) {
         return {};

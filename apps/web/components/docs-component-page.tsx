@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getComponent } from "@/registry";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { metaDescription } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 
 export function docsMetadata(slug: string): Metadata {
     if (isHiddenComponentSlug(slug)) {
-        return { title: "Components — DavinciUI" };
+        return { title: "Components", robots: { index: false, follow: true } };
     }
 
     const component = getComponent(slug);
@@ -20,7 +22,7 @@ export function docsMetadata(slug: string): Metadata {
 
     return {
         title: `${component.title} React Component`,
-        description: component.description,
+        description: metaDescription(component.description),
         keywords: [
             component.title,
             `${component.title} component`,
@@ -114,6 +116,16 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
 
     return (
         <>
+            <BreadcrumbJsonLd
+                items={[
+                    { name: "Home", path: "/" },
+                    { name: "Components", path: "/docs/components" },
+                    {
+                        name: component.title,
+                        path: `/docs/components/${component.slug}`,
+                    },
+                ]}
+            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(componentJsonLd) }}

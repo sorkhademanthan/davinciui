@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { getComponent } from "@/registry";
 import { absoluteUrl } from "@/lib/site";
+import { metaDescription } from "@/lib/seo";
+import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComponentDetailShell } from "@/components/component-detail-shell";
 import { ExperienceSidebarNav } from "@/components/experience-sidebar-nav";
@@ -10,20 +12,55 @@ import { NavDrawer } from "@/components/nav-drawer";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 import { SupportCard } from "@/components/support-card";
 
+const DOCUMENTED_SLUGS = new Set<string>(DOCS_SLUGS);
+
+/**
+ * `/experience/components/[slug]` renders the same `DocsPageLayout` content as
+ * `/docs/components/[slug]`, so it must never compete with it in the index.
+ * Documented components canonicalise to the docs URL; registry-only fallbacks
+ * are thin, so they are crawlable but excluded from the index.
+ */
 export function experienceMetadata(slug: string): Metadata {
     if (isHiddenComponentSlug(slug)) {
-        return { title: "Components — DavinciUI" };
+        return { title: "Components", robots: { index: false, follow: true } };
     }
 
     const component = getComponent(slug);
     if (!component) {
-        return { title: `${slug} — DavinciUI`, description: `${slug} component` };
+        return { title: slug, robots: { index: false, follow: true } };
     }
+
+    const isDocumented = DOCUMENTED_SLUGS.has(slug);
+    const docsUrl = absoluteUrl(`/docs/components/${slug}`);
+    const ogImage = absoluteUrl(`/docs/components/${slug}/opengraph-image`);
 
     return {
         title: `${component.title} — Experience`,
-        description: component.description,
-        alternates: { canonical: absoluteUrl(`/experience/components/${slug}`) },
+        description: metaDescription(component.description),
+        alternates: {
+            canonical: isDocumented
+                ? docsUrl
+                : absoluteUrl(`/experience/components/${slug}`),
+        },
+        robots: { index: isDocumented, follow: true },
+        openGraph: {
+            title: `${component.title} — Live Preview | DavinciUI`,
+            description: component.description,
+            url: isDocumented
+                ? docsUrl
+                : absoluteUrl(`/experience/components/${slug}`),
+            type: "article",
+            siteName: "DavinciUI",
+            images: isDocumented
+                ? [{ url: ogImage, width: 1200, height: 630, alt: `${component.title} component preview` }]
+                : undefined,
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: `${component.title} — Live Preview | DavinciUI`,
+            description: component.description,
+            images: isDocumented ? [ogImage] : undefined,
+        },
     };
 }
 
