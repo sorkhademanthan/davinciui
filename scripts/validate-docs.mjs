@@ -105,9 +105,6 @@ const compositionSource = read(
 const customizationSource = read(
   path.join(contentDir, "sections/customization.ts"),
 );
-const constraintsSource = read(
-  path.join(contentDir, "sections/constraints.ts"),
-);
 const relatedSource = read(path.join(contentDir, "sections/related.ts"));
 
 const accessibilityKeys = mapKeys(accessibilitySource);
@@ -207,22 +204,6 @@ for (const { slug, body } of customizationEntries) {
   }
 }
 
-const constraintEntries = entriesWithBody(constraintsSource);
-for (const { slug, body } of constraintEntries) {
-  if (!docsSlugs.includes(slug)) {
-    fail(`Constraints entry "${slug}" does not have a docs page.`);
-    continue;
-  }
-  if (!/constraints:\s*\[/.test(body)) {
-    fail(`Constraints entry "${slug}" is not an array.`);
-    continue;
-  }
-  const items = [...body.matchAll(/^\s*"/gm)].length;
-  if (items === 0) {
-    fail(`Constraints entry "${slug}" has no items.`);
-  }
-}
-
 const relatedEntries = entriesWithBody(relatedSource);
 for (const { slug, body } of relatedEntries) {
   if (!docsSlugs.includes(slug)) {
@@ -256,7 +237,6 @@ console.log(`  accessibility: ${accessibilityKeys.length}`);
 console.log(`  motion:        ${motionKeys.length}`);
 console.log(`  composition:   ${compositionEntries.length}`);
 console.log(`  customization: ${customizationEntries.length}`);
-console.log(`  constraints:   ${constraintEntries.length}`);
 console.log(`  related:       ${relatedEntries.length}`);
 console.log(`  with examples: ${examplesCount}`);
 
