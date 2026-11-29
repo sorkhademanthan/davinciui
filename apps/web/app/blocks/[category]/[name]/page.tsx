@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (!item) return {};
 
   return {
-    title: `${item.title} Block | DavinciUI`,
+    title: `${item.title} Block`,
     description: item.description,
     alternates: {
       canonical: absoluteUrl(`/blocks/${category}/${name}`),

@@ -4,76 +4,42 @@ import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { getDocSlugs } from "@/lib/docs-mdx";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 import { absoluteUrl } from "@/lib/site";
+import blocksIndex from "@/registry/generated/blocks.json";
+import type { BlockIndexItem } from "@/lib/blocks/types";
 
 export type SitemapEntry = {
   url: string;
-  lastModified: Date;
   changeFrequency: "weekly" | "monthly";
   priority: number;
 };
 
+const STATIC_PAGES: SitemapEntry[] = ([
+  { url: "/", changeFrequency: "weekly", priority: 1 },
+  { url: "/docs", changeFrequency: "weekly", priority: 0.9 },
+  { url: "/docs/components", changeFrequency: "weekly", priority: 0.9 },
+  { url: "/experience/components", changeFrequency: "weekly", priority: 0.9 },
+  { url: "/docs/installation", changeFrequency: "monthly", priority: 0.7 },
+  { url: "/docs/mcp", changeFrequency: "monthly", priority: 0.6 },
+  { url: "/blocks", changeFrequency: "weekly", priority: 0.7 },
+  { url: "/sponsors", changeFrequency: "monthly", priority: 0.5 },
+  { url: "/sitemap", changeFrequency: "monthly", priority: 0.4 },
+  { url: "/privacy-policy", changeFrequency: "monthly", priority: 0.3 },
+  { url: "/terms-of-service", changeFrequency: "monthly", priority: 0.3 },
+] satisfies SitemapEntry[]).map(
+  (entry): SitemapEntry => ({ ...entry, url: absoluteUrl(entry.url) }),
+);
+
 export function getSitemapEntries(): SitemapEntry[] {
-  const currentDate = new Date();
-
-  const staticPages: SitemapEntry[] = [
-    {
-      url: absoluteUrl(),
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: absoluteUrl("/docs"),
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/docs/components"),
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/docs/installation"),
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: absoluteUrl("/docs/mcp"),
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: absoluteUrl("/blocks"),
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: absoluteUrl("/sponsors"),
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: absoluteUrl("/sitemap"),
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-  ];
-
   // Only slugs with dedicated docs pages are indexed — the rest redirect
   // to the live gallery, so they must never appear as thin indexed pages.
-  const documented = new Set<string>(DOCS_SLUGS.filter((slug) => !isHiddenComponentSlug(slug)));
+  const documented = new Set<string>(
+    DOCS_SLUGS.filter((slug) => !isHiddenComponentSlug(slug)),
+  );
+
   const componentSitemap: SitemapEntry[] = Object.keys(components)
     .filter((slug) => documented.has(slug))
     .map((slug) => ({
       url: absoluteUrl(`/docs/components/${slug}`),
-      lastModified: currentDate,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     }));
@@ -91,19 +57,45 @@ export function getSitemapEntries(): SitemapEntry[] {
   };
   for (const group of docsConfig.nav) collect(group.items);
   for (const slug of getDocSlugs()) docPaths.add(`/docs/${slug.join("/")}`);
+  // Real page that lives outside the sidebar nav.
+  docPaths.add("/docs/foundations/motion");
 
   const docsSitemap: SitemapEntry[] = [...docPaths]
     .filter((path) => !documented.has(path.replace("/docs/components/", "")))
     .map((path) => ({
       url: absoluteUrl(path),
-      lastModified: currentDate,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
 
+  // Blocks are real, indexable pages. Their categories are derived from the
+  // blocks themselves so empty categories never enter the sitemap.
+  const blocks = blocksIndex as BlockIndexItem[];
+  const blockCategories = [
+    ...new Set(blocks.flatMap((block) => block.categories)),
+  ];
+  const blocksSitemap: SitemapEntry[] = [
+    ...blockCategories.map((category) => ({
+      url: absoluteUrl(`/blocks/${category}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...blocks.flatMap((block) =>
+      block.categories.map((category) => ({
+        url: absoluteUrl(`/blocks/${category}/${block.name}`),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ),
+  ];
+
   return [
-    ...staticPages,
+    ...STATIC_PAGES,
     ...docsSitemap,
     ...componentSitemap,
-  ].filter((entry, index, all) => all.findIndex((candidate) => candidate.url === entry.url) === index);
+    ...blocksSitemap,
+  ].filter(
+    (entry, index, all) =>
+      all.findIndex((candidate) => candidate.url === entry.url) === index,
+  );
 }

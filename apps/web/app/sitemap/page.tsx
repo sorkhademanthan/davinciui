@@ -7,19 +7,21 @@ import { SiteHeader } from "@/components/site-header";
 import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { components } from "@/registry";
 import { docsCategoryBySlug } from "@/lib/docs-content/categories";
+import { metaDescription } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+
+const sitemapDescription =
+  "Every DavinciUI page and component, grouped by category in one tree.";
 
 export const metadata: Metadata = {
   title: "Sitemap",
-  description:
-    "Every DavinciUI page and component, grouped by category in one tree.",
+  description: metaDescription(sitemapDescription),
   alternates: {
     canonical: absoluteUrl("/sitemap"),
   },
   openGraph: {
-    title: "Sitemap | DavinciUI",
-    description:
-      "Every DavinciUI page and component, grouped by category in one tree.",
+    title: "Sitemap",
+    description: metaDescription(sitemapDescription),
     url: absoluteUrl("/sitemap"),
     type: "website",
   },
