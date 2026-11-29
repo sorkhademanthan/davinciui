@@ -458,7 +458,6 @@ export function defaultTypography(primary: string): TypographyFoundations {
 }
 
 export function defaultSpacing(base: number): SpacingFoundations {
-  const steps = [1, 2, 3, 4, 6, 8, 12];
   // space-1..space-12 ids stay stable; values derive from the base unit.
   const values: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 6, 6: 6, 7: 8, 8: 8, 9: 10, 10: 12, 11: 14, 12: 16 };
   return {

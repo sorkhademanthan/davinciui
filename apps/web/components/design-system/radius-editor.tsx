@@ -13,7 +13,6 @@ import {
   moveRadiusToken,
   parseRadiusValue,
   radiusIssues,
-  radiusValueFor,
   RADIUS_PRESETS,
   RADIUS_UNITS,
   removeRadiusToken,

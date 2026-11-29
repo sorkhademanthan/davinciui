@@ -80,8 +80,8 @@ export default function BorderRadiusPage() {
 
       <Section title="Current CSS Variable" id="current-css-variable">
         <div className="rounded-xl border border-border bg-muted/20 p-4 font-mono text-sm">
-          <p>:root &#123; --radius: 0.625rem; &#125; <span className="text-muted-foreground">/* 10px */</span></p>
-          <p className="mt-2 text-muted-foreground">/* Do not create --radius-sm/md/lg yet — Phase 4 will introduce semantic radius tokens. */</p>
+          <p>:root &#123; --radius: 0.625rem; &#125; <span className="text-muted-foreground">{"/* 10px */"}</span></p>
+          <p className="mt-2 text-muted-foreground">{"/* Do not create --radius-sm/md/lg yet — Phase 4 will introduce semantic radius tokens. */"}</p>
         </div>
       </Section>
 

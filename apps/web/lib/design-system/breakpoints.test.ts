@@ -77,7 +77,7 @@ test("starter breakpoint scales are valid and strictly ascending", () => {
   for (const starter of ["blank", "saas", "enterprise", "editorial"] as const) {
     const system = createSystemFromStarter({ starterId: starter, name: "Probe" });
     const scale = scaleOf(system);
-    assert.ok(scale.length >= 6, `${starter}: scale populated`);
+      assert.ok(scale.length >= 6, `${starter}: scale populated`);
     assert.equal(scale[0]?.id, "base", `${starter}: base first`);
     assert.equal(scale[0]?.value, "0px", `${starter}: base is 0px`);
     const widths = scale.map((token) => breakpointPx(token));
@@ -122,7 +122,6 @@ test("valid threshold edits persist after reload", () => {
 
 test("duplicate, negative, and out-of-order values are rejected", () => {
   const system = manthanSystem();
-  const scale = scaleOf(system);
   assert.equal(updateBreakpointValue(system, "md", -10, "px").ok, false);
   assert.equal(updateBreakpointValue(system, "md", Number.NaN, "px").ok, false);
   assert.equal(updateBreakpointValue(system, "md", 9000, "px").ok, false);
@@ -159,8 +158,7 @@ test("duplicate, negative, and out-of-order values are rejected", () => {
 });
 
 test("adding a valid custom breakpoint works with a unique stable id", () => {
-  const system = manthanSystem();
-  const scale = scaleOf(system);
+  const scale = scaleOf(manthanSystem());
   const created = createBreakpointToken({ label: "Tablet!", amount: 900, unit: "px" }, scale);
   assert.equal(created.ok, true);
   if (!created.ok) return;

@@ -135,7 +135,6 @@ test("custom width and recipe ids are unique", () => {
   assert.equal(createWidthToken({ amount: 1, unit: "px" }, widthIds).ok, false);
   assert.equal(createWidthToken({ label: "x", amount: -1, unit: "px" }, widthIds).ok, false);
 
-  const recipeIds = system.foundations.borders.tokens.map((token) => token.id);
   const recipe = createBorderRecipe(system, { label: "Card Pop", width: "thin", style: "dashed", color: "neutral.300" });
   assert.equal(recipe.ok, true);
   if (!recipe.ok) return;

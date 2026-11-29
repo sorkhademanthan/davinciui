@@ -124,12 +124,14 @@ export function VideoPreviewMedia({
   title,
   tag,
   heightClass,
+  priority = false,
   children,
 }: {
   slug: string;
   title: string;
   tag: string;
   heightClass?: string;
+  priority?: boolean;
   children: React.ReactNode;
 }) {
   const reduceMotion = useHydratedReducedMotion();
@@ -196,7 +198,8 @@ export function VideoPreviewMedia({
               src={poster}
               alt=""
               aria-hidden="true"
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
               decoding="async"
               className="absolute inset-0 size-full object-cover"
             />

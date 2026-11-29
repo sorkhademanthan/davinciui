@@ -643,7 +643,7 @@ export default function MotionPage() {
                 <div className="rounded bg-muted px-3 py-2 font-mono text-xs leading-5">
                   <p>const shouldReduce = useReducedMotion()</p>
                   <p>transition=&#123;&#123; duration: shouldReduce ? 0 : 0.4 &#125;&#125;</p>
-                  <p className="text-muted-foreground">// SPRING_* already respects this if guarded</p>
+                  <p className="text-muted-foreground">{"// SPRING_* already respects this if guarded"}</p>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Used throughout this page — animations pause when reduced.</p>
               </div>
@@ -693,7 +693,7 @@ export default function MotionPage() {
         <div className="rounded-xl border border-border bg-muted/20 p-4 font-mono text-xs space-y-1 mt-4">
           <p>transition: transform 300ms var(--ease-out-strong);</p>
           <p>transition: opacity 200ms ease-out;</p>
-          <p className="text-muted-foreground">/* Framer */ transition: &#123; duration: 0.4, ease: [0.23, 1, 0.32, 1] &#125;</p>
+          <p className="text-muted-foreground">{"/* Framer */"} transition: &#123; duration: 0.4, ease: [0.23, 1, 0.32, 1] &#125;</p>
         </div>
       </Section>
 

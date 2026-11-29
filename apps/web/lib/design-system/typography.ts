@@ -310,8 +310,6 @@ export function parseWeight(value: string): number | null {
   return parsed;
 }
 
-const LENGTH_UNITS = ["rem", "px", "em", "%"] as const;
-
 /** CSS length; bare numbers become px. Returns normalized string or null. */
 export function parseFontSize(value: string): string | null {
   const text = value.trim().toLowerCase();

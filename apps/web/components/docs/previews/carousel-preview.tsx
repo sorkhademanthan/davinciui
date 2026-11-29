@@ -376,7 +376,6 @@ export function CarouselThumbnailsPreview() {
               <div className="p-1">
                 <div className="overflow-hidden rounded-xl border bg-muted">
                   {/* First image eager for LCP, rest lazy */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={src}
                     alt={`Gallery image ${i + 1}`}
@@ -405,7 +404,6 @@ export function CarouselThumbnailsPreview() {
               i === current ? "border-foreground" : "border-transparent opacity-60 hover:opacity-100"
             }`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt="" loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
           </button>
         ))}

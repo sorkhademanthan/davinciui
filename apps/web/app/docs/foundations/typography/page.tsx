@@ -118,7 +118,7 @@ export default function TypographyPage() {
       <Section title="Code" id="code">
         <div className="rounded-xl border border-border bg-muted/20 p-4">
           <p className="text-sm font-mono">const tokens = {`{ color: "var(--primary)" }`}</p>
-          <p className="text-xs font-mono text-muted-foreground mt-2">// JetBrains Mono — use for code, kbd, and mono labels</p>
+          <p className="text-xs font-mono text-muted-foreground mt-2">{"// JetBrains Mono — use for code, kbd, and mono labels"}</p>
         </div>
       </Section>
 

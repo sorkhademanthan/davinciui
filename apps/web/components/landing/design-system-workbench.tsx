@@ -342,7 +342,7 @@ export function DesignSystemWorkbench() {
                 track("design_system_specimen_interaction", { control: "theme" });
               }}
               aria-pressed={dark}
-              aria-label="Toggle specimen theme"
+              aria-label={`Toggle specimen theme: ${dark ? "Dark" : "Light"}`}
               style={{
                 display: "inline-flex",
                 alignItems: "center",

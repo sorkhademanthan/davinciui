@@ -7,7 +7,6 @@ import {
   type DesignSystemConfig,
   type DurationToken,
   type EasingToken,
-  type ReducedMotionPolicy,
 } from "@/lib/design-system/domain"
 import { usePreviewTheme } from "@/components/design-system/use-preview-theme"
 import {
@@ -700,7 +699,6 @@ function EasingRow({
   const [labelError, setLabelError] = useState<string | null>(null)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [confirmingReset, setConfirmingReset] = useState(false)
-  const [showPoints, setShowPoints] = useState(false)
 
   const guard = canDeleteMotionToken(system, "easings", token.id)
   const disableGuard = canDisableMotionToken(system, "easings", token.id)

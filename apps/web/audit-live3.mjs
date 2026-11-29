@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+/* global document */
 const slugs = fs.readFileSync('/tmp/slugs.txt', 'utf8').trim().split(/\s+/);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -9,7 +10,7 @@ for (const slug of slugs) {
     const errs = [];
     const onErr = e => errs.push(e.message.slice(0,90));
     page.on('pageerror', onErr);
-    const r = await page.goto(`http://localhost:3000/docs/components/${slug}`, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.goto(`http://localhost:3000/docs/components/${slug}`, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(1200);
     const m = await page.evaluate(() => ({
       shell: !!document.querySelector('[data-docs-layout]'),

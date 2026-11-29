@@ -1,7 +1,7 @@
 "use client"
 
 import { ArrowDown, ArrowUp, Plus, RotateCcw, Trash2, X } from "lucide-react"
-import { useMemo, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import type { DesignSystemConfig, ScaleToken } from "@/lib/design-system/domain"
 import {
   applySpacingPreset,
@@ -67,12 +67,6 @@ export function SpacingEditor({
       </div>
     </>
   )
-}
-
-function scaleOf(system: DesignSystemConfig, kind: ScaleKind): ScaleToken[] {
-  return kind === "spacing"
-    ? [...(system.foundations.spacing?.scale ?? [])]
-    : [...(system.foundations.sizing?.tokens ?? [])];
 }
 
 function commitScale(system: DesignSystemConfig, save: (next: DesignSystemConfig) => void, kind: ScaleKind, tokens: ScaleToken[]): void {

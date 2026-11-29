@@ -76,7 +76,6 @@ export interface ScrollMediaExpandProps {
 const DEFAULT_SRC =
   "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=85";
 
-const RADIUS_LAG_SECONDS = 0.29;
 const PLAY_START = 0.48;
 const PLAY_RISE_END = 0.62;
 const PLAY_FALL_END = 1;
@@ -91,16 +90,6 @@ function clamp(n: number, min: number, max: number) {
 function smoothstep(start: number, end: number, value: number) {
   const t = clamp((value - start) / (end - start), 0, 1);
   return t * t * (3 - 2 * t);
-}
-
-/**
- * Smootherstep 0 → 1 across [start, end]. Zero first AND second derivatives
- * at both ends, so geometry eases in and out of every phase with a
- * cinematic glide. Still a pure function of progress: fully reversible.
- */
-function smootherstep(start: number, end: number, value: number) {
-  const t = clamp((value - start) / (end - start), 0, 1);
-  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
 function isVideoSrc(src: string, mediaType: ScrollMediaExpandMediaType) {
@@ -124,8 +113,6 @@ export function ScrollMediaExpand({
   overlayText = "Play showreel",
   objectPosition = "50% 35%",
   objectFit = "cover",
-  initialWidth,
-  initialHeight,
   sectionHeight = "400vh",
   viewportHeight = "100vh",
   startRadius = 50,
@@ -171,6 +158,7 @@ export function ScrollMediaExpand({
   const inViewRef = useRef(true);
   const metricsRef = useRef({ stageW: 0, stageH: 0, startW: 0, startH: 0 });
   const firstFrameRef = useRef(true);
+  const renderFrameRef = useRef<(progress: number, now?: number) => void>(() => {});
 
   const [reducedMotion, setReducedMotion] = useState(false);
   const smoothFactor = clamp(smoothing, 0, 1);
@@ -240,7 +228,7 @@ export function ScrollMediaExpand({
       const startW = cfg.startWidth ?? (mobile ? stageW * 0.34 : stageW * 0.15);
       const startH = cfg.startHeight ?? stageH * 0.05;
       metricsRef.current = { stageW, stageH, startW, startH };
-      renderFrame(renderedRef.current, performance.now());
+      renderFrameRef.current(renderedRef.current, performance.now());
     };
 
     measure();
@@ -361,6 +349,7 @@ export function ScrollMediaExpand({
       if (stage) stage.style.opacity = "";
     }
   }
+  renderFrameRef.current = renderFrame;
 
   const handleOverlayClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -422,7 +411,7 @@ export function ScrollMediaExpand({
         rendered = target;
       }
       renderedRef.current = rendered;
-      renderFrame(rendered, performance.now());
+      renderFrameRef.current(rendered, performance.now());
       raf = requestAnimationFrame(tick);
     };
 

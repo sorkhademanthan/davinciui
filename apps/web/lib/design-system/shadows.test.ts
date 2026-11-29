@@ -63,10 +63,6 @@ function manthanSystem(): DesignSystemConfig {
   };
 }
 
-function tokenIds(system: DesignSystemConfig): string[] {
-  return (system.foundations.shadows?.tokens ?? []).map((token) => token.id);
-}
-
 test("starter shadow recipes are valid", () => {
   // Blank carries the full six-token scale; other starters keep intentional subsets.
   const blank = createSystemFromStarter({ starterId: "blank", name: "Probe" });
@@ -148,7 +144,6 @@ test("editing a layer persists after reload", () => {
 
 test("custom recipe ids remain unique", () => {
   const system = manthanSystem();
-  const ids = tokenIds(system);
   const created = createShadowRecipe(system, {
     label: "Gentle lift!",
     layers: [{ x: 0, y: 2, blur: 4, spread: 0, color: "neutral.300", opacity: 0.12, inset: false }],

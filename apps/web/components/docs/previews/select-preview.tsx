@@ -7,7 +7,6 @@ import {
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectLabel,
   SelectSeparator,
   SelectTrigger,
   SelectValue,

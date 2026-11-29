@@ -44,10 +44,11 @@
 .startThumb:hover { opacity: 1; transform: translateY(-1px); }
 .startThumbActive { border-color: #252625; opacity: 1; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .previewFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 23px 6px; }
-.dotRow { display: flex; align-items: center; gap: 7px; }
-.dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #cfcfcb; cursor: pointer; transition: all .2s; }
-.dot:hover { background: #8d8d88; transform: scale(1.25); }
-.dotActive { width: 22px; border-radius: 100px; background: #252625; }
+.dotRow { display: flex; align-items: center; gap: 0; }
+.dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: #cfcfcb; transform: translate(-50%, -50%); transition: all .2s; }
+.dot:hover::before { background: #8d8d88; transform: translate(-50%, -50%) scale(1.25); }
+.dotActive::before { width: 22px; border-radius: 100px; background: #252625; }
 .counter { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8d8d88; letter-spacing: .06em; }
 .controlHint { margin: auto 3px 0; padding-top: 28px; color: #92928d; font-size: 11px; line-height: 1.55; }
 
@@ -111,8 +112,8 @@
 :global(.dark) .segmentButton:hover { border-color: #60605d; color: #fff; }
 :global(.dark) .segmentActive { border-color: #f4f4f3 !important; background: #f4f4f3 !important; color: #171717 !important; }
 :global(.dark) .startThumbActive { border-color: #f4f4f3; }
-:global(.dark) .dot { background: #454545; }
-:global(.dark) .dotActive { background: #f4f4f3; }
+:global(.dark) .dot::before { background: #454545; }
+:global(.dark) .dotActive::before { background: #f4f4f3; }
 :global(.dark) .pmTab { border-color: #454545; color: #a4a4a1; }
 :global(.dark) .pmTab:hover { border-color: #60605d; color: #fff; }
 :global(.dark) .pmTabActive { border-color: #f4f4f3 !important; background: #f4f4f3 !important; color: #171717 !important; }

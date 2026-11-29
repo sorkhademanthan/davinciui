@@ -79,10 +79,6 @@ function isTokenIdSafe(id: string): boolean {
   return /^[a-z0-9][a-z0-9-]*$/.test(id) && id.length <= 40;
 }
 
-function tokenIds(scale: RadiusToken[]): string[] {
-  return scale.map((token) => token.id);
-}
-
 /**
  * Normalize any stored radius scale into an ordered token list:
  * legacy pre-7B Record shapes map onto the well-known order (unknown keys

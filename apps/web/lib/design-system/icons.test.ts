@@ -12,7 +12,6 @@ import { createSystemFromStarter } from "./starters";
 import {
   canDeleteIconSize,
   createIconSize,
-  diffIcons,
   duplicateIconSize,
   ensureIconSizes,
   findIconReferences,
@@ -22,7 +21,6 @@ import {
   iconExportSummary,
   iconColorOptions,
   iconIssues,
-  iconSizePx,
   isRenderedSource,
   parseIconSize,
   pxOfIconSize,

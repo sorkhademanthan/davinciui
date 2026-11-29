@@ -173,7 +173,7 @@ export function Footer() {
             <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:gap-6">
               {footerGroups.map((group) => (
                 <div key={group.title}>
-                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.19em] text-zinc-500 dark:text-zinc-500 sm:text-xs">
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.19em] text-zinc-500 dark:text-zinc-400 sm:text-xs">
                     {group.title}
                   </h3>
                   <ul className="mt-5 space-y-1">

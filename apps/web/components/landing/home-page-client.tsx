@@ -128,6 +128,7 @@ function FeatureCard({
   slug,
   className,
   previewHeightClass,
+  priority,
   children,
 }: {
   href: string;
@@ -137,6 +138,7 @@ function FeatureCard({
   slug: string;
   className?: string;
   previewHeightClass?: string;
+  priority?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -148,6 +150,7 @@ function FeatureCard({
         title={title}
         tag={tag}
         heightClass={previewHeightClass}
+        priority={priority}
       >
         {children}
       </VideoPreviewMedia>
@@ -289,6 +292,7 @@ export default function Home() {
                   blurb="Depth carousel with a film-like focus pull"
                   tag="Featured"
                   previewHeightClass="h-[320px] sm:h-[380px]"
+                  priority
                 >
                   <div className="pointer-events-none absolute inset-0 scale-[1.6]">
                     <CinematicCardCarouselCardPreview />

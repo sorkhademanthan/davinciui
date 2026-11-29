@@ -7,7 +7,6 @@ import {
   type BorderToken,
   type DesignSystemConfig,
 } from "@/lib/design-system/domain"
-import { ensureRadiusScale } from "@/lib/design-system/radius"
 import { usePreviewTheme } from "@/components/design-system/use-preview-theme"
 import {
   applyBorderPreset,
@@ -30,14 +29,11 @@ import {
   resetWidthToStarter,
   resolveBorderColor,
   resolveBorderRecipe,
-  resolveBorderStyle,
-  resolveBorderWidth,
   restoreStarterBorders,
   setDefaultStyle,
   setStyleEnabled,
   updateBorderRecipe,
   updateWidthValue,
-  BORDER_WIDTH_UNITS,
   type BorderPreset,
   type BorderWidthUnit,
 } from "@/lib/design-system/borders"

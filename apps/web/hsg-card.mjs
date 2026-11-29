@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+/* global document */
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 await page.goto('http://localhost:3000/experience/components?tab=Galleries', { waitUntil: 'domcontentloaded' }).catch(()=>{});

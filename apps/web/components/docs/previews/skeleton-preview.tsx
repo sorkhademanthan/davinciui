@@ -1,7 +1,6 @@
 "use client";
 
 import { Skeleton } from "@workspace/ui/components/skeleton";
-import { Avatar } from "@workspace/ui/components/avatar";
 
 export function SkeletonPreview() {
   return (

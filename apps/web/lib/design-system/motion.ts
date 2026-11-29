@@ -48,7 +48,6 @@ export function formatDurationMs(ms: number): string {
 }
 
 const EASING_KEYWORDS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"] as const;
-const STEP_JUMPS = ["jump-start", "jump-end", "jump-none", "jump-both", "start", "end"] as const;
 
 /**
  * Validate + normalize a CSS easing value. Accepts keywords, cubic-bezier()

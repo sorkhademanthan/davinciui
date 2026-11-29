@@ -1168,7 +1168,7 @@ export function CurveWall({
       stage.removeEventListener("wheel", onWheel);
       pauseAll();
     };
-  }, [layout, tileItems, interactive, wheelSpeed]);
+  }, [layout, tileItems, interactive, wheelSpeed, ratio]);
 
   useEffect(() => {
     return () => {

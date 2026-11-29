@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+/* global document */
 const slugs = 'button gsap-text wave-bars-loader circle-cursor hover-transition fluid-particle-text label aspect-ratio cinematic-panel-preloader silk-aurora chart message-scroller skeleton accordion'.split(' ');
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

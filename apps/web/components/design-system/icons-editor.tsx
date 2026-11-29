@@ -1,11 +1,10 @@
 "use client"
 
-import { Bell, Check, Copy, Home, Info, Menu, Plus, RotateCcw, Search, Trash2, TriangleAlert, User, X } from "lucide-react"
+import { Bell, Check, Copy, Home, Menu, Plus, RotateCcw, Search, Trash2, TriangleAlert, User, X } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import {
   resolveToken,
   type DesignSystemConfig,
-  type IconColorRole,
   type IconLineCap,
   type IconLineJoin,
   type IconSizeToken,
@@ -22,14 +21,11 @@ import {
   diffIcons,
   duplicateIconSize,
   ensureIconSizes,
-  findIconReferences,
   hasCustomIconEdits,
   iconColorOptions,
-  iconColorRoleLabel,
   iconExportSummary,
   ICON_COLOR_ROLES,
   iconIssues,
-  iconSizePx,
   isRenderedSource,
   parseIconSize,
   pxOfIconSize,
@@ -46,8 +42,6 @@ import {
   setStrokeWidth,
   updateIconLabel,
   updateIconSize,
-  ICON_SIZE_UNITS,
-  type IconSizeUnit,
 } from "@/lib/design-system/icons"
 
 export function IconsEditor({

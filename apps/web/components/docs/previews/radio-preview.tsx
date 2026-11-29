@@ -1,7 +1,6 @@
 "use client";
 
 import { RadioGroup, Radio } from "@workspace/ui/components/radio";
-import { Label } from "@workspace/ui/components/label";
 
 export function RadioPreview() {
   return (

@@ -22,7 +22,6 @@ import {
   SidebarSeparator,
   SidebarInput,
   SidebarMenuAction,
-  SidebarMenuSkeleton,
 } from "@workspace/ui/components/sidebar";
 import {
   LayoutDashboard,
