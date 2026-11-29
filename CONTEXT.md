@@ -16,8 +16,8 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `5dba3fc` — `fix(web): raise footer legal-bar contrast` (2026-11-29)
-- Working tree: pending final launch-results update to this file. Dependency triage, support card, constraints removal, IndexNow, and footer contrast are committed in `00c66d9..5dba3fc`. Repo is **public**.
+- HEAD: `e4868e2` — `docs(context): finalize launch results` (2026-11-29)
+- Working tree: pending GSC-verification correction to this file. Dependency triage, support card, constraints removal, IndexNow, footer contrast, and final results are committed in `00c66d9..e4868e2`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
@@ -33,7 +33,7 @@
   - Lint: cleared all 7 UI warnings (`curve-wall` ratio dep; `scroll-media-expand` unused symbols + stable `renderFrame` ref) and all 47 web warnings (unused imports/vars/params across docs foundations, design-system editors/tests, previews, audit scripts). `pnpm lint` is now green.
   - IndexNow: added `apps/web/public/f8c6d6eec751b3f5b94e3391502bb6ea.txt`, `scripts/indexnow.mjs`, and root `"indexnow"` script. `pnpm indexnow --dry-run` reports 168 URLs and key location `https://www.davinciui.com/f8c6d6eec751b3f5b94e3391502bb6ea.txt`. Live key file returns `200 text/plain`; `pnpm indexnow` submitted all 168 URLs and received **202** from `api.indexnow.org`.
   - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; `pnpm validate:docs` 144 pages all pass; `pnpm validate:registry` 168 items/144 slugs; `pnpm --filter web build` green (403/403).
-  - Blocked/manual: Google Search Console sitemap submission has no API/credentials in this environment; X announcement cannot be posted without X API credentials/CLI. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is present in `apps/web/.env.local` only.
+  - Blocked/manual: Google Search Console sitemap submission has no API/credentials in this environment; X announcement cannot be posted without X API credentials/CLI. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is empty in `apps/web/.env.local` and absent from the production HTML, so GSC verification still needs a real token (or DNS/file verification).
   - Committed as `b762cc6` + `48e7cda` + `5dba3fc`; Vercel production `davinciui-6hyrzmpzq` is READY. Final Lighthouse: button **93/100/96/100**; home **79/100/96/100** (a11y back to 100 after the footer fix). IndexNow submitted all 168 URLs with **202**.
 
 - **Remove “Known constraints” from all component docs — 2026-11-28 — DONE / committed.**
@@ -477,7 +477,7 @@ Run these before claiming the repo is green.
 
 ## Suggested next steps
 
-1. Manual launch actions only: submit `https://www.davinciui.com/sitemap.xml` in Google Search Console (the verification meta is present in production) and post the X announcement.
+1. Manual launch actions only: add a real Google Search Console verification token (or DNS/file verification), then submit `https://www.davinciui.com/sitemap.xml`; post the X announcement.
 2. Optional performance follow-up: reduce home LCP (4.4s mobile) with an image/asset policy pass; all component detail pages are already under the 550 kB JS bar.
 3. Optional docs fidelity/scalability work remains in `docs/preview-scalability-checklist.md`.
 
