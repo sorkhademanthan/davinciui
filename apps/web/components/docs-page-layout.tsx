@@ -32,6 +32,7 @@ import {
 } from "@/components/docs-structured-content";
 import { ComponentMobileRow } from "@/components/component-mobile-row";
 import { PageContextMenu } from "@/components/page-context-menu";
+import { SupportCard } from "@/components/support-card";
 import { cn } from "@/lib/utils";
 
 export interface PropItem {
@@ -457,6 +458,7 @@ export async function DocsPageLayout({
           </article>
         </div>
       </div>
+      <SupportCard />
     </div>
   );
 }

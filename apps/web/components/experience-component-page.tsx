@@ -8,6 +8,7 @@ import { ComponentDetailShell } from "@/components/component-detail-shell";
 import { ExperienceSidebarNav } from "@/components/experience-sidebar-nav";
 import { NavDrawer } from "@/components/nav-drawer";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
+import { SupportCard } from "@/components/support-card";
 
 export function experienceMetadata(slug: string): Metadata {
     if (isHiddenComponentSlug(slug)) {
@@ -88,6 +89,7 @@ export function ExperienceFallbackPage({ slug }: { slug: string }) {
                 <h1 className="text-2xl font-semibold">{component.title}</h1>
                 <p className="text-sm text-muted-foreground">{component.description}</p>
             </div>
+            <SupportCard />
         </ComponentDetailShell>
     );
 }
