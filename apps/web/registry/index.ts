@@ -650,14 +650,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "stacked-scroll-gallery",
     addedAt: "2026-09-15",
   },
-  "scroll-media-expand": {
-    title: "Scroll Media Expand",
-    description:
-      "A cinematic scroll zoom reveal that expands a compact media capsule into a fullscreen scene while surrounding text fades away.",
-    category: "Visual Effects",
-    slug: "scroll-media-expand",
-    addedAt: "2026-09-16",
-  },
   "scroll-timeline": {
     title: "Scroll Timeline",
     description:
@@ -1259,7 +1251,6 @@ export const FEATURED_SLUGS = [
   "geometric-trail-cursor",
   // ── Shuffled tail — every remaining component in a fixed mixed
   // order so categories stay interleaved after the top 27.
-  "scroll-media-expand",
   "burn-plus",
   "chromatic-cursor",
   "text-morph",

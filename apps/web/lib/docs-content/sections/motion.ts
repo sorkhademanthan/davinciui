@@ -212,8 +212,6 @@ export const motion: Record<string, string> = {
     "Each character track rolls vertically with WAAPI transforms and an optional blur; rollDuration, staggerDelay, blurIntensity, pattern, and autoPlay control the sequence. Reduced motion is detected with matchMedia, which skips playback and renders still characters.",
   "scroll-area":
     "A static wrapper primitive with no choreographed motion. Only CSS color and box-shadow transitions occur on viewport focus and scrollbar hover, and there is no prefers-reduced-motion handling beyond those brief color transitions.",
-  "scroll-media-expand":
-    "Scroll progress drives width, height, border radius, image scale, label offsets, fades, and CTA reveal with smootherstep easing; sectionHeight and smoothing control the mapping. When prefers-reduced-motion is set, the component renders a static accessible card instead.",
   "scroll-reveal-image":
     "Scroll progress, smoothed by useSpring, drives clip-path reveals of each image; scrub sets spring mass while backgroundScale and imageScale are static transforms. useReducedMotion renders only the last image as a static section.",
   "scroll-timeline":

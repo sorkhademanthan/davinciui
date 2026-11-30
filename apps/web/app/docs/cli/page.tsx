@@ -82,7 +82,7 @@ export default function CliPage() {
             local files with the current registry version:
           </p>
           <DocsSnippet
-            code={`pnpm dlx shadcn@latest add @davinciui/scroll-media-expand --overwrite`}
+            code={`pnpm dlx shadcn@latest add @davinciui/gsap-text --overwrite`}
           />
         </Section>
 

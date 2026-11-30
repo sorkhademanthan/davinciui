@@ -69,7 +69,6 @@ export const DOCS_SLUGS = [
   "interactive-media-accordion",
   "scroll-reveal-image",
   "stacked-scroll-gallery",
-  "scroll-media-expand",
   "scroll-timeline",
   "fluid-particle-text",
   "text-morph",

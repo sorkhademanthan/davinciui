@@ -212,8 +212,6 @@ export const accessibility: Record<string, string> = {
     "An sr-only span exposes the complete text while the rolling glyph copies are aria-hidden. The component has no built-in keyboard controls; autoPlay and the imperative play and reset ref methods are not focusable, and reduced-motion users see plain characters.",
   "scroll-area":
     "Base UI gives the viewport role presentation and tabIndex 0 whenever content overflows, so arrow and Page keys scroll it natively. The wrapper adds a visible focus-visible ring; scrollbar thumbs are decorative visuals rather than separately announced controls.",
-  "scroll-media-expand":
-    "The section is labelled, but in animated mode the image is alt empty and aria-hidden while the labels, scroll hint, and CTA are hidden from assistive tech. The CTA is not focusable. Setting enabled false renders a static card with real alt text.",
   "scroll-reveal-image":
     "The section has an aria-label, but each animated reveal layer is aria-hidden, so its alt text is not announced; only the reduced-motion fallback exposes the final image alt. The effect is scroll-only with no keyboard controls.",
   "scroll-timeline":

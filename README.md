@@ -15,8 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="https://davinciui.com">Documentation</a> ·
-  <a href="https://davinciui.com/docs/components">Components</a> ·
+  <a href="https://www.davinciui.com">Documentation</a> ·
+  <a href="https://www.davinciui.com/docs/components">Components</a> ·
   <a href="https://github.com/sorkhademanthan/davinciui/issues">Report Bug</a> ·
   <a href="https://github.com/sorkhademanthan/davinciui/issues">Request Feature</a>
 </p>
@@ -73,7 +73,7 @@ export function Hero() {
 }
 ```
 
-Browse all components at [davinciui.com/docs/components](https://davinciui.com/docs/components) — every page shows the exact install command.
+Browse all components at [davinciui.com/docs/components](https://www.davinciui.com/docs/components) — every page shows the exact install command.
 
 ### Manual installation
 
@@ -82,7 +82,7 @@ Prefer to read the code first? Every component's source is open in [`packages/ui
 ## What's Inside
 
 - **140+ components & blocks** — cards, heroes, navigation, effects, backgrounds, and more, each with live previews and docs.
-- **Design-system builder** — define palettes, type, spacing, themes, and export production tokens, right in the browser at [davinciui.com/design-system](https://davinciui.com/design-system).
+- **Design-system builder** — define palettes, type, spacing, themes, and export production tokens, right in the browser at [davinciui.com/design-system](https://www.davinciui.com/design-system).
 - **Dark mode everywhere** — previews, docs, and components all adapt.
 
 ## Development

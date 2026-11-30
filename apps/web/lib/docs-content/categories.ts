@@ -107,7 +107,6 @@ export const docsCategoryBySlug: Record<string, string> = {
   "random-text-reveal": "Text Animations",
   "rolling-text": "Text Animations",
   "scroll-area": "Layout",
-  "scroll-media-expand": "Premium Components",
   "scroll-reveal-image": "Premium Components",
   "scroll-timeline": "Premium Components",
   select: "Forms",

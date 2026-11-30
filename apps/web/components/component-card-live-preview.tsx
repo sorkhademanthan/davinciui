@@ -515,14 +515,6 @@ const StackedScrollGalleryCardPreview = dynamic(
   { ssr: false },
 );
 
-const ScrollMediaExpandCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/scroll-media-expand-card-preview").then(
-      (module) => module.ScrollMediaExpandCardPreview,
-    ),
-  { ssr: false },
-);
-
 const ScrollTimelineCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/scroll-timeline-card-preview").then(
@@ -757,7 +749,6 @@ type ComponentCardLivePreviewProps = {
     | "cms-media-bento"
     | "interactive-media-accordion"
     | "stacked-scroll-gallery"
-    | "scroll-media-expand"
     | "scroll-timeline"
     | "fill-preloader"
     | "staircase-preloader"
@@ -989,8 +980,6 @@ export function ComponentCardLivePreview({
         <InteractiveMediaAccordionCardPreview />
       ) : slug === "stacked-scroll-gallery" ? (
         <StackedScrollGalleryCardPreview />
-      ) : slug === "scroll-media-expand" ? (
-        <ScrollMediaExpandCardPreview />
       ) : slug === "scroll-timeline" ? (
         <ScrollTimelineCardPreview />
       ) : slug === "fill-preloader" ? (

@@ -302,10 +302,6 @@ const docsImportMap: Record<
     import("@/components/docs/stacked-scroll-gallery").then((m) => ({
       default: m.StackedScrollGalleryDocs,
     })),
-  "scroll-media-expand": () =>
-    import("@/components/docs/scroll-media-expand").then((m) => ({
-      default: m.ScrollMediaExpandDocs,
-    })),
   "scroll-timeline": () =>
     import("@/components/docs/scroll-timeline").then((m) => ({
       default: m.ScrollTimelineDocs,

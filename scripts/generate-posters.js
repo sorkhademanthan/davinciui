@@ -57,16 +57,6 @@ const KNOWN_BAD_SOURCES = {
   "editorial-wipe-preloader": {
     dark: { reason: "Contentful dark asset is Preloader Pro", keepExisting: true },
   },
-  "scroll-media-expand": {
-    dark: {
-      reason: "video only shows a thin strip of the component",
-      fail: true,
-    },
-    light: {
-      reason: "video only shows a thin strip of the component",
-      fail: true,
-    },
-  },
 };
 
 const CANDIDATE_POINTS = [0.4, 0.25, 0.55, 0.7];

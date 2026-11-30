@@ -23,6 +23,28 @@
 
 ## Active task
 
+- **README: replace stale Componentry banner — 2026-11-30 — DONE locally; uncommitted.**
+  - The README text was already DavinciUI-branded, but `docs/assets/banner.png` was an old COMPONENTRY screenshot (logo + `@componentry/magnetic-dock` command) rendered at the top of the GitHub README.
+  - Replaced it with a 1920×1080 screenshot of the current DavinciUI production homepage (captured via Playwright/system Chrome from `https://www.davinciui.com/`), backed up the old image at `/tmp/dv-banner-old.png`, and switched README doc links to the canonical `https://www.davinciui.com` host.
+  - Verified zero `componentry` matches in `README.md` / `docs/README.md`, `pnpm check:assets` green. GitHub needs a commit+push of `README.md` and `docs/assets/banner.png` to show the change — not done (user hasn't asked).
+
+- **Experience spiral: proper LCP/JS fix — 2026-11-30 — DONE / verified locally; uncommitted.**
+  - Goal: attack the actual lab LCP causes on `/experience/components/spiral-media-gallery` (873 ms image load delay, 183 KB unused Three.js JS, oversized images), not cosmetic tweaks.
+  - `packages/ui/src/components/spiral-media-gallery.tsx`: added `imageSrcSet`, `imageSizes`, `priorityCount` props; first card is now `loading="eager" fetchPriority="high"`, rest stay lazy. New shared plain module `apps/web/lib/spiral-media-images.ts` holds the preview image list + srcset/sizes helpers (importing a constant from the `"use client"` UI module into server code fails at prerender). Five `-480.webp` variants (~41 KB total) added; `apps/web/components/docs/previews/playgrounds/spiral-media-gallery.tsx` sets `priorityCount: 1` and responsive srcset.
+  - `apps/web/components/docs/spiral-media-gallery.tsx`: `ReactDOM.preload` for the first LCP image with matching `imageSrcSet`/`imageSizes` and `fetchPriority="high"` — emitted in prerendered HTML. Registry regenerated (`node scripts/generate-registry.js spiral-media-gallery`).
+  - Three.js: CDP showed the WebGL chunks were pulled in by Next prefetching `/experience/components/circular-gallery`, whose docs page imported `CircularGallery` (Three.js) directly. New client wrapper `components/docs/previews/circular-gallery-preview.tsx` dynamically imports it, and the gallery client now dynamically imports `ComponentCardLivePreview`. CDP now shows **0** Three.js chunk requests on the spiral page.
+  - Local `pnpm perf:audit` baseline → after: experience **76 → 81** perf, LCP **7.7 s → 5.0 s**, **1201 → 872 KB**, 84 → 74 requests, TBT 0; `lcp-discovery-insight` now passes all three checks (high priority, discoverable, eager). Docs button 98, home 87 unaffected.
+  - Remaining lab cost is render-blocking global CSS (~600 ms) and hydration under 4× CPU throttling; real-browser LCP is ~456 ms. Production numbers require deploy to re-measure. Playwright (412/1440): 27 images loaded with 0 broken, all using 480px variants, 0 overflow, 0 page errors; circular-gallery canvas still mounts; screenshots unchanged.
+  - Not committed (user hasn't asked).
+
+- **Remove Scroll Media Expand from the component library — 2026-11-30 — DONE / verified; uncommitted.**
+  - Goal: fully remove the `scroll-media-expand` component (not just hide it) with no dangling references.
+  - Deleted: `packages/ui/src/components/scroll-media-expand.tsx`, the `/demo/scroll-media-expand` route, `components/docs/scroll-media-expand.tsx`, the split playground, card + interactive previews, and `public/r/scroll-media-expand.json`. Removed the legacy block from `previews/iframe-playgrounds.tsx`.
+  - Removed all wiring: registry entry + `FEATURED_SLUGS`, `docs/lazy-registry.ts` entry, docs taxonomy (categories/motion/accessibility), design-system manifest entries, `CONTENTFUL_PREVIEW_SLUGS`, Contentful preview media map, live-preview/gallery/scroll-showcase branches, CLI/changelog prose examples, poster/record/upload script entries, scalability checklist row, and the agent skill slug list.
+  - Regenerated `pnpm --filter web generate:routes` (133 docs + 133 experience routes, down from 134) and `pnpm docs:dates`; both generated files are clean. `public/r/registry.json` item removed manually because the registry generator only adds.
+  - Verified: no tracked-file references remain (except historical CONTEXT notes); removed routes return 404; sitemap is 197 URLs with no slug; `llms.txt` and `/r/registry.json` (167 items) exclude it; `pnpm --filter web typecheck`, `pnpm lint`, `pnpm validate:docs` (143 pages), `pnpm validate:registry` (167/143), `pnpm check:assets`, `pnpm check:perf-budgets`, and a clean `pnpm --filter web build` all green; Playwright (412/1440) — gallery/docs/scroll pages have 0 links to the slug, 0 overflow, 0 page errors. Note: `next build` must run before typecheck after route deletions to refresh stale `.next/types`.
+  - Not committed (user hasn't asked).
+
 - **Performance Step 4: final audit, commit, deploy, IndexNow — 2026-11-30 — DONE / verified.**
   - Final local verification: `pnpm --filter web typecheck`, `pnpm lint`, `pnpm validate:docs` (144), `pnpm validate:registry` (168), `pnpm check:assets`, `pnpm check:perf-budgets`, `pnpm --filter web build` all green.
   - Final `pnpm perf:audit` (clean prod server, mobile): home **88/100/100/100**, LCP 3.8 s, 649 KB; docs button **98/100/100/100**, 720 KB; experience spiral **78/100/100/100**, LCP 4.8–6.0 s (noisy lab), 1074 KB. Baseline was home 87/100/92/100 and experience 76/97/92/100 at 1201 KB.

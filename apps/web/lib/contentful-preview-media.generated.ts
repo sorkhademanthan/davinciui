@@ -185,10 +185,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4fnWmDIOJow6ebsnhybBHx/57d9a3ec5d1376181f29cf24451dc9e3/Rolling-Text-Contentful-Light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1ZVS4Juqebgh6RLK9HwXI4/e9c85ce5f04de26c27025307dbbfe1b0/Rolling-Text-Contentful-Dark.mp4"
   },
-  "scroll-media-expand": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2Nr4WAewEShtHRjqZhxwUv/cb7c900f81fa5e5f03a8a44c5e7b7ebd/scroll-media-expand-light.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2RBNH6uwtvXkeBERnWB0OD/26cb1ef3a73a779a3d6e1948f976f6ac/scroll-media-expand-dark.mp4"
-  },
   "scroll-reveal-image": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/C6q097vG3lNhlk7tJWsWn/c336ec2de9aada8421c142df8fa05200/scroll-reveal-image-light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1f3zGJ4In8XvHsTH4cdXcu/77948ca3e77264e5607718cabbb40d87/scroll-reveal-image-dark.mp4"

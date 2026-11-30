@@ -65,7 +65,6 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "editorial-wipe-preloader",
   "wavy-flow-carousel",
   "scroll-timeline",
-  "scroll-media-expand",
   "interactive-media-accordion",
   "stacked-scroll-gallery",
   "circular-gallery",
