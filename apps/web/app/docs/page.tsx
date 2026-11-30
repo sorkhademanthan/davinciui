@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { components, type ComponentCategory } from "@/registry";
-import { DocsSnippet } from "@/components/docs-snippet";
+import { DocsSnippet } from "@/components/docs-snippet"
+import { DocByline } from "@/components/doc-byline";
 import { Section, InfoBox } from "@/components/component-layout";
-import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
-import { absoluteUrl } from "@/lib/site";
+import {
+  BreadcrumbJsonLd,
+  TechArticleJsonLd,
+} from "@/components/seo/breadcrumb-json-ld";
+import { absoluteUrl } from "@/lib/site"
+import { getCategoryHubPath } from "@/lib/component-categories"
+import { getRouteUpdatedAt } from "@/lib/content-dates";
 
 export const metadata: Metadata = {
   title: "Introduction",
@@ -19,22 +25,22 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   {
     title: "Text Animations",
-    href: "/docs/components#text-animations",
+    href: getCategoryHubPath("Text Animations"),
     desc: "Kinetic reveals, morph and scramble.",
   },
   {
     title: "Premium Components",
-    href: "/docs/components#premium-components",
+    href: getCategoryHubPath("Premium Components"),
     desc: "Polished, interactive React components.",
   },
   {
     title: "Hero Backgrounds",
-    href: "/docs/components#hero-backgrounds",
+    href: getCategoryHubPath("Hero Backgrounds"),
     desc: "WebGL gradients, aurora and plasma.",
   },
   {
     title: "Visual Effects",
-    href: "/docs/components#visual-effects",
+    href: getCategoryHubPath("Visual Effects"),
     desc: "Ripple, trail and magnetic effects.",
   },
 ] as const;
@@ -76,6 +82,12 @@ export default function DocsPage() {
           { name: "Docs", path: "/docs" },
         ]}
       />
+      <TechArticleJsonLd
+        title="DavinciUI documentation"
+        description="Install and use DavinciUI, a free and open-source React component library built with Tailwind CSS and Framer Motion."
+        path="/docs"
+        dateModified={getRouteUpdatedAt("/docs")}
+      />
       <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
@@ -89,6 +101,7 @@ export default function DocsPage() {
           your project, and from that point the code is yours to read, edit,
           and maintain.
         </p>
+        <DocByline path="/docs" />
         <div className="flex flex-wrap gap-2">
           <Link
             href="/docs/installation"
@@ -267,6 +280,41 @@ export default function Page() {
                 </Link>
               );
             })}
+          </div>
+        </Section>
+
+        <Section title="Go deeper" id="go-deeper">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(
+              [
+                {
+                  title: "DavinciUI vs shadcn/ui",
+                  href: "/docs/guides/davinciui-vs-shadcn-ui",
+                  desc: "How the two registries differ, and when to use both.",
+                },
+                {
+                  title: "Best animated React libraries",
+                  href: "/docs/guides/best-animated-react-component-libraries",
+                  desc: "A practical 2026 shortlist for motion-ready components.",
+                },
+                {
+                  title: "Scroll-driven animations in Next.js",
+                  href: "/docs/guides/scroll-driven-animations-nextjs",
+                  desc: "Build a performant, accessible scroll hero.",
+                },
+              ] as const
+            ).map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="flex flex-col rounded-lg border p-4 transition-colors hover:bg-muted/50"
+              >
+                <span className="text-sm font-medium">{guide.title}</span>
+                <span className="mt-1 text-sm text-muted-foreground">
+                  {guide.desc}
+                </span>
+              </Link>
+            ))}
           </div>
         </Section>
 

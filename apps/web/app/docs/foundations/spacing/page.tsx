@@ -45,6 +45,7 @@ function SpacingRuler({ value }: { value: number }) {
 export default function SpacingPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/spacing"
       title="Spacing"
       description="Current spacing uses Tailwind’s default scale (4 = 1rem / 16px). Values below are implementation defaults, not yet formalized as Davinci tokens — they will be aliased in the Tokens phase."
     >

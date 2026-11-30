@@ -6,7 +6,8 @@
     "GITHUB_TOKEN",
     "CONTENTFUL_SPACE_ID",
     "CONTENTFUL_ENVIRONMENT",
-    "CONTENTFUL_ACCESS_TOKEN"
+    "CONTENTFUL_ACCESS_TOKEN",
+    "VERCEL"
   ],
   "tasks": {
     "build": {

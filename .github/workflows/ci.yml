@@ -61,3 +61,6 @@ jobs:
 
       - name: Build
         run: pnpm --filter web build
+
+      - name: Check performance budgets
+        run: pnpm check:perf-budgets

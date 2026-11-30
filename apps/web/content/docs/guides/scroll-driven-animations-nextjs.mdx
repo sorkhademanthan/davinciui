@@ -1,0 +1,201 @@
+---
+title: Scroll-driven animations in Next.js
+description: Build a performant scroll-driven hero in Next.js with Motion or native CSS scroll timelines, including reduced-motion and layout-shift safeguards.
+eyebrow: Guides
+lastUpdated: 2026-11-30
+---
+
+A scroll-driven hero can make a page feel alive, but it can also make a page feel broken: content that lags, layouts that jump, and motion that ignores accessibility settings. This guide builds one section with two approaches — Motion in React and native CSS scroll timelines — and covers the checks that keep it fast.
+
+## Start with the markup
+
+Keep the section readable before any animation runs. Decorative layers should be separate from content:
+
+```tsx title="components/scroll-hero.tsx"
+export function ScrollHero() {
+  return (
+    <section className="relative min-h-[120vh] overflow-clip">
+      <div className="sticky top-0 flex min-h-svh items-center justify-center">
+        <div className="relative z-10 max-w-2xl px-6 text-center">
+          <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
+            Scroll
+          </p>
+          <h1 className="mt-4 text-5xl font-medium tracking-tight sm:text-7xl">
+            Built to move
+          </h1>
+          <p className="mt-5 text-lg leading-7 text-muted-foreground">
+            A short intro that stays readable without JavaScript.
+          </p>
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-0">
+          {/* background layer */}
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+The text is server-rendered, selectable, and focusable. The background layer is decorative and marked `aria-hidden`. If the animation never loads, the page still works.
+
+## Approach 1: Motion in a client component
+
+Motion gives you explicit control over progress and works in every browser that runs React. Keep the animated wrapper small so only that subtree hydrates.
+
+```tsx title="components/scroll-hero-motion.tsx"
+"use client"
+
+import { useRef } from "react"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+
+export function ScrollHeroMotion() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  })
+
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "24%"])
+  const opacity = useTransform(scrollYProgress, [0, 0.75, 1], [1, 1, 0.35])
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
+
+  return (
+    <section ref={ref} className="relative min-h-[120vh] overflow-clip">
+      <div className="sticky top-0 flex min-h-svh items-center justify-center">
+        <motion.div
+          style={reduceMotion ? undefined : { y, opacity, scale }}
+          className="relative z-10 max-w-2xl px-6 text-center"
+        >
+          <h1 className="text-5xl font-medium tracking-tight sm:text-7xl">
+            Built to move
+          </h1>
+          <p className="mt-5 text-lg leading-7 text-muted-foreground">
+            The copy stays in the DOM; only its transform changes.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+```
+
+Why this shape:
+
+- `useScroll` tracks the target element, not the window, so the progress is local to the section.
+- The animated values are transforms and opacity. Nothing changes layout.
+- `useReducedMotion` removes the inline style entirely, leaving a static section.
+- The wrapper hydrates; the heading and paragraph are still rendered on the server.
+
+If you animate a background image, move it inside the same wrapper and keep it `aria-hidden`.
+
+## Approach 2: Native CSS scroll timelines
+
+CSS scroll-driven animations move the work off the main thread. Support is strongest in Chromium today and continues to expand, so use them as progressive enhancement with a `@supports` guard.
+
+```css title="app/globals.css"
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+```
+
+Apply the class where you want the effect:
+
+```tsx
+<div className="reveal">This block fades in as it enters the viewport.</div>
+```
+
+The fallback is deliberate: browsers without `animation-timeline` show the content normally. You do not need JavaScript, and there is no hydration cost.
+
+For a progress-linked header, `scroll()` is the other timeline:
+
+```css
+.progress {
+  transform-origin: left;
+  animation: grow linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+```
+
+Again, wrap the rules in `@supports` and keep a non-animated state.
+
+## Performance rules that matter more than the API
+
+1. **Animate transforms and opacity.** Width, height, top, and margin trigger layout. A smooth transform costs far less.
+2. **Do not attach scroll listeners.** `useScroll` uses a single rAF loop; CSS timelines run in the compositor. Both are better than a hand-written listener.
+3. **Avoid `will-change` everywhere.** Apply it to the element that actually moves, and remove it when the effect is done.
+4. **Keep the sticky section bounded.** A `min-height` plus `sticky` is predictable. Avoid pinning huge subtrees.
+5. **Use `content-visibility: auto` for long pages.** It lets the browser skip off-screen work, but test it with find-in-page and accessibility tools.
+6. **Make the motion optional.** Respect reduced motion and ensure every piece of text is present without the effect.
+
+## Accessibility checklist
+
+- Keep the heading and body copy in the normal document flow.
+- Do not trap scroll or hijack the wheel.
+- Make sure focus targets are not moved behind sticky layers.
+- Mark purely decorative layers `aria-hidden="true"`.
+- Provide a static fallback for `prefers-reduced-motion`.
+- Test with keyboard navigation and a screen reader, not only with a mouse.
+
+## Test before you ship
+
+Use the browser's rendering panel to confirm the animation stays on the compositor. Then run a mobile Lighthouse pass with CPU throttling. Watch three numbers:
+
+- **LCP:** the hero text or image should paint immediately, not after hydration.
+- **CLS:** sticky and transform-based effects should not move surrounding content.
+- **TBT/INP:** a scroll effect should not add long tasks during interaction.
+
+If the hero is the LCP element, render it visible on the server. A wrapper that starts at `opacity: 0` and waits for JavaScript will delay LCP even if the animation itself is cheap.
+
+## Use an existing component instead
+
+If you would rather start from a working implementation, DavinciUI includes scroll-linked pieces you can copy and adapt:
+
+- [Scroll timeline](/docs/components/scroll-timeline) for pinned, progress-driven sections.
+- [Scroll reveal image](/docs/components/scroll-reveal-image) for media that unfolds as it enters view.
+- [Stacked scroll gallery](/docs/components/stacked-scroll-gallery) for layered image sequences.
+
+Each page includes a live preview, source, and reduced-motion behavior. Start with the [installation guide](/docs/installation) if you have not added the registry yet.
+
+<Faq>
+  <FaqItem question="Should I use Motion or CSS scroll-driven animations in Next.js?">
+    Use CSS timelines when you can treat the effect as progressive enhancement and the target browsers support them. Use Motion when you need consistent behavior, JavaScript-driven state, or complex sequencing across browsers.
+  </FaqItem>
+  <FaqItem question="Do scroll-driven animations hurt Core Web Vitals?">
+    They can if they trigger layout or delay the largest content from painting. Animate transforms and opacity, render the main content on the server, and test with CPU throttling.
+  </FaqItem>
+  <FaqItem question="How do I respect reduced motion?">
+    Check prefers-reduced-motion in CSS and use useReducedMotion in Motion components. Remove the animation entirely rather than shortening it, and keep the content visible.
+  </FaqItem>
+  <FaqItem question="Can I use these effects in a server component?">
+    The markup can be server-rendered, but hooks such as useScroll require a client component. Keep the client boundary around the animated wrapper and leave the content server-safe where possible.
+  </FaqItem>
+</Faq>

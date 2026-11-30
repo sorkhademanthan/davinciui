@@ -196,6 +196,7 @@ export default function MotionPage() {
 
   return (
     <ComponentLayout
+      path="/docs/foundations/motion"
       title="Motion"
       description="Current motion primitives — two easing variables from globals.css and Framer Motion infrastructure. No formal duration scale yet; values below are observed current usage, not official tokens. Respects prefers-reduced-motion."
     >

@@ -25,6 +25,7 @@ const radii: { label: string; value: string; className: string; note: string; is
 export default function BorderRadiusPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/border-radius"
       title="Border Radius"
       description="Current radius uses --radius: 0.625rem (10px) as single CSS variable. Scales below are Tailwind defaults — future tokens will alias these, not create --radius-sm/md yet."
     >

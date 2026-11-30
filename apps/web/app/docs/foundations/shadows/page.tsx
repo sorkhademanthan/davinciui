@@ -21,6 +21,7 @@ const shadows: { name: string; varName: string; description: string; usage: stri
 export default function ShadowsPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/shadows"
       title="Shadows"
       description="Three shadow primitives from globals.css — light/dark aware. Use for layered surfaces; no new shadows are introduced here."
     >

@@ -3,6 +3,9 @@ import Link from "next/link"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section, InfoBox } from "@/components/component-layout"
 import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline"
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -25,6 +28,12 @@ const ARCHIVE = [
 export default function ChangelogPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Changelog"
+        description="Latest updates and announcements from DavinciUI. New components, agent skills, docs, and distribution improvements."
+        path="/docs/changelog"
+        dateModified={getRouteUpdatedAt("/docs/changelog")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">Changelog</h1>
@@ -32,6 +41,7 @@ export default function ChangelogPage() {
           Latest updates and announcements. New components, skills, and docs —
           newest first, with install commands where they matter.
         </p>
+        <DocByline path="/docs/changelog" />
       </div>
 
       <div className="mt-10 space-y-10">

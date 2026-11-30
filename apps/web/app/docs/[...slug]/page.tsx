@@ -6,12 +6,14 @@ import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 
 import { mdxComponents } from "@/components/mdx/mdx-components"
+import { DocByline } from "@/components/doc-byline"
 import { PageContextMenu } from "@/components/page-context-menu"
 import {
   BreadcrumbJsonLd,
   TechArticleJsonLd,
 } from "@/components/seo/breadcrumb-json-ld"
 import { dvDark, dvLight } from "@/lib/code-themes"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
 import { getDoc, getDocSlugs } from "@/lib/docs-mdx"
 import { metaDescription } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
@@ -98,6 +100,8 @@ export default async function DocsMdxPage({
     doc.content,
   ].join("\n")
   const path = `/docs/${slug.join("/")}`
+  const updatedAt =
+    doc.frontmatter.lastUpdated ?? getRouteUpdatedAt(path)
 
   return (
     <>
@@ -112,6 +116,7 @@ export default async function DocsMdxPage({
         title={doc.frontmatter.title}
         description={doc.frontmatter.description ?? ""}
         path={path}
+        dateModified={updatedAt}
       />
       <div className="docs-prose w-full py-6 md:py-8 lg:px-8 lg:py-10">
       <div className="flex items-start justify-between gap-4">
@@ -119,14 +124,10 @@ export default async function DocsMdxPage({
         <PageContextMenu content={pageMarkdown} className="shrink-0" />
       </div>
       <h1>{doc.frontmatter.title}</h1>
-      {doc.frontmatter.lastUpdated ? (
-        <p className="mt-3 text-[13px] text-muted-foreground">
-          Last updated {doc.frontmatter.lastUpdated}
-        </p>
-      ) : null}
       {doc.frontmatter.description ? (
         <p className="docs-lead">{doc.frontmatter.description}</p>
       ) : null}
+      <DocByline path={path} date={updatedAt} className="mt-3" />
       <MDXRemote
         source={doc.content}
         components={mdxComponents}

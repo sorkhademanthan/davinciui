@@ -131,6 +131,7 @@ function ColorSwatch({ varName, name, usage }: { varName: string; name: string; 
 export default function ColorsPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/colors"
       title="Colors"
       description="Current color variables from globals.css — light/dark aware via CSS variables. All swatches use var(--*) directly, so theme toggling updates them live. Future semantic tokens will alias these primitives."
     >

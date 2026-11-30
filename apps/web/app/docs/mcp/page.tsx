@@ -8,6 +8,9 @@ import {
   type PackageManager,
 } from "@/components/package-manager-command"
 import { cn } from "@/lib/utils"
+import { DocByline } from "@/components/doc-byline"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
 
 const MCP_INIT_COMMANDS: Record<PackageManager, string> = {
   pnpm: "pnpm dlx shadcn@latest mcp init",
@@ -59,6 +62,12 @@ export default function McpDocsPage() {
 
   return (
     <div className="min-h-[calc(100svh-4.5rem)] bg-[#fafafa] text-zinc-950 dark:bg-[#080808] dark:text-white">
+      <TechArticleJsonLd
+        title="MCP server"
+        description="Connect the DavinciUI registry to your AI coding assistant with the shadcn MCP server."
+        path="/docs/mcp"
+        dateModified={getRouteUpdatedAt("/docs/mcp")}
+      />
       <main className="mx-auto flex min-h-[calc(100svh-4.5rem)] w-full max-w-[760px] flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-14">
         <div className="flex max-w-[620px] flex-col items-center text-center">
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl border border-black/10 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.05] dark:shadow-none">
@@ -73,6 +82,7 @@ export default function McpDocsPage() {
           <p className="mt-4 max-w-[580px] text-pretty text-base leading-7 text-zinc-600 dark:text-zinc-400">
             Let your coding agent find and install components from the DavinciUI registry.
           </p>
+          <DocByline path="/docs/mcp" className="mt-4 justify-center text-zinc-500 dark:text-zinc-400 [&_a]:text-zinc-950 dark:[&_a]:text-white" />
         </div>
 
         <section

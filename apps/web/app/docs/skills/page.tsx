@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section, InfoBox } from "@/components/component-layout";
-import { canonical, metaDescription } from "@/lib/seo";
+import { canonical, metaDescription } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline";
 
 export const metadata: Metadata = {
   title: "Skills",
@@ -30,6 +33,12 @@ const PROMPTS = [
 export default function SkillsPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Skills"
+        description="Teach your AI assistant DavinciUI skills so it installs and composes the right animated components."
+        path="/docs/skills"
+        dateModified={getRouteUpdatedAt("/docs/skills")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -42,6 +51,7 @@ export default function SkillsPage() {
           and it finds, installs, and composes the right pieces with the correct
           APIs for your project.
         </p>
+        <DocByline path="/docs/skills" />
       </div>
 
       <div className="mt-10 space-y-10">

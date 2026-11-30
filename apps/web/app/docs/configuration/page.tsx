@@ -3,6 +3,9 @@ import Link from "next/link"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section, InfoBox } from "@/components/component-layout"
 import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline"
 
 export const metadata: Metadata = {
   title: "Configuration",
@@ -13,6 +16,12 @@ export const metadata: Metadata = {
 export default function ConfigurationPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Configuration"
+        description="Configuration for DavinciUI \u2014 the components.json file for the shadcn CLI."
+        path="/docs/configuration"
+        dateModified={getRouteUpdatedAt("/docs/configuration")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">Configuration</h1>
@@ -23,6 +32,7 @@ export default function ConfigurationPage() {
           paths to generate, and which registries to resolve. Get this file right
           once and every install after it just works.
         </p>
+        <DocByline path="/docs/configuration" />
       </div>
 
       <div className="mt-10 space-y-10">

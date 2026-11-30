@@ -46,9 +46,23 @@ export function getDoc(slug: string[]): Doc | null {
   const frontmatter = data as Partial<DocFrontmatter>
   if (!frontmatter.title) return null
 
+  // YAML parses unquoted dates into Date objects; normalize so every
+  // consumer gets a stable YYYY-MM-DD string.
+  const rawLastUpdated = (data as { lastUpdated?: unknown }).lastUpdated
+  const lastUpdated =
+    rawLastUpdated instanceof Date
+      ? rawLastUpdated.toISOString().slice(0, 10)
+      : typeof rawLastUpdated === "string"
+        ? rawLastUpdated
+        : undefined
+
   return {
     slug,
-    frontmatter: { ...frontmatter, title: frontmatter.title },
+    frontmatter: {
+      ...frontmatter,
+      title: frontmatter.title,
+      lastUpdated,
+    },
     content,
   }
 }

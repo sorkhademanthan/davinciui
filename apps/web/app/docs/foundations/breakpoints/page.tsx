@@ -21,6 +21,7 @@ const breakpoints: { name: string; min: string; px: number; usage: string }[] = 
 export default function BreakpointsPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/breakpoints"
       title="Breakpoints"
       description="Current breakpoints are Tailwind CSS defaults — mobile-first min-width. No custom values yet; these are not official DavinciUI tokens, they are the implementation defaults used today."
     >

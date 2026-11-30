@@ -32,11 +32,15 @@ export function TechArticleJsonLd({
   description,
   path,
   image,
+  datePublished,
+  dateModified,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  datePublished?: string;
+  dateModified?: string;
 }) {
   const url = absoluteUrl(path);
   const imageUrl = image
@@ -52,10 +56,13 @@ export function TechArticleJsonLd({
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: imageUrl,
+    datePublished,
+    dateModified,
     author: {
       "@type": "Person",
       name: siteConfig.author.name,
-      url: siteConfig.author.twitter,
+      url: absoluteUrl("/about"),
+      sameAs: [siteConfig.author.twitter, siteConfig.author.github],
     },
     publisher: {
       "@type": "Organization",

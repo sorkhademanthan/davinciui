@@ -6,7 +6,9 @@ import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { components } from "@/registry";
-import { docsCategoryBySlug } from "@/lib/docs-content/categories";
+import { docsCategoryBySlug } from "@/lib/docs-content/categories"
+import { docsComponentCategories } from "@/config/docs"
+import { getCategoryHubPath } from "@/lib/component-categories";
 import { metaDescription } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -59,9 +61,14 @@ const SITE_SECTIONS: SiteLink[] = [
       { title: "Documentation index", href: "/docs/components" },
       { title: "Live gallery", href: "/experience/components" },
       { title: "Blocks", href: "/blocks" },
+      ...docsComponentCategories().map((category) => ({
+        title: category,
+        href: getCategoryHubPath(category),
+      })),
     ],
   },
   { title: "Design system", href: "/design-system/new" },
+  { title: "About", href: "/about" },
   { title: "Sponsors", href: "/sponsors" },
   { title: "Privacy policy", href: "/privacy-policy" },
   { title: "Terms of service", href: "/terms-of-service" },

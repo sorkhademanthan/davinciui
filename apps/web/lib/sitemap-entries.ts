@@ -1,5 +1,6 @@
 import { components } from "@/registry";
-import { docsConfig } from "@/config/docs";
+import { docsComponentCategories, docsConfig } from "@/config/docs";
+import { categoryToSlug } from "@/lib/component-categories";
 import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { getDocSlugs } from "@/lib/docs-mdx";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
@@ -21,6 +22,7 @@ const STATIC_PAGES: SitemapEntry[] = ([
   { url: "/docs/installation", changeFrequency: "monthly", priority: 0.7 },
   { url: "/docs/mcp", changeFrequency: "monthly", priority: 0.6 },
   { url: "/blocks", changeFrequency: "weekly", priority: 0.7 },
+  { url: "/about", changeFrequency: "monthly", priority: 0.6 },
   { url: "/sponsors", changeFrequency: "monthly", priority: 0.5 },
   { url: "/sitemap", changeFrequency: "monthly", priority: 0.4 },
   { url: "/privacy-policy", changeFrequency: "monthly", priority: 0.3 },
@@ -60,6 +62,14 @@ export function getSitemapEntries(): SitemapEntry[] {
   // Real page that lives outside the sidebar nav.
   docPaths.add("/docs/foundations/motion");
 
+  const categorySitemap: SitemapEntry[] = docsComponentCategories().map(
+    (category) => ({
+      url: absoluteUrl(`/docs/categories/${categoryToSlug(category)}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }),
+  );
+
   const docsSitemap: SitemapEntry[] = [...docPaths]
     .filter((path) => !documented.has(path.replace("/docs/components/", "")))
     .map((path) => ({
@@ -91,6 +101,7 @@ export function getSitemapEntries(): SitemapEntry[] {
 
   return [
     ...STATIC_PAGES,
+    ...categorySitemap,
     ...docsSitemap,
     ...componentSitemap,
     ...blocksSitemap,

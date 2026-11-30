@@ -7,7 +7,6 @@ import {
   CardAction,
   CardContent,
   CardHeader,
-  CardTitle,
 } from "@workspace/ui/components/card";
 import { Button } from "@workspace/ui/components/button";
 import { Check, ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
@@ -725,7 +724,12 @@ export function CustomizePanel({
     >
       <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border/70 py-3">
         <div className="flex min-w-0 items-center gap-2">
-          <CardTitle className="text-sm font-medium">{title}</CardTitle>
+          <p
+            data-slot="card-title"
+            className="min-w-0 text-sm font-medium leading-6 tracking-tight text-balance break-words"
+          >
+            {title}
+          </p>
           <span className="truncate rounded-full border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
             {slug}
           </span>

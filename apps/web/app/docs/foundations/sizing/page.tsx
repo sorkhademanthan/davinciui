@@ -21,6 +21,7 @@ const controlSizes: { label: string; h: string; cls: string; px: string }[] = [
 export default function SizingPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/sizing"
       title="Sizing"
       description="Current sizing uses Tailwind width/height and container max-widths. No custom sizing tokens yet — values below are implementation conventions, not formal Davinci tokens."
     >

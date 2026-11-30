@@ -1,5 +1,8 @@
 import type React from "react"
 import { cn } from "@workspace/ui/lib/utils"
+import { DocByline } from "@/components/doc-byline"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
 
 interface ComponentLayoutProps {
   title: string
@@ -9,6 +12,7 @@ interface ComponentLayoutProps {
   date?: string
   action?: React.ReactNode
   eyebrow?: string
+  path?: string
 }
 
 export function ComponentLayout({
@@ -19,9 +23,18 @@ export function ComponentLayout({
   date,
   action,
   eyebrow,
+  path,
 }: ComponentLayoutProps) {
   return (
     <div className="w-full max-w-[648px] space-y-10 py-6 md:py-8 lg:py-10">
+      {path ? (
+        <TechArticleJsonLd
+          title={title}
+          description={description}
+          path={path}
+          dateModified={getRouteUpdatedAt(path)}
+        />
+      ) : null}
       <header className="space-y-4">
         {/* Optional badge and date row */}
         {(badge || date) && (
@@ -54,6 +67,7 @@ export function ComponentLayout({
         <p className="max-w-2xl text-[15px] leading-7 text-muted-foreground">
           {description}
         </p>
+        {path ? <DocByline path={path} /> : null}
       </header>
 
       <div className="space-y-10">

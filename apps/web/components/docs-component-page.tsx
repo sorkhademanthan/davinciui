@@ -5,6 +5,8 @@ import { getComponent } from "@/registry";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { metaDescription } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { getCategoryHubPath } from "@/lib/component-categories";
+import { getComponentUpdatedAt } from "@/lib/content-dates";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 
 export function docsMetadata(slug: string): Metadata {
@@ -83,6 +85,7 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
     }
 
     const componentUrl = absoluteUrl(`/docs/components/${component.slug}`);
+    const updatedAt = getComponentUpdatedAt(component.slug);
     const componentJsonLd = {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
@@ -93,6 +96,8 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
         programmingLanguage: ["TypeScript", "React", "CSS"],
         runtimePlatform: "React",
         applicationCategory: "DeveloperApplication",
+        dateCreated: component.addedAt,
+        dateModified: updatedAt,
         isPartOf: {
             "@type": "SoftwareSourceCode",
             name: siteConfig.name,
@@ -101,7 +106,17 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
         author: {
             "@type": "Person",
             name: siteConfig.author.name,
-            url: siteConfig.author.twitter,
+            url: absoluteUrl("/about"),
+            sameAs: [siteConfig.author.twitter, siteConfig.author.github],
+        },
+        publisher: {
+            "@type": "Organization",
+            name: siteConfig.name,
+            url: siteConfig.url,
+            logo: {
+                "@type": "ImageObject",
+                url: absoluteUrl("/images/logo/logo-dark-180.png"),
+            },
         },
         license: "https://opensource.org/licenses/MIT",
         keywords: [
@@ -120,6 +135,10 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
                 items={[
                     { name: "Home", path: "/" },
                     { name: "Components", path: "/docs/components" },
+                    {
+                        name: component.category,
+                        path: getCategoryHubPath(component.category),
+                    },
                     {
                         name: component.title,
                         path: `/docs/components/${component.slug}`,

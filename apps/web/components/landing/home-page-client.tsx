@@ -12,10 +12,7 @@ import {
   LandingContent,
   LandingGutter,
 } from "@/components/landing/landing-frame";
-import { CustomWorkCta } from "@/components/landing/custom-work-cta";
 import { FaqSection } from "@/components/landing/faq-section";
-import { ComponentWorkbench } from "@/components/landing/component-workbench";
-import { DesignSystemWorkbench } from "@/components/landing/design-system-workbench";
 import { Footer } from "@/components/footer";
 
 import { VideoPreviewMedia } from "@/components/landing/video-preview-media";
@@ -92,6 +89,84 @@ const LensDriftGridCardPreview = dynamic(
     ),
   { ssr: false },
 );
+
+// Below-fold interactive sections: split into their own chunks and mount only
+// when the reader approaches them, so their runtimes stay off the LCP path.
+const loadComponentWorkbench = () =>
+  import("@/components/landing/component-workbench").then(
+    (m) => m.ComponentWorkbench,
+  );
+const loadDesignSystemWorkbench = () =>
+  import("@/components/landing/design-system-workbench").then(
+    (m) => m.DesignSystemWorkbench,
+  );
+const loadCustomWorkCta = () =>
+  import("@/components/landing/custom-work-cta").then((m) => m.CustomWorkCta);
+
+function DeferredPlaceholder({ height }: { height: string }) {
+  return (
+    <div className="w-full min-w-0 px-[max(1rem,calc((100vw-1440px)/2))]">
+      <div
+        aria-hidden="true"
+        className={`mx-auto mt-8 w-full max-w-[1360px] rounded-[28px] border border-border/40 bg-muted/20 ${height}`}
+      />
+    </div>
+  );
+}
+
+const ComponentWorkbench = dynamic(loadComponentWorkbench, {
+  ssr: false,
+  loading: () => <DeferredPlaceholder height="h-[1100px] lg:h-[720px]" />,
+});
+const DesignSystemWorkbench = dynamic(loadDesignSystemWorkbench, {
+  ssr: false,
+  loading: () => <DeferredPlaceholder height="h-[900px] lg:h-[620px]" />,
+});
+const CustomWorkCta = dynamic(loadCustomWorkCta, {
+  ssr: false,
+  loading: () => <DeferredPlaceholder height="h-[720px] lg:h-[560px]" />,
+});
+
+function DeferredSection({
+  load,
+  children,
+  fallback,
+}: {
+  load: () => Promise<unknown>;
+  children: React.ReactNode;
+  fallback: React.ReactNode;
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    const idle =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(() => void load(), { timeout: 2000 })
+        : window.setTimeout(() => void load(), 1500);
+    const node = ref.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (node) observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idle as number);
+      } else {
+        window.clearTimeout(idle as number);
+      }
+    };
+  }, [load]);
+
+  return <div ref={ref}>{visible ? children : fallback}</div>;
+}
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -188,15 +263,7 @@ export default function Home() {
         <LandingGutter>
           <LandingContent className="pb-0">
             <section className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.1,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-              >
+              <div>
                 <a
                   href="https://github.com/sorkhademanthan/davinciui"
                   target="_blank"
@@ -210,13 +277,11 @@ export default function Home() {
                   Open source · Free forever
                   <ArrowIcon className="size-3.5 transition-transform duration-300 group-hover:rotate-45" />
                 </a>
-              </motion.div>
+              </div>
 
               <motion.h1
-                initial={
-                  reduceMotion ? false : { opacity: 0, y: 30, filter: "blur(8px)" }
-                }
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={reduceMotion ? false : { y: 30 }}
+                animate={{ y: 0 }}
                 transition={{
                   duration: 0.8,
                   delay: 0.2,
@@ -230,10 +295,8 @@ export default function Home() {
               </motion.h1>
 
               <motion.p
-                initial={
-                  reduceMotion ? false : { opacity: 0, y: 20, filter: "blur(4px)" }
-                }
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={reduceMotion ? false : { y: 20 }}
+                animate={{ y: 0 }}
                 transition={{
                   duration: 0.6,
                   delay: 0.35,
@@ -254,8 +317,8 @@ export default function Home() {
               </motion.p>
 
               <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={reduceMotion ? false : { y: 20 }}
+                animate={{ y: 0 }}
                 transition={{
                   duration: 0.6,
                   delay: 0.5,
@@ -281,10 +344,7 @@ export default function Home() {
               }}
               className="mb-20 mt-10 grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:mt-12 lg:grid-cols-12"
             >
-              <motion.div
-                variants={cardVariants}
-                className="sm:col-span-2 lg:col-span-6"
-              >
+              <div className="sm:col-span-2 lg:col-span-6">
                 <FeatureCard
                   href="/experience/components/cinematic-card-carousel"
                   slug="cinematic-card-carousel"
@@ -298,7 +358,7 @@ export default function Home() {
                     <CinematicCardCarouselCardPreview />
                   </div>
                 </FeatureCard>
-              </motion.div>
+              </div>
 
               <motion.div
                 variants={cardVariants}
@@ -436,8 +496,18 @@ export default function Home() {
               </motion.div>
             </motion.div>
           </LandingContent>
-          <ComponentWorkbench />
-          <DesignSystemWorkbench />
+          <DeferredSection
+            load={loadComponentWorkbench}
+            fallback={<DeferredPlaceholder height="h-[1100px] lg:h-[720px]" />}
+          >
+            <ComponentWorkbench />
+          </DeferredSection>
+          <DeferredSection
+            load={loadDesignSystemWorkbench}
+            fallback={<DeferredPlaceholder height="h-[900px] lg:h-[620px]" />}
+          >
+            <DesignSystemWorkbench />
+          </DeferredSection>
         </LandingGutter>
       </main>
 
@@ -448,7 +518,12 @@ export default function Home() {
         <FaqSection />
       </LandingGutter>
       <LandingGutter>
-        <CustomWorkCta />
+        <DeferredSection
+          load={loadCustomWorkCta}
+          fallback={<DeferredPlaceholder height="h-[720px] lg:h-[560px]" />}
+        >
+          <CustomWorkCta />
+        </DeferredSection>
       </LandingGutter>
       <Footer />
     </div>

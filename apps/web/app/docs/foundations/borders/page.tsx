@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default function BordersPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/borders"
       title="Borders"
       description="Current border variables from globals.css — alpha-based for light/dark. Use for dividers, cards, and inputs. No new variables here."
     >

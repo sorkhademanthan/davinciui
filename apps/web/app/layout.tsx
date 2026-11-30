@@ -25,6 +25,8 @@ const fontMono = localFont({
   weight: "100 800",
   variable: "--font-mono",
   display: "swap",
+  // Only the sans face is needed for first paint on most routes.
+  preload: false,
 });
 
 const fontSerif = localFont({
@@ -32,6 +34,7 @@ const fontSerif = localFont({
   weight: "400",
   variable: "--font-serif",
   display: "swap",
+  preload: false,
 });
 
 
@@ -151,6 +154,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>): Promise<React.JSX.Element> {
   const previewMedia = await getHomePreviewMedia();
+  // Vercel injects its analytics endpoints at runtime; loading them locally
+  // only produces 404s and console errors. Umami is likewise production-only.
+  const productionAnalytics = Boolean(process.env.VERCEL);
 
   return (
     // NOTE: no hardcoded style on <html> — a blocking script in <head>
@@ -159,7 +165,7 @@ export default async function RootLayout({
     // users see a cold-start flash. `suppressHydrationWarning` is required
     // because that pre-hydration class mutation is intentional.
     <html lang="en" suppressHydrationWarning>
-      <Analytics />
+      {productionAnalytics ? <Analytics /> : null}
       <head>
         <script
           // Blocking (no async/defer): must run before CSS paint.
@@ -184,12 +190,14 @@ export default async function RootLayout({
             <Providers>{children}</Providers>
           </HomePreviewMediaProvider>
         </div>
-        <SpeedInsights />
-        <Script
-          src="https://cloud.umami.is/script.js"
-          data-website-id="26f17963-74a5-48ce-8d5c-6cebb2ca2baa"
-          strategy="afterInteractive"
-        />
+        {productionAnalytics ? <SpeedInsights /> : null}
+        {productionAnalytics ? (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id="26f17963-74a5-48ce-8d5c-6cebb2ca2baa"
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

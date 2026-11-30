@@ -59,7 +59,7 @@ export function ComponentDetailShell({
           </div>
         </aside>
 
-        <main data-docs-main className={cn("min-w-0 bg-background lg:flex lg:flex-col lg:items-center")}>
+        <main id="main-content" data-docs-main className={cn("min-w-0 bg-background lg:flex lg:flex-col lg:items-center")}>
           {!hideMobileRow && (
             <div className="border-b border-border/60 lg:hidden">
               <div className="flex items-center gap-2 px-4 py-2.5">

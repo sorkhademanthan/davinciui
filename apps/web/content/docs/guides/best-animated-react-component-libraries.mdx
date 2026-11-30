@@ -1,0 +1,130 @@
+---
+title: Best animated React component libraries (2026)
+description: A practical shortlist of animated React component libraries in 2026, how to evaluate them, and which one fits copy-paste apps, marketing pages, and product UI.
+eyebrow: Guides
+lastUpdated: 2026-11-30
+---
+
+"Best" depends on whether you want a runtime dependency, a copy-paste registry, or a full design system. This guide compares the libraries that come up most often when a React team needs motion, explains the trade-offs, and gives a starting point for each job.
+
+Disclosure: DavinciUI is the library this site documents. It is included in the comparison, and the criteria below are the ones we would use to evaluate any of these projects.
+
+## How to evaluate an animated component library
+
+Before comparing names, decide which of these matter for your project:
+
+1. **Distribution.** Is it a package you import, or source you copy into the repo? Packages are easier to update; copied source is easier to own and change.
+2. **Animation engine.** Motion/Framer Motion, GSAP, CSS, or a custom renderer. Mixing engines is possible, but each one adds bytes and a mental model.
+3. **Accessibility.** Does it respect reduced motion? Are interactive components keyboard reachable? Do overlays manage focus?
+4. **Styling model.** Tailwind, CSS variables, plain CSS, or inline styles. It should agree with the rest of your app.
+5. **Maintenance.** Is the project active? Does it publish releases and respond to issues? Is the license clear?
+6. **Bundle cost.** What ships on first load, and what can be code-split? A beautiful hero is not free.
+
+The rest of this guide uses those criteria.
+
+## The shortlist
+
+### shadcn/ui — the foundation
+
+shadcn/ui is the default starting point for many React applications. It is not animation-first, but it gives you accessible primitives, theme tokens, and a registry model that other libraries can plug into. If your app needs forms, dialogs, tables, and menus, this is usually where the interface starts.
+
+**Choose it when:** you need a broad application foundation and want to own the source.
+
+**Watch for:** motion is mostly up to you. You will add transitions or a separate animated library for expressive pieces.
+
+### DavinciUI — animation-first copy-paste components
+
+DavinciUI is a registry of animated React components built with Tailwind CSS and Motion. It covers text animations, hero backgrounds, galleries, cursor effects, preloaders, and interactive sections. Components are copied into your project with the shadcn CLI, so there is no runtime package to keep in sync.
+
+**Choose it when:** the page itself needs motion — a launch page, portfolio, creative studio site, or a marketing section with a memorable interaction.
+
+**Watch for:** animation adds JavaScript and main-thread work. Use the reduced-motion defaults, avoid stacking several full-screen effects, and load previews only when needed.
+
+### Motion Primitives — small Motion-based interactions
+
+Motion Primitives is a collection of copy-paste animated components built around Motion. It is a good fit for micro-interactions: animated text, counters, tabs, and small transitions that should feel native to a Motion-based codebase.
+
+**Choose it when:** you already use Motion and want small, focused interaction pieces.
+
+**Watch for:** check how each component handles reduced motion and whether its dependencies match the version your app uses.
+
+### Aceternity UI — landing-page effects
+
+Aceternity UI offers copy-paste React components with a strong visual style, often built with Tailwind and Framer Motion. It is widely used for hero sections, cards, and background effects.
+
+**Choose it when:** you want a striking landing-page effect and are comfortable adapting the source to your design.
+
+**Watch for:** effects can be heavy. Test on low-end mobile, check focus behavior, and confirm the license for your use case.
+
+### React Bits — a broad animated component catalog
+
+React Bits collects animated React components across text, backgrounds, and interactive UI. The catalog is broad, which makes it useful for exploring a specific effect quickly.
+
+**Choose it when:** you want to browse many animation styles and copy the one that fits.
+
+**Watch for:** consistency varies across a large catalog. Review the source, accessibility, and dependency footprint of the specific component you use.
+
+### Magic UI — marketing components with motion
+
+Magic UI provides copy-paste React and Tailwind components aimed at marketing and product pages. Many pieces include subtle motion and gradient treatments.
+
+**Choose it when:** you want a polished marketing section without designing it from scratch.
+
+**Watch for:** verify the current license and whether the component's animation is optional or always on.
+
+### Animate UI — animated shadcn-style components
+
+Animate UI extends the shadcn-style model with animated components. It is a reasonable option if your project already uses the shadcn CLI and you want the same ownership model with motion included.
+
+**Choose it when:** you want the shadcn workflow with more animation out of the box.
+
+**Watch for:** as with any registry, inspect the copied files and keep an eye on dependency versions.
+
+## Comparison at a glance
+
+| Library | Distribution | Motion approach | Best for |
+| --- | --- | --- | --- |
+| shadcn/ui | Registry + CLI | Mostly CSS/transitions | Application primitives |
+| DavinciUI | Registry + CLI | Motion, built into components | Animated marketing and creative UI |
+| Motion Primitives | Copy-paste | Motion | Small Motion-based interactions |
+| Aceternity UI | Copy-paste | Tailwind + Framer Motion | Landing-page effects |
+| React Bits | Copy-paste | Mixed | Exploring animated components |
+| Magic UI | Copy-paste | Tailwind + motion | Marketing sections |
+| Animate UI | Registry + CLI | Motion | shadcn-style animated components |
+
+Treat the table as a starting point, not a score. The right choice depends on the page, the team, and the animation engine you already run.
+
+## A practical decision path
+
+- **Building an app shell?** Start with shadcn/ui. Add a small animated library only where it earns its place.
+- **Building a launch or portfolio page?** Start with DavinciUI or another animation-first registry. Keep the component count low and let one effect carry each section.
+- **Already using Motion?** Prefer libraries that use Motion so you do not ship two animation engines. Motion Primitives and DavinciUI are natural fits.
+- **Need one specific effect?** Browse a catalog, copy the source, and remove what you do not need. A copied component is a starting point, not a commitment.
+
+## Performance and accessibility checklist
+
+Whichever library you pick, run the same checks:
+
+- **Reduced motion:** the component should render a readable static state when `prefers-reduced-motion` is set.
+- **Keyboard access:** every interactive element should be reachable and have a visible focus style.
+- **No layout shift:** animate `transform` and `opacity`, not width or top.
+- **Mobile cost:** test on a throttled device. A canvas effect that feels fine on a laptop can stall a phone.
+- **Dependency weight:** inspect what the component imports. A single card should not pull in an entire rendering engine.
+- **License:** confirm the project's license before shipping, especially for client work.
+
+You can see how DavinciUI handles these concerns in the [accessibility guide](/docs/guides/accessibility) and browse the [component catalog](/docs/components).
+
+<Faq>
+  <FaqItem question="Which animated React library is best for a marketing site?">
+    Animation-first registries such as DavinciUI, Aceternity UI, and Magic UI are built for marketing surfaces. Pick the one whose visual style and dependencies match your project, and test the specific components on mobile.
+  </FaqItem>
+  <FaqItem question="Should I use a package or copy-paste components?">
+    Copy-paste registries give you ownership and make customization easier. Packages are simpler to update. Many teams use a package for primitives and copy-paste for expressive components.
+  </FaqItem>
+  <FaqItem question="Can I mix two animation libraries?">
+    You can, but each engine adds bundle weight and a separate mental model. Keep motion systems inside individual components and avoid running two timeline systems in the same interaction.
+  </FaqItem>
+  <FaqItem question="How do I keep animated components accessible?">
+    Respect prefers-reduced-motion, keep interactive elements keyboard reachable, provide visible focus styles, and make sure motion never hides essential content or blocks input.
+  </FaqItem>
+</Faq>

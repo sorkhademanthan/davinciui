@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils"
 
 import { CodeBlock, CodeGroup, Pre, Tab, Tabs } from "./interactive"
+import { Faq, FaqItem } from "./faq"
 
 type CalloutType = "info" | "tip" | "note" | "warning" | "danger" | "success"
 
@@ -193,5 +194,7 @@ export const mdxComponents = {
   Tab,
   CodeGroup,
   CodeBlock,
+  Faq,
+  FaqItem,
   pre: Pre,
 }

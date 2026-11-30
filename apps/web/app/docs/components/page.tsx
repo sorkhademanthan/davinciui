@@ -4,9 +4,15 @@ import { components, sortByFeatured, type ComponentCategory } from "@/registry"
 import { docsComponentCategories } from "@/config/docs"
 import { DocsSnippet } from "@/components/docs-snippet"
 import { Section } from "@/components/component-layout"
-import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { DocByline } from "@/components/doc-byline"
+import {
+  BreadcrumbJsonLd,
+  TechArticleJsonLd,
+} from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
 import { isHiddenComponentSlug } from "@/lib/hidden-components"
 import { absoluteUrl } from "@/lib/site"
+import { getCategoryHubPath } from "@/lib/component-categories"
 
 export const metadata: Metadata = {
   title: "Components",
@@ -19,9 +25,9 @@ export const metadata: Metadata = {
 const categoryOrder = docsComponentCategories()
 
 const SPOTLIGHTS = [
-  { title: "Text Animations", href: "#text-animations", desc: "Headline motion: morph, reveal, scramble." },
-  { title: "Premium Components", href: "#premium-components", desc: "Interactive building blocks for product UI." },
-  { title: "Hero Backgrounds", href: "#hero-backgrounds", desc: "Full-bleed animated backdrops." },
+  { title: "Text Animations", href: getCategoryHubPath("Text Animations"), desc: "Headline motion: morph, reveal, scramble." },
+  { title: "Premium Components", href: getCategoryHubPath("Premium Components"), desc: "Interactive building blocks for product UI." },
+  { title: "Hero Backgrounds", href: getCategoryHubPath("Hero Backgrounds"), desc: "Full-bleed animated backdrops." },
 ] as const
 
 export default function ComponentsIndexPage() {
@@ -34,6 +40,12 @@ export default function ComponentsIndexPage() {
           { name: "Components", path: "/docs/components" },
         ]}
       />
+      <TechArticleJsonLd
+        title="DavinciUI components"
+        description="Browse animated React components by category, with live previews, install commands, source code, and props."
+        path="/docs/components"
+        dateModified={getRouteUpdatedAt("/docs/components")}
+      />
       <div className="w-full max-w-5xl py-6 md:py-8 lg:px-8 lg:py-10">
       <div className="max-w-[648px] space-y-4">
         <p className="docs-eyebrow">Docs</p>
@@ -44,6 +56,7 @@ export default function ComponentsIndexPage() {
           full source, basic usage, props, examples, and required dependencies
           where they apply.
         </p>
+        <DocByline path="/docs/components" />
         <DocsSnippet
           variant="muted"
           className="w-full max-w-md"
@@ -55,7 +68,7 @@ export default function ComponentsIndexPage() {
         <Section title="Choosing a component" id="choosing-a-component">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             <li>
-              Start from the tâche: animated headline →{" "}
+              Start from the task: animated headline →{" "}
               <Link href="#text-animations" className="underline underline-offset-4">Text Animations</Link>;
               page backdrop →{" "}
               <Link href="#hero-backgrounds" className="underline underline-offset-4">Hero Backgrounds</Link>;
@@ -95,6 +108,18 @@ export default function ComponentsIndexPage() {
         ))}
       </div>
 
+      <div className="mt-4 flex flex-wrap gap-2">
+        {categoryOrder.map((category) => (
+          <Link
+            key={category}
+            href={getCategoryHubPath(category)}
+            className="rounded-full border bg-background px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            {category}
+          </Link>
+        ))}
+      </div>
+
       <div className="mt-10 space-y-12">
         {categoryOrder.map((category) => {
           const items = sortByFeatured(
@@ -109,9 +134,19 @@ export default function ComponentsIndexPage() {
             <section key={category} id={category.toLowerCase().replace(/\s+/g, "-")} className="scroll-mt-24">
               <div className="flex items-baseline justify-between gap-4 border-b pb-3">
                 <h2 className="text-sm font-semibold tracking-widest uppercase text-muted-foreground">
-                  {category}
+                  <Link
+                    href={getCategoryHubPath(category)}
+                    className="transition-colors hover:text-foreground"
+                  >
+                    {category}
+                  </Link>
                 </h2>
-                <span className="text-xs font-mono text-muted-foreground">{items.length}</span>
+                <Link
+                  href={getCategoryHubPath(category)}
+                  className="text-xs font-mono text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {items.length} →
+                </Link>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((c) => (

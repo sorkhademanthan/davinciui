@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
-import { canonical } from "@/lib/seo";
+import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline";
 
 export const metadata: Metadata = {
   title: "Typeset",
@@ -52,6 +55,12 @@ const scale = [
 export default function TypesetPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Typeset"
+        description="Prose styling for rendered markdown. Install one CSS file you own, wrap content in a preset, and tune three values."
+        path="/docs/typeset"
+        dateModified={getRouteUpdatedAt("/docs/typeset")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -64,6 +73,7 @@ export default function TypesetPage() {
           everything inside a container, driven by three values. The specimens
           below show the scale; install the file to use it.
         </p>
+        <DocByline path="/docs/typeset" />
       </div>
 
       <div className="mt-10 space-y-10">

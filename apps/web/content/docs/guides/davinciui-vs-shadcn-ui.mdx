@@ -1,0 +1,117 @@
+---
+title: DavinciUI vs shadcn/ui
+description: How DavinciUI and shadcn/ui differ, where they overlap, and how to use both registries in the same React project without duplicating primitives.
+eyebrow: Guides
+lastUpdated: 2026-11-30
+---
+
+DavinciUI and shadcn/ui are often compared because both distribute component source through the shadcn CLI. They are not direct replacements. shadcn/ui is a broad set of accessible interface primitives; DavinciUI focuses on animated, motion-heavy components. Most teams get the best result by using them together.
+
+This guide covers the real differences, the overlap you should avoid, and a concrete setup for both registries.
+
+## The short version
+
+- **shadcn/ui** gives you the foundation: buttons, inputs, dialogs, tables, menus, and the theme tokens around them.
+- **DavinciUI** gives you motion: text animations, animated galleries, hero backgrounds, cursor effects, and interactive sections.
+- Both use the same install model: add a registry to `components.json`, run the CLI, and edit the copied files.
+- Both are open code. Neither adds a runtime package that updates itself.
+
+If you need a settings page, a data table, or a form, start with shadcn/ui. If you need a headline that morphs, a gallery that reacts to the pointer, or a full-bleed animated background, start with DavinciUI.
+
+## Side-by-side comparison
+
+| Area | shadcn/ui | DavinciUI |
+| --- | --- | --- |
+| Primary focus | Accessible interface primitives | Animated, expressive components |
+| Distribution | Registry + shadcn CLI | Registry + shadcn CLI |
+| Styling | Tailwind CSS + CSS variables | Tailwind CSS + CSS variables |
+| Motion | Occasional transitions | First-class, built into components |
+| Common dependencies | Radix primitives, utility helpers | Radix where needed, Motion/Framer Motion |
+| Best entry point | Forms, dialogs, tables, navigation | Heroes, galleries, text effects, interactions |
+| License | MIT | MIT |
+
+The important overlap is the install tooling. Because both use `components.json`, you do not need two CLIs, two build plugins, or a migration.
+
+## Use both in one project
+
+Add both registries once:
+
+```json title="components.json"
+{
+  "registries": {
+    "@shadcn": "https://ui.shadcn.com/r/{name}.json",
+    "@davinciui": "https://davinciui.com/r/{name}.json"
+  }
+}
+```
+
+Then install the primitive you need and the animated piece you want:
+
+```bash
+pnpm dlx shadcn@latest add button
+pnpm dlx shadcn@latest add @davinciui/text-morph
+```
+
+A typical landing section can use a shadcn button for the action and a DavinciUI text animation for the headline:
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button"
+import { TextMorph } from "@/components/ui/text-morph"
+
+export default function Page() {
+  return (
+    <main className="mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center gap-6 px-6 text-center">
+      <TextMorph words={["Design", "Animate", "Ship"]} />
+      <Button>Get started</Button>
+    </main>
+  )
+}
+```
+
+The two components are independent files in your repo. There is no shared runtime to coordinate.
+
+## Where they overlap (and what to avoid)
+
+Both libraries include buttons, inputs, dialogs, and other basics. Installing both variants is allowed, but it creates two sources of truth for the same UI decision. Pick one as the default for each primitive and use the other library for what it does better.
+
+A practical rule:
+
+1. Use shadcn/ui for primitives you will customize heavily for product UI.
+2. Use DavinciUI for components whose value is the motion or visual treatment.
+3. If you install both versions of a primitive, rename one import so the code makes the choice obvious.
+
+The same advice applies to animation libraries. DavinciUI components already depend on Motion/Framer Motion. If your app also uses GSAP, keep each animation system inside its own component instead of mixing timelines in one file.
+
+## What about performance?
+
+Neither library ships an always-on package. Only the files you add are bundled, plus their declared dependencies. The cost you should watch is motion itself:
+
+- Animate `transform` and `opacity` where possible.
+- Respect `prefers-reduced-motion`; the DavinciUI components already include reduced-motion fallbacks.
+- Mount expensive previews only when they are near the viewport.
+- Avoid running several full-screen canvas effects at once.
+
+For a deeper pass, read the [accessibility guide](/docs/guides/accessibility) and the [installation guide](/docs/installation).
+
+## Which should you start with?
+
+Start with **shadcn/ui** if you are building an application shell, a dashboard, or a form-heavy product and only need occasional motion.
+
+Start with **DavinciUI** if the page itself is the product: a portfolio, a launch page, a creative studio site, or a marketing surface where the interaction is part of the design.
+
+Use **both** if you want a conventional application foundation with a few memorable moments. That is the most common setup, and it is the one the two registries were designed to support.
+
+<Faq>
+  <FaqItem question="Is DavinciUI a replacement for shadcn/ui?">
+    No. shadcn/ui covers a broader set of accessible application primitives, while DavinciUI focuses on animated and visual components. They use the same registry tooling and work well together.
+  </FaqItem>
+  <FaqItem question="Do I need two CLIs to use both libraries?">
+    No. Both registries are resolved by the shadcn CLI through components.json. You add each registry once and then run the same add command.
+  </FaqItem>
+  <FaqItem question="Can I install both a shadcn button and a DavinciUI button?">
+    Yes, but choose one as the default for each primitive so the codebase does not end up with two competing button systems. Rename the import if you keep both.
+  </FaqItem>
+  <FaqItem question="Does DavinciUI add a runtime dependency that updates automatically?">
+    No. The CLI copies source files into your project. Dependencies such as Motion are declared per component, and updates only happen when you re-run the add command.
+  </FaqItem>
+</Faq>

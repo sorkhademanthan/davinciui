@@ -72,6 +72,7 @@ const iconGroups: { label: string; icons: { icon: React.ComponentType<{ classNam
 export default function IconsPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/icons"
       title="Icons"
       description="DavinciUI uses lucide-react — 1000+ MIT icons, consistent 2px stroke, React-ready. No additional icon package needed."
     >

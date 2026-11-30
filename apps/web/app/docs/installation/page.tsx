@@ -3,7 +3,10 @@ import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Step, Steps } from "@/components/mdx/mdx-components";
 import { Section, InfoBox } from "@/components/component-layout";
-import { canonical } from "@/lib/seo";
+import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline";
 
 export const metadata: Metadata = {
   title: "Installation",
@@ -15,6 +18,12 @@ export const metadata: Metadata = {
 export default function InstallationPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Install DavinciUI"
+        description="How to install DavinciUI in Next.js or Vite. Add components with the shadcn CLI."
+        path="/docs/installation"
+        dateModified={getRouteUpdatedAt("/docs/installation")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -26,6 +35,7 @@ export default function InstallationPage() {
           <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">@davinciui</code>{" "}
           namespace, install one component, and render it.
         </p>
+        <DocByline path="/docs/installation" />
       </div>
 
       <div className="mt-10 space-y-10">

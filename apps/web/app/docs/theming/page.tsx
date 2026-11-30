@@ -4,6 +4,9 @@ import { DocsSnippet } from "@/components/docs-snippet"
 import { ThemingPlayground } from "@/components/theming-playground"
 import { Section, InfoBox } from "@/components/component-layout"
 import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline"
 
 export const metadata: Metadata = {
   title: "Theming",
@@ -14,6 +17,12 @@ export const metadata: Metadata = {
 export default function ThemingPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Theming"
+        description="Theming with CSS variables. Customize colors, radius and semantic tokens."
+        path="/docs/theming"
+        dateModified={getRouteUpdatedAt("/docs/theming")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">Theming</h1>
@@ -23,6 +32,7 @@ export default function ThemingPage() {
           <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">--primary</code> once,
           and every installed component follows.
         </p>
+        <DocByline path="/docs/theming" />
       </div>
 
       <div className="mt-10 space-y-10">

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section } from "@/components/component-layout";
-import { canonical } from "@/lib/seo";
+import { canonical } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline";
 
 export const metadata: Metadata = {
   title: "Registry",
@@ -14,6 +17,12 @@ export const metadata: Metadata = {
 export default function RegistryPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="Registry"
+        description="How the DavinciUI registry works. Browse registry.json, install any item with the shadcn CLI, and pin the @davinciui namespace."
+        path="/docs/registry"
+        dateModified={getRouteUpdatedAt("/docs/registry")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -27,6 +36,7 @@ export default function RegistryPage() {
           CLI resolves, downloads, and copies into your project. No npm
           package, no version lock. You own the code.
         </p>
+        <DocByline path="/docs/registry" />
       </div>
 
       <div className="mt-10 space-y-10">

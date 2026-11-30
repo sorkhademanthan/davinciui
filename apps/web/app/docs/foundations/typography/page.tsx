@@ -32,6 +32,7 @@ const typeScale: { label: string; className: string; size: string; weight: strin
 export default function TypographyPage() {
   return (
     <ComponentLayout
+      path="/docs/foundations/typography"
       title="Typography"
       description="Current type system — Geist sans/mono and Instrument Serif. Scale below reflects actual implementation; token formalization will follow."
     >

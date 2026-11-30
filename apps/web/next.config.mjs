@@ -23,7 +23,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://images.ctfassets.net https://images.unsplash.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://cloud.umami.is https://*.vercel-insights.com https://vitals.vercel-insights.com",
+      "connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://*.vercel-insights.com https://vitals.vercel-insights.com",
       "media-src 'self' blob: https://videos.ctfassets.net",
       "frame-src 'self'",
       "worker-src 'self' blob:",

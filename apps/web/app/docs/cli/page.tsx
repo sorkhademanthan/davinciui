@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSnippet } from "@/components/docs-snippet";
 import { Section } from "@/components/component-layout";
-import { canonical, metaDescription } from "@/lib/seo";
+import { canonical, metaDescription } from "@/lib/seo"
+import { TechArticleJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { getRouteUpdatedAt } from "@/lib/content-dates"
+import { DocByline } from "@/components/doc-byline";
 
 export const metadata: Metadata = {
   title: "CLI",
@@ -15,6 +18,12 @@ export const metadata: Metadata = {
 export default function CliPage() {
   return (
     <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+      <TechArticleJsonLd
+        title="CLI"
+        description="Use the shadcn CLI to add DavinciUI components to your project."
+        path="/docs/cli"
+        dateModified={getRouteUpdatedAt("/docs/cli")}
+      />
       <div className="space-y-4">
         <p className="docs-eyebrow">Docs</p>
         <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
@@ -32,6 +41,7 @@ export default function CliPage() {
           <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">search</code> let
           you inspect the registry first.
         </p>
+        <DocByline path="/docs/cli" />
       </div>
 
       <div className="mt-10 space-y-10">
