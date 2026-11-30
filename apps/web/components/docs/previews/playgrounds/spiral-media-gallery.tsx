@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { SpiralMediaGallery, SPIRAL_MEDIA_GALLERY_DEFAULT_IMAGES } from "@workspace/ui/components/spiral-media-gallery";
+import { SpiralMediaGallery } from "@workspace/ui/components/spiral-media-gallery";
+import {
+  SPIRAL_PREVIEW_IMAGES,
+  SPIRAL_PREVIEW_SIZES,
+  spiralPreviewSrcSet,
+} from "@/lib/spiral-media-images";
 import { createComponentPlayground } from "@/components/docs/previews/generic-playground";
 
 type StageProps = Record<string, unknown>;
@@ -160,7 +165,10 @@ export const {
     },
   ],
   fixedProps: {
-    images: SPIRAL_MEDIA_GALLERY_DEFAULT_IMAGES,
+    images: [...SPIRAL_PREVIEW_IMAGES],
+    imageSrcSet: SPIRAL_PREVIEW_IMAGES.map(spiralPreviewSrcSet),
+    imageSizes: SPIRAL_PREVIEW_SIZES,
+    priorityCount: 1,
     ariaLabel: "Spiral media gallery preview",
   },
   elementClassName: "h-full min-h-0",

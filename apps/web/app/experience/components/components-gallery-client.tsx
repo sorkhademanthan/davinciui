@@ -1,11 +1,18 @@
 "use client";
 
 import { Suspense, useEffect, useState, useMemo, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, ArrowUpRight, Play } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ComponentCardLivePreview } from "@/components/component-card-live-preview";
+const ComponentCardLivePreview = dynamic(
+  () =>
+    import("@/components/component-card-live-preview").then(
+      (module) => module.ComponentCardLivePreview,
+    ),
+  { ssr: false },
+);
 import {
   useContentfulPreviewSource,
   usePreviewMedia,
@@ -28,7 +35,6 @@ const BASIC_ALL = Object.values(BASIC_SLUGS).flat();
 
 // Scroll-driven experiences showcased under Components > Scroll.
 const SCROLL_SLUGS = new Set([
-  "scroll-media-expand",
   "interactive-media-accordion",
   "stacked-scroll-gallery",
   "scroll-reveal-image",
@@ -283,7 +289,6 @@ function hasLiveCardPreview(
   | "cms-media-bento"
   | "interactive-media-accordion"
   | "stacked-scroll-gallery"
-  | "scroll-media-expand"
   | "scroll-timeline"
   | "fill-preloader"
   | "staircase-preloader"
@@ -368,7 +373,6 @@ function hasLiveCardPreview(
     slug === "cms-media-bento" ||
     slug === "interactive-media-accordion" ||
     slug === "stacked-scroll-gallery" ||
-    slug === "scroll-media-expand" ||
     slug === "scroll-timeline" ||
     slug === "fill-preloader" ||
     slug === "staircase-preloader" ||

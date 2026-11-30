@@ -53,6 +53,12 @@ export interface SpiralMediaGalleryProps {
   ariaLabel?: string;
   /** Optional alternative text for the source images (screen readers only). */
   imageAlts?: string[];
+  /** Responsive candidates for each image (same order as `images`). */
+  imageSrcSet?: string[];
+  /** `sizes` applied to every image. */
+  imageSizes?: string;
+  /** Number of leading cards to load eagerly with high priority (LCP). */
+  priorityCount?: number;
   /** Additional classes for the root stage. */
   className?: string;
 }
@@ -159,6 +165,9 @@ export function SpiralMediaGallery({
   background,
   ariaLabel = "Spiral media gallery",
   imageAlts,
+  imageSrcSet,
+  imageSizes,
+  priorityCount = 0,
   className,
 }: SpiralMediaGalleryProps) {
   const safeCardCount = Math.max(1, Math.round(cardCount));
@@ -573,9 +582,12 @@ export function SpiralMediaGallery({
               {src ? (
                 <img
                   src={src}
+                  srcSet={imageSrcSet?.[index % imageSrcSet.length]}
+                  sizes={imageSizes}
                   alt=""
                   draggable={false}
-                  loading="lazy"
+                  loading={index < priorityCount ? "eager" : "lazy"}
+                  fetchPriority={index < priorityCount ? "high" : undefined}
                   decoding="async"
                   style={{
                     width: "100%",

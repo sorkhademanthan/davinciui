@@ -1,9 +1,7 @@
 import { DocsPageLayout } from "@/components/docs-page-layout";
+import { CircularGalleryPreview } from "@/components/docs/previews/circular-gallery-preview";
 import { readComponentSource } from "@/lib/source-code";
-import {
-  CircularGallery,
-  type CircularGalleryItem,
-} from "@workspace/ui/components/circular-gallery";
+import type { CircularGalleryItem } from "@workspace/ui/components/circular-gallery";
 
 const items: CircularGalleryItem[] = [
   {
@@ -92,7 +90,7 @@ export async function CircularGalleryDocs() {
       title="Circular Gallery"
       description="A cinematic 3D carousel of curved media panels orbiting on a themed stage, with drag, momentum, wheel, and click-through."
       preview={
-        <CircularGallery
+        <CircularGalleryPreview
           items={items}
           className="h-full min-h-0"
           ariaLabel="CMS circular gallery"
@@ -116,7 +114,7 @@ export async function CircularGalleryDocs() {
           title: "Reflected stage",
           preview: (
             <div className="relative h-[420px] w-full overflow-hidden rounded-xl bg-background">
-              <CircularGallery
+              <CircularGalleryPreview
                 items={items.slice(0, 8)}
                 reflection
                 className="h-full"
@@ -133,7 +131,7 @@ export async function CircularGalleryDocs() {
           title: "Slow, deep orbit",
           preview: (
             <div className="relative h-[420px] w-full overflow-hidden rounded-xl bg-background">
-              <CircularGallery
+              <CircularGalleryPreview
                 items={items.slice(0, 6)}
                 spinSpeed={4}
                 panelHeight={1.7}

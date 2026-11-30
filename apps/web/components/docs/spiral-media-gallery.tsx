@@ -1,6 +1,14 @@
+import { preload } from "react-dom";
+import {
+  SPIRAL_PREVIEW_IMAGES,
+  SPIRAL_PREVIEW_SIZES,
+  spiralPreviewSrcSet,
+} from "@/lib/spiral-media-images";
 import {DocsPageLayout} from "@/components/docs-page-layout";
 import {readComponentSource} from "@/lib/source-code";
 import { SpiralMediaGalleryPlayground, SpiralMediaGalleryPersonalizePanel } from "@/components/docs/previews/playgrounds/spiral-media-gallery";
+
+const firstImage = SPIRAL_PREVIEW_IMAGES[0];
 
 
 const defaultCode = `import { SpiralMediaGallery } from "@/components/ui/spiral-media-gallery"
@@ -47,6 +55,12 @@ export default function Page() {
 }`;
 
 export async function SpiralMediaGalleryDocs() {
+  preload(firstImage, {
+    as: "image",
+    imageSrcSet: spiralPreviewSrcSet(firstImage),
+    imageSizes: SPIRAL_PREVIEW_SIZES,
+    fetchPriority: "high",
+  });
   const sourceCode =
     (await readComponentSource("spiral-media-gallery")) ||
     "// Unable to load source code";
@@ -184,6 +198,24 @@ export async function SpiralMediaGalleryDocs() {
           type: "string[]",
           description:
             "Optional alternative text announced through a screen-reader-only list. The visual stage itself is hidden from assistive technology.",
+        },
+        {
+          name: "imageSrcSet",
+          type: "string[]",
+          description:
+            "Responsive srcset strings in the same order as images. Use with imageSizes to serve smaller files to small screens.",
+        },
+        {
+          name: "imageSizes",
+          type: "string",
+          description: "The sizes attribute applied to every card image.",
+        },
+        {
+          name: "priorityCount",
+          type: "number",
+          default: "0",
+          description:
+            "Number of leading cards loaded eagerly with high fetch priority. Set to 1 when the first card is the page's LCP element.",
         },
         {
           name: "className",
