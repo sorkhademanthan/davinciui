@@ -16,17 +16,17 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `d0ee2d2` — `chore(seo): disallow capture routes and record SEO work` (2026-11-30).
-- Working tree: SEO Phase 3 (E-E-A-T, category hubs, guides/FAQ, home LCP) plus Performance steps 0–3 (audit harness, home code-split, experience image policy, global scripts/CSS/budgets) implemented and verified but **uncommitted**; see Active task. SEO Phase 1/2 are committed in `fdc0efa..d0ee2d2`. Repo is **public**.
+- HEAD: latest commit on `main` (see `git log -1`); SEO Phase 3 + Performance steps 0–4 committed and pushed in `fdc0efa..HEAD`.
+- Working tree: clean. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
 
-- **Performance Step 4: final audit, commit, deploy, IndexNow — 2026-11-30 — IN PROGRESS.**
+- **Performance Step 4: final audit, commit, deploy, IndexNow — 2026-11-30 — DONE / verified.**
   - Final local verification: `pnpm --filter web typecheck`, `pnpm lint`, `pnpm validate:docs` (144), `pnpm validate:registry` (168), `pnpm check:assets`, `pnpm check:perf-budgets`, `pnpm --filter web build` all green.
   - Final `pnpm perf:audit` (clean prod server, mobile): home **88/100/100/100**, LCP 3.8 s, 649 KB; docs button **98/100/100/100**, 720 KB; experience spiral **78/100/100/100**, LCP 4.8–6.0 s (noisy lab), 1074 KB. Baseline was home 87/100/92/100 and experience 76/97/92/100 at 1201 KB.
-  - Next: commit the SEO Phase 3 + Performance 0–3 work, push (9 SEO commits are still unpushed), verify Vercel production deploy, then `pnpm indexnow` to resubmit the new 198-URL sitemap. GSC verification remains manual.
+  - Committed (`99a0a35` code, `9a28a84` context) and pushed — 11 commits in the batch (`fdc0efa..HEAD`). Vercel production deploy went live (`davinciui-ba2ir6la5`): `/about`, category hubs and guides all return 200. Production mobile Lighthouse: home **98/100/100/100** (LCP 2.0 s), docs button **100/100/100/100** (1.3 s), guide **100/100/100/100** (1.2 s), experience spiral **83/100/100/100** (LCP 4.6 s, CLS 0). `pnpm indexnow` resubmitted all **198** sitemap URLs and IndexNow returned **200**. GSC verification remains manual.
 
 - **Performance Step 3: global scripts/CSS/budgets — 2026-11-30 — DONE / verified; uncommitted.**
   - Goal: stop third-party scripts loading where they cannot run, fix global a11y/CSP findings, and add CI byte budgets so regressions fail the build.
