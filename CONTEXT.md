@@ -16,14 +16,62 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `e4868e2` — `docs(context): finalize launch results` (2026-11-29)
-- Working tree: pending GSC-verification correction to this file. Dependency triage, support card, constraints removal, IndexNow, footer contrast, and final results are committed in `00c66d9..e4868e2`. Repo is **public**.
+- HEAD: `d0ee2d2` — `chore(seo): disallow capture routes and record SEO work` (2026-11-30).
+- Working tree: SEO Phase 3 (E-E-A-T, category hubs, guides/FAQ, home LCP) plus Performance steps 0–3 (audit harness, home code-split, experience image policy, global scripts/CSS/budgets) implemented and verified but **uncommitted**; see Active task. SEO Phase 1/2 are committed in `fdc0efa..d0ee2d2`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
 
-- **SEO Phase 2: structured data + meta descriptions — 2026-11-29 — DONE / verified; uncommitted.**
+- **Performance Step 4: final audit, commit, deploy, IndexNow — 2026-11-30 — IN PROGRESS.**
+  - Final local verification: `pnpm --filter web typecheck`, `pnpm lint`, `pnpm validate:docs` (144), `pnpm validate:registry` (168), `pnpm check:assets`, `pnpm check:perf-budgets`, `pnpm --filter web build` all green.
+  - Final `pnpm perf:audit` (clean prod server, mobile): home **88/100/100/100**, LCP 3.8 s, 649 KB; docs button **98/100/100/100**, 720 KB; experience spiral **78/100/100/100**, LCP 4.8–6.0 s (noisy lab), 1074 KB. Baseline was home 87/100/92/100 and experience 76/97/92/100 at 1201 KB.
+  - Next: commit the SEO Phase 3 + Performance 0–3 work, push (9 SEO commits are still unpushed), verify Vercel production deploy, then `pnpm indexnow` to resubmit the new 198-URL sitemap. GSC verification remains manual.
+
+- **Performance Step 3: global scripts/CSS/budgets — 2026-11-30 — DONE / verified; uncommitted.**
+  - Goal: stop third-party scripts loading where they cannot run, fix global a11y/CSP findings, and add CI byte budgets so regressions fail the build.
+  - `app/layout.tsx`: Vercel Analytics + SpeedInsights + Umami script now render only when `process.env.VERCEL` is set (declared in `turbo.json` `globalEnv`); locally they produced 404s and console errors. `next.config.mjs` CSP `connect-src` now allows `https://gateway.umami.is` (real Umami send endpoint).
+  - `component-detail-shell.tsx`: added `id="main-content"` to the detail-page `<main>` so the skip link has a target on docs/experience component pages. `customize-panel.tsx`: the panel title is now a styled `<p>` instead of `CardTitle`/`h3`, fixing the heading-order finding without changing appearance.
+  - New `scripts/check-perf-budgets.mjs` + root `check:perf-budgets`; wired into `.github/workflows/ci.yml` after Build. Budgets (gzip of unique initial JS/CSS assets in prerendered HTML): home 380/80 KB, docs component 400/80 KB, experience component 410/80 KB — current 341/62, 362/66, 366/62.
+  - Baseline → after (mobile Lighthouse): best practices **92 → 100** on all three pages; experience a11y **97 → 100** and perf **76 → 83**, LCP **7.7 s → 4.8 s**, 1201 → 1074 KB; home 87 / 4.1 s; docs button 98 stable. Playwright: 0 console/page errors, 0 Vercel script requests locally, 0 overflow, `main#main-content` present on all pages at 412/1440.
+  - Next steps: Step 4 final re-audit, commit, deploy, IndexNow resubmission (198 URLs); GSC verification remains manual.
+  - Not committed (user hasn't asked).
+
+- **Performance Step 2: experience/detail image policy — 2026-11-30 — DONE / verified; uncommitted.**
+  - Goal: reduce `/experience/components/*` payload and lab LCP without changing visible media or layout.
+  - `packages/ui/src/components/spiral-media-gallery.tsx`: preview card `<img>`s now `loading="lazy" decoding="async"`; registry `apps/web/public/r/spiral-media-gallery.json` regenerated (`node scripts/generate-registry.js spiral-media-gallery`).
+  - Five spiral preview assets (`prism-portrait`, `blue-double`, `dark-glitch`, `visor-portrait`, `red-echo`) downscaled 1200px → 1000px wide at WebP q78: **245 KB → 139 KB** total; originals kept at `/tmp/dv-img-orig/` if rollback is needed. Screenshot QA at 1440/412 shows no visible difference at rendered card sizes.
+  - Tried `prefetch={false}` on header/breadcrumb/sidebar links to stop Next prefetching the gallery route and its Three.js chunks; CDP confirmed the RSC prefetches still happened and scores did not change, so **all prefetch edits were reverted** (no nav UX change). The Three.js chunks remain in the experience-page request graph; a deeper route/prefetch change is a separate task.
+  - Baseline → after (mobile Lighthouse): experience **76 → 80** perf, LCP **7.7 s → 5.5 s**, **1201 → 1081 KB**, CLS 0.001; docs button 98 stable; home 87 → 89 / LCP 4.1 → 3.8 s. LCP remains noisy run-to-run (5.5–7.7 s) and simulated; real-browser LCP on the page is **456 ms** (text 304 ms, image 456 ms), so the lab value is dominated by 4× CPU throttling/hydration, not assets.
+  - Verified: typecheck, web+UI ESLint `--no-cache`, both validators, build green; Playwright (system Chrome, 412/1440) — 27/2 images loaded with 0 broken, 0 overflow, 0 page errors on spiral + orbit pages.
+  - Next steps: Step 3 global scripts/CSS/budgets (third-party timers, shared CSS, CI byte budgets); Step 4 final re-audit, commit, deploy, IndexNow.
+  - Not committed (user hasn't asked).
+
+- **Performance Step 0+1: audit harness + home code-split — 2026-11-30 — DONE / verified; uncommitted.**
+  - Goal: repeatable mobile Lighthouse baseline, then reduce home LCP/JS without changing content, posters, or videos.
+  - Step 0: new `scripts/audit-performance.mjs` + root `perf:audit` script; audits `/`, `/docs/components/button`, `/experience/components/spiral-media-gallery` and prints scores/FCP/LCP/TBT/CLS/requests/KB with `--save-baseline` deltas. Reports in gitignored `tmp/perf/`.
+  - Step 1: badge no longer fades in on first paint; `ComponentWorkbench`, `DesignSystemWorkbench` and `CustomWorkCta` are `next/dynamic` chunks mounted by `DeferredSection` (IntersectionObserver rootMargin 600px + idle prefetch) with same-width placeholders. `FaqSection` stays static (SEO copy + FAQPage schema). `VideoPreviewMedia` posters/videos and hover/tap behavior unchanged.
+  - Baseline → after (mobile Lighthouse, clean prod server): home **87 → 89** perf, LCP **4.1 s → 3.7 s**, FCP 1.5 → 1.4 s, TBT 0 → 20 ms, CLS 0.001; docs button 98 stable; experience 76 → 79 (run-to-run noise, no changes there yet).
+  - Real-browser LCP on `/` (unthrottled Chrome, 412px) is **344 ms** on the first card poster; Lighthouse's 3.7 s is simulated under 4× CPU throttling, so remaining work is mostly main-thread/JS, not asset discovery — hoisting the poster was skipped as it is already preloaded.
+  - Verified: `pnpm --filter web typecheck` clean; `npx eslint . --max-warnings 0 --no-cache` (web) clean; validators green; `pnpm --filter web build` green; Playwright (system Chrome, 412/1440) — all deferred sections render on scroll, 0 horizontal overflow, 0 page errors, FAQ/CTA/badge copy intact.
+  - Next steps: Step 2 (experience/detail pages — defer live preview + Three.js, image policy for 253 KB of preview images) is now done; Step 3 global scripts/CSS/budgets; Step 4 re-audit, commit, deploy, IndexNow.
+  - Not committed (user hasn't asked).
+
+- **SEO Phase 3: E-E-A-T, category hubs, guides/FAQ, home LCP — 2026-11-30 — DONE / verified; uncommitted.**
+  - Goal: finish the "Next SEO steps" left by Phase 1/2 — visible author/last-updated, an About page, dedicated category hub pages, comparison/tutorial content with FAQ schema, and a first home LCP/CWV pass.
+  - Started in the working tree before this session; this session completed the remaining coverage gaps and verified everything end to end.
+  - E-E-A-T: new `components/doc-byline.tsx` ("By Manthan Sorkhade · Updated <date>", links to `/about`) on component docs, all standalone docs pages, MDX docs, foundations pages, `/docs`, `/docs/components`, category hubs and `/about`. Real dates come from `lib/content-dates.generated.ts` (git history) generated by `scripts/generate-content-dates.mjs` (`pnpm docs:dates`), with MDX `lastUpdated` frontmatter taking precedence. `TechArticleJsonLd` gained `datePublished`/`dateModified`; author now points to `/about` with `sameAs`.
+  - New `app/about/page.tsx`: AboutPage/ProfilePage + Person schema, author links, canonical/OG, real visible byline; linked from site header, docs primary nav, footer and `/sitemap`.
+  - New `app/docs/categories/[category]/page.tsx`: 17 static category hubs (CollectionPage + ItemList schema, `dateModified`, related categories, live component links, canonical/OG, FAQ-style editorial copy). Linked from `/docs`, `/docs/components` spotlights/chips/headings, and `/sitemap`.
+  - New guides: `davinciui-vs-shadcn-ui`, `best-animated-react-component-libraries`, `scroll-driven-animations-nextjs` (MDX with frontmatter dates, `<Faq>` blocks); wired into docs sidebar and the "Go deeper" section on `/docs`. New `components/mdx/faq.tsx` renders `<details>` answers and emits FAQPage JSON-LD from the same plain-text children.
+  - Home LCP: disabled preload for the mono/serif faces (`app/layout.tsx`), removed opacity/blur from hero h1/lead/buttons and the motion wrapper around the LCP poster card (`home-page-client.tsx`). First card keeps `priority` eager/high poster.
+  - This session's completion work: added `path`-driven byline + TechArticle schema to all 10 foundations pages via `component-layout.tsx`, byline + TechArticle to `/docs/components`, `dateModified` to the category CollectionPage schema, the 3 new guides + `/about` to the date generator, and fixed the "tâche" typo.
+  - Verified: `pnpm --filter web typecheck` clean; `npx eslint . --max-warnings 0 --no-cache` (web) clean; `pnpm lint` green; `pnpm validate:docs` 144 pass; `pnpm validate:registry` 168 OK; `pnpm docs:dates` idempotent; `pnpm --filter web build` green. Production `next start`: **198** sitemap URLs all 200, all descriptions 70–155 chars, all canonicals self-referencing, 0 JSON-LD parse errors; new pages carry bylines and expected schema (AboutPage, CollectionPage, TechArticle, FAQPage). Playwright (system Chrome, 1440/390): all new pages 0 horizontal overflow, 0 page errors. Lighthouse mobile: home **84/100/92/100** (was 79/100/96/100; LCP 4.5 s vs 4.4 s — perf improved, LCP still lab-poor), guide page **99/100/92/100**.
+  - Local QA note: a stale `next start` route-cache in `.next/server/route-cache` can serve an older build after rebuilds — delete it before auditing local production (Vercel deploys get a fresh cache). See the Performance Step 0 entry for the reusable audit script.
+  - Next steps (not started): if LCP must go below 3 s mobile, do a dedicated asset/JS policy pass on the home showcase; after commit, run `pnpm docs:dates` so untracked/new files get real git dates, then re-verify and deploy. GSC verification/IndexNow resubmission remains external/manual.
+  - Not committed (user hasn't asked).
+
+- **SEO Phase 2: structured data + meta descriptions — 2026-11-29 — DONE / verified; committed (`4ce2a16`).**
   - Goal: fix schema correctness (wrong site-wide breadcrumb, invalid `SearchAction`) and bring every meta description into the 70–155 character window.
   - `components/seo/json-ld.tsx`: removed the site-wide `BreadcrumbList` (it emitted Home→Components on every URL) and the invalid `SearchAction` (`/docs?search=` is not a real search endpoint).
   - New `components/seo/breadcrumb-json-ld.tsx`: `BreadcrumbJsonLd` (per-page trail) and `TechArticleJsonLd` (headline/description/url/author/publisher).
@@ -33,7 +81,7 @@
   - Verified: `pnpm --filter web typecheck` clean; `pnpm lint` green; both validators pass; `pnpm --filter web build` green. Built HTML: **394** descriptions all 70–155 chars, **0** JSON-LD parse errors, `SearchAction` gone, no `BreadcrumbList` on non-component pages (home/sponsors/sitemap/privacy/terms), and component/MDX/hub pages carry their own breadcrumbs.
   - Next SEO steps (not started): visible E-E-A-T (author byline / real last-updated / About), dedicated category hub pages, comparison/tutorial content, and home LCP/CWV.
 
-- **SEO Phase 1: titles, canonicals, duplicate consolidation, thin pages, sitemap — 2026-11-29 — DONE / verified; uncommitted.**
+- **SEO Phase 1: titles, canonicals, duplicate consolidation, thin pages, sitemap — 2026-11-29 — DONE / verified; committed (`eda8be1..aa0026c`).**
   - Goal: fix the highest-impact technical SEO issues found in the audit: duplicate `/docs` ↔ `/experience` component pages, double-branded titles, missing canonicals, thin/utility pages in the index, and sitemap accuracy.
   - New `apps/web/lib/seo.ts`: `canonical(path)` helper and `NOINDEX` (`{ index: false, follow: true }`).
   - Titles: root template is now `"%s | DavinciUI"` (was `"%s | DavinciUI - Design System"`); stripped the brand from 34 page titles so nothing double-brands. Because Next only applies a template to immediate child segments, added `title.template` to `docs`, `experience`, `blocks`, and `design-system` layouts. All component docs titles are now ≤60 chars. `/docs` gets `title: "Introduction"`.
@@ -501,7 +549,7 @@ Run these before claiming the repo is green.
 ## Suggested next steps
 
 1. Manual launch actions only: add a real Google Search Console verification token (or DNS/file verification), then submit `https://www.davinciui.com/sitemap.xml`; post the X announcement.
-2. Optional performance follow-up: reduce home LCP (4.4s mobile) with an image/asset policy pass; all component detail pages are already under the 550 kB JS bar.
+2. Performance Step 4: final re-audit (`pnpm perf:audit` + `pnpm check:perf-budgets`), commit, deploy, IndexNow resubmission (198 URLs); GSC verification remains manual. Experience pages are at 83 perf / 4.8 s lab LCP / 1.07 MB; the Three.js chunks are still prefetched via linked routes (deeper change needed); all component detail pages remain under the 550 kB JS bar.
 3. Optional docs fidelity/scalability work remains in `docs/preview-scalability-checklist.md`.
 
 ## Useful commands
@@ -521,6 +569,12 @@ pnpm build
 
 ## Completed / verified
 
+- (2026-11-30) Performance steps 0–3 implemented and verified (uncommitted): audit harness, home code-split, lazy/compressed spiral preview image policy, global scripts/CSP/a11y fixes and CI byte budgets; best practices 92→100 on all pages, home 87→89 perf / 4.1→3.8 s LCP, experience 76→83 / 7.7→4.8 s and −127 KB; typecheck/lint/validators/build/Playwright green.
+- (2026-11-30) Performance steps 0–2 implemented and verified (uncommitted): reusable Lighthouse audit (`pnpm perf:audit`), three below-fold home sections code-split, and a lazy/compressed spiral preview image policy; home 87→89 perf / 4.1→3.8 s LCP, experience 76→80 / 7.7→5.5 s and −120 KB; no media, copy, or layout changes; typecheck/lint/validators/build/Playwright green.
+- (2026-11-30) Performance steps 0–1 implemented and verified (uncommitted): reusable Lighthouse audit (`pnpm perf:audit`), badge deferred no more, three below-fold home sections code-split behind an in-view boundary; home 87→89 perf and LCP 4.1→3.7 s with 0 CLS, no media/content changes; typecheck/lint/validators/build/Playwright green.
+- (2026-11-30) SEO Phase 3 implemented and verified (uncommitted): E-E-A-T bylines/dates/About page, 17 category hubs with CollectionPage schema, 3 comparison/tutorial guides with FAQPage schema, foundations/TechArticle coverage, and a home LCP pass; 198 sitemap URLs all 200, 0 schema/description/canonical failures, Lighthouse guide 99/100/92/100 and home 84/100/92/100.
+- (2026-11-29) SEO Phase 2 committed (`4ce2a16`): per-page breadcrumbs + TechArticle, removed invalid sitewide BreadcrumbList/SearchAction, all 394 descriptions within 70–155 chars, 0 JSON-LD parse errors.
+- (2026-11-29) SEO Phase 1 committed (`eda8be1..aa0026c`): single-brand titles, canonicals/noindex, duplicate consolidation, blocks index, 177-URL sitemap.
 - (2026-11-29) Launch follow-through complete: production smoke passed; Dependabot **0** open alerts; Shoogle/shadcn registry visible; IndexNow **202** for 168 URLs; Lighthouse button **93/100/96/100**, home **79/100/96/100**; `pnpm lint`, web typecheck, docs/registry validators, and production build all green. Deployed `5dba3fc`.
 - (2026-11-22) Docs-site rebuild implemented and verified: MDX pages, `.md`/`llms` endpoints, assistant/feedback stubs, copy menu, mobile 24px padding; `next build` green; `/sitemap.xml` 148 URLs.
 - (2026-11-22) Prompt-fidelity pass implemented and verified: brand active states, 4-column props tables, standard footer on component pages, central mobile TOC dropdown, streaming assistant, search headings/recents/highlighting, PM persistence + AI code actions, preview toolbar controls, per-page MDX OG/canonical, theming playground, starter-content sections; `tsc`, targeted ESLint, both validators, `next build`, and Playwright 11/11 all green.
