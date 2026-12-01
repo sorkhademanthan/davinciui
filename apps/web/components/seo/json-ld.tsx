@@ -1,55 +1,40 @@
 import { absoluteUrl, siteConfig } from "@/lib/site"
+import { schemaIds } from "@/lib/seo"
 
 export function JsonLd() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": schemaIds.organization,
     name: siteConfig.name,
     url: siteConfig.url,
     logo: absoluteUrl("/images/logo/logo-dark-180.png"),
-    sameAs: [
-      siteConfig.repository,
-      siteConfig.author.twitter,
-    ],
-    founder: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: siteConfig.author.twitter,
-      sameAs: [
-        siteConfig.author.twitter,
-        siteConfig.author.github,
-      ],
-    },
+    founder: { "@id": schemaIds.person },
+    sameAs: [siteConfig.repository, siteConfig.author.twitter],
   }
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": schemaIds.webSite,
     name: siteConfig.name,
-    alternateName: ["DavinciUI UI", "DavinciUI Components"],
+    alternateName: ["Da Vinci UI"],
     url: siteConfig.url,
     description: siteConfig.description,
-    publisher: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: siteConfig.author.twitter,
-    },
+    publisher: { "@id": schemaIds.organization },
   }
 
-  const softwareApplicationSchema = {
+  const softwareSourceSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": schemaIds.sourceCode,
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
     codeRepository: siteConfig.repository,
     programmingLanguage: ["TypeScript", "JavaScript", "React", "CSS"],
     runtimePlatform: "Node.js",
-    author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: siteConfig.author.twitter,
-    },
+    author: { "@id": schemaIds.person },
     license: "https://opensource.org/licenses/MIT",
     operatingSystem: "Cross-platform",
     applicationCategory: "DeveloperApplication",
@@ -60,9 +45,10 @@ export function JsonLd() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": schemaIds.person,
     name: siteConfig.author.name,
     alternateName: ["sorkhademanthan", "Manthan"],
-    url: siteConfig.author.twitter,
+    url: siteConfig.author.portfolio,
     jobTitle: "Frontend Developer",
     knowsAbout: [
       "React",
@@ -74,15 +60,8 @@ export function JsonLd() {
       "Web Development",
       "Frontend Development",
     ],
-    sameAs: [
-      siteConfig.author.twitter,
-      siteConfig.author.github,
-      siteConfig.url,
-    ],
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": siteConfig.url,
-    },
+    sameAs: [siteConfig.author.twitter, siteConfig.author.github],
+    mainEntityOfPage: { "@type": "WebPage", "@id": siteConfig.url },
   }
 
   return (
@@ -98,7 +77,7 @@ export function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(softwareApplicationSchema),
+          __html: JSON.stringify(softwareSourceSchema),
         }}
       />
       <script

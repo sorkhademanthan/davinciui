@@ -1,4 +1,5 @@
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { schemaIds } from "@/lib/seo";
 
 export interface BreadcrumbSchemaItem {
   name: string;
@@ -32,14 +33,12 @@ export function TechArticleJsonLd({
   description,
   path,
   image,
-  datePublished,
   dateModified,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
-  datePublished?: string;
   dateModified?: string;
 }) {
   const url = absoluteUrl(path);
@@ -56,23 +55,9 @@ export function TechArticleJsonLd({
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: imageUrl,
-    datePublished,
     dateModified,
-    author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      url: absoluteUrl("/about"),
-      sameAs: [siteConfig.author.twitter, siteConfig.author.github],
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-      logo: {
-        "@type": "ImageObject",
-        url: absoluteUrl("/images/logo/logo-dark-180.png"),
-      },
-    },
+    author: { "@id": schemaIds.person },
+    publisher: { "@id": schemaIds.organization },
     inLanguage: "en",
   };
 

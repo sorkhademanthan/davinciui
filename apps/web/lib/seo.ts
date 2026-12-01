@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
+/** Stable entity anchors shared by every JSON-LD block on the site. */
+export const schemaIds = {
+  organization: absoluteUrl("/#organization"),
+  webSite: absoluteUrl("/#website"),
+  person: absoluteUrl("/#person"),
+  sourceCode: absoluteUrl("/#software"),
+} as const;
+
 /**
  * Self-referencing canonical for an internal path.
  *

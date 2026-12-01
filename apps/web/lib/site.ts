@@ -8,6 +8,7 @@ export const siteConfig = {
     name: "Manthan Sorkhade",
     twitter: "https://x.com/ManthanSorkhade",
     github: "https://github.com/sorkhademanthan",
+    portfolio: "https://www.manthansorkhade.in/",
     handle: "@ManthanSorkhade",
   },
   repository: "https://github.com/sorkhademanthan/davinciui",

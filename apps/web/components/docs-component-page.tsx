@@ -7,6 +7,7 @@ import { metaDescription } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { getCategoryHubPath } from "@/lib/component-categories";
 import { getComponentUpdatedAt } from "@/lib/content-dates";
+import { schemaIds } from "@/lib/seo";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 
 export function docsMetadata(slug: string): Metadata {
@@ -98,26 +99,9 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
         applicationCategory: "DeveloperApplication",
         dateCreated: component.addedAt,
         dateModified: updatedAt,
-        isPartOf: {
-            "@type": "SoftwareSourceCode",
-            name: siteConfig.name,
-            url: siteConfig.url,
-        },
-        author: {
-            "@type": "Person",
-            name: siteConfig.author.name,
-            url: absoluteUrl("/about"),
-            sameAs: [siteConfig.author.twitter, siteConfig.author.github],
-        },
-        publisher: {
-            "@type": "Organization",
-            name: siteConfig.name,
-            url: siteConfig.url,
-            logo: {
-                "@type": "ImageObject",
-                url: absoluteUrl("/images/logo/logo-dark-180.png"),
-            },
-        },
+        isPartOf: { "@id": schemaIds.sourceCode },
+        author: { "@id": schemaIds.person },
+        publisher: { "@id": schemaIds.organization },
         license: "https://opensource.org/licenses/MIT",
         keywords: [
             component.title,
