@@ -37,6 +37,7 @@
   - The README text was already DavinciUI-branded, but `docs/assets/banner.png` was an old COMPONENTRY screenshot (logo + `@componentry/magnetic-dock` command) rendered at the top of the GitHub README.
   - Replaced it with a 1920×1080 screenshot of the current DavinciUI production homepage (captured via Playwright/system Chrome from `https://www.davinciui.com/`), backed up the old image at `/tmp/dv-banner-old.png`, and switched README doc links to the canonical `https://www.davinciui.com` host.
   - Verified zero `componentry` matches in `README.md` / `docs/README.md`, `pnpm check:assets` green. GitHub needs a commit+push of `README.md` and `docs/assets/banner.png` to show the change — not done (user hasn't asked).
+  - Follow-up: unified the License / GitHub stars / Twitter badges with `for-the-badge` shields.io URLs and fixed the Star History Chart — `star-history.dera.page/svg` returns 404, replaced with `https://api.star-history.com/svg` (light + dark variants) and links to `https://star-history.com`. All five image URLs verified 200.
 
 - **Experience spiral: proper LCP/JS fix — 2026-11-30 — DONE / verified locally; uncommitted.**
   - Goal: attack the actual lab LCP causes on `/experience/components/spiral-media-gallery` (873 ms image load delay, 183 KB unused Three.js JS, oversized images), not cosmetic tweaks.

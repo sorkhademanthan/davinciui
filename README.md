@@ -23,13 +23,13 @@
 
 <p align="center">
   <a href="https://github.com/sorkhademanthan/davinciui/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" />
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="MIT License" />
   </a>
   <a href="https://github.com/sorkhademanthan/davinciui/stargazers">
-    <img src="https://img.shields.io/github/stars/sorkhademanthan/davinciui?style=social" alt="GitHub stars" />
+    <img src="https://img.shields.io/github/stars/sorkhademanthan/davinciui?style=for-the-badge&logo=github&label=stars&color=181717" alt="GitHub stars" />
   </a>
   <a href="https://twitter.com/ManthanSorkhade">
-    <img src="https://img.shields.io/twitter/follow/ManthanSorkhade?style=social" alt="Twitter" />
+    <img src="https://img.shields.io/twitter/follow/ManthanSorkhade?style=for-the-badge&logo=twitter&label=follow&color=1DA1F2" alt="Follow on Twitter" />
   </a>
 </p>
 
@@ -188,19 +188,19 @@ See [LICENSE](./LICENSE) for more information.
 - Powered by [Vercel](https://vercel.com/)
 
 <p align="center">
-  <a href="https://star-history.dera.page/#sorkhademanthan/davinciui&Date">
+  <a href="https://star-history.com/#sorkhademanthan/davinciui&Date">
     <picture>
       <source
         media="(prefers-color-scheme: dark)"
-        srcset="https://star-history.dera.page/svg?repos=sorkhademanthan/davinciui&type=Date&theme=dark&legend=top-left"
+        srcset="https://api.star-history.com/svg?repos=sorkhademanthan/davinciui&type=Date&theme=dark&legend=top-left"
       />
       <source
         media="(prefers-color-scheme: light)"
-        srcset="https://star-history.dera.page/svg?repos=sorkhademanthan/davinciui&type=Date&legend=top-left"
+        srcset="https://api.star-history.com/svg?repos=sorkhademanthan/davinciui&type=Date&legend=top-left"
       />
       <img
-        alt="Star History Chart"
-        src="https://star-history.dera.page/svg?repos=sorkhademanthan/davinciui&type=Date&legend=top-left"
+        alt="Star history chart for davinciui"
+        src="https://api.star-history.com/svg?repos=sorkhademanthan/davinciui&type=Date&legend=top-left"
       />
     </picture>
   </a>
