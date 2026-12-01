@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { absoluteUrl } from "@/lib/site";
 
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { BlockDisplay } from "@/components/blocks/block-display";
 import {
   getAllBlockStaticParams,
@@ -55,8 +56,22 @@ export default async function BlockDetailPage({
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Blocks", path: "/blocks" },
+          { name: categoryItem.title, path: `/blocks/${category}` },
+          { name: block.title, path: `/blocks/${category}/${name}` },
+        ]}
+      />
       <section className="screen-line-bottom px-4 py-3">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+          {block.title}
+        </h1>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          {block.description}
+        </p>
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={`/blocks/${category}`}
             className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"

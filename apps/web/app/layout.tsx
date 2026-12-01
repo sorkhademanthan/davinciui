@@ -60,7 +60,6 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "DavinciUI",
-    "DavinciUI",
     "davinciui.com",
     "UI component library",
     "React components",
