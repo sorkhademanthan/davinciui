@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
 import { DocByline } from "@/components/doc-byline";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { docsComponentCategories } from "@/config/docs";
 import {
@@ -15,9 +16,17 @@ import {
   getCategoryUpdatedAt,
 } from "@/lib/component-categories";
 import { metaDescription } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type Params = { category: string };
+
+function titlesFor(category: string) {
+  const endsWithComponents = /Components$/.test(category);
+  return {
+    heading: endsWithComponents ? category : `${category} Components`,
+    metaTitle: endsWithComponents ? category : `${category} React Components`,
+  };
+}
 
 export function generateStaticParams(): Params[] {
   return docsComponentCategories().map((category) => ({
@@ -37,27 +46,29 @@ export async function generateMetadata({
   const meta = getCategoryMeta(category);
   const path = getCategoryHubPath(category);
   const description = metaDescription(`${meta.tagline}. ${meta.intro}`);
+  const { heading, metaTitle } = titlesFor(category);
   const ogUrl = absoluteUrl(
     `/api/docs-og?${new URLSearchParams({
-      title: `${category} Components`,
+      title: heading,
       eyebrow: "Components",
     }).toString()}`,
   );
 
   return {
-    title: `${category} React Components`,
+    title: metaTitle,
     description,
     alternates: { canonical: absoluteUrl(path) },
     openGraph: {
-      title: `${category} React Components | DavinciUI`,
+      title: `${metaTitle} | DavinciUI`,
       description,
       url: absoluteUrl(path),
       type: "website",
+      siteName: siteConfig.name,
       images: [{ url: ogUrl, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${category} React Components | DavinciUI`,
+      title: `${metaTitle} | DavinciUI`,
       description,
       images: [ogUrl],
     },
@@ -79,6 +90,7 @@ export default async function CategoryHubPage({
   const path = getCategoryHubPath(category);
   const updatedAt = getCategoryUpdatedAt(category);
   const description = metaDescription(`${meta.tagline}. ${meta.intro}`);
+  const { heading, metaTitle } = titlesFor(category);
 
   const related = meta.related
     .map((name) => getCategoryFromSlug(categoryToSlug(name)))
@@ -88,14 +100,14 @@ export default async function CategoryHubPage({
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${category} React Components`,
+    name: metaTitle,
     description,
     url: absoluteUrl(path),
     dateModified: updatedAt,
     isPartOf: {
-      "@type": "CollectionPage",
+      "@type": "WebPage",
+      "@id": absoluteUrl("/docs/components"),
       name: "DavinciUI Components",
-      url: absoluteUrl("/docs/components"),
     },
     mainEntity: {
       "@type": "ItemList",
@@ -125,10 +137,19 @@ export default async function CategoryHubPage({
       />
 
       <div className="w-full max-w-5xl py-6 md:py-8 lg:px-8 lg:py-10">
+        <Breadcrumbs
+          className="mb-5"
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Docs", href: "/docs" },
+            { label: "Components", href: "/docs/components" },
+            { label: category },
+          ]}
+        />
         <header className="max-w-3xl">
           <p className="docs-eyebrow">Components</p>
           <h1 className="mt-3 text-[36px] font-medium leading-[1.15] tracking-tight">
-            {category} Components
+            {heading}
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
             {meta.intro}

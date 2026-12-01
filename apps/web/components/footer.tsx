@@ -49,6 +49,10 @@ const footerGroups = [
     title: "Get started",
     links: [
       { label: "Documentation", href: "/docs" },
+      { label: "Installation", href: "/docs/installation" },
+      { label: "Component categories", href: "/docs/components" },
+      { label: "Theming", href: "/docs/theming" },
+      { label: "Guides", href: "/docs/guides" },
       { label: "MCP server", href: "/docs/mcp" },
       { label: "About", href: "/about" },
       { label: "Sponsor the project", href: "/sponsors" },
