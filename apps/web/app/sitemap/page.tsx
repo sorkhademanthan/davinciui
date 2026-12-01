@@ -10,10 +10,13 @@ import { docsCategoryBySlug } from "@/lib/docs-content/categories"
 import { docsComponentCategories } from "@/config/docs"
 import { getCategoryHubPath } from "@/lib/component-categories";
 import { metaDescription } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const sitemapDescription =
   "Every DavinciUI page and component, grouped by category in one tree.";
+const ogImage = absoluteUrl(
+  `/api/docs-og?${new URLSearchParams({ title: "Sitemap", eyebrow: "DavinciUI" }).toString()}`,
+);
 
 export const metadata: Metadata = {
   title: "Sitemap",
@@ -26,6 +29,14 @@ export const metadata: Metadata = {
     description: metaDescription(sitemapDescription),
     url: absoluteUrl("/sitemap"),
     type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sitemap",
+    description: metaDescription(sitemapDescription),
+    images: [ogImage],
   },
 };
 

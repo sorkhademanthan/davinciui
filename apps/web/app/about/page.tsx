@@ -7,10 +7,14 @@ import { SiteHeader } from "@/components/site-header";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 import { DocByline } from "@/components/doc-byline";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { canonical, metaDescription } from "@/lib/seo";
+import { canonical, metaDescription, schemaIds } from "@/lib/seo";
 
 const description = metaDescription(
   "DavinciUI is a free, open-source React component library by Manthan Sorkhade. Animated, accessible components you copy into your project.",
+);
+
+const ogImage = absoluteUrl(
+  `/api/docs-og?${new URLSearchParams({ title: "About DavinciUI", eyebrow: "DavinciUI" }).toString()}`,
 );
 
 export const metadata: Metadata = {
@@ -22,11 +26,14 @@ export const metadata: Metadata = {
     description,
     url: absoluteUrl("/about"),
     type: "website",
+    siteName: siteConfig.name,
+    images: [{ url: ogImage, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "About DavinciUI",
     description,
+    images: [ogImage],
   },
 };
 
@@ -68,26 +75,7 @@ export default function AboutPage() {
       url: siteConfig.url,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
-    mainEntity: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      jobTitle: "Frontend developer",
-      url: "https://www.manthansorkhade.in/",
-      sameAs: [
-        siteConfig.author.twitter,
-        siteConfig.author.github,
-        "https://www.linkedin.com/in/sorkhademanthan/",
-      ],
-      knowsAbout: [
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
-        "Next.js",
-        "UI design",
-      ],
-      worksFor: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    },
+    mainEntity: { "@id": schemaIds.person },
   };
 
   return (

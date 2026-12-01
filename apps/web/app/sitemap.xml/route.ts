@@ -14,9 +14,10 @@ function escapeXml(value: string): string {
 export function GET() {
   const urls = getSitemapEntries()
     .map((entry) => {
-      // No <lastmod>: every URL is rebuilt together, so a build timestamp
-      // would be a fake freshness signal that search engines learn to ignore.
-      return `<url><loc>${escapeXml(entry.url)}</loc><changefreq>${entry.changeFrequency}</changefreq><priority>${entry.priority.toFixed(1)}</priority></url>`;
+      const lastmod = entry.lastModified
+        ? `<lastmod>${escapeXml(entry.lastModified)}</lastmod>`
+        : "";
+      return `<url><loc>${escapeXml(entry.url)}</loc>${lastmod}<changefreq>${entry.changeFrequency}</changefreq><priority>${entry.priority.toFixed(1)}</priority></url>`;
     })
     .join("");
 

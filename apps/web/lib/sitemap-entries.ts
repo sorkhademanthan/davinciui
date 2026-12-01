@@ -1,8 +1,12 @@
 import { components } from "@/registry";
 import { docsComponentCategories, docsConfig } from "@/config/docs";
-import { categoryToSlug } from "@/lib/component-categories";
 import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { getDocSlugs } from "@/lib/docs-mdx";
+import {
+  getComponentUpdatedAt,
+  getRouteUpdatedAt,
+} from "@/lib/content-dates";
+import { getCategoryUpdatedAt, categoryToSlug } from "@/lib/component-categories";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 import { absoluteUrl } from "@/lib/site";
 import blocksIndex from "@/registry/generated/blocks.json";
@@ -12,7 +16,16 @@ export type SitemapEntry = {
   url: string;
   changeFrequency: "weekly" | "monthly";
   priority: number;
+  /** Genuine last-modified date from git history or frontmatter, when known. */
+  lastModified?: string;
 };
+
+function updateDateForPath(path: string): string | undefined {
+  const component = path.startsWith("/docs/components/")
+    ? path.slice("/docs/components/".length)
+    : undefined;
+  return (component && getComponentUpdatedAt(component)) || getRouteUpdatedAt(path) || undefined;
+}
 
 const STATIC_PAGES: SitemapEntry[] = ([
   { url: "/", changeFrequency: "weekly", priority: 1 },
@@ -28,7 +41,11 @@ const STATIC_PAGES: SitemapEntry[] = ([
   { url: "/privacy-policy", changeFrequency: "monthly", priority: 0.3 },
   { url: "/terms-of-service", changeFrequency: "monthly", priority: 0.3 },
 ] satisfies SitemapEntry[]).map(
-  (entry): SitemapEntry => ({ ...entry, url: absoluteUrl(entry.url) }),
+  (entry): SitemapEntry => ({
+    ...entry,
+    url: absoluteUrl(entry.url),
+    lastModified: updateDateForPath(entry.url),
+  }),
 );
 
 export function getSitemapEntries(): SitemapEntry[] {
@@ -44,6 +61,7 @@ export function getSitemapEntries(): SitemapEntry[] {
       url: absoluteUrl(`/docs/components/${slug}`),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      lastModified: getComponentUpdatedAt(slug),
     }));
 
   // Documentation pages come from the same nav config that drives the
@@ -67,6 +85,7 @@ export function getSitemapEntries(): SitemapEntry[] {
       url: absoluteUrl(`/docs/categories/${categoryToSlug(category)}`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+      lastModified: getCategoryUpdatedAt(category),
     }),
   );
 
@@ -76,6 +95,7 @@ export function getSitemapEntries(): SitemapEntry[] {
       url: absoluteUrl(path),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+      lastModified: updateDateForPath(path),
     }));
 
   // Blocks are real, indexable pages. Their categories are derived from the
