@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, ArrowUpRight, Play } from "lucide-react";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 const ComponentCardLivePreview = dynamic(
   () =>
     import("@/components/component-card-live-preview").then(
@@ -513,15 +512,7 @@ function ComponentsGallery() {
 
   return (
     <div className="w-full max-w-[1280px] px-6 lg:px-8 py-6">
-      <Breadcrumbs className="mb-4" />
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Components</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Production-ready components — click a card to open docs with live
-            preview on the right.
-          </p>
-        </div>
+      <div className="flex justify-end">
         <div className="relative w-full sm:w-64">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <input

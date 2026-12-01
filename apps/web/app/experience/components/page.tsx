@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ComponentsGalleryPage from "./components-gallery-client";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { canonical, metaDescription } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -20,6 +21,14 @@ export default function Page() {
           { name: "Components", path: "/experience/components" },
         ]}
       />
+      <div className="mx-auto w-full max-w-[1280px] px-6 pt-6 lg:px-8">
+        <Breadcrumbs className="mb-4" />
+        <h1 className="text-2xl font-semibold tracking-tight">Components</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Production-ready components — click a card to open docs with live
+          preview on the right.
+        </p>
+      </div>
       <ComponentsGalleryPage />
     </>
   );
