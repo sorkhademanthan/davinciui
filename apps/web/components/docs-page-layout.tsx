@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { InstallCommand } from "@/components/install-command";
 import { DocByline } from "@/components/doc-byline";
+import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 import { ImportCodeBlock } from "@/components/import-code-block";
 import { DynamicCodeBlock } from "@/components/dynamic-code-block";
 import { DocsPropsTable } from "@/components/docs-props-table";
@@ -257,6 +258,23 @@ export async function DocsPageLayout({
         <div>
           {/* Article */}
           <article className="min-w-0">
+            <Breadcrumbs
+              className="mb-5 hidden lg:flex"
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Docs", href: "/docs" },
+                { label: "Components", href: "/docs/components" },
+                ...(componentMeta
+                  ? [
+                      {
+                        label: componentMeta.category,
+                        href: getCategoryHubPath(componentMeta.category),
+                      },
+                    ]
+                  : []),
+                { label: title },
+              ] satisfies Crumb[]}
+            />
             {/* Header — title row with actions, shadcn-style */}
             <header>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

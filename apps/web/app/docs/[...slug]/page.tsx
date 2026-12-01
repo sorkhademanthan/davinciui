@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug"
 
 import { mdxComponents } from "@/components/mdx/mdx-components"
 import { DocByline } from "@/components/doc-byline"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { PageContextMenu } from "@/components/page-context-menu"
 import {
   BreadcrumbJsonLd,
@@ -119,6 +120,14 @@ export default async function DocsMdxPage({
         dateModified={updatedAt}
       />
       <div className="docs-prose w-full py-6 md:py-8 lg:px-8 lg:py-10">
+      <Breadcrumbs
+        className="mb-5"
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Docs", href: "/docs" },
+          { label: doc.frontmatter.title },
+        ]}
+      />
       <div className="flex items-start justify-between gap-4">
         <p className="docs-eyebrow">{doc.frontmatter.eyebrow ?? "Docs"}</p>
         <PageContextMenu content={pageMarkdown} className="shrink-0" />
