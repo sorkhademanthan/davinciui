@@ -332,31 +332,6 @@ export default function Home() {
           </LandingContent>
 
           <LandingContent>
-            <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-              <h2 className="text-xl font-medium tracking-tight text-zinc-950 dark:text-white">
-                Free, animated React components you own
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400 sm:text-base">
-                DaVinciUI is an open-source collection of animated and
-                interactive React components. Add one with the shadcn CLI,
-                customize the source in your project, and ship it with Tailwind
-                CSS and Framer Motion — no runtime package to maintain.
-              </p>
-              <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-                Start with the{" "}
-                <Link href="/docs/installation" className="underline underline-offset-4 hover:text-foreground">installation guide</Link>{" "}
-                or{" "}
-                <Link href="/docs/components" className="underline underline-offset-4 hover:text-foreground">component documentation</Link>.
-                Browse{" "}
-                <Link href="/docs/categories/text-animations" className="underline underline-offset-4 hover:text-foreground">Text Animations</Link>,{" "}
-                <Link href="/docs/categories/premium-components" className="underline underline-offset-4 hover:text-foreground">Premium Components</Link>,{" "}
-                <Link href="/docs/categories/hero-backgrounds" className="underline underline-offset-4 hover:text-foreground">Hero Backgrounds</Link>, or{" "}
-                <Link href="/docs/categories/visual-effects" className="underline underline-offset-4 hover:text-foreground">Visual Effects</Link>.
-              </p>
-            </div>
-          </LandingContent>
-
-          <LandingContent>
             {/* Single unified grid — first row kept, rest follows same system */}
             <motion.div
               data-home-showcase
