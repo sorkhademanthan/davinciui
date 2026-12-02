@@ -408,19 +408,39 @@ function validSub(value: string | null): BasicSub | null {
     : null;
 }
 
-export default function ComponentsGalleryPage() {
+export default function ComponentsGalleryPage({
+  header,
+}: {
+  header?: ReactNode;
+}) {
+  const [q, setQ] = useState("");
+
   return (
-    <Suspense>
-      <ComponentsGallery />
-    </Suspense>
+    <div className="w-full">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="min-w-0">{header}</div>
+        <div className="relative w-full sm:w-64 sm:shrink-0">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search components…"
+            className="w-full h-9 pl-8 pr-3 rounded-lg border border-border bg-white dark:bg-zinc-900 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          />
+        </div>
+      </div>
+
+      <Suspense>
+        <ComponentsGallery q={q} />
+      </Suspense>
+    </div>
   );
 }
 
-function ComponentsGallery() {
+function ComponentsGallery({ q }: { q: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const [q, setQ] = useState("");
   const [activeTop, setActiveTop] = useState<TopFilter>(
     () => validTop(searchParams.get("tab")) ?? "All",
   );
@@ -511,19 +531,7 @@ function ComponentsGallery() {
   };
 
   return (
-    <div className="w-full max-w-[1280px] px-6 lg:px-8 py-6">
-      <div className="flex justify-end">
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search components…"
-            className="w-full h-9 pl-8 pr-3 rounded-lg border border-border bg-white dark:bg-zinc-900 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-          />
-        </div>
-      </div>
-
+    <div className="w-full">
       <div className="mt-4 flex flex-wrap gap-1.5">
         {TOP_FILTERS.map((cat) => (
           <button
