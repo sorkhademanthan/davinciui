@@ -2,9 +2,10 @@
 
 import { FluidParticleText } from "@workspace/ui/components/fluid-particle-text";
 import { createComponentPlayground } from "@/components/docs/previews/generic-playground";
+import { usePreviewFullscreen } from "@/components/docs-preview-wrapper";
 
-export const {
-  Preview: FluidParticleTextPlayground,
+const {
+  Preview: FluidParticleTextBasePlayground,
   PersonalizePanel: FluidParticleTextPersonalizePanel,
 } = createComponentPlayground({
   slug: "fluid-particle-text",
@@ -150,3 +151,25 @@ export const {
   intro:
     "Personalize the particle type, ink, and physics. Move across the preview to displace the field.",
 });
+
+/**
+ * In fullscreen the fit-to-stage scaling would stretch the word edge to edge,
+ * so the word is inset further while the preview is expanded.
+ */
+export { FluidParticleTextPersonalizePanel };
+
+export function FluidParticleTextPlayground(props: {
+  extraProps?: Record<string, unknown>;
+  className?: string;
+}) {
+  const isFullscreen = usePreviewFullscreen();
+  return (
+    <FluidParticleTextBasePlayground
+      className={props.className}
+      extraProps={{
+        ...props.extraProps,
+        padding: isFullscreen ? 0.2 : 0.11,
+      }}
+    />
+  );
+}

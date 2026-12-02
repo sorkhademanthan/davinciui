@@ -25,6 +25,16 @@ export interface VariantItem {
   fullWidth?: boolean
 }
 
+/**
+ * Whether the surrounding preview is currently expanded to fullscreen.
+ * Previews that should render differently when enlarged opt in via this hook.
+ */
+const PreviewFullscreenContext = React.createContext(false)
+
+export function usePreviewFullscreen(): boolean {
+  return React.useContext(PreviewFullscreenContext)
+}
+
 interface DocsPreviewWrapperProps {
   children: React.ReactNode
   /** Registry slug — resolves the shared preview contract (height, scrolling, fullscreen). */
@@ -460,6 +470,7 @@ export function DocsPreviewWrapper({
   React.useEffect(() => clearFullscreenAnimation, [clearFullscreenAnimation])
 
   return (
+    <PreviewFullscreenContext.Provider value={isExpanded}>
     <div
       ref={previewRef}
       data-preview-shell
@@ -760,5 +771,6 @@ export function DocsPreviewWrapper({
         document.body
       )}
     </div>
+    </PreviewFullscreenContext.Provider>
   )
 }

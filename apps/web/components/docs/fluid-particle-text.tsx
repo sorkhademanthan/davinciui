@@ -37,16 +37,16 @@ export async function FluidParticleTextDocs() {
     "// Unable to load source code";
 
   return (
-    <div className={archivoNarrow.className}>
-      <DocsPageLayout
-        hideExamples
-        title="Fluid Particle Text"
-        description="Interactive particle typography sampled from rasterized text. A dense sheet of material at rest, advected along your cursor trajectory with pressure, shear and topology coherence, then sprung home."
-        preview={
-          <FluidParticleTextPlayground
-            extraProps={{ fontFamily: archivoNarrow.style.fontFamily }}
-          />
-        }
+    <DocsPageLayout
+      hideExamples
+      title="Fluid Particle Text"
+      description="Interactive particle typography sampled from rasterized text. A dense sheet of material at rest, advected along your cursor trajectory with pressure, shear and topology coherence, then sprung home."
+      preview={
+        <FluidParticleTextPlayground
+          className={archivoNarrow.className}
+          extraProps={{ fontFamily: archivoNarrow.style.fontFamily }}
+        />
+      }
         personalizeContent={<FluidParticleTextPersonalizePanel />}
         previewCode={defaultCode}
         examples={[
@@ -307,8 +307,7 @@ export async function FluidParticleTextDocs() {
             default: "2",
             description: "Caps devicePixelRatio for the render target.",
           },
-        ]}
-      />
-    </div>
+      ]}
+    />
   );
 }
