@@ -23,6 +23,10 @@
 
 ## Active task
 
+- **Dependency audit cleared — 2026-12-02 — DONE / verified locally; committing.**
+  - `pnpm audit` (full tree) was down to 16 high + 1 moderate, all transitive `tar@7.5.24` from `@tailwindcss/oxide@4.1.11`. Upgraded `tailwindcss` + `@tailwindcss/postcss` `4.1.x → 4.3.5` in `apps/web` and `packages/ui`; oxide 4.3.5 no longer depends on `tar`.
+  - Verified `pnpm audit` → **0 vulnerabilities**, production web build green, and `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` → 18/18.
+
 - **Branch protection for `main` — 2026-12-02 — DONE.**
   - Enabled GitHub branch protection: required status checks `verify` (CI) and `validate-registry` (Validate Registry), strict up-to-date branch, conversation resolution required, force pushes and deletions blocked.
   - PR reviews are intentionally **not** required, preserving the current direct-to-main workflow; `enforce_admins` is off. Note: required checks gate PR merges only — direct pushes by admins can still bypass them. Switch on required PRs if that should be hard-enforced.
