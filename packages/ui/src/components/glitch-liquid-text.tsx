@@ -345,10 +345,14 @@ function renderTextCanvas(opts: {
   const measure = document.createElement("canvas").getContext("2d");
   if (!measure) return null;
   measure.font = font;
+  measure.textBaseline = "alphabetic";
 
+  const step = fontSize * lineHeight;
   let contentW = 0;
   const lineWidths: number[] = [];
   const charWidths: number[][] = [];
+  const lineAscents: number[] = [];
+  const lineDescents: number[] = [];
   lines.forEach((line) => {
     const chars = Array.from(line);
     const widths = chars.map((ch) => measure.measureText(ch).width);
@@ -358,14 +362,41 @@ function renderTextCanvas(opts: {
       Math.max(0, chars.length - 1) * letterSpacing;
     lineWidths.push(w);
     contentW = Math.max(contentW, w);
+
+    // Measure real glyph ink relative to the alphabetic baseline. Centering
+    // the line box (textBaseline="middle") leaves uppercase type visually
+    // above center because the caps sit high inside the em box; using the
+    // ink extents makes the rendered type optically centered.
+    const metrics = measure.measureText(line || " ");
+    lineAscents.push(
+      Number.isFinite(metrics.actualBoundingBoxAscent)
+        ? metrics.actualBoundingBoxAscent
+        : fontSize * 0.8,
+    );
+    lineDescents.push(
+      Number.isFinite(metrics.actualBoundingBoxDescent)
+        ? metrics.actualBoundingBoxDescent
+        : fontSize * 0.2,
+    );
   });
-  const contentH = lines.length * fontSize * lineHeight;
-  if (contentW < 1 || contentH < 1) return null;
+
+  // Ink bounding box assuming every baseline starts at y = 0.
+  let inkTop = Infinity;
+  let inkBottom = -Infinity;
+  lines.forEach((_line, li) => {
+    const base = li * step;
+    inkTop = Math.min(inkTop, base - (lineAscents[li] ?? 0));
+    inkBottom = Math.max(inkBottom, base + (lineDescents[li] ?? 0));
+  });
+  const inkH = inkBottom - inkTop;
+  if (contentW < 1 || inkH < 1) return null;
 
   const padX = fontSize * 0.25;
   const padY = fontSize * 0.3;
   const w = Math.ceil(contentW + padX * 2);
-  const h = Math.ceil(contentH + padY * 2);
+  const h = Math.ceil(inkH + padY * 2);
+  // Shift baselines so the measured ink box lands dead center.
+  const baselineShift = h / 2 - (inkTop + inkBottom) / 2;
   // Clamp the raster scale so giant hero type never exceeds GPU limits.
   const clampedScale = Math.max(0.5, Math.min(scale, 4096 / Math.max(w, h)));
 
@@ -378,13 +409,13 @@ function renderTextCanvas(opts: {
   ctx.scale(clampedScale, clampedScale);
   ctx.font = font;
   ctx.fillStyle = "#ffffff";
-  ctx.textBaseline = "middle";
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
   lines.forEach((line, li) => {
     const chars = Array.from(line);
     const widths = charWidths[li] ?? [];
-    const y = padY + li * fontSize * lineHeight + (fontSize * lineHeight) / 2;
+    const y = li * step + baselineShift;
     let x = padX + (contentW - (lineWidths[li] ?? 0)) / 2;
     chars.forEach((ch, ci) => {
       ctx.fillText(ch, x, y);

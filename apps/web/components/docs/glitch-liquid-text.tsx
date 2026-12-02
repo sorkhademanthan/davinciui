@@ -45,7 +45,7 @@ export async function GlitchLiquidTextDocs() {
       title="Glitch Liquid Text"
       description="GPU-rendered interactive typography on a dark liquid membrane. The cursor pulls a localized starburst, wave, and pinch through nearby glyphs, with velocity smear and edge-localized RGB separation — while untouched type stays crisp and readable."
       preview={
-        <div className="relative flex min-h-[560px] w-full flex-1 items-center justify-center self-stretch p-6 sm:p-10">
+        <div className="relative flex h-full min-h-[560px] w-full items-center justify-center self-stretch p-6 sm:p-10">
           <GlitchLiquidTextPlayground className="min-h-[560px] h-full w-full" />
         </div>
       }
