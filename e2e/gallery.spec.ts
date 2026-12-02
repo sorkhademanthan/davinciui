@@ -11,8 +11,10 @@ test("gallery search filters the grid and Basic subsections appear", async ({
   ).toBeVisible();
 
   const gridLinks = page.locator(cards);
+  await expect
+    .poll(async () => gridLinks.count(), { timeout: 15_000 })
+    .toBeGreaterThan(10);
   const initialCount = await gridLinks.count();
-  expect(initialCount).toBeGreaterThan(10);
 
   const search = page.getByPlaceholder("Search components…");
   await search.fill("focus");
