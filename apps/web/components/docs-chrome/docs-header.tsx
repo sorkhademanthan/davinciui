@@ -73,11 +73,11 @@ export function DocsHeader() {
               trigger={
                 <button
                   type="button"
-                  aria-label="Search documentation"
+                  aria-label="Search documentation ⌘ K"
                   className="flex h-9 w-9 items-center justify-center gap-2 rounded-xl border border-border bg-background text-sm text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground md:w-[255px] md:justify-start md:px-3"
                 >
                   <Search className="size-4 shrink-0" aria-hidden="true" />
-                  <span className="hidden flex-1 text-left md:inline">Search...</span>
+                  <span className="hidden flex-1 text-left md:inline">Search documentation</span>
                   <kbd className="hidden h-5 items-center rounded border border-border bg-muted px-1.5 font-sans text-[10px] font-medium text-muted-foreground md:inline-flex">
                     ⌘K
                   </kbd>

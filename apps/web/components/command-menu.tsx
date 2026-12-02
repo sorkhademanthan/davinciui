@@ -404,7 +404,7 @@ export function CommandMenu({ trigger }: { trigger?: React.ReactElement }) {
               type="button"
               data-slot="command-menu-trigger"
               className="group/button inline-flex size-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[min(var(--radius-lg),10px)] border-none text-sm font-medium text-foreground/80 outline-none transition-[background-color,color,scale,box-shadow] select-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:w-auto sm:px-1.5 dark:hover:bg-muted/50"
-              aria-label="Open search"
+              aria-label="Open search ⌘ K"
             >
               <Search className="size-4" />
               <span className="hidden items-center gap-1 sm:flex" aria-hidden="true">

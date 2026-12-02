@@ -56,7 +56,7 @@ export function ExperienceSidebarNav() {
             >
               <Search className="size-3.5 shrink-0 opacity-60" />
               <span className="flex-1 truncate">Search components…</span>
-              <span className="ml-auto hidden items-center gap-0.5 rounded border bg-zinc-50 px-1 py-0.5 font-mono text-[10px] leading-none text-zinc-500 dark:bg-zinc-800 dark:border-white/10 sm:inline-flex">
+              <span className="ml-auto hidden items-center gap-0.5 rounded border bg-zinc-50 px-1 py-0.5 font-mono text-[10px] leading-none text-zinc-500 dark:bg-zinc-800 dark:border-white/10 dark:text-zinc-400 sm:inline-flex">
                 ⌘K
               </span>
             </button>
@@ -70,7 +70,7 @@ export function ExperienceSidebarNav() {
               >
                 <Search className="size-3.5 shrink-0 opacity-60" />
                 <span className="flex-1 truncate">Search components…</span>
-                <span className="ml-auto hidden items-center gap-0.5 rounded border bg-zinc-50 px-1 py-0.5 font-mono text-[10px] leading-none text-zinc-500 dark:bg-zinc-800 dark:border-white/10 sm:inline-flex">
+                <span className="ml-auto hidden items-center gap-0.5 rounded border bg-zinc-50 px-1 py-0.5 font-mono text-[10px] leading-none text-zinc-500 dark:bg-zinc-800 dark:border-white/10 dark:text-zinc-400 sm:inline-flex">
                   ⌘K
                 </span>
               </button>
@@ -117,7 +117,7 @@ export function ExperienceSidebarNav() {
                         if (subGroup.items && subGroup.items.length > 0) {
                           return (
                             <div key={subGroup.title}>
-                              <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                              <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                                 {subGroup.title}
                               </p>
                               <div className="space-y-0.5">
