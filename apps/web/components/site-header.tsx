@@ -83,7 +83,6 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
         { href: "/design-system", label: "Design System", active: isDesignSystemActive },
         { href: "/blocks", label: "Blocks", active: pathname.startsWith("/blocks") || pathname.startsWith("/experience/blocks") },
         { href: "/docs/mcp", label: "MCP", active: pathname.startsWith("/docs/mcp") },
-        { href: "/about", label: "About", active: pathname === "/about" },
     ] as const
 
     return (

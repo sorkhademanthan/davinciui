@@ -9,7 +9,6 @@ export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
   { href: "/design-system", label: "Design System" },
   { href: "/blocks", label: "Blocks" },
   { href: "/docs/mcp", label: "MCP" },
-  { href: "/about", label: "About" },
 ] as const;
 
 export function isSiteNavItemActive(pathname: string, href: string): boolean {
