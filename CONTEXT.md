@@ -23,6 +23,10 @@
 
 ## Active task
 
+- **Branch protection for `main` — 2026-12-02 — DONE.**
+  - Enabled GitHub branch protection: required status checks `verify` (CI) and `validate-registry` (Validate Registry), strict up-to-date branch, conversation resolution required, force pushes and deletions blocked.
+  - PR reviews are intentionally **not** required, preserving the current direct-to-main workflow; `enforce_admins` is off. Note: required checks gate PR merges only — direct pushes by admins can still bypass them. Switch on required PRs if that should be hard-enforced.
+
 - **P0 E2E + accessibility suite green — 2026-12-02 — DONE / verified locally + CI; committed.**
   - Goal: replace the failing first E2E run with a reliable Playwright suite (18 tests) that can gate CI alongside the existing typecheck/lint/validators/build/perf budgets.
   - `playwright.config.ts`: local runs use system Chrome via `PLAYWRIGHT_CHANNEL=chrome`; video recording now `off` locally (CI keeps `retain-on-failure`) so local runs do not require Playwright's bundled ffmpeg; webserver stays `pnpm --filter web exec next start -p 3100`, with existing-server reuse locally.
