@@ -6,7 +6,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { SiteHeader } from "@/components/site-header";
 import { HeroButtons } from "@/components/landing/hero-buttons";
-import { useHydratedReducedMotion } from "@/hooks/use-hydrated-reduced-motion";
 import { HeroAtmosphere } from "@/components/landing/hero-atmosphere";
 import {
   LandingContent,
@@ -251,7 +250,6 @@ function FeatureCard({
 }
 
 export default function Home() {
-  const reduceMotion = useHydratedReducedMotion();
   return (
     <div
       data-route-home
@@ -279,31 +277,13 @@ export default function Home() {
                 </a>
               </div>
 
-              <motion.h1
-                initial={reduceMotion ? false : { y: 30 }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.2,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-6 max-w-3xl text-balance text-[clamp(1.85rem,9vw,3rem)] font-medium leading-[0.98] tracking-[-0.035em] text-zinc-950 dark:text-white sm:text-5xl md:text-6xl"
-              >
+              <h1 className="mt-6 max-w-3xl text-balance text-[clamp(1.85rem,9vw,3rem)] font-medium leading-[0.98] tracking-[-0.035em] text-zinc-950 dark:text-white sm:text-5xl md:text-6xl">
                 <span>Beautiful Animated UI</span>
                 <br className="hidden sm:block" />
                 <span>Components for React</span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={reduceMotion ? false : { y: 20 }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.35,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-5 max-w-2xl text-[clamp(0.9rem,4vw,1rem)] font-normal leading-6 text-zinc-500 dark:text-zinc-400 sm:text-lg sm:leading-7"
-              >
+              <p className="mt-5 max-w-2xl text-[clamp(0.9rem,4vw,1rem)] font-normal leading-6 text-zinc-500 dark:text-zinc-400 sm:text-lg sm:leading-7">
                 <span className="block sm:hidden">
                   Polished interactions for React projects with styling and animations handled.
                 </span>
@@ -314,20 +294,11 @@ export default function Home() {
                 <span className="hidden sm:block">
                   with the styling and animations already handled.
                 </span>
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={reduceMotion ? false : { y: 20 }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.5,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-2 flex w-full justify-center"
-              >
+              <div className="mt-2 flex w-full justify-center">
                 <HeroButtons />
-              </motion.div>
+              </div>
             </section>
           </LandingContent>
 
@@ -360,10 +331,7 @@ export default function Home() {
                 </FeatureCard>
               </div>
 
-              <motion.div
-                variants={cardVariants}
-                className="lg:col-span-3"
-              >
+              <div className="lg:col-span-3">
                 <FeatureCard
                   href="/experience/components/gsap-text"
                   slug="gsap-text"
@@ -376,9 +344,9 @@ export default function Home() {
                     <GSAPTextCardPreview fontSize={40} />
                   </div>
                 </FeatureCard>
-              </motion.div>
+              </div>
 
-              <motion.div variants={cardVariants} className="lg:col-span-3">
+              <div className="lg:col-span-3">
                 <FeatureCard
                   href="/experience/components/neon-mesh-bg"
                   slug="neon-mesh-bg"
@@ -391,7 +359,7 @@ export default function Home() {
                     <NeonMeshBGCardPreview />
                   </div>
                 </FeatureCard>
-              </motion.div>
+              </div>
 
               <motion.div variants={cardVariants} className="sm:col-span-2 lg:col-span-8">
                 <FeatureCard
