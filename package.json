@@ -30,11 +30,15 @@
     "contentful:check": "node scripts/check-contentful.mjs",
     "contentful:migrate": "node scripts/migrate-to-contentful.cjs",
     "test:video-preview-grid": "node scripts/verify-video-preview-grid.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "posters": "node scripts/generate-posters.js",
     "prebuild": "pnpm run posters -- --only-missing || true",
     "posters:check": "node scripts/generate-posters.js --check"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.57.0",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "playwright": "^1.57.0",
