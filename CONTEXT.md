@@ -23,13 +23,15 @@
 
 ## Active task
 
-- **P0 E2E + accessibility suite green — 2026-12-02 — DONE / verified locally; uncommitted.**
+- **P0 E2E + accessibility suite green — 2026-12-02 — DONE / verified locally + CI; committed.**
   - Goal: replace the failing first E2E run with a reliable Playwright suite (18 tests) that can gate CI alongside the existing typecheck/lint/validators/build/perf budgets.
   - `playwright.config.ts`: local runs use system Chrome via `PLAYWRIGHT_CHANNEL=chrome`; video recording now `off` locally (CI keeps `retain-on-failure`) so local runs do not require Playwright's bundled ffmpeg; webserver stays `pnpm --filter web exec next start -p 3100`, with existing-server reuse locally.
   - Fixed real a11y findings the suite surfaced: command-search triggers now include the visible shortcut in their accessible name (`Open search ⌘ K` / `Search documentation ⌘ K`, docs visible label changed from `Search...`); experience sidebar subgroup headings `text-zinc-500 dark:text-zinc-400`; sidebar `⌘K` chips `dark:text-zinc-400`. `turbo.json` `globalEnv` now declares `CI`, `PLAYWRIGHT_BASE_URL`, `PLAYWRIGHT_CHANNEL` (clears turbo lint warnings).
   - Test fixes: fullscreen collapse closes via `Escape` (sticky header intercepted pointer clicks); gallery “Basic” assertion scoped to `main` (sidebar has a same-named toggle); a11y scans wait 1.5 s for entrance animations to settle before axe (animation opacity was producing false contrast failures on the home cards).
   - Verified: `pnpm --filter web build` green; `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e` → **18/18 passed** (9.4 s); `pnpm --filter web typecheck` clean; ESLint clean on all touched web files and on `e2e/` + `playwright.config.ts`; docs search trigger fits at 768–1280 with 0 overflow.
   - CI already runs E2E after the build/perf-budget steps and installs bundled chromium; no further CI change needed.
+  - Follow-ups after the first push: `pnpm.overrides` now pins `cross-spawn@7.1.2` (clears GHSA-ghv9-86vm-4v8m flagged by `pnpm audit --prod`); Playwright upgraded `1.57.0 → 1.65.2` because 1.57 cannot install browser deps on the current `ubuntu-26.04` runner; gallery E2E now polls until more than 10 cards exist (first CI attempt sampled before client render, causing one retry).
+  - Production was intentionally **not redeployed**: `apps/web/vercel.json` adds an `ignoreCommand` that skips builds whose commit message contains `[vercel skip]`, and the follow-up commits use it. GitHub CI is green (**18/18 E2E**).
 
 - **Fluid Particle Text: slightly smaller inline preview — 2026-12-02 — DONE / verified locally; uncommitted.**
   - Request: reduce the size of the Fluid Particle Text component a little bit on the docs/experience page.
