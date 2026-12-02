@@ -1,9 +1,7 @@
 // apps/web/components/docs-page-layout.tsx
 import type React from "react";
 import { Suspense } from "react";
-import Link from "next/link";
 import { InstallCommand } from "@/components/install-command";
-import { DocByline } from "@/components/doc-byline";
 import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
 import { ImportCodeBlock } from "@/components/import-code-block";
 import { DynamicCodeBlock } from "@/components/dynamic-code-block";
@@ -291,18 +289,6 @@ export async function DocsPageLayout({
               <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">
                 {description}
               </p>
-              <DocByline slug={installPackageName} className="mt-2" />
-              {componentMeta ? (
-                <p className="mt-1 text-[13px] text-muted-foreground">
-                  Part of{" "}
-                  <Link
-                    href={getCategoryHubPath(componentMeta.category)}
-                    className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-                  >
-                    {componentMeta.category}
-                  </Link>
-                </p>
-              ) : null}
               <div className="mt-4">
                 <PageContextMenu content={pageMarkdown} />
               </div>
