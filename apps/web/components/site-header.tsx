@@ -112,6 +112,7 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
                     )}
                     <Link
                         href="/"
+                        prefetch={false}
                         className="group inline-flex h-10 items-center gap-2 rounded-md px-1 transition-colors duration-200 hover:bg-muted/60 dark:hover:bg-muted/40"
                     >
                         <DavinciUILogo className="size-8 shrink-0 transition-opacity group-hover:opacity-80" />
@@ -122,6 +123,7 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                prefetch={false}
                                 aria-current={item.active ? "page" : undefined}
                                 className={cn(
                                     "inline-flex h-10 items-center gap-1 whitespace-nowrap px-2 transition-[color,opacity] duration-200 ease-out",
@@ -161,6 +163,7 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
                         <div className="hidden h-4 w-px bg-foreground/15 dark:bg-foreground/20 sm:block" />
                         <Link
                             href="/docs/installation"
+                            prefetch={false}
                             className="hidden h-10 items-center justify-center rounded-lg bg-foreground px-4 text-[15px] font-medium text-background transition-opacity hover:opacity-90 lg:inline-flex"
                         >
                             Get Started
@@ -196,6 +199,7 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                prefetch={false}
                                 aria-current={item.active ? "page" : undefined}
                                 className="flex items-center justify-between rounded-lg px-3 py-2 text-base aria-[current=page]:bg-accent"
                             >
@@ -222,6 +226,7 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
                         )}
                         <Link
                             href="/docs/installation"
+                            prefetch={false}
                             className="rounded-lg bg-foreground px-3 py-2 text-center text-base font-medium text-background"
                         >
                             Get Started
