@@ -24,7 +24,7 @@ const faqs: Faq[] = [
           pnpm dlx shadcn@latest add @davinciui/text-morph
         </code>
         . The code lands in your project so you own it. Start with the{" "}
-        <Link href="/docs/installation" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
+        <Link href="/docs/installation" prefetch={false} className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           installation guide
         </Link>{" "}
         if shadcn isn&apos;t set up yet.

@@ -76,11 +76,11 @@ export function HomeHero() {
               </p>
 
               <div className={styles.actions}>
-                <Link href="/experience/components" className={styles.primaryAction} onClick={() => track("components_browse_started")}>
+                <Link href="/experience/components" prefetch={false} className={styles.primaryAction} onClick={() => track("components_browse_started")}>
                   Browse components
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
-                <Link href="/docs/installation" className={styles.secondaryAction}>Read the docs</Link>
+                <Link href="/docs/installation" prefetch={false} className={styles.secondaryAction}>Read the docs</Link>
               </div>
               <p className={styles.ownership}><Check size={15} aria-hidden="true" /> Free &amp; open source. Yours to customize.</p>
             </div>
@@ -133,7 +133,7 @@ export function HomeHero() {
                 </div>
                 <div className={styles.previewCaption}>
                   <div>
-                    <Link href={`/experience/components/${demo.slug}`}>{demo.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>
+                    <Link href={`/experience/components/${demo.slug}`} prefetch={false}>{demo.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>
                     <p>{demo.description}</p>
                   </div>
                   <button type="button" aria-label={`Replay ${demo.title} preview`} title="Replay preview" className={styles.replay} onClick={() => { setReplay((value) => value + 1); setSaved(false); }}><RotateCcw size={16} aria-hidden="true" /></button>
