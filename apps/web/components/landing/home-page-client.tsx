@@ -53,10 +53,10 @@ const NeonMeshBGCardPreview = dynamic(
     ),
   { ssr: false },
 );
-const TextVideoMaskPlayground = dynamic(
+const CircularGalleryCardPreview = dynamic(
   () =>
-    import("@/components/docs/previews/text-video-mask-preview").then(
-      (m) => m.TextVideoMaskPlayground,
+    import("@/components/docs/previews/circular-gallery-card-preview").then(
+      (m) => m.CircularGalleryCardPreview,
     ),
   { ssr: false },
 );
@@ -378,15 +378,15 @@ export default function Home() {
 
               <motion.div variants={cardVariants} className="lg:col-span-4">
                 <FeatureCard
-                  href="/experience/components/text-video-mask"
-                  slug="text-video-mask"
-                  title="Text video mask"
-                  blurb="Video clipped inside bold type"
-                  tag="Typography"
+                  href="/experience/components/circular-gallery"
+                  slug="circular-gallery"
+                  title="Circular Gallery"
+                  blurb="Cinematic 3D carousel of orbiting media panels"
+                  tag="Gallery"
                   previewHeightClass="h-[280px] sm:h-[340px]"
                 >
                   <div className="pointer-events-none absolute inset-0">
-                    <TextVideoMaskPlayground />
+                    <CircularGalleryCardPreview />
                   </div>
                 </FeatureCard>
               </motion.div>

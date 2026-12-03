@@ -23,6 +23,12 @@
 
 ## Active task
 
+- **Home showcase: swap “Text video mask” card → Circular Gallery — 2026-12-03 — DONE / verified locally; uncommitted.**
+  - Request interpretation: the landing-page showcase (“all components”) card, not the gallery “All” tab (Circular Gallery is already featured there).
+  - `apps/web/components/landing/home-page-client.tsx`: replaced the `TextVideoMaskPlayground` lazy import with `CircularGalleryCardPreview`; the second-row `lg:col-span-4` card now links to `/experience/components/circular-gallery` (title "Circular Gallery", blurb "Cinematic 3D carousel of orbiting media panels", tag "Gallery"). Grid order/sizes unchanged.
+  - Verified: `tsc --noEmit` + ESLint clean; production build green; Playwright 1440 — 1 circular-gallery card, 0 text-video-mask links on `/`, preview renders, 0 page errors, 0 horizontal overflow. Screenshot `/tmp/dv-circular-home.png`.
+  - Not committed (user hasn't asked).
+
 - **Launch-day request reduction: disable per-visit route prefetching — 2026-12-03 — DONE / verified locally + production; committed + deployed.**
   - Motivation: on Vercel Hobby the binding limit is **CDN requests (1M/mo)**, not bandwidth. Fresh-visit profiling (`tmp/dv-req-breakdown.mjs`) showed `/experience/components` at **190 same-origin requests / 4.5 MB**, of which **68 were `<Link>` RSC prefetches** (`?_rsc=…`, 1.85 MB) plus the ~87 JS chunks those prefetches dragged in.
   - Fix: added `prefetch={false}` to high-fan-out nav links — gallery cards (`components-gallery-client.tsx`), experience sidebar (`experience-sidebar-nav.tsx`), docs sidebar/header/mobile nav, site header (desktop + mobile), breadcrumbs, related-component chips, detail-shell breadcrumb. Normal navigation still fetches on click; only speculative prefetch is suppressed.
