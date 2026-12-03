@@ -23,11 +23,12 @@
 
 ## Active task
 
-- **Launch-day request reduction: disable per-visit route prefetching — 2026-12-03 — DONE / verified locally; uncommitted.**
+- **Launch-day request reduction: disable per-visit route prefetching — 2026-12-03 — DONE / verified locally + production; committed + deployed.**
   - Motivation: on Vercel Hobby the binding limit is **CDN requests (1M/mo)**, not bandwidth. Fresh-visit profiling (`tmp/dv-req-breakdown.mjs`) showed `/experience/components` at **190 same-origin requests / 4.5 MB**, of which **68 were `<Link>` RSC prefetches** (`?_rsc=…`, 1.85 MB) plus the ~87 JS chunks those prefetches dragged in.
   - Fix: added `prefetch={false}` to high-fan-out nav links — gallery cards (`components-gallery-client.tsx`), experience sidebar (`experience-sidebar-nav.tsx`), docs sidebar/header/mobile nav, site header (desktop + mobile), breadcrumbs, related-component chips, detail-shell breadcrumb. Normal navigation still fetches on click; only speculative prefetch is suppressed.
   - Measured fresh visits (prod build, system Chrome, 1440): `/` **77→54**; `/experience/components` **190→54 requests, 4.51→1.69 MB, scripts 87→22, RSC 68→1**; `/docs/components/button` **118→69**; `/docs` **111→43**. `tsc --noEmit` + ESLint clean; production build green.
-  - Next: commit + deploy; still recommend Vercel Pro for the launch month (removes the 503 `DEPLOYMENT_PAUSED` risk) or a Cloudflare proxy if staying on Hobby. Remaining headroom: home ≈18.5k pageviews, gallery ≈18.5k, docs ≈23–90k per 1M requests.
+  - Shipped in 5 commits (`31ccc8b..11364e9`) pushed to `main`; Vercel production deployment `davinciui-n38qh2z8e` READY and aliased to `www.davinciui.com`/`davinciui.com`. Live fresh-visit check: `/` 56, `/experience/components` 56 (RSC 1), `/docs` 45 requests.
+  - Next: still recommend Vercel Pro for the launch month (removes the 503 `DEPLOYMENT_PAUSED` risk) or a Cloudflare proxy if staying on Hobby. Remaining headroom: home ≈18.5k pageviews, gallery ≈18.5k, docs ≈23–90k per 1M requests.
 
 - **Dependency audit cleared — 2026-12-02 — DONE / verified locally; committing.**
   - `pnpm audit` (full tree) was down to 16 high + 1 moderate, all transitive `tar@7.5.24` from `@tailwindcss/oxide@4.1.11`. Upgraded `tailwindcss` + `@tailwindcss/postcss` `4.1.x → 4.3.5` in `apps/web` and `packages/ui`; oxide 4.3.5 no longer depends on `tar`.
