@@ -68,6 +68,7 @@ export function DocsMobileNav({
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       aria-current={active ? "page" : undefined}
                       onClick={() => onOpenChange(false)}
                       className={cn(

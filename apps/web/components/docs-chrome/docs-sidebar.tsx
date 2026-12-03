@@ -95,6 +95,7 @@ function SidebarLink({
   return (
     <Link
       href={item.href}
+      prefetch={false}
       ref={active ? activeRef : undefined}
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}

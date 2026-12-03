@@ -36,6 +36,7 @@ export function DocsHeader() {
             </button>
             <Link
               href="/"
+              prefetch={false}
               className="inline-flex min-w-0 items-center gap-2 rounded-md text-foreground"
             >
               <DavinciUILogo className="size-8 shrink-0" />
@@ -53,6 +54,7 @@ export function DocsHeader() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-md px-2 transition-colors duration-200 ease-out",
@@ -90,6 +92,7 @@ export function DocsHeader() {
             <GitHubButton className="hidden sm:inline-flex" />
             <Link
               href="/docs/installation"
+              prefetch={false}
               className="hidden h-[34px] shrink-0 items-center whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Get started
