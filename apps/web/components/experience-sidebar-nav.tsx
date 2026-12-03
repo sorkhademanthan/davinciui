@@ -24,6 +24,7 @@ function SidebarItem({
   return (
     <Link
       href={href}
+      prefetch={false}
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13.5px] leading-5 transition-colors",

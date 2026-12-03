@@ -615,6 +615,7 @@ function ComponentsGallery({ q }: { q: string }) {
             <Link
               key={c.slug}
               href={`/experience/components/${c.slug}`}
+              prefetch={false}
               className={cardClassName}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setActiveSlug(c.slug);
