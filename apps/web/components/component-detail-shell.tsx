@@ -65,7 +65,7 @@ export function ComponentDetailShell({
               <div className="flex items-center gap-2 px-4 py-2.5">
                 {drawer}
                 <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
-                  <Link href={homeHref} className="shrink-0 transition-colors hover:text-foreground">
+                  <Link href={homeHref} prefetch={false} className="shrink-0 transition-colors hover:text-foreground">
                     {homeLabel}
                   </Link>
                   <ChevronRight className="size-3.5 shrink-0 opacity-50" aria-hidden="true" />

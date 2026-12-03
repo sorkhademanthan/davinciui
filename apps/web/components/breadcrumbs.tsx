@@ -23,7 +23,7 @@ export function Breadcrumbs({ className, items }: { className?: string; items?: 
           <span key={i} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight className="size-3 opacity-50" />}
             {c.href ? (
-              <Link href={c.href} className="hover:text-foreground transition-colors">
+              <Link href={c.href} prefetch={false} className="hover:text-foreground transition-colors">
                 {c.label}
               </Link>
             ) : (
@@ -72,7 +72,7 @@ export function Breadcrumbs({ className, items }: { className?: string; items?: 
         <span key={i} className="flex items-center gap-1.5">
           {i > 0 && <ChevronRight className="size-3 opacity-50" />}
           {c.href ? (
-            <Link href={c.href} className="hover:text-foreground transition-colors">
+            <Link href={c.href} prefetch={false} className="hover:text-foreground transition-colors">
               {c.label}
             </Link>
           ) : (

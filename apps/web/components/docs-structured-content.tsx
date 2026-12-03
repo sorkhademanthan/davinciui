@@ -192,6 +192,7 @@ export function DocsRelatedSection({ links }: { links: DocsLink[] }) {
           <Link
             key={link.href}
             href={link.href}
+            prefetch={false}
             className="group inline-flex items-center gap-1 rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             {link.title}
