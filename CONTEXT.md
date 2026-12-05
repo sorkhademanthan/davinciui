@@ -23,6 +23,13 @@
 
 ## Active task
 
+- **Vercel cost/CPU fix: stop sitewide 5-min ISR — 2026-12-05 — DONE / verified locally; uncommitted.**
+  - Symptom: 30-day Hobby usage showed **Fluid Active CPU 2h17m/4h (57%)**, **ISR Writes 92K/200K (46%)**, Fast Origin Transfer 4.3/10 GB — despite only 165K CDN requests.
+  - Root cause: `getHomePreviewMedia()` (a Contentful `fetch` with `next.revalidate: 300`) is called in the **root layout** (`app/layout.tsx:155`). Because a layout fetch sets the revalidate floor for every route, **412 of 417 prerendered routes had `initialRevalidateSeconds: 300`** (build showed `5m` on every page). That forced constant regeneration → ISR writes + server-render CPU + origin transfer. The provider is genuinely needed on home, gallery and the floating docs sidebar, so it stays in the root layout.
+  - Fix (2 lines): `apps/web/lib/contentful.ts` fetch `revalidate: 300 → 86400` (daily); `apps/web/app/page.tsx` `revalidate: 300 → 86400` (was a redundant 5-min override). Prerender manifest now: `{ '86400': 412, false: 5 }`; build route table shows `1d` (was `5m`).
+  - Verified: production build green; `tsc --noEmit` + ESLint clean; perf budgets unchanged (341/363/366 KB JS); E2E **18/18**. Live metrics will only reflect this after commit+deploy.
+  - Follow-up if more headroom is needed: move the Contentful fetch out of the root layout into only the routes that consume it (home/gallery/docs shell), or switch to `force-cache` + a Contentful webhook → `revalidateTag` for fully static pages. Not needed for launch.
+
 - **Home showcase: swap “Text video mask” card → Circular Gallery — 2026-12-03 — DONE / verified locally; uncommitted.**
   - Request interpretation: the landing-page showcase (“all components”) card, not the gallery “All” tab (Circular Gallery is already featured there).
   - `apps/web/components/landing/home-page-client.tsx`: replaced the `TextVideoMaskPlayground` lazy import with `CircularGalleryCardPreview`; the second-row `lg:col-span-4` card now links to `/experience/components/circular-gallery` (title "Circular Gallery", blurb "Cinematic 3D carousel of orbiting media panels", tag "Gallery"). Grid order/sizes unchanged.

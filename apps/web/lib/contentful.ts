@@ -64,7 +64,11 @@ export async function getHomePreviewMedia(): Promise<HomePreviewOverrides> {
   try {
     const response = await fetch(url, {
       headers: { Authorization: `Bearer ${accessToken}` },
-      next: { revalidate: 300 },
+      // This fetch runs in the root layout, so its revalidate interval is the
+      // floor for EVERY route's ISR cache. A short window here made all 400+
+      // pages regenerate every 5 minutes (huge ISR writes + Fluid Active CPU).
+      // Preview media changes rarely, so refresh once a day (or on deploy).
+      next: { revalidate: 86400 },
     });
     if (!response.ok) return CONTENTFUL_PREVIEW_MEDIA;
 

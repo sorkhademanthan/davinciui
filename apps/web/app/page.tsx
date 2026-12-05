@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import HomePageClient from "@/components/landing/home-page-client";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
-export const revalidate = 300;
+// Home content is static markup; the only server data is the Contentful
+// preview-media map fetched in the root layout (revalidated daily). Let this
+// route inherit that interval instead of forcing its own 5-minute ISR writes.
+export const revalidate = 86400;
 
 const description =
   "Explore free animated React components, interactive UI effects and beautifully crafted experiences. Copy, customize and build with DavinciUI.";
