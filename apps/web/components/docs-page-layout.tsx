@@ -2,7 +2,7 @@
 import type React from "react";
 import { Suspense } from "react";
 import { InstallCommand } from "@/components/install-command";
-import { Breadcrumbs, type Crumb } from "@/components/breadcrumbs";
+import { ComponentBreadcrumbs } from "@/components/component-breadcrumbs";
 import { ImportCodeBlock } from "@/components/import-code-block";
 import { DynamicCodeBlock } from "@/components/dynamic-code-block";
 import { DocsPropsTable } from "@/components/docs-props-table";
@@ -35,7 +35,6 @@ import { ComponentMobileRow } from "@/components/component-mobile-row";
 import { PageContextMenu } from "@/components/page-context-menu";
 import { SupportCard } from "@/components/support-card";
 import { cn } from "@/lib/utils";
-import { getCategoryHubPath } from "@/lib/component-categories";
 import { getComponent } from "@/registry";
 
 export interface PropItem {
@@ -252,41 +251,29 @@ export async function DocsPageLayout({
       {/* Section-aware mobile row (docs drawer vs experience drawer). */}
       <ComponentMobileRow title={title} />
 
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 md:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-6 lg:px-8">
         <div>
           {/* Article */}
           <article className="min-w-0">
-            <Breadcrumbs
-              className="mb-5 hidden lg:flex"
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Docs", href: "/docs" },
-                { label: "Components", href: "/docs/components" },
-                ...(componentMeta
-                  ? [
-                      {
-                        label: componentMeta.category,
-                        href: getCategoryHubPath(componentMeta.category),
-                      },
-                    ]
-                  : []),
-                { label: title },
-              ] satisfies Crumb[]}
+            <ComponentBreadcrumbs
+              className="mb-4"
+              title={title}
+              category={componentMeta?.category}
             />
             {/* Header — title row with actions, shadcn-style */}
             <header>
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <h1 className="scroll-m-20 text-3xl font-semibold tracking-tight sm:text-4xl">
+              <div className="relative flex flex-col gap-4 sm:block">
+                <h1 className="scroll-m-20 text-2xl font-semibold tracking-tight sm:pr-20">
                   {title}
                 </h1>
-                <div className="shrink-0 pt-1">
+                <div className="shrink-0 pt-1 sm:absolute sm:right-0 sm:top-0 sm:pt-0">
                   <ComponentPagination
                     previous={pagination.previous}
                     next={pagination.next}
                   />
                 </div>
               </div>
-              <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+              <p className="mt-1 max-w-2xl text-base leading-7 text-muted-foreground">
                 {description}
               </p>
               <div className="mt-4">
