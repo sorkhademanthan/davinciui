@@ -423,6 +423,10 @@ const docsImportMap: Record<
     import("@/components/docs/curve-wall").then((m) => ({
       default: m.CurveWallDocs,
     })),
+  "water-reflection-carousel": () =>
+    import("@/components/docs/water-reflection-carousel").then((m) => ({
+      default: m.WaterReflectionCarouselDocs,
+    })),
   "spiral-media-gallery": () =>
     import("@/components/docs/spiral-media-gallery").then((m) => ({
       default: m.SpiralMediaGalleryDocs,
