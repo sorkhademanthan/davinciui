@@ -134,6 +134,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/experience", destination: "/experience/components", permanent: true },
+      { source: "/docs/components", destination: "/experience/components", permanent: true },
       { source: "/docs/components-json", destination: "/docs/configuration", permanent: true },
       { source: "/docs/monorepo", destination: "/docs/installation", permanent: true },
       { source: "/experience/components/pixel-drift", destination: "/experience/components/pixel-flow", permanent: true },

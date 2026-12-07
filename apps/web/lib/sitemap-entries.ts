@@ -30,7 +30,6 @@ function updateDateForPath(path: string): string | undefined {
 const STATIC_PAGES: SitemapEntry[] = ([
   { url: "/", changeFrequency: "weekly", priority: 1 },
   { url: "/docs", changeFrequency: "weekly", priority: 0.9 },
-  { url: "/docs/components", changeFrequency: "weekly", priority: 0.9 },
   { url: "/experience/components", changeFrequency: "weekly", priority: 0.9 },
   { url: "/docs/installation", changeFrequency: "monthly", priority: 0.7 },
   { url: "/docs/mcp", changeFrequency: "monthly", priority: 0.6 },
