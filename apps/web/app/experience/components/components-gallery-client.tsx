@@ -601,11 +601,11 @@ function ComponentsGallery({ q }: { q: string }) {
                 </div>
               </div>
               <div className="px-4 pb-4 pt-1">
-                <h3 className="text-sm font-medium flex items-center gap-1.5">
+                <h3 className="text-base font-medium flex items-center gap-1.5">
                   {c.title}{" "}
-                  <ArrowUpRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight className="size-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </h3>
-                <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
+                <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
                   {c.description}
                 </p>
               </div>

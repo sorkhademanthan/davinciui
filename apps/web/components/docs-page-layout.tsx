@@ -263,7 +263,7 @@ export async function DocsPageLayout({
             {/* Header — title row with actions, shadcn-style */}
             <header>
               <div className="relative flex flex-col gap-4 sm:block">
-                <h1 className="scroll-m-20 text-2xl font-semibold tracking-tight sm:pr-20">
+                <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight sm:pr-20">
                   {title}
                 </h1>
                 <div className="shrink-0 pt-1 sm:absolute sm:right-0 sm:top-0 sm:pt-0">
@@ -273,7 +273,7 @@ export async function DocsPageLayout({
                   />
                 </div>
               </div>
-              <p className="mt-1 max-w-2xl text-base leading-7 text-muted-foreground">
+              <p className="mt-2 max-w-2xl text-base text-muted-foreground">
                 {description}
               </p>
               <div className="mt-4">

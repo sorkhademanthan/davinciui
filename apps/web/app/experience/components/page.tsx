@@ -26,10 +26,10 @@ export default function Page() {
         <ComponentsGalleryPage
           header={
             <>
-              <h1 className="text-2xl font-semibold tracking-tight">
+              <h1 className="text-4xl font-semibold tracking-tight">
                 Components
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-2 max-w-2xl text-base text-muted-foreground">
                 Production-ready components — click a card to open docs with
                 live preview on the right.
               </p>
