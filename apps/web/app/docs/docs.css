@@ -6,7 +6,7 @@
   --docs-header-h: 56px;
   --docs-tabs-h: 0px;
   --docs-chrome-h: calc(var(--docs-header-h) + 1px);
-  --docs-sidebar-w: 288px;
+  --docs-sidebar-w: 220px;
   --docs-article-w: 648px;
   --docs-toc-w: 293px;
   --docs-brand: var(--primary);
@@ -44,12 +44,20 @@
   background: var(--docs-border);
 }
 
+/* Match the experience rail: no visible scrollbar in the left sidebar. */
+.docs-sidebar .docs-scroll {
+  scrollbar-width: none;
+}
+.docs-sidebar .docs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Prose ─────────────────────────────────────────────────────────── */
 
 .docs-prose {
   color: var(--docs-text-muted);
-  font-size: 16px;
-  line-height: 28px;
+  font-size: 14px;
+  line-height: 24px;
 }
 .docs-prose > * + * {
   margin-top: 20px;
@@ -86,7 +94,7 @@
   margin: 48px 0 16px;
   color: var(--docs-text);
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 32px;
   letter-spacing: -0.01em;
   scroll-margin-top: var(--docs-scroll-margin);
@@ -94,7 +102,7 @@
 .docs-prose h3 {
   margin: 32px 0 12px;
   color: var(--docs-text);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 28px;
   scroll-margin-top: var(--docs-scroll-margin);

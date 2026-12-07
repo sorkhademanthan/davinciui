@@ -15,7 +15,7 @@ export function DocsChrome({ children }: { children: ReactNode }) {
     <div className="min-h-svh bg-background">
       <DocsHeader />
       <div className="docs-grid mx-auto w-full">
-        <aside className="docs-sidebar sticky top-[var(--docs-chrome-h)] border-r border-border">
+        <aside className="docs-sidebar sticky top-[var(--docs-chrome-h)] border-r border-border/60 bg-background">
           <div className="docs-scroll" data-lenis-prevent>
             <DocsSidebar />
           </div>
