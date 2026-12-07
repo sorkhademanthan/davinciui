@@ -1,5 +1,6 @@
 import { components, sortByFeatured, type ComponentCategory } from "@/registry";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
+import { experienceComponentSections } from "@/config/navigation";
 
 type NavItem = {
   title: string;
@@ -21,7 +22,6 @@ const sections: NavGroup = {
   title: "Getting started",
   items: [
     { title: "Introduction", href: "/docs" },
-    { title: "Components", href: "/docs/components" },
     { title: "Installation", href: "/docs/installation" },
     { title: "Quickstart", href: "/docs/quickstart" },
     { title: "Configuration", href: "/docs/configuration" },
@@ -71,10 +71,26 @@ function componentCategoryGroups(): NavGroup[] {
           (c.category === category || c.extraCategories?.includes(category as ComponentCategory)),
       ),
     ).map((c) => ({ title: c.title, href: `/docs/components/${c.slug}` }));
-    const anchor = `/docs/components#${category.toLowerCase().replace(/\s+/g, "-")}`;
+    const anchor = `/experience/components`;
     return links.length > 0 ? [{ title: category, href: anchor, items: links } satisfies NavItem] : [];
   });
   return items.length > 0 ? [{ title: "Components", items } satisfies NavGroup] : [];
+}
+
+/**
+ * Component navigation shown in the docs sidebar below MCP. Every leaf links
+ * straight to the live experience page (`/experience/components/<slug>`); the
+ * docs themselves stay descriptive rather than acting as a component catalog.
+ */
+function experienceComponentGroups(): NavGroup[] {
+  return experienceComponentSections.map((section) => ({
+    title: section.title,
+    items: section.items.map((item) => ({
+      title: item.title,
+      href: item.href,
+      items: item.items?.map((sub) => ({ title: sub.title, href: sub.href })),
+    })),
+  }));
 }
 
 const foundations: NavGroup = {
@@ -118,9 +134,8 @@ export type DocsNavGroup = NavGroup;
 
 /** Sidebar tree for each top-level docs tab. */
 export function getDocsNavForTab(tab: DocsTabId): NavGroup[] {
-  if (tab === "components") return componentCategoryGroups();
   if (tab === "guides") return [guides];
-  return [sections, foundations, mcp];
+  return [sections, foundations, mcp, ...experienceComponentGroups()];
 }
 
 const navGroups: NavGroup[] = [

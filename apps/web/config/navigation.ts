@@ -264,6 +264,17 @@ const templatesSection: NavSection = {
   ],
 }
 
+/**
+ * Component groups surfaced in the docs sidebar (below MCP). Reuses the
+ * experience IA so links always land on the live component page
+ * (`/experience/components/<slug>`) instead of duplicating a docs catalog.
+ */
+export const experienceComponentSections: NavSection[] = [
+  experienceComponentsSection,
+  ...premiumSections,
+  scrollSection,
+]
+
 // ─────────────── Top-level navigation ───────────────
 export const navigation = {
   designSystem: {
