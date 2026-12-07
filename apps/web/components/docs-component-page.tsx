@@ -75,7 +75,7 @@ interface DocsComponentPageProps {
 
 export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPageProps) {
     if (isHiddenComponentSlug(slug)) {
-        redirect("/docs/components");
+        redirect("/experience/components");
     }
 
     const component = getComponent(slug);
@@ -118,7 +118,7 @@ export async function DocsComponentPage({ slug, DocsComponent }: DocsComponentPa
             <BreadcrumbJsonLd
                 items={[
                     { name: "Home", path: "/" },
-                    { name: "Components", path: "/docs/components" },
+                    { name: "Components", path: "/experience/components" },
                     {
                         name: component.category,
                         path: getCategoryHubPath(component.category),

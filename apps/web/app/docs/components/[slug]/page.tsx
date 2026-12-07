@@ -23,7 +23,7 @@ export default async function ComponentPage(props: PageProps) {
     const { slug } = await props.params;
 
     if (isHiddenComponentSlug(slug)) {
-        redirect("/docs/components");
+        redirect("/experience/components");
     }
 
     const component = getComponent(slug);

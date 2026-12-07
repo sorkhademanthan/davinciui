@@ -1,6 +1,6 @@
 export const DOCS_TABS = [
   { id: "documentation", label: "Documentation", href: "/docs" },
-  { id: "components", label: "Components", href: "/docs/components" },
+  { id: "components", label: "Components", href: "/experience/components" },
 ] as const
 
 export type DocsTabId = "documentation" | "components" | "guides"

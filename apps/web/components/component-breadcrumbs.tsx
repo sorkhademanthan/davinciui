@@ -30,7 +30,7 @@ export function ComponentBreadcrumbs({
     : [
         { label: "Home", href: "/" },
         { label: "Docs", href: "/docs" },
-        { label: "Components", href: "/docs/components" },
+        { label: "Components", href: "/experience/components" },
       ]
 
   const items: Crumb[] = [
