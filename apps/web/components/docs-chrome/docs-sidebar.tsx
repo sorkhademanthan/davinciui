@@ -3,80 +3,11 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import {
-  Accessibility,
-  Activity,
-  ArrowRightLeft,
-  BookOpen,
-  Boxes,
-  Compass,
-  Download,
-  FileText,
-  GitPullRequest,
-  History,
-  Layers,
-  Monitor,
-  Moon,
-  MoveHorizontal,
-  Palette,
-  Plug,
-  Rocket,
-  Route,
-  Settings,
-  Shapes,
-  Sparkles,
-  Square,
-  Terminal,
-  TextCursorInput,
-  Triangle,
-  Type,
-  Zap,
-  type LucideIcon,
-} from "lucide-react"
 
 import { getDocsNavForTab, type DocsNavGroup } from "@/config/docs"
 import { cn } from "@/lib/utils"
 
 import { getActiveDocsTab } from "./docs-tabs"
-
-const icons: Record<string, LucideIcon> = {
-  Introduction: BookOpen,
-  Components: Boxes,
-  Installation: Download,
-  Quickstart: Rocket,
-  Configuration: Settings,
-  Theming: Palette,
-  "Dark mode": Moon,
-  CLI: Terminal,
-  Typeset: Type,
-  Skills: Sparkles,
-  Registry: Boxes,
-  Changelog: History,
-  Foundations: Layers,
-  Colors: Palette,
-  Typography: Type,
-  Spacing: MoveHorizontal,
-  Sizing: MoveHorizontal,
-  Borders: Square,
-  "Border Radius": Square,
-  Shadows: Square,
-  Motion: Activity,
-  Breakpoints: Monitor,
-  Icons: Shapes,
-  MCP: Plug,
-  Guides: Compass,
-  "Next.js": Triangle,
-  Vite: Zap,
-  Remix: Route,
-  Forms: TextCursorInput,
-  Accessibility,
-  Migrating: ArrowRightLeft,
-  Contributing: GitPullRequest,
-}
-
-function iconFor(title: string): LucideIcon {
-  return icons[title] ?? (title.includes("Components") ? Boxes : FileText)
-}
 
 type NavItem = DocsNavGroup["items"][number]
 
@@ -91,7 +22,6 @@ function SidebarLink({
   onNavigate?: () => void
   activeRef?: RefObject<HTMLAnchorElement | null>
 }) {
-  const Icon = iconFor(item.title)
   return (
     <Link
       href={item.href}
@@ -100,13 +30,12 @@ function SidebarLink({
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
       className={cn(
-        "flex h-8 items-center gap-2 rounded-[10px] px-2 text-sm transition-colors duration-150",
+        "flex items-center gap-2 rounded-md px-2 py-1.5 text-[13.5px] leading-5 transition-colors",
         active
-          ? "bg-primary/6 font-medium text-primary hover:bg-primary/6"
-          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+          ? "bg-zinc-900 font-medium text-white shadow-sm dark:bg-white dark:text-zinc-900"
+          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100",
       )}
     >
-      <Icon className="size-4 shrink-0" aria-hidden="true" />
       <span className="truncate">{item.title}</span>
     </Link>
   )
@@ -146,13 +75,13 @@ export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
   }, [pathname])
 
   return (
-    <nav aria-label="Documentation navigation" className="flex flex-col gap-6 px-6 pb-12 pt-10">
+    <nav aria-label="Documentation navigation" className="flex flex-col gap-6 px-2.5 py-3">
       {groups.map((group) => (
         <div key={group.title}>
-          <p className="mb-3 px-2 text-sm font-medium text-muted-foreground">
+          <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             {group.title}
           </p>
-          <div className="flex flex-col gap-px">
+          <div className="flex flex-col gap-0.5">
             {group.items.map((item) => {
               if (item.items?.length) {
                 const isOpen = expanded[item.href] ?? false
@@ -161,7 +90,6 @@ export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
                     pathname === child.href ||
                     pathname.startsWith(`${child.href}/`),
                 )
-                const Icon = iconFor(item.title)
                 return (
                   <div key={item.href}>
                     <button
@@ -174,13 +102,12 @@ export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
                       }
                       aria-expanded={isOpen}
                       className={cn(
-                        "flex h-8 w-full items-center gap-2 rounded-[10px] px-2 text-sm transition-colors duration-150",
+                        "flex w-full items-center gap-1 rounded px-2 py-1 text-left text-[11px] font-semibold uppercase tracking-wide transition-colors",
                         childActive
-                          ? "font-medium text-primary hover:bg-primary/6"
-                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                          ? "text-zinc-900 dark:text-zinc-100"
+                          : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200",
                       )}
                     >
-                      <Icon className="size-4 shrink-0" aria-hidden="true" />
                       <span className="flex-1 truncate text-left">{item.title}</span>
                       <svg
                         viewBox="0 0 16 16"
@@ -201,7 +128,7 @@ export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
                       </svg>
                     </button>
                     {isOpen ? (
-                      <div className="ml-3 flex flex-col gap-px border-l border-border/60 pl-2">
+                      <div className="mt-1 flex flex-col gap-0.5">
                         {item.items.map((child) => {
                           const active =
                             pathname === child.href ||
