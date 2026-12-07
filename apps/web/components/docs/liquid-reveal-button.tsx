@@ -35,7 +35,7 @@ export async function LiquidRevealButtonDocs() {
           preview: (
             <div className="flex min-h-[220px] items-center justify-center px-6">
               <LiquidRevealButton
-                href="/docs/components"
+                href="/experience/components"
                 backgroundColor="#38bdf8"
                 hoverColor="#0f172a"
                 textColor="#0f172a"
@@ -49,7 +49,7 @@ export async function LiquidRevealButtonDocs() {
           code: `import { LiquidRevealButton } from "@/components/ui/liquid-reveal-button"
 
 <LiquidRevealButton
-  href="/docs/components"
+  href="/experience/components"
   backgroundColor="#38bdf8"
   hoverColor="#0f172a"
   textColor="#0f172a"

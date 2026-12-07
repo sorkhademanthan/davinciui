@@ -37,7 +37,7 @@ export async function AnimatedPillButtonDocs() {
           preview: (
             <div className="flex min-h-[220px] items-center justify-center px-6">
               <AnimatedPillButton
-                href="/docs/components"
+                href="/experience/components"
                 size="lg"
                 activeColor="#f97316"
               >
@@ -48,7 +48,7 @@ export async function AnimatedPillButtonDocs() {
           code: `import { AnimatedPillButton } from "@/components/ui/animated-pill-button"
 
 <AnimatedPillButton
-  href="/docs/components"
+  href="/experience/components"
   size="lg"
   activeColor="#f97316"
 >

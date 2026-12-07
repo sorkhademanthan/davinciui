@@ -62,7 +62,7 @@ export async function LiquidChromeButtonDocs() {
                 size={96}
                 borderWidth={8}
                 speed={0}
-                href="/docs/components"
+                href="/experience/components"
                 icon="folder"
                 ariaLabel="Browse components"
               />
@@ -74,7 +74,7 @@ export async function LiquidChromeButtonDocs() {
   size={96}
   borderWidth={8}
   speed={0}
-  href="/docs/components"
+  href="/experience/components"
   icon="folder"
   ariaLabel="Browse components"
 />`,

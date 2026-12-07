@@ -67,7 +67,7 @@ export function NavigationMenuPreview() {
                 <ListItem href="/docs/installation" title="Installation">
                   How to install dependencies and structure your app.
                 </ListItem>
-                <ListItem href="/docs/components" title="Typography">
+                <ListItem href="/experience/components" title="Typography">
                   Styles for headings, paragraphs, lists and more.
                 </ListItem>
               </ul>
@@ -120,7 +120,7 @@ export function NavigationMenuWithIconPreview() {
                 <ListItem href="/docs" title="Getting started">
                   Introduction and quick start.
                 </ListItem>
-                <ListItem href="/docs/components" title="Components">
+                <ListItem href="/experience/components" title="Components">
                   Browse all components.
                 </ListItem>
               </ul>
@@ -238,7 +238,7 @@ export function NavigationMenuPillPreview() {
                 <ListItem href="/docs" title="Overview">
                   Everything the platform can do.
                 </ListItem>
-                <ListItem href="/docs/components" title="Changelog">
+                <ListItem href="/experience/components" title="Changelog">
                   What shipped this week.
                 </ListItem>
               </ul>
@@ -279,7 +279,7 @@ export function NavigationMenuSolidPreview() {
                 <ListItem href="/docs" title="Overview">
                   Everything the platform can do.
                 </ListItem>
-                <ListItem href="/docs/components" title="Changelog">
+                <ListItem href="/experience/components" title="Changelog">
                   What shipped this week.
                 </ListItem>
               </ul>
@@ -320,7 +320,7 @@ export function NavigationMenuUnderlinePreview() {
                 <ListItem href="/docs" title="Overview">
                   Everything the platform can do.
                 </ListItem>
-                <ListItem href="/docs/components" title="Changelog">
+                <ListItem href="/experience/components" title="Changelog">
                   What shipped this week.
                 </ListItem>
               </ul>
@@ -402,7 +402,7 @@ export function NavigationMenuActivePreview() {
                 <ListItem href="/docs" title="Overview">
                   Everything the platform can do.
                 </ListItem>
-                <ListItem href="/docs/components" title="Changelog">
+                <ListItem href="/experience/components" title="Changelog">
                   What shipped this week.
                 </ListItem>
               </ul>
