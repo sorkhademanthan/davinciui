@@ -53,7 +53,7 @@ const PATHS = [
   },
   {
     title: "Browse components",
-    href: "/docs/components",
+    href: "/experience/components",
     desc: "Previews, install commands, source, props, and examples.",
   },
   {
@@ -110,7 +110,7 @@ export default function DocsPage() {
             Get Started <ArrowRight className="size-3.5" />
           </Link>
           <Link
-            href="/docs/components"
+            href="/experience/components"
             className="inline-flex h-9 items-center rounded-md border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             Browse Components
@@ -233,8 +233,8 @@ export default function Page() {
               — install, configure, theme, and drive the CLI.
             </li>
             <li>
-              <Link href="/docs/components" className="underline underline-offset-4">Components</Link>{" "}
-              — the catalog: previews, install commands, source, and props per component.
+              <Link href="/experience/components" className="underline underline-offset-4">Components</Link>{" "}
+              — the live gallery: previews, install commands, source, and props per component.
             </li>
             <li>
               <Link href="/docs/foundations/colors" className="underline underline-offset-4">Foundations</Link>{" "}
@@ -283,7 +283,7 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section title="Go deeper" id="go-deeper">
+        <Section title="Go deeper" id="go-deeper" className="-mt-[14px]">
           <div className="grid gap-3 sm:grid-cols-3">
             {(
               [

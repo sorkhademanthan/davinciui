@@ -69,7 +69,6 @@ const SITE_SECTIONS: SiteLink[] = [
     title: "Components",
     href: "/experience/components",
     items: [
-      { title: "Documentation index", href: "/docs/components" },
       { title: "Live gallery", href: "/experience/components" },
       { title: "Blocks", href: "/blocks" },
       ...docsComponentCategories().map((category) => ({
@@ -298,7 +297,7 @@ export default function SitemapPage() {
                   Components
                 </h2>
                 <Link
-                  href="/docs/components"
+                  href="/experience/components"
                   className="text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
                 >
                   Browse all

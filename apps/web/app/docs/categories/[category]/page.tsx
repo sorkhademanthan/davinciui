@@ -106,7 +106,7 @@ export default async function CategoryHubPage({
     dateModified: updatedAt,
     isPartOf: {
       "@type": "WebPage",
-      "@id": absoluteUrl("/docs/components"),
+      "@id": absoluteUrl("/experience/components"),
       name: "DavinciUI Components",
     },
     mainEntity: {
@@ -127,7 +127,7 @@ export default async function CategoryHubPage({
         items={[
           { name: "Home", path: "/" },
           { name: "Docs", path: "/docs" },
-          { name: "Components", path: "/docs/components" },
+          { name: "Components", path: "/experience/components" },
           { name: category, path },
         ]}
       />
@@ -142,7 +142,7 @@ export default async function CategoryHubPage({
           items={[
             { label: "Home", href: "/" },
             { label: "Docs", href: "/docs" },
-            { label: "Components", href: "/docs/components" },
+            { label: "Components", href: "/experience/components" },
             { label: category },
           ]}
         />
@@ -160,7 +160,7 @@ export default async function CategoryHubPage({
               {items.length} {items.length === 1 ? "component" : "components"}
             </span>
             <Link
-              href="/docs/components"
+              href="/experience/components"
               className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
             >
               Browse all components
@@ -257,7 +257,7 @@ export default async function CategoryHubPage({
         <p className="mt-8 text-sm text-muted-foreground">
           Looking for a different kind of component?{" "}
           <Link
-            href="/docs/components"
+            href="/experience/components"
             className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
           >
             See every category

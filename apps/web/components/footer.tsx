@@ -50,7 +50,7 @@ const footerGroups = [
     links: [
       { label: "Documentation", href: "/docs" },
       { label: "Installation", href: "/docs/installation" },
-      { label: "Component categories", href: "/docs/components" },
+      { label: "Components", href: "/experience/components" },
       { label: "Theming", href: "/docs/theming" },
       { label: "Guides", href: "/docs/guides" },
       { label: "MCP server", href: "/docs/mcp" },
