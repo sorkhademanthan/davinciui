@@ -23,7 +23,7 @@ export function DocsHeader() {
         className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md"
       >
       {/* Row 1 — navbar */}
-      <div className="h-14 w-full">
+      <div className="h-18 w-full">
         <div className="mx-auto grid h-full w-full grid-cols-[auto_1fr_auto] items-center gap-3 px-4 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -37,7 +37,7 @@ export function DocsHeader() {
             <Link
               href="/"
               prefetch={false}
-              className="inline-flex min-w-0 items-center gap-2 rounded-md text-foreground"
+              className="relative -left-[5px] inline-flex min-w-0 items-center gap-2 rounded-md text-foreground"
             >
               <DavinciUILogo className="size-8 shrink-0" />
               <span className="hidden min-w-0 translate-y-[2px] truncate text-xl font-semibold tracking-tight min-[360px]:inline">
@@ -46,7 +46,7 @@ export function DocsHeader() {
             </Link>
             <nav
               aria-label="Primary"
-              className="ml-2 hidden items-center gap-0.5 text-sm min-[1120px]:flex"
+              className="ml-2 hidden items-center gap-0.5 text-[15px] font-normal min-[1120px]:flex"
             >
               {SITE_NAV_ITEMS.map((item) => {
                 const active = isSiteNavItemActive(pathname, item.href)
@@ -93,7 +93,7 @@ export function DocsHeader() {
             <Link
               href="/docs/installation"
               prefetch={false}
-              className="hidden h-[34px] shrink-0 items-center whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
+              className="hidden h-[34px] shrink-0 items-center whitespace-nowrap rounded-xl bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Get started
             </Link>

@@ -3,7 +3,7 @@
    packages/ui/src/styles/globals.css; no Archil brand values. */
 
 :root {
-  --docs-header-h: 56px;
+  --docs-header-h: 72px;
   --docs-tabs-h: 0px;
   --docs-chrome-h: calc(var(--docs-header-h) + 1px);
   --docs-sidebar-w: 220px;

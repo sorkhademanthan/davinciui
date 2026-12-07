@@ -75,7 +75,7 @@ export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
   }, [pathname])
 
   return (
-    <nav aria-label="Documentation navigation" className="flex flex-col gap-6 px-2.5 py-3">
+    <nav aria-label="Documentation navigation" className="flex flex-col gap-6 px-2.5 py-3 lg:pt-10">
       {groups.map((group) => (
         <div key={group.title}>
           <p className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
