@@ -23,6 +23,25 @@
 
 ## Active task
 
+- **Gallery/detail header + card typography, home card swap, All-tab order — 2026-12-07 — DONE / verified locally; committing + deploying now.**
+  - Request: enlarge the `/experience/components` header and the component-page header to match, then trim the description one step; enlarge the gallery card title/description; replace the home "CMS Media Bento" showcase card with "Curved Inline Type"; swap CMS Media Bento ↔ Curved Inline Type and CMS Media Bento ↔ GSAP Text in the All tab order.
+  - Final sizes: gallery + component-page h1 `text-4xl` (36px/45), description `mt-2 max-w-2xl text-base` (16px/24) in `app/experience/components/page.tsx` and `components/docs-page-layout.tsx`; gallery card title `text-base` (16px), description `text-sm` (14px, 2-line clamp) in `components-gallery-client.tsx`.
+  - `components/landing/home-page-client.tsx`: CMS Media Bento card → Curved Inline Type (`/experience/components/curved-inline-type`, tag Text Animations, blurb "Headline lines ride an invisible vertical drum", `pointer-events-none` preview). `registry/index.ts` `FEATURED_SLUGS`: curved-inline-type and cms-media-bento swapped, then cms-media-bento and gsap-text swapped (Curved now #6, GSAP Text #10, CMS Media Bento #20).
+  - Verified Playwright 1440: gallery + spiral pages byte-identical header metrics (36px title, 16px desc, x252), card text 16/14px, home has curved card and 0 bento cards, All tab order confirmed, `hOverflow 0`, 0 page errors; ESLint + `tsc --noEmit` clean.
+  - Committed in 3 commits and pushed; Vercel production deploy triggered.
+
+- **Components gallery: larger page header — 2026-12-07 — DONE / verified locally; superseded by the entry above (final sizes text-4xl/text-base).**
+  - Request: increase the size of the "Components" header + "Production-ready components …" blurb on `/experience/components`.
+  - `apps/web/app/experience/components/page.tsx`: h1 `text-2xl` → `text-3xl` (24 → 30px); description `mt-1 text-sm` → `mt-1.5 max-w-2xl text-base` (14 → 16px).
+  - Verified Playwright 1440/390: h1 30px/37.5, description 16px/24, `hOverflow 0`, 0 page errors; ESLint + filtered `tsc --noEmit` clean. Screenshot `gallery-header-bigger.png`.
+
+- **Docs chrome: navbar parity + three-column top alignment — 2026-12-07 — DONE / verified locally; uncommitted.**
+  - Request: on `/docs`, move the header logo 5px left; make the docs navbar font/weight match the main navbar; and align the left sidebar "Getting started", center "Docs" eyebrow, and right "On this page" on one horizontal line.
+  - `apps/web/components/docs-chrome/docs-header.tsx`: logo Link gets `relative -left-[5px]` (logo x 24 → 19 at 1440); primary nav `text-sm` → `text-[15px] font-normal` (matches home 15px/400); "Get started" CTA `text-sm font-semibold` → `text-[15px] font-medium`.
+  - `apps/web/components/docs-chrome/docs-sidebar.tsx`: nav `px-2.5 py-3` → `px-2.5 py-3 lg:pt-10` so the first group title lines up with the center/right rails (mobile drawer unchanged).
+  - Verified Playwright 1440/1280: left/center/right labels all `y=113`; 1024 left+center `y=113` (right rail hidden, mobile TOC dropdown shifts center to 183); logo x=19 desktop, x=55 mobile; nav computed 15px/400 (home identical); 0 overflow, 0 console/page errors; ESLint clean; filtered `tsc --noEmit` clean.
+  - Uncommitted together with the earlier docs navbar height change (`docs.css --docs-header-h: 72px` + `docs-header.tsx h-18` → both headers 73px).
+
 - **Docs sidebar: remove all item icons — 2026-12-07 — DONE / verified locally; uncommitted.**
   - Request: remove every icon from the docs left sidebar nav and make its spacing/layout clean.
   - `apps/web/components/docs-chrome/docs-sidebar.tsx`: deleted the `icons`/`iconFor` map and all `lucide-react` imports; `SidebarLink` now renders text only (removed the per-item Lucide icon and the `/experience/` component dot indicator); collapsible group buttons render text only. Kept the small expand/collapse chevron (functional disclosure affordance) on collapsible groups. Removed the now-unneeded `gap-2` on links. Applies to desktop aside and mobile drawer (both render `DocsSidebar`).

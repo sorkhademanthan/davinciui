@@ -410,8 +410,8 @@ export default function Home() {
                   href="/experience/components/curved-inline-type"
                   slug="curved-inline-type"
                   title="Curved Inline Type"
-                  blurb="Headlines ride an invisible vertical drum"
-                  tag="Typography"
+                  blurb="Headline lines ride an invisible vertical drum"
+                  tag="Text Animations"
                 >
                   <div className="pointer-events-none absolute inset-0">
                     <CurvedInlineTypeCardPreview />
