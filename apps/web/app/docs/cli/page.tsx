@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function CliPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="CLI"
         description="Use the shadcn CLI to add DavinciUI components to your project."
@@ -168,7 +168,7 @@ pnpm dlx shadcn@latest search @davinciui --query "text"`}
             . For the distribution model behind these commands, see{" "}
             <Link href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
             and to browse what to install,{" "}
-            <Link href="/docs/components" className="underline underline-offset-4">Components</Link>.
+            <Link href="/experience/components" className="underline underline-offset-4">Components</Link>.
           </p>
         </Section>
       </div>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RegistryPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Registry"
         description="How the DavinciUI registry works. Browse registry.json, install any item with the shadcn CLI, and pin the @davinciui namespace."
@@ -109,7 +109,7 @@ export default function RegistryPage() {
           <p className="text-sm leading-6 text-muted-foreground">
             Pick a component from{" "}
             <Link
-              href="/docs/components"
+              href="/experience/components"
               className="underline underline-offset-4"
             >
               Components

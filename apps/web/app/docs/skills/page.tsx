@@ -32,7 +32,7 @@ const PROMPTS = [
 
 export default function SkillsPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Skills"
         description="Teach your AI assistant DavinciUI skills so it installs and composes the right animated components."
@@ -288,7 +288,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
               <code className="font-mono">view</code> the candidate first, or
               copy the slug from the{" "}
               <Link
-                href="/docs/components"
+                href="/experience/components"
                 className="underline underline-offset-4"
               >
                 Components

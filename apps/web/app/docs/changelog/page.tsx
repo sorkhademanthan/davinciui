@@ -27,7 +27,7 @@ const ARCHIVE = [
 
 export default function ChangelogPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Changelog"
         description="Latest updates and announcements from DavinciUI. New components, agent skills, docs, and distribution improvements."
@@ -125,7 +125,7 @@ export default function ChangelogPage() {
           <p className="text-sm leading-6 text-muted-foreground">
             Browse the full set in{" "}
             <Link
-              href="/docs/components#cursor-effects"
+              href="/experience/components?tab=Cursor%20Effects"
               className="underline underline-offset-4"
             >
               Components → Cursor Effects
@@ -159,7 +159,7 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
           <p className="text-sm leading-6 text-muted-foreground">
             See them all under{" "}
             <Link
-              href="/docs/components#text-animations"
+              href="/experience/components?tab=Text%20Animations"
               className="underline underline-offset-4"
             >
               Components → Text Animations
@@ -217,7 +217,7 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
           </div>
           <p className="text-sm leading-6 text-muted-foreground">
             For the current catalog, see{" "}
-            <Link href="/docs/components" className="underline underline-offset-4">
+            <Link href="/experience/components" className="underline underline-offset-4">
               Components
             </Link>{" "}
             — it is generated from the registry, so it never goes stale.
