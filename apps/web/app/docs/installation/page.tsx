@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function InstallationPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Install DavinciUI"
         description="How to install DavinciUI in Next.js or Vite. Add components with the shadcn CLI."
@@ -143,7 +143,7 @@ export default function InstallationPage() {
         <Section title="Install a first component" id="install-a-first-component">
           <p className="text-sm leading-6 text-muted-foreground">
             Pick any component from{" "}
-            <Link href="/docs/components" className="underline underline-offset-4">
+            <Link href="/experience/components" className="underline underline-offset-4">
               Components
             </Link>{" "}
             and add it:

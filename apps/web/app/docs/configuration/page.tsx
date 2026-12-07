@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ConfigurationPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Configuration"
         description="Configuration for DavinciUI \u2014 the components.json file for the shadcn CLI."
