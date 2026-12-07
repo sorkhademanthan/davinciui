@@ -7,7 +7,6 @@ import rehypeSlug from "rehype-slug"
 
 import { mdxComponents } from "@/components/mdx/mdx-components"
 import { DocByline } from "@/components/doc-byline"
-import { Breadcrumbs } from "@/components/breadcrumbs"
 import { PageContextMenu } from "@/components/page-context-menu"
 import {
   BreadcrumbJsonLd,
@@ -119,37 +118,42 @@ export default async function DocsMdxPage({
         path={path}
         dateModified={updatedAt}
       />
-      <div className="docs-prose w-full py-6 md:py-8 lg:px-8 lg:py-10">
-      <Breadcrumbs
-        className="mb-5"
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Docs", href: "/docs" },
-          { label: doc.frontmatter.title },
-        ]}
-      />
-      <div className="flex items-start justify-between gap-4">
-        <p className="docs-eyebrow">{doc.frontmatter.eyebrow ?? "Docs"}</p>
-        <PageContextMenu content={pageMarkdown} className="shrink-0" />
-      </div>
-      <h1>{doc.frontmatter.title}</h1>
-      {doc.frontmatter.description ? (
-        <p className="docs-lead">{doc.frontmatter.description}</p>
-      ) : null}
-      <DocByline path={path} date={updatedAt} className="mt-3" />
-      <MDXRemote
-        source={doc.content}
-        components={mdxComponents}
-        options={{
-          mdxOptions: {
-            rehypePlugins: [
-              rehypeSlug,
-              [rehypePrettyCode, prettyCodeOptions],
-              [rehypeAutolinkHeadings, autolinkOptions],
-            ],
-          },
-        }}
-      />
+      <div className="w-full pb-6 md:pb-8 lg:pb-10">
+        <div className="relative">
+          <div className="mb-3 flex md:mb-0 md:block">
+            <PageContextMenu
+              content={pageMarkdown}
+              className="ml-auto md:ml-0 md:absolute md:right-0 md:top-0 md:z-10"
+            />
+          </div>
+          <div className="space-y-4">
+            <p className="docs-eyebrow">{doc.frontmatter.eyebrow ?? "Docs"}</p>
+            <h1 className="text-[36px] font-medium leading-[1.15] tracking-tight">
+              {doc.frontmatter.title}
+            </h1>
+            {doc.frontmatter.description ? (
+              <p className="max-w-2xl text-[15px] leading-7 text-muted-foreground">
+                {doc.frontmatter.description}
+              </p>
+            ) : null}
+            <DocByline path={path} date={updatedAt} />
+          </div>
+        </div>
+        <div className="docs-prose mt-10">
+          <MDXRemote
+            source={doc.content}
+            components={mdxComponents}
+            options={{
+              mdxOptions: {
+                rehypePlugins: [
+                  rehypeSlug,
+                  [rehypePrettyCode, prettyCodeOptions],
+                  [rehypeAutolinkHeadings, autolinkOptions],
+                ],
+              },
+            }}
+          />
+        </div>
       </div>
     </>
   )
