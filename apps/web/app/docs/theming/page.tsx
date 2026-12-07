@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ThemingPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Theming"
         description="Theming with CSS variables. Customize colors, radius and semantic tokens."

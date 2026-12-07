@@ -54,7 +54,7 @@ const scale = [
 
 export default function TypesetPage() {
   return (
-    <div className="w-full max-w-[648px] py-6 md:py-8 lg:px-0 lg:py-10">
+    <div className="w-full max-w-[648px] pb-6 md:pb-8 lg:pb-10">
       <TechArticleJsonLd
         title="Typeset"
         description="Prose styling for rendered markdown. Install one CSS file you own, wrap content in a preset, and tune three values."
