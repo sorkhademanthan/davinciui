@@ -276,7 +276,7 @@ export const motion: Record<string, string> = {
   "voice-recorder":
     "A red status dot pulses while recording and the button scales on hover and press; the waveform bars are static, not animated. No duration or easing props exist and prefers-reduced-motion is not detected.",
   "water-reflection-carousel":
-    "Idle rotation advances a panel position at autoRotateSpeed panels per second and eases toward it with a 1 - exp(-8.5dt) filter, pausing on hover and focus. Drag sets the target directly, release carries velocity that decays at 0.94 per 60fps frame, wheel clamps each delta to plus or minus 240 and adds 0.0022 panels per unit, and arrow keys step one panel. One requestAnimationFrame loop writes ring rotation and reflection uniforms; the loop idles offscreen. prefers-reduced-motion stops autoplay and pauses panel videos but keeps drag, wheel, and keys active.",
+    "The glass lens eases toward the pointer and fades as it leaves a panel. Moving through the reflection creates a trail of overlapping ripples. Each wave spreads from its original position and settles after about 1.65 seconds. The ring supports idle rotation, drag momentum, wheel input, and keyboard navigation. Reduced motion stops idle rotation and water movement.",
   "wave-bars-loader":
     "Four bars morph height through keyframes with linear easing; speed divides a 1.8s base duration, and paused freezes playback. A prefers-reduced-motion media query disables the animation, leaving static staircase heights.",
 };

@@ -276,7 +276,7 @@ export const accessibility: Record<string, string> = {
   "voice-recorder":
     "The record control is a button with a dynamic Start or Stop recording aria-label and aria-pressed, errors use role=status, and playback uses native audio controls. Timer and waveform changes are not announced, and the waveform is decorative.",
   "water-reflection-carousel":
-    "The stage is a labelled region with aria-roledescription='carousel' and is focusable when interactive; ArrowLeft and ArrowRight step one panel and Home and End jump to the ends. The canvas is aria-hidden and a visually hidden list names every project, exposing links when items include href. The Videos / Images switch is a group of pressed buttons. Pointer, wheel, and drag are optional, and the glass lens is decorative. Reduced motion stops autoplay and video playback while manual navigation remains available.",
+    "The carousel is a labelled, focusable region when interactive. Left and Right move one panel, and Home and End jump to the first and last items. A visually hidden list exposes project titles and links. Reduced motion keeps manual navigation available and disables animated ripples.",
   "wave-bars-loader":
     "The wrapper uses role=status with aria-label, defaulting to Loading, and the bars are aria-hidden, so screen readers get one status announcement. The ariaLabel prop customizes the announced text.",
 };
