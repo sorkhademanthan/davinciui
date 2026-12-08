@@ -98,6 +98,7 @@ export const DOCS_SLUGS = [
   "infinite-image-gallery",
   "circular-gallery",
   "curve-wall",
+  "water-reflection-carousel",
   "spiral-media-gallery",
   "3d-flow-gallery",
   "ambient-strip",

@@ -737,6 +737,15 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "circular-gallery",
     addedAt: "2026-11-04",
   },
+  "water-reflection-carousel": {
+    title: "Water Reflection Carousel",
+    description:
+      "A theme-aware curved gallery of editorial image panels floating over a living water reflection, with drag, wheel, keyboard control, and a glass lens that refracts the panel under the cursor.",
+    category: "Premium Components",
+    extraCategories: ["Visual Effects", "Interactions"],
+    slug: "water-reflection-carousel",
+    addedAt: "2026-12-05",
+  },
   "curve-wall": {
     title: "Curve Wall",
     description:
@@ -1219,6 +1228,7 @@ export const FEATURED_SLUGS = [
   "lens-drift-grid",
   "curved-inline-type",
   "circular-gallery",
+  "water-reflection-carousel",
   "streamline-carousel",
   "cinematic-card-carousel",
   "gsap-text",

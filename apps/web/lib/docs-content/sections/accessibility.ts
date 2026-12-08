@@ -275,6 +275,8 @@ export const accessibility: Record<string, string> = {
     "The stage exposes role=img with a fixed aria-label, and the duplicated track and all images are hidden from assistive tech. Alt text on items is ignored because each img uses alt empty.",
   "voice-recorder":
     "The record control is a button with a dynamic Start or Stop recording aria-label and aria-pressed, errors use role=status, and playback uses native audio controls. Timer and waveform changes are not announced, and the waveform is decorative.",
+  "water-reflection-carousel":
+    "The carousel is a labelled, focusable region when interactive. Left and Right move one panel, and Home and End jump to the first and last items. A visually hidden list exposes project titles and links. Reduced motion keeps manual navigation available and disables animated ripples.",
   "wave-bars-loader":
     "The wrapper uses role=status with aria-label, defaulting to Loading, and the bars are aria-hidden, so screen readers get one status announcement. The ariaLabel prop customizes the announced text.",
 };
