@@ -15,13 +15,24 @@
 ## Repo snapshot
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
-- Branch: `main`
-- HEAD: latest commit on `main` (see `git log -1`); SEO Phase 3 + Performance steps 0–4 committed and pushed in `fdc0efa..HEAD`.
-- Working tree: clean. Repo is **public**.
+- Branch: `3d-reflection-carousel` (water-reflection work); `main` for everything else.
+- HEAD: `5fac30e` on `3d-reflection-carousel`; `main` has the SEO Phase 3 + Performance steps 0–4 work in `fdc0efa..HEAD`.
+- Working tree: modified `CONTEXT.md`, `packages/ui/src/components/water-reflection-carousel.tsx`, `apps/web/public/r/water-reflection-carousel.json` (uncommitted). Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Water Reflection Carousel: card hover glow + interactive water ripples + water shader upgrade — 2026-12-08 — DONE / verified locally; uncommitted.**
+  - Goal: reproduce the Framer 3D Water Carousel interaction set: per-panel hover illumination, real water distortion with localized pointer ripples, keeping the glass lens independent. (Reference recordings were not present on this machine and the Framer app has no readable interaction details, so the written spec was the guidance; architecture kept: real mirrored panel geometry, not a CSS transform.)
+  - `packages/ui/src/components/water-reflection-carousel.tsx`:
+    - Hover glow: per-panel `uHover` uniform animated in the frame loop (τ 0.14 s enter / 0.24 s leave), edge mask + fresnel + soft halo + restrained specular in the fragment shader; raycast already picks exactly one panel; glow is independent of the lens setting.
+    - Water: shared `vWater` world-space UV per reflected vertex; multi-frequency value-noise + sine distortion; 10-slot ripple pool (`uRipples` vec4 = uv/age/strength) spawned along the pointer trajectory over the reflection only (raycast hit → CPU water UV), aspect-corrected rings with overlapping wave frequencies, natural decay (2.8 s life); background water keeps animating while ripples settle; stationary pointer creates no new ripples.
+    - Shared uniform objects across materials (time/pointer/water/ripples), per-frame updates once; no per-frame allocations.
+    - Lens: extended to water hover, smoothed position + opacity fade (no flicker), still a separate screen-space RT effect.
+  - Registry regenerated (`apps/web/public/r/water-reflection-carousel.json`). Temporary QA demo route was created and deleted.
+  - Verified: web `tsc --noEmit` clean; `pnpm lint` green (UI + web); `pnpm validate:docs` all pass (134 with examples); `pnpm validate:registry` OK (168/144). Playwright (system Chrome) on docs/experience/gallery at 1440 + 390: 200, canvas mounts, 0 console/page errors, 0 overflow, 0 broken images, gallery card present. Ripple probe (temporary dataset attribute, removed): 0 active ripples before, 10 (pool cap) after a water sweep, 0 after settling. Hover glow and ripple distortion inspected on 2–3× crops.
+  - Not committed.
 
 - **Water Reflection Carousel (3D curved gallery + water reflection + glass lens) — 2026-12-05 — DONE / verified locally; uncommitted.**
   - Goal: production-grade recreation of the Framer “3D Water Carousel” reference on branch `3d-reflection-carousel`: 12-panel curved ring, mirrored animated water reflection, canvas titles, hover lens refraction, drag/wheel/keyboard, image panels, light/dark theming, responsive framing.
