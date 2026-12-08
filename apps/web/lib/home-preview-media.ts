@@ -10,6 +10,13 @@ const BASE = (
   process.env.NEXT_PUBLIC_HOME_PREVIEW_VIDEO_BASE ?? "/preview-videos/home"
 ).replace(/\/$/, "");
 
+/**
+ * Cache-busting version for generated posters/videos. `/preview-videos/*` is
+ * served with a 7-day max-age, so bump this whenever poster bytes change to
+ * force browsers and the CDN to fetch the new image.
+ */
+export const PREVIEW_MEDIA_VERSION = "8";
+
 export type HomePreviewTheme = "light" | "dark";
 
 export type HomePreviewOverrides = Record<
@@ -164,7 +171,7 @@ export function homePreviewPoster(
   theme: HomePreviewTheme,
 ): string {
   const posterTheme = POSTER_THEME_OVERRIDES[slug] ?? theme;
-  return `${BASE}/${slug}/${slug}-${posterTheme}.webp`;
+  return `${BASE}/${slug}/${slug}-${posterTheme}.webp?v=${PREVIEW_MEDIA_VERSION}`;
 }
 
 export function homePreviewMedia(

@@ -7,11 +7,10 @@ import { useHydratedReducedMotion } from "@/hooks/use-hydrated-reduced-motion";
 import {
   contentfulPreviewSource,
   homePreviewMedia,
+  PREVIEW_MEDIA_VERSION,
   type HomePreviewOverrides,
   type HomePreviewTheme,
 } from "@/lib/home-preview-media";
-
-const PREVIEW_MEDIA_VERSION = "7";
 
 type PreviewMediaContextValue = {
   overrides: HomePreviewOverrides;
@@ -145,7 +144,7 @@ export function VideoPreviewMedia({
 
   const media = homePreviewMedia(slug, theme, overrides);
   const source = media.sources[0];
-  const poster = withMediaVersion(media.poster);
+  const poster = media.poster;
   const showVideo =
     mounted &&
     inView &&
