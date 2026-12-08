@@ -18,8 +18,8 @@ import {
   TextureLoader,
   Vector2,
   Vector3,
+  Vector4,
   WebGLRenderer,
-  WebGLRenderTarget,
   type Object3D,
 } from "three";
 import {
@@ -90,41 +90,44 @@ export interface WaterReflectionCarouselProps {
 const TAU = Math.PI * 2;
 const BASE_RADIUS = 5;
 const REFLECTION_GAP = 0.035;
-const GALLERY_WIDTH_RATIO = 0.86;
-const GALLERY_WIDTH_BY_HEIGHT = 1.65;
+const GALLERY_WIDTH_RATIO = 0.90;
+const GALLERY_WIDTH_BY_HEIGHT = 1.73;
 const LOOK_AT_Y = -0.34;
 const CAMERA_FOV = 60;
 const FALLBACK_SIZE = 96;
+const RIPPLE_COUNT = 18;
+const RIPPLE_LIFETIME = 1.65;
+const RIPPLE_SPACING = 0.16;
 
 export const WATER_REFLECTION_DEFAULT_ITEMS: WaterReflectionCarouselItem[] = [
   {
-    src: "/images/water-reflection-carousel/prism-bloom.webp",
-    alt: "Portrait lit by a green and pink prism gradient",
+    src: "/images/water-reflection-carousel/prismatic-moss.webp",
+    alt: "Iridescent glass sphere floating above moss and yellow flowers",
     title: "Prism / Bloom",
   },
   {
-    src: "/images/water-reflection-carousel/red-echo.webp",
-    alt: "Figure lit in saturated red against darkness",
+    src: "/images/water-reflection-carousel/vermilion-lacquer.webp",
+    alt: "Black lacquer sculpture against flowing red fabric",
     title: "Red / Echo",
   },
   {
-    src: "/images/water-reflection-carousel/blue-hour.webp",
-    alt: "Portrait bathed in deep blue light",
+    src: "/images/water-reflection-carousel/cobalt-pool.webp",
+    alt: "Chrome sphere above a bright blue pool",
     title: "Blue / Hour",
   },
   {
-    src: "/images/water-reflection-carousel/silver-frame.webp",
-    alt: "Black and white close-up of a camera and hands",
+    src: "/images/water-reflection-carousel/ivory-arches.webp",
+    alt: "Ivory arches and a sphere beside folded silver foil",
     title: "Silver / Frame",
   },
   {
-    src: "/images/water-reflection-carousel/green-veil.webp",
-    alt: "Portrait hidden behind a sweeping green veil",
+    src: "/images/water-reflection-carousel/emerald-blossoms.webp",
+    alt: "Emerald glass cube surrounded by pink blossoms",
     title: "Green / Veil",
   },
   {
-    src: "/images/water-reflection-carousel/orange-haze.webp",
-    alt: "Soft orange haze over a blurred portrait",
+    src: "/images/water-reflection-carousel/amber-dunes.webp",
+    alt: "Translucent orange fabric sweeping over sand dunes",
     title: "Orange / Haze",
   },
 ];
@@ -154,9 +157,14 @@ const fragmentShader = `
   uniform float uIsReflection;
   uniform float uReflectionStrength;
   uniform float uTitleOpacity;
+  uniform float uHoverGlow;
+  uniform vec2 uLensCenter;
+  uniform float uLensRadius;
+  uniform float uLensOpacity;
   uniform float uTime;
   uniform vec2 uPointer;
   uniform vec3 uReflectionTint;
+  uniform vec4 uRipples[${RIPPLE_COUNT}];
 
   varying vec2 vUv;
   varying vec3 vWorldPosition;
@@ -174,85 +182,98 @@ const fragmentShader = `
   }
 
   void main() {
-    vec2 uv = coverUv(vUv, uImageAspect, uPanelAspect);
+    vec2 surfaceUv = vUv;
+    float depth = vUv.y;
+    float crest = 0.0;
+    if (uIsReflection > 0.5) {
+      // World coordinates keep the phase continuous across panel seams.
+      vec2 water = vWorldPosition.xz;
+      float nearSurface = smoothstep(0.0, 0.2, depth);
+      // Each disturbance stays where it was emitted as its wavefront travels.
+      vec2 slope = vec2(0.0);
+      for (int i = 0; i < ${RIPPLE_COUNT}; i++) {
+        vec4 ripple = uRipples[i];
+        float age = uTime - ripple.w;
+        if (age < 0.0 || age >= ${RIPPLE_LIFETIME}) continue;
 
+        vec3 delta = (vWorldPosition - ripple.xyz) * vec3(1.0, 1.75, 0.65);
+        float radius = length(delta);
+        float front = radius - age * 0.82;
+        float width = 0.13 + age * 0.11;
+        if (abs(front) > width * 2.5) continue;
+
+        float envelope = exp(-front * front / (width * width));
+        float decay = 1.0 - smoothstep(0.0, ${RIPPLE_LIFETIME}, age);
+        float wave = sin(front * 32.0) * envelope * decay * smoothstep(0.0, 0.06, age);
+        slope += delta.xy * wave / max(radius, 0.025);
+      }
+      slope /= 1.0 + 0.55 * length(slope);
+      float idle = sin(depth * 28.0 + dot(water, vec2(2.4, 3.1)) - uTime * 1.8);
+      crest = nearSurface * max(slope.y, 0.0);
+      surfaceUv += nearSurface * (
+        vec2(0.003, 0.001) * idle + slope * vec2(0.067, 0.05)
+      );
+      surfaceUv = clamp(surfaceUv, 0.0, 1.0);
+    }
+
+    vec2 uv = coverUv(surfaceUv, uImageAspect, uPanelAspect);
     if (uIsReflection < 0.5) {
       uv += uPointer * vec2(0.006, 0.004) * (1.0 - clamp(abs(vFacing), 0.0, 1.0));
     }
 
+    // Screen coordinates keep one circular lens aligned across curved panels.
+    vec2 lensPoint = (gl_FragCoord.xy - uLensCenter) / max(uLensRadius, 1.0);
+    float lensRadius = length(lensPoint);
+    float refraction = (1.0 - smoothstep(0.88, 1.0, lensRadius)) * uLensOpacity;
     vec4 texel;
     if (uIsReflection > 0.5) {
-      float depth = vUv.y;
-      uv.x += sin(vUv.y * 17.0 + uTime * 1.3 + vUv.y * 7.0) * 0.0055 * (0.25 + depth);
-      uv.y += sin(vUv.x * 11.0 + uTime * 0.8) * 0.0022 * depth;
-      vec2 blur = vec2(0.0, 0.006 + depth * 0.006);
+      vec2 blur = vec2(0.0, 0.002 + depth * 0.007);
       texel = texture2D(uMedia, uv) * 0.42;
       texel += texture2D(uMedia, uv + blur) * 0.29;
       texel += texture2D(uMedia, uv - blur) * 0.29;
     } else {
       texel = texture2D(uMedia, uv);
+      if (refraction > 0.002) {
+        vec2 offset = lensPoint * vec2(0.045, 0.08) * (0.45 - lensRadius * lensRadius);
+        vec3 glass;
+        glass.r = texture2D(uMedia, uv + offset * 1.22).r;
+        glass.g = texture2D(uMedia, uv + offset).g;
+        glass.b = texture2D(uMedia, uv + offset * 0.78).b;
+        texel.rgb = mix(texel.rgb, glass, refraction);
+      }
     }
 
     vec3 color = texel.rgb;
     float facing = clamp(abs(vFacing), 0.0, 1.0);
     color *= mix(0.58, 1.0, pow(facing, 0.45));
 
-    vec4 title = texture2D(uTitle, vUv);
+    vec4 title = texture2D(uTitle, surfaceUv);
     color = mix(color, title.rgb, title.a * uTitleOpacity);
 
     if (uIsReflection > 0.5) {
-      color = mix(uReflectionTint, color, 0.76);
+      color = mix(uReflectionTint, color, 0.86);
+      color = mix(color, vec3(0.72, 0.85, 1.0), crest * 0.30);
+    } else {
+      color *= 1.0 + 0.32 * uHoverGlow;
+      float halo = exp(-0.55 * lensRadius * lensRadius);
+      float rim = 1.0 - smoothstep(0.0, 0.09, abs(lensRadius - 0.94));
+      float glint = exp(-28.0 * dot(lensPoint - vec2(-0.35, 0.48), lensPoint - vec2(-0.35, 0.48)));
+      vec3 pearl = 0.68 + 0.32 * cos(5.0 * lensPoint.y + 2.0 * lensPoint.x + vec3(0.0, 2.1, 4.2));
+      color = mix(color, vec3(1.0, 0.97, 0.92), halo * uLensOpacity * 0.23);
+      color = mix(color, pearl, rim * uLensOpacity * 0.78);
+      color += glint * uLensOpacity * 0.48;
     }
 
     float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
     float alpha = smoothstep(0.0, 0.0016, edge);
     if (uIsReflection > 0.5) {
-      alpha *= uReflectionStrength * pow(1.0 - vUv.y, 2.6);
+      alpha *= uReflectionStrength * pow(1.0 - depth, 2.05) * (0.92 + 0.08 * crest);
     }
     if (!gl_FrontFacing && uIsReflection < 0.5) {
       color *= 0.055;
     }
 
     gl_FragColor = vec4(color, alpha);
-    #include <colorspace_fragment>
-  }
-`;
-
-const lensVertexShader = `
-  varying vec2 vUv;
-
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const lensFragmentShader = `
-  uniform sampler2D uScene;
-  uniform vec2 uResolution;
-  uniform float uOpacity;
-
-  varying vec2 vUv;
-
-  void main() {
-    vec2 point = vUv * 2.0 - 1.0;
-    float radiusSquared = dot(point, point);
-    if (radiusSquared > 1.0) discard;
-
-    float depth = sqrt(max(0.0, 1.0 - radiusSquared));
-    vec2 screenUv = gl_FragCoord.xy / uResolution;
-    vec2 offset = point * (0.014 + 0.018 * (1.0 - radiusSquared));
-
-    vec3 color;
-    color.r = texture2D(uScene, screenUv + offset * 1.06).r;
-    color.g = texture2D(uScene, screenUv + offset).g;
-    color.b = texture2D(uScene, screenUv + offset * 0.94).b;
-
-    float fresnel = pow(1.0 - depth, 2.2);
-    color = mix(color, vec3(0.92), fresnel * 0.32);
-    color = mix(color, vec3(1.0), smoothstep(0.94, 1.0, radiusSquared) * 0.28);
-
-    gl_FragColor = vec4(color, uOpacity);
     #include <colorspace_fragment>
   }
 `;
@@ -270,9 +291,6 @@ interface Runtime {
   camera: PerspectiveCamera;
   ring: Group;
   reflection: Group | null;
-  lens: Mesh;
-  lensMaterial: ShaderMaterial;
-  renderTarget: WebGLRenderTarget;
   panelMeshes: Object3D[];
   panels: PanelEntry[];
   titleTextures: Texture[];
@@ -287,8 +305,6 @@ interface Runtime {
   visible: boolean;
   reducedMotion: boolean;
   hoveredPanel: number | null;
-  hoverPoint: Vector3 | null;
-  hoverNormal: Vector3 | null;
   pointer: Vector2;
   smoothing: number;
   disposed: boolean;
@@ -463,10 +479,10 @@ export function WaterReflectionCarousel({
   wheelRotation = true,
   keyboardNavigation = true,
   reflection = true,
-  reflectionStrength = 0.92,
+  reflectionStrength = 0.73,
   lens = true,
   titleSize = 0.145,
-  panelHeight = 1.12,
+  panelHeight = 1.18,
   viewOffset = 0.28,
   backgroundColor,
   ariaLabel = "Water reflection carousel",
@@ -592,6 +608,41 @@ export function WaterReflectionCarousel({
     const panels: PanelEntry[] = [];
     const panelMeshes: Object3D[] = [];
 
+    const ripples = Array.from(
+      { length: RIPPLE_COUNT },
+      () => new Vector4(0, 0, 0, -RIPPLE_LIFETIME),
+    );
+    let waterTime = 0;
+    let nextRipple = 0;
+    let lastRipplePoint: Vector3 | null = null;
+
+    const emitRipples = (point: Vector3 | null) => {
+      if (!point || runtime.reducedMotion) {
+        lastRipplePoint = null;
+        return;
+      }
+
+      // Sample by distance so a quick sweep leaves a continuous wake.
+      const start = lastRipplePoint ?? point;
+      const distance = start.distanceTo(point);
+      if (lastRipplePoint && distance < RIPPLE_SPACING) return;
+      const steps = Math.min(RIPPLE_COUNT, Math.max(1, Math.floor(distance / RIPPLE_SPACING)));
+      for (let step = 1; step <= steps; step++) {
+        const t = step / steps;
+        ripples[nextRipple]!.set(
+          start.x + (point.x - start.x) * t,
+          start.y + (point.y - start.y) * t,
+          start.z + (point.z - start.z) * t,
+          waterTime,
+        );
+        nextRipple = (nextRipple + 1) % RIPPLE_COUNT;
+      }
+      lastRipplePoint = point;
+    };
+
+    const lensCenter = new Vector2();
+    const lensTarget = new Vector2();
+    let lensOpacity = 0;
     const baseUniforms = (reflectionMaterial: boolean) => ({
       uMedia: { value: fallbackTexture as Texture },
       uTitle: { value: fallbackTexture as Texture },
@@ -600,8 +651,13 @@ export function WaterReflectionCarousel({
       uIsReflection: { value: reflectionMaterial ? 1 : 0 },
       uReflectionStrength: { value: reflectionStrength },
       uTitleOpacity: { value: 1 },
+      uHoverGlow: { value: 0 },
+      uLensCenter: { value: lensCenter },
+      uLensRadius: { value: 1 },
+      uLensOpacity: { value: 0 },
       uTime: { value: 0 },
       uPointer: { value: new Vector2() },
+      uRipples: { value: ripples },
       uReflectionTint: {
         value: isDark
           ? new Vector3(0.039, 0.039, 0.039)
@@ -654,32 +710,6 @@ export function WaterReflectionCarousel({
       panels.push({ itemIndex, panelIndex, material, reflectionMaterial });
     }
 
-    const lensMaterial = new ShaderMaterial({
-      uniforms: {
-        uScene: { value: null as Texture | null },
-        uResolution: { value: new Vector2(1, 1) },
-        uOpacity: { value: 0 },
-      },
-      vertexShader: lensVertexShader,
-      fragmentShader: lensFragmentShader,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-      side: DoubleSide,
-    });
-    const lens = new Mesh(new PlaneGeometry(1, 1), lensMaterial);
-    lens.visible = false;
-    lens.renderOrder = 20;
-    scene.add(lens);
-
-    const renderTarget = new WebGLRenderTarget(1, 1, {
-      minFilter: LinearFilter,
-      magFilter: LinearFilter,
-      depthBuffer: true,
-      stencilBuffer: false,
-    });
-    lensMaterial.uniforms.uScene!.value = renderTarget.texture;
-
     const applyMedia = () => {
       panels.forEach((panel) => {
         const image = imageTextures[panel.itemIndex];
@@ -701,9 +731,6 @@ export function WaterReflectionCarousel({
       camera,
       ring,
       reflection: reflectionGroup,
-      lens,
-      lensMaterial,
-      renderTarget,
       panelMeshes,
       panels,
       titleTextures,
@@ -718,8 +745,6 @@ export function WaterReflectionCarousel({
       visible: true,
       reducedMotion: false,
       hoveredPanel: null,
-      hoverPoint: null,
-      hoverNormal: null,
       pointer: new Vector2(),
       smoothing: 8.5,
       disposed: false,
@@ -754,8 +779,10 @@ export function WaterReflectionCarousel({
       const width = Math.max(stage.clientWidth, 1);
       const heightPx = Math.max(stage.clientHeight, 1);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      renderer.setPixelRatio(dpr);
-      renderer.setSize(width, heightPx, false);
+      if (renderer.getPixelRatio() !== dpr) renderer.setPixelRatio(dpr);
+      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(heightPx * dpr)) {
+        renderer.setSize(width, heightPx, false);
+      }
 
       const galleryWidth = Math.min(
         width * GALLERY_WIDTH_RATIO,
@@ -820,10 +847,6 @@ export function WaterReflectionCarousel({
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
 
-      const targetWidth = Math.max(1, Math.floor(width * dpr * 0.5));
-      const targetHeight = Math.max(1, Math.floor(heightPx * dpr * 0.5));
-      renderTarget.setSize(targetWidth, targetHeight);
-      lensMaterial.uniforms.uResolution!.value.set(width * dpr, heightPx * dpr);
       panels.forEach((panel) => {
         panel.material.uniforms.uTitleOpacity!.value = 1;
         if (panel.reflectionMaterial) {
@@ -839,6 +862,10 @@ export function WaterReflectionCarousel({
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => {
       runtime.reducedMotion = motionQuery.matches;
+      if (runtime.reducedMotion) {
+        lastRipplePoint = null;
+        for (const ripple of ripples) ripple.w = -RIPPLE_LIFETIME;
+      }
     };
     syncMotion();
     motionQuery.addEventListener("change", syncMotion);
@@ -850,8 +877,11 @@ export function WaterReflectionCarousel({
     };
     runtimeRef.current = runtime;
 
+    const hoverMeshes = [...panelMeshes, ...(reflectionGroup?.children ?? [])];
+    let reflectionPoint: Vector3 | null = null;
     const raycaster = new Raycaster();
     const pointerNdc = new Vector2();
+    let pointerInside = false;
     const intersectAt = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return null;
@@ -859,10 +889,16 @@ export function WaterReflectionCarousel({
         ((clientX - rect.left) / rect.width) * 2 - 1,
         -((clientY - rect.top) / rect.height) * 2 + 1,
       );
+      return hitAtPointer();
+    };
+    const hitAtPointer = () => {
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(panelMeshes, false);
+      const hits = raycaster.intersectObjects(hoverMeshes, false);
       const hit = hits[0];
       if (!hit) return null;
+      if (hit.object.parent === reflectionGroup) {
+        return (hit.uv?.y ?? 1) < 0.88 ? { point: hit.point, panelIndex: null } : null;
+      }
       const panelIndex = hit.object.userData.panelIndex as number | undefined;
       const itemIndex = hit.object.userData.itemIndex as number | undefined;
       if (typeof panelIndex !== "number" || typeof itemIndex !== "number") {
@@ -872,12 +908,6 @@ export function WaterReflectionCarousel({
         panelIndex,
         item: visibleItems[itemIndex]!,
         point: hit.point.clone(),
-        normal: hit.face
-          ? hit.face.normal
-              .clone()
-              .transformDirection(hit.object.matrixWorld)
-              .normalize()
-          : new Vector3(0, 0, 1),
       };
     };
 
@@ -897,6 +927,8 @@ export function WaterReflectionCarousel({
       runtime.momentum = false;
       runtime.velocity = 0;
       runtime.hoveredPanel = null;
+      reflectionPoint = null;
+      runtime.pointer.set(0, 0);
       lastX = event.clientX;
       startX = event.clientX;
       startTime = performance.now();
@@ -908,6 +940,10 @@ export function WaterReflectionCarousel({
 
     const handlePointerMove = (event: PointerEvent) => {
       if (!settingsRef.current.interactive) return;
+
+      const hit = intersectAt(event.clientX, event.clientY);
+      reflectionPoint = hit?.panelIndex === null ? hit.point : null;
+      emitRipples(reflectionPoint);
 
       if (runtime.dragging && event.pointerId === activePointerId) {
         const now = performance.now();
@@ -927,16 +963,9 @@ export function WaterReflectionCarousel({
         return;
       }
 
-      const hit = intersectAt(event.clientX, event.clientY);
-      runtime.hoveredPanel = hit ? hit.panelIndex : null;
-      runtime.hoverPoint = hit ? hit.point : null;
-      runtime.hoverNormal = hit ? hit.normal : null;
-      const rect = canvas.getBoundingClientRect();
-      runtime.pointer.set(
-        ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1,
-        -((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1,
-      );
-      canvas.style.cursor = hit?.item.href ? "pointer" : hit ? "grab" : "default";
+      pointerInside = true;
+      runtime.hoveredPanel = hit?.panelIndex ?? null;
+      runtime.pointer.copy(pointerNdc);
     };
 
     const finishPointer = (event: PointerEvent, cancelled: boolean) => {
@@ -950,7 +979,7 @@ export function WaterReflectionCarousel({
         !cancelled && moved < 6 && performance.now() - startTime < 350;
       if (isClick) {
         const hit = intersectAt(event.clientX, event.clientY);
-        if (hit?.item.href) {
+        if (hit?.panelIndex != null && hit.item.href) {
           if (hit.item.newTab) {
             window.open(hit.item.href, "_blank", "noopener,noreferrer");
           } else {
@@ -962,17 +991,22 @@ export function WaterReflectionCarousel({
       } else {
         runtime.velocity = 0;
       }
-      canvas.style.cursor = "grab";
+      if (cancelled) {
+        handlePointerLeave();
+      } else {
+        handlePointerMove(event);
+      }
     };
 
     const handlePointerUp = (event: PointerEvent) => finishPointer(event, false);
     const handlePointerCancel = (event: PointerEvent) => finishPointer(event, true);
 
     const handlePointerLeave = () => {
+      pointerInside = false;
       if (runtime.dragging) return;
       runtime.hoveredPanel = null;
-      runtime.hoverPoint = null;
-      runtime.hoverNormal = null;
+      reflectionPoint = null;
+      lastRipplePoint = null;
       runtime.pointer.set(0, 0);
       canvas.style.cursor = "grab";
     };
@@ -991,6 +1025,7 @@ export function WaterReflectionCarousel({
 
     if (settingsRef.current.interactive) {
       canvas.addEventListener("pointerdown", handlePointerDown);
+      canvas.addEventListener("pointerenter", handlePointerMove);
       canvas.addEventListener("pointermove", handlePointerMove);
       canvas.addEventListener("pointerup", handlePointerUp);
       canvas.addEventListener("pointercancel", handlePointerCancel);
@@ -998,35 +1033,31 @@ export function WaterReflectionCarousel({
       canvas.addEventListener("wheel", handleWheel, { passive: false });
     }
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        runtime.visible = Boolean(entries[0]?.isIntersecting);
-      },
-      { threshold: 0.01 },
-    );
-    intersectionObserver.observe(stage);
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        runtime.visible = false;
-      } else {
-        const rect = stage.getBoundingClientRect();
-        runtime.visible =
-          rect.bottom > 0 &&
-          rect.right > 0 &&
-          rect.top < window.innerHeight &&
-          rect.left < window.innerWidth;
-      }
+    // Fullscreen preview transitions can report a clipped intersection while
+    // the stage is still on screen. Check its actual bounds before suspending.
+    const updateVisibility = () => {
+      const rect = stage.getBoundingClientRect();
+      runtime.visible = !document.hidden &&
+        rect.width > 0 && rect.height > 0 &&
+        rect.bottom > 0 && rect.right > 0 &&
+        rect.top < window.innerHeight && rect.left < window.innerWidth;
     };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    const intersectionObserver = new IntersectionObserver(updateVisibility);
+    intersectionObserver.observe(stage);
+    document.addEventListener("visibilitychange", updateVisibility);
 
+    let nextVisibilityCheck = 0;
     let frameId = 0;
     let lastTime = performance.now();
-    let titleHover = -1;
+
+    const easedPointer = new Vector2();
 
     const frame = (now: number) => {
       frameId = requestAnimationFrame(frame);
-
+      if (!runtime.visible && !document.hidden && now >= nextVisibilityCheck) {
+        updateVisibility();
+        nextVisibilityCheck = now + 250;
+      }
       if (!runtime.visible || document.hidden) {
         lastTime = now;
         return;
@@ -1053,63 +1084,72 @@ export function WaterReflectionCarousel({
         settings.autoRotate &&
         !runtime.reducedMotion &&
         !runtime.focused &&
-        !(settings.pauseOnHover && runtime.hoveredPanel !== null)
+        !(settings.pauseOnHover && (runtime.hoveredPanel !== null || reflectionPoint))
       ) {
         runtime.targetPosition += settings.autoRotateSpeed * delta;
       }
 
       const ease = 1 - Math.exp(-delta * runtime.smoothing);
-      runtime.displayPosition +=
-        (runtime.targetPosition - runtime.displayPosition) * ease;
+      const movement = (runtime.targetPosition - runtime.displayPosition) * ease;
+      runtime.displayPosition += movement;
       ring.rotation.y = -runtime.displayPosition * slot;
       if (reflectionGroup) reflectionGroup.rotation.y = -runtime.displayPosition * slot;
 
-      const hovered =
-        settings.lens && !runtime.dragging ? runtime.hoveredPanel : null;
-      if (hovered !== titleHover) {
-        titleHover = hovered ?? -1;
+      // Wheel, momentum, and keyboard navigation can move a different card under a still pointer.
+      if (pointerInside && !runtime.dragging && Math.abs(movement) > 0.00001) {
+        ring.updateMatrixWorld();
+        reflectionGroup?.updateMatrixWorld();
+        const hit = hitAtPointer();
+        runtime.hoveredPanel = hit?.panelIndex ?? null;
+        reflectionPoint = hit?.panelIndex === null ? hit.point : null;
       }
+      const hovered = settings.interactive && settings.lens && !runtime.dragging
+        ? runtime.hoveredPanel
+        : null;
+      const hoverEase = runtime.reducedMotion ? 1 : 1 - Math.exp(-delta * 14);
+      const releaseEase = runtime.reducedMotion ? 1 : 1 - Math.exp(-delta * 10);
+
+      if (hovered !== null) {
+        lensTarget.set(
+          (runtime.pointer.x + 1) * canvas.width * 0.5,
+          (runtime.pointer.y + 1) * canvas.height * 0.5,
+        );
+        if (lensOpacity < 0.01 || runtime.reducedMotion) lensCenter.copy(lensTarget);
+        lensCenter.lerp(lensTarget, 1 - Math.exp(-delta * 30));
+      }
+      const lensEase = hovered === null ? releaseEase : hoverEase;
+      lensOpacity += ((hovered === null ? 0 : 1) - lensOpacity) * lensEase;
+      const radius = Math.min(canvas.width * 0.033, canvas.height * 0.057);
+      easedPointer.lerp(runtime.pointer, hoverEase);
+      if (!runtime.reducedMotion) waterTime += delta;
+      const waterHit = settings.interactive && !runtime.dragging ? reflectionPoint : null;
       panels.forEach((panel) => {
-        const target = panel.panelIndex === hovered ? 0.12 : 1;
-        const current = panel.material.uniforms.uTitleOpacity!.value as number;
-        const next = current + (target - current) * (1 - Math.exp(-delta * 12));
-        panel.material.uniforms.uTitleOpacity!.value = next;
+        const active = panel.panelIndex === hovered;
+        const glow = panel.material.uniforms.uHoverGlow!;
+        panel.material.uniforms.uLensOpacity!.value = lensOpacity;
+        panel.material.uniforms.uLensRadius!.value = radius * (0.55 + 0.45 * lensOpacity);
+        glow.value += ((active ? 1 : 0) - glow.value) * (active ? hoverEase : releaseEase);
+        const titleOpacity = panel.material.uniforms.uTitleOpacity!;
+        titleOpacity.value = 1 - glow.value;
+        panel.material.uniforms.uPointer!.value.copy(easedPointer);
+
         if (panel.reflectionMaterial) {
-          panel.reflectionMaterial.uniforms.uTitleOpacity!.value = next;
-        }
-        panel.material.uniforms.uTime!.value = now / 1000;
-        panel.material.uniforms.uPointer!.value.copy(runtime.pointer);
-        if (panel.reflectionMaterial) {
-          panel.reflectionMaterial.uniforms.uTime!.value = now / 1000;
-          panel.reflectionMaterial.uniforms.uPointer!.value.copy(runtime.pointer);
+          const uniforms = panel.reflectionMaterial.uniforms;
+          uniforms.uTitleOpacity!.value = titleOpacity.value;
+          uniforms.uTime!.value = waterTime;
         }
       });
 
-      const lensActive =
-        settings.lens &&
-        hovered !== null &&
-        runtime.hoverPoint !== null &&
-        runtime.hoverNormal !== null;
-      lens.visible = lensActive;
-      if (lensActive && runtime.hoverPoint && runtime.hoverNormal) {
-        lens.position.copy(runtime.hoverPoint).addScaledVector(runtime.hoverNormal, 0.02);
-        lens.quaternion.copy(camera.quaternion);
-        const lensSize = 0.34;
-        lens.scale.set(lensSize, lensSize, lensSize);
-        canvas.style.cursor = "none";
-      } else if (!runtime.dragging) {
-        canvas.style.cursor = runtime.hoveredPanel !== null ? "grab" : "default";
+      if (!runtime.dragging) {
+        const panel = runtime.hoveredPanel === null ? undefined : panels[runtime.hoveredPanel];
+        const hasLink = panel && visibleItems[panel.itemIndex]?.href;
+        canvas.style.cursor = hovered !== null
+          ? "none"
+          : hasLink
+            ? "pointer"
+            : panel || waterHit ? "grab" : "default";
       }
 
-      if (lensActive) {
-        lens.visible = false;
-        renderer.setRenderTarget(renderTarget);
-        renderer.clear();
-        renderer.render(scene, camera);
-        renderer.setRenderTarget(null);
-        lens.visible = true;
-      }
-      lensMaterial.uniforms.uOpacity!.value = lensActive ? 1 : 0;
       renderer.render(scene, camera);
     };
     frameId = requestAnimationFrame(frame);
@@ -1119,9 +1159,10 @@ export function WaterReflectionCarousel({
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener("visibilitychange", updateVisibility);
       motionQuery.removeEventListener("change", syncMotion);
       canvas.removeEventListener("pointerdown", handlePointerDown);
+      canvas.removeEventListener("pointerenter", handlePointerMove);
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerup", handlePointerUp);
       canvas.removeEventListener("pointercancel", handlePointerCancel);
@@ -1133,13 +1174,10 @@ export function WaterReflectionCarousel({
       fallbackTexture.dispose();
       geometry.dispose();
       reflectionGeometry?.dispose();
-      lens.geometry.dispose();
-      lensMaterial.dispose();
       panels.forEach((panel) => {
         panel.material.dispose();
         panel.reflectionMaterial?.dispose();
       });
-      renderTarget.dispose();
       renderer.dispose();
       runtimeRef.current = null;
     };
