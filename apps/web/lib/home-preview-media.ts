@@ -68,6 +68,7 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "interactive-media-accordion",
   "stacked-scroll-gallery",
   "circular-gallery",
+  "water-reflection-carousel",
   "arcwave-carousel",
   "streamline-carousel",
   "depth-carousel-3d",

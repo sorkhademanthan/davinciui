@@ -257,6 +257,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/6iolBDeiM4O0KP8Xnabq31/838e713a6c1d566c3e74f8a398f6829a/Tubes_Cursor_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/6ePtGQsCIyJEffzTxoEpii/85f23918cd985a94b75b569a9ff68db2/Tubes_Cursor_Dark_.mp4"
   },
+  "water-reflection-carousel": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2rFtJs9YOhT0uznDemz7Ts/91b3425935ab92e6609a9e3bb9a414f3/3d-reflection-cotnentful-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5Lrgnn2PIv8DIMRhfSjH88/185e5c72e7c885d6c788aa161f3c6f99/3d-refelction-contentful-dark.mp4"
+  },
   "wavy-flow-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3uu3nS87ha75wnFlb1yV2P/4d2917a0f1cf4e8b421d6007fe10ae24/wavy_flow_carousel_light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4cedW7GSXPdMLS5IWjHVcg/52aee8bc882c4cc0969d151b1f1749b2/wavy_flow_carousel_dark.mp4"
