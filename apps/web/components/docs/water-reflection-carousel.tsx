@@ -48,7 +48,7 @@ export default function Work() {
       <WaterReflectionCarousel
         items={items}
         autoRotateSpeed={0.14}
-        reflectionStrength={0.92}
+        reflectionStrength={0.73}
       />
     </main>
   )
@@ -148,12 +148,12 @@ export async function WaterReflectionCarouselDocs() {
           name: "reflection",
           type: "boolean",
           default: "true",
-          description: "Render the animated water reflection.",
+          description: "Mirror the panels below the ring. Moving across the reflection leaves ripples that spread and fade.",
         },
         {
           name: "reflectionStrength",
           type: "number",
-          default: "0.92",
+          default: "0.73",
           description: "Opacity of the reflection, between 0 and 1.",
         },
         {
@@ -161,7 +161,7 @@ export async function WaterReflectionCarouselDocs() {
           type: "boolean",
           default: "true",
           description:
-            "Show the glass lens that samples the scene over the hovered panel.",
+            "Show a glass lens that follows the pointer over each panel.",
         },
         {
           name: "titleSize",
@@ -172,7 +172,7 @@ export async function WaterReflectionCarouselDocs() {
         {
           name: "panelHeight",
           type: "number",
-          default: "1.12",
+          default: "1.18",
           description: "Panel height in world units.",
         },
         {
