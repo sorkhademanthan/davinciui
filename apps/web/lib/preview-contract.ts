@@ -199,6 +199,10 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
     height: "tall",
     stageBackground: "plain",
   },
+  "phone-stack-carousel": {
+    height: "tall",
+    stageBackground: "plain",
+  },
   "glitch-liquid-text": {
     height: "tall",
   },

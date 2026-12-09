@@ -238,6 +238,10 @@ const docsImportMap: Record<
     import("@/components/docs/character-field").then((m) => ({
       default: m.CharacterFieldDocs,
     })),
+  "phone-stack-carousel": () =>
+    import("@/components/docs/phone-stack-carousel").then((m) => ({
+      default: m.PhoneStackCarouselDocs,
+    })),
   "pixel-flow": () =>
     import("@/components/docs/pixel-flow").then((m) => ({
       default: m.PixelFlowDocs,

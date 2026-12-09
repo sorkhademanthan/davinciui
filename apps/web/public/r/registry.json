@@ -417,6 +417,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "phone-stack-carousel",
+      "type": "registry:ui"
+    },
+    {
       "name": "pixel-flow",
       "type": "registry:ui"
     },

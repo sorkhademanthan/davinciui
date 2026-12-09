@@ -277,6 +277,8 @@ export const motion: Record<string, string> = {
     "A red status dot pulses while recording and the button scales on hover and press; the waveform bars are static, not animated. No duration or easing props exist and prefers-reduced-motion is not detected.",
   "water-reflection-carousel":
     "The glass lens eases toward the pointer and fades as it leaves a panel. Moving through the reflection creates a trail of overlapping ripples. Each wave spreads from its original position and settles after about 1.65 seconds. The ring supports idle rotation, drag momentum, wheel input, and keyboard navigation. Reduced motion stops idle rotation and water movement.",
+  "phone-stack-carousel":
+    "One continuous spring position drives the stack, so cards grow toward the phone and shrink as they leave with no per-card animations to desync. Drag follows the pointer with velocity-based settling, wheel deltas move the position directly and snap on idle, and the phone screen reveals incoming media with a liquid clip while the outgoing media settles at a smaller scale. Reduced motion swaps the spring and liquid reveal for short fades and stops autoplay.",
   "wave-bars-loader":
     "Four bars morph height through keyframes with linear easing; speed divides a 1.8s base duration, and paused freezes playback. A prefers-reduced-motion media query disables the animation, leaving static staircase heights.",
 };
