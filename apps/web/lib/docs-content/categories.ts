@@ -141,6 +141,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "vertical-image-marquee": "Visual Effects",
   "voice-recorder": "Sound",
   "water-reflection-carousel": "Premium Components",
+  "phone-stack-carousel": "Premium Components",
   "wave-bars-loader": "Motion",
   "wavy-flow-carousel": "Premium Components",
 };

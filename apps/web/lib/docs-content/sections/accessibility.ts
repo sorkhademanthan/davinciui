@@ -277,6 +277,8 @@ export const accessibility: Record<string, string> = {
     "The record control is a button with a dynamic Start or Stop recording aria-label and aria-pressed, errors use role=status, and playback uses native audio controls. Timer and waveform changes are not announced, and the waveform is decorative.",
   "water-reflection-carousel":
     "The carousel is a labelled, focusable region when interactive. Left and Right move one panel, and Home and End jump to the first and last items. A visually hidden list exposes project titles and links. Reduced motion keeps manual navigation available and disables animated ripples.",
+  "phone-stack-carousel":
+    "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
   "wave-bars-loader":
     "The wrapper uses role=status with aria-label, defaulting to Loading, and the bars are aria-hidden, so screen readers get one status announcement. The ariaLabel prop customizes the announced text.",
 };
