@@ -53,6 +53,7 @@ export const DOCS_SLUGS = [
   "keyboard-command-sounds",
   "upload-sound-status",
   "character-field",
+  "phone-stack-carousel",
   "pixel-flow",
   "pixel-wipe-carousel",
   "cinematic-card-carousel",
