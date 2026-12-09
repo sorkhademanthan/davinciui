@@ -746,6 +746,16 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "water-reflection-carousel",
     addedAt: "2026-12-05",
   },
+  "phone-stack-carousel": {
+    title: "Phone Stack Carousel",
+    description:
+      "A metallic smartphone centred over an infinitely looping stack of overlapping media cards, with drag, wheel, swipe, and keyboard navigation and a liquid screen reveal.",
+    category: "Premium Components",
+    extraCategories: ["Interactions"],
+    slug: "phone-stack-carousel",
+    previewImage: "/images/spiral-3d-slider/prism-portrait.webp",
+    addedAt: "2026-12-10",
+  },
   "curve-wall": {
     title: "Curve Wall",
     description:
@@ -1229,6 +1239,7 @@ export const FEATURED_SLUGS = [
   "curved-inline-type",
   "circular-gallery",
   "water-reflection-carousel",
+  "phone-stack-carousel",
   "streamline-carousel",
   "cinematic-card-carousel",
   "gsap-text",
