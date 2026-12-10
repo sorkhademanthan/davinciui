@@ -23,6 +23,14 @@
 
 ## Active task
 
+- **Phone Stack Carousel: autoplay + click only, no scroll move, no pause button — 2026-12-10 — DONE / verified; committing, pushing, deploying.**
+  - Request: on `/experience/components/phone-stack-carousel`, it should not move on scroll, should navigate only via autoplay and click, and the pause/play button at the bottom should be removed.
+  - `packages/ui/src/components/phone-stack-carousel.tsx`: `wheelNavigation`, `draggable`, `swipeable` are now opt-in (default `false`); wheel handler returns unless `wheelNavigation === true`. Drag/swipe disabled by default but pointer tracking retained so a plain click/tap still focuses a side card or opens the active slide (added `dragEnabled` to the drag state; `onPointerMove` ignores movement when disabled; drag-layer cursor is `pointer` unless `draggable`). Removed the autoplay pause/play button and the now-unused `userPaused` state/ref. Keyboard arrows kept for a11y.
+  - Playground: default `wheelNavigation: false`, removed the "Wheel navigation" control, updated intro copy. Docs: description + usage note + props defaults updated (autoplay no pause button; draggable/swipeable/wheelNavigation default false). Registry JSON regenerated.
+  - Verified Playwright (1440×1000, dev): 0 pause/play buttons; synthetic wheel over stage leaves active slide unchanged; real wheel scrolls page (`scrollY 0→710`) while carousel stays put; autoplay advances 1→2 in ~2.5s; clicking a left side card navigates 1→8; 0 console/page errors. `tsc` (ui+web), targeted ESLint, `validate:docs`, `validate:registry` (170/146), `pnpm --filter web build` exit 0 (the poster-step "no video source" failures for phone-stack-carousel are pre-existing/non-fatal).
+  - Contentful: created + published entry `4Z1YkQXyVAU1JtqgCCi8qf` (content type `component`, slug `phone-stack-carousel`, title "Phone Stack Carousel", category "Premium Components", no previewLight/previewDark since only posters exist locally). Delivery API now lists **73** published entries. Hallway Gallery entry `2PkmYZSrCML1ZGGYqWbxjE` confirmed still present.
+  - Pre-commit checks this session: `pnpm --filter web typecheck` clean, `pnpm validate:docs` all pass, `pnpm validate:registry` OK (170/146), `pnpm --filter web build` exit 0.
+
 - **Hallway Gallery merged to main + Contentful entry — 2026-12-10 — DONE / verified locally.**
   - Request: merge the `hallway-gallery` branch into `main` and create a Contentful entry for it.
   - Merge: `git merge --no-ff hallway-gallery` (commit `8a715edf`); only `CONTEXT.md` conflicted (both branches added entries) — kept both. Auto-merged generated files landed cleanly (`docs-slugs.generated.ts` 134→136, `registry.json`, `registry/index.ts`, `lazy-registry.ts`, taxonomy, preview-contract, customize-panel).

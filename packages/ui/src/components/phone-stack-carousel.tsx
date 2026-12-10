@@ -101,10 +101,16 @@ export interface PhoneStackCarouselProps {
   autoplayInterval?: number;
   pauseOnHover?: boolean;
 
+  /** Allow mouse dragging. Default false; navigation is click only. */
   draggable?: boolean;
+  /** Allow touch and pen swiping. Default false; navigation is click only. */
   swipeable?: boolean;
-  /** Consume wheel/trackpad deltas over the stage. Default true. */
+  /**
+   * Consume wheel/trackpad deltas over the stage. Default false so the
+   * carousel never moves when the page scrolls; opt in with `true`.
+   */
   wheelNavigation?: boolean;
+  /** Arrow-key navigation. Default true. */
   keyboardNavigation?: boolean;
 
   /** Wrap around at both ends. When false, ends resist and clamp. */
@@ -439,6 +445,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
   const introControlsRef = React.useRef<AnimationPlaybackControls | null>(null);
   const dragState = React.useRef<{
     pointerId: number;
+    dragEnabled: boolean;
     downX: number;
     downY: number;
     lastX: number;
@@ -451,9 +458,6 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
   const [activeIndex, setActiveIndex] = React.useState(initial);
   const activeRef = React.useRef(initial);
   const notifiedRef = React.useRef(-1);
-  const [userPaused, setUserPaused] = React.useState(false);
-  const userPausedRef = React.useRef(false);
-  userPausedRef.current = userPaused;
 
   const noteInteraction = (): void => {
     interactionUntilRef.current = performance.now() + AUTOPLAY_PAUSE_MS;
@@ -831,7 +835,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
   const onWheel = React.useCallback(
     (event: WheelEvent): void => {
       const cfg = propsRef.current;
-      if (cfg.wheelNavigation === false) return;
+      if (cfg.wheelNavigation !== true) return;
       if (slidesRefCount.current <= 1) return;
       let delta =
         Math.abs(event.deltaX) > Math.abs(event.deltaY)
@@ -918,8 +922,13 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
     if (!event.isPrimary) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const cfg = propsRef.current;
-    if (event.pointerType === "mouse" && cfg.draggable === false) return;
-    if (event.pointerType !== "mouse" && cfg.swipeable === false) return;
+    // Pointer tracking always runs so a plain click/tap still focuses a card
+    // or opens the active slide. Movement is only honored when dragging or
+    // swiping is explicitly enabled.
+    const dragEnabled =
+      event.pointerType === "mouse"
+        ? cfg.draggable === true
+        : cfg.swipeable === true;
     const layer = dragLayerRef.current;
     if (!layer || slidesRefCount.current <= 1) return;
     try {
@@ -936,6 +945,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
     const now = performance.now();
     dragState.current = {
       pointerId: event.pointerId,
+      dragEnabled,
       downX: event.clientX,
       downY: event.clientY,
       lastX: event.clientX,
@@ -943,13 +953,14 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
       samples: [{ t: now, x: event.clientX }],
     };
     noteInteraction();
-    layer.style.cursor = "grabbing";
+    if (dragEnabled) layer.style.cursor = "grabbing";
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
     const drag = dragState.current;
     if (!draggingRef.current || !drag || event.pointerId !== drag.pointerId)
       return;
+    if (!drag.dragEnabled) return;
     const now = performance.now();
     const dx = event.clientX - drag.lastX;
     const raw = progress.get() - dx / firstStepPx();
@@ -982,7 +993,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
     }
     draggingRef.current = false;
     dragState.current = null;
-    if (layer) layer.style.cursor = "grab";
+    if (layer) layer.style.cursor = "";
     noteInteraction();
 
     const wasTap =
@@ -1053,7 +1064,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
       20000,
     );
     const id = window.setInterval(() => {
-      if (userPausedRef.current || draggingRef.current) return;
+      if (draggingRef.current) return;
       if (propsRef.current.pauseOnHover !== false && hoveredRef.current) return;
       if (document.hidden || !inViewRef.current) return;
       if (performance.now() < interactionUntilRef.current) return;
@@ -1417,52 +1428,10 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
             position: "absolute",
             inset: 0,
             zIndex: 500,
-            cursor: "grab",
+            cursor: props.draggable === true ? "grab" : "pointer",
             touchAction: "pan-y",
           }}
         />
-
-        {props.autoplay !== false && !reducedMotion && n > 1 ? (
-          <button
-            type="button"
-            aria-label={userPaused ? "Play carousel" : "Pause carousel"}
-            aria-pressed={userPaused}
-            onClick={() => {
-              setUserPaused((v) => !v);
-              noteInteraction();
-            }}
-            style={{
-              position: "absolute",
-              right: "calc(var(--u) * 1.6)",
-              bottom: "calc(var(--u) * 1.6)",
-              zIndex: 600,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "calc(var(--u) * 3.4)",
-              height: "calc(var(--u) * 3.4)",
-              minWidth: 28,
-              minHeight: 28,
-              borderRadius: "9999px",
-              border: "1px solid rgb(127 127 127 / 0.35)",
-              background: "rgb(127 127 127 / 0.14)",
-              color: "inherit",
-              cursor: "pointer",
-              backdropFilter: "blur(6px)",
-            }}
-          >
-            {userPaused ? (
-              <svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true">
-                <path d="M1 1l9 5-9 5z" fill="currentColor" />
-              </svg>
-            ) : (
-              <svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true">
-                <rect x="1" y="1" width="3" height="10" fill="currentColor" />
-                <rect x="7" y="1" width="3" height="10" fill="currentColor" />
-              </svg>
-            )}
-          </button>
-        ) : null}
 
         <span
           aria-live="polite"

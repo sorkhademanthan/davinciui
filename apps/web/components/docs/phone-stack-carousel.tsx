@@ -62,7 +62,7 @@ export async function PhoneStackCarouselDocs() {
       fullWidthPreview
       unstyledPreview
       title="Phone Stack Carousel"
-      description="A metallic smartphone centred over an infinitely looping stack of overlapping media cards. Drag, scroll, swipe, or use the arrow keys while the screen inside the phone reveals each slide with a liquid transition."
+      description="A metallic smartphone centred over an infinitely looping stack of overlapping media cards. It advances automatically, and clicking a side card brings that media into the phone with a liquid transition."
       preview={<PhoneStackCarouselPlayground />}
       personalizeContent={<PhoneStackCarouselPersonalizePanel />}
       previewCode={defaultCode}
@@ -73,15 +73,13 @@ export async function PhoneStackCarouselDocs() {
       usageCode={usageCode}
       usageNote={
         <p className="text-sm leading-6 text-muted-foreground">
-          One continuous position drives the whole stack: cards grow as they
-          approach the phone, pass behind it, and shrink again as they leave,
-          while the phone frame itself never moves. Wheel down steps back,
-          wheel up and drag left step forward; clicking a side card brings
-          that media into the phone, and clicking the phone opens the active
-          slide link when one is set. Set{" "}
-          <code className="font-mono text-[13px]">wheelNavigation={false}</code>{" "}
-          before embedding in a scrolling page so the stage never traps
-          scroll.
+          The stack advances on its own and never moves when the page scrolls.
+          Clicking a side card brings that media into the phone, and clicking
+          the phone opens the active slide link when one is set. Set{" "}
+          <code className="font-mono text-[13px]">wheelNavigation</code>,{" "}
+          <code className="font-mono text-[13px]">draggable</code>, or{" "}
+          <code className="font-mono text-[13px]">swipeable</code> to opt back
+          into manual navigation.
         </p>
       }
       props={[
@@ -98,12 +96,12 @@ export async function PhoneStackCarouselDocs() {
         { name: "cardRadius", type: "number", default: "22", description: "Card corner radius in px at the reference scale." },
         { name: "visibleSideCards", type: "number", default: "3", description: "Fully visible cards per side before the edge fade begins." },
         { name: "sideCardBrightness", type: "number", default: "1", description: "Side card brightness relative to the phone media." },
-        { name: "autoplay", type: "boolean", default: "true", description: "Advance automatically on the same spring engine as manual navigation, with a pause/play button. Reduced motion turns it off." },
+        { name: "autoplay", type: "boolean", default: "true", description: "Advance automatically on the same spring engine as manual navigation. Reduced motion turns it off." },
         { name: "autoplayInterval", type: "number", default: "3500", description: "Milliseconds between automatic steps." },
         { name: "pauseOnHover", type: "boolean", default: "true", description: "Pause autoplay while the pointer is over the stage." },
-        { name: "draggable", type: "boolean", default: "true", description: "Allow mouse dragging." },
-        { name: "swipeable", type: "boolean", default: "true", description: "Allow touch and pen swiping. Vertical page scrolling is preserved." },
-        { name: "wheelNavigation", type: "boolean", default: "true", description: "Consume wheel and trackpad deltas over the stage; the position follows the deltas and snaps on idle." },
+        { name: "draggable", type: "boolean", default: "false", description: "Allow mouse dragging. Off by default; navigation is autoplay and click." },
+        { name: "swipeable", type: "boolean", default: "false", description: "Allow touch and pen swiping. Off by default; vertical page scrolling is always preserved." },
+        { name: "wheelNavigation", type: "boolean", default: "false", description: "Consume wheel and trackpad deltas over the stage. Off by default so the carousel never moves when the page scrolls." },
         { name: "keyboardNavigation", type: "boolean", default: "true", description: "ArrowLeft and ArrowRight step one slide; Home and End jump; Enter opens the active slide link. Active only while the stage has focus." },
         { name: "loop", type: "boolean", default: "true", description: "Wrap around at both ends. When false, the ends resist and clamp." },
         { name: "transition", type: '"liquid" | "fade"', default: '"liquid"', description: "Phone screen reveal: a liquid clip expanding from the entry edge, or a plain crossfade." },

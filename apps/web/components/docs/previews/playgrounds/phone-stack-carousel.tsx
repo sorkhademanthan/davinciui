@@ -28,7 +28,7 @@ export const {
     phoneFinish: "graphite",
     autoplay: true,
     autoplayInterval: 3500,
-    wheelNavigation: true,
+    wheelNavigation: false,
     showDotGrid: true,
     showHalo: true,
     visibleSideCards: 3,
@@ -140,12 +140,6 @@ export const {
       section: "Playback",
     },
     {
-      key: "wheelNavigation",
-      label: "Wheel navigation",
-      type: "switch",
-      section: "Playback",
-    },
-    {
       key: "showDotGrid",
       label: "Dot grid",
       type: "switch",
@@ -160,5 +154,5 @@ export const {
   ],
   stageClassName: "min-h-[640px]",
   intro:
-    "Drag, scroll, or use the arrow keys. The phone stays perfectly still while the stack behind it and the screen inside it move as one.",
+    "It advances on its own. Click a side card to bring it into the phone, or click the phone to open the active slide.",
 });
