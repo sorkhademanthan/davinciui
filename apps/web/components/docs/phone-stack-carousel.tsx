@@ -92,6 +92,7 @@ export async function PhoneStackCarouselDocs() {
         { name: "phoneHeight", type: "number", description: "Explicit phone height in px. Overrides the container-fitted size." },
         { name: "cardWidth", type: "number", default: "32.0128u", description: "Side card width in px at the fitted scale." },
         { name: "cardHeight", type: "number", default: "65.6u", description: "Side card height in px at the fitted scale." },
+        { name: "cardScale", type: "number", default: "1", description: "Multiplier applied to the side card size (width and height). 1 matches the reference composition." },
         { name: "cardOverlap", type: "number", default: "0.2325", description: "Fraction of each card overlapped by its nearer neighbour, 0 to 0.9. The outer step is cardWidth * (1 - cardOverlap)." },
         { name: "cardDepth", type: "number", default: "0.08", description: "Scale lost per depth level (1, 0.92, 0.84, ...)." },
         { name: "cardRadius", type: "number", default: "22", description: "Card corner radius in px at the reference scale." },

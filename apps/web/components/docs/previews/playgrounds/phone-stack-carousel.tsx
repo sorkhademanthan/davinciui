@@ -35,6 +35,7 @@ export const {
     sideCardBrightness: 1,
     cardOverlap: 0.2325,
     cardDepth: 0.08,
+    cardScale: 1.2,
     transition: "liquid",
     sideVideoMode: "play",
     springStiffness: 190,
@@ -59,6 +60,15 @@ export const {
       min: 1,
       max: 4,
       step: 1,
+      section: "Stack",
+    },
+    {
+      key: "cardScale",
+      label: "Card size",
+      type: "slider",
+      min: 1,
+      max: 1.5,
+      step: 0.01,
       section: "Stack",
     },
     {

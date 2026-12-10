@@ -77,6 +77,11 @@ export interface PhoneStackCarouselProps {
   /** Side card height in px at the fitted scale. Defaults to 65.6u. */
   cardHeight?: number;
   /**
+   * Multiplier applied to the side card size (both width and height).
+   * `1` matches the reference composition. Default 1.
+   */
+  cardScale?: number;
+  /**
    * Fraction of each card overlapped by its nearer neighbour, 0..0.9.
    * The outer step is `cardWidth * (1 - cardOverlap)`. Default 0.2325.
    */
@@ -152,7 +157,7 @@ export interface PhoneStackCarouselProps {
  * ===========================================================================*/
 
 export const PHONE_WIDTH_U = 40.0168;
-export const PHONE_HEIGHT_U = 82;
+export const PHONE_HEIGHT_U = 85;
 export const PHONE_RADIUS_U = 6.8828;
 export const CARD_WIDTH_U = 32.0128;
 export const CARD_HEIGHT_U = 65.6;
@@ -462,6 +467,7 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
   const layoutParams = React.useCallback((): PhoneStackLayoutParams => {
     const cfg = propsRef.current;
     const u = Math.max(0.1, uPxRef.current);
+    const cardScale = clamp(numberOr(cfg.cardScale, 1), 0.5, 2);
     const phoneWidthU =
       cfg.phoneWidth !== undefined && cfg.phoneHeight !== undefined
         ? cfg.phoneWidth / (cfg.phoneHeight / PHONE_HEIGHT_U)
@@ -469,7 +475,9 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
     return {
       phoneWidthU,
       cardWidthU:
-        cfg.cardWidth !== undefined ? cfg.cardWidth / u : CARD_WIDTH_U,
+        cfg.cardWidth !== undefined
+          ? cfg.cardWidth / u
+          : CARD_WIDTH_U * cardScale,
       cardOverlap: clamp(numberOr(cfg.cardOverlap, DEFAULT_CARD_OVERLAP), 0, 0.9),
       cardDepth: clamp(numberOr(cfg.cardDepth, DEFAULT_CARD_DEPTH), 0, 0.5),
       visibleSideCards: clamp(
@@ -585,8 +593,11 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
       const p = layoutParams();
       const u = Math.max(0.1, uPxRef.current);
       const cardWU = p.cardWidthU;
+      const cardScale = clamp(numberOr(cfg.cardScale, 1), 0.5, 2);
       const cardHU =
-        cfg.cardHeight !== undefined ? cfg.cardHeight / u : CARD_HEIGHT_U;
+        cfg.cardHeight !== undefined
+          ? cfg.cardHeight / u
+          : CARD_HEIGHT_U * cardScale;
       const radiusU =
         cfg.cardRadius !== undefined
           ? cfg.cardRadius / u
@@ -1073,10 +1084,15 @@ export function PhoneStackCarousel(rawProps: PhoneStackCarouselProps) {
   /* ---------------------------------- render -------------------------------- */
 
   const finish = FINISHES[props.phoneFinish ?? "graphite"];
+  const cardScaleFactor = clamp(numberOr(props.cardScale, 1), 0.5, 2);
   const cardWU =
-    props.cardWidth !== undefined ? props.cardWidth / Math.max(0.1, uPx) : CARD_WIDTH_U;
+    props.cardWidth !== undefined
+      ? props.cardWidth / Math.max(0.1, uPx)
+      : CARD_WIDTH_U * cardScaleFactor;
   const cardHU =
-    props.cardHeight !== undefined ? props.cardHeight / Math.max(0.1, uPx) : CARD_HEIGHT_U;
+    props.cardHeight !== undefined
+      ? props.cardHeight / Math.max(0.1, uPx)
+      : CARD_HEIGHT_U * cardScaleFactor;
   const radiusU =
     props.cardRadius !== undefined
       ? props.cardRadius / Math.max(0.1, uPx)
