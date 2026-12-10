@@ -275,6 +275,8 @@ export const motion: Record<string, string> = {
     "The duplicated column scrolls one sequence height with a linear infinite CSS animation; duration sets seconds per sequence and pauseOnHover pauses on pointer. prefers-reduced-motion pauses the track via animation-play-state.",
   "voice-recorder":
     "A red status dot pulses while recording and the button scales on hover and press; the waveform bars are static, not animated. No duration or easing props exist and prefers-reduced-motion is not detected.",
+  "hallway-gallery":
+    "Wheel and drag move through a looping corridor with damped camera motion and velocity-driven color separation. Reflections fade from each panel’s lower edge. Opening a panel rotates it into a continuous vertical strip. Closing it returns the current panel to its wall. Reduced motion disables drag momentum, parallax, ambient drift, and color separation.",
   "water-reflection-carousel":
     "The glass lens eases toward the pointer and fades as it leaves a panel. Moving through the reflection creates a trail of overlapping ripples. Each wave spreads from its original position and settles after about 1.65 seconds. The ring supports idle rotation, drag momentum, wheel input, and keyboard navigation. Reduced motion stops idle rotation and water movement.",
   "phone-stack-carousel":

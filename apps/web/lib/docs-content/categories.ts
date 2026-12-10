@@ -140,6 +140,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "upload-sound-status": "Sound",
   "vertical-image-marquee": "Visual Effects",
   "voice-recorder": "Sound",
+  "hallway-gallery": "Premium Components",
   "water-reflection-carousel": "Premium Components",
   "phone-stack-carousel": "Premium Components",
   "wave-bars-loader": "Motion",

@@ -737,6 +737,16 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "circular-gallery",
     addedAt: "2026-11-04",
   },
+  "hallway-gallery": {
+    title: "Hallway Gallery",
+    description:
+      "A reflective WebGL corridor with image and video panels, scroll and drag navigation, and a focus viewer.",
+    category: "Premium Components",
+    extraCategories: ["Visual Effects", "Interactions"],
+    slug: "hallway-gallery",
+    previewImage: "/images/water-reflection-carousel/cobalt-pool.webp",
+    addedAt: "2026-12-09",
+  },
   "water-reflection-carousel": {
     title: "Water Reflection Carousel",
     description:

@@ -726,11 +726,11 @@ export function CustomizePanel({
         <div className="flex min-w-0 items-center gap-2">
           <p
             data-slot="card-title"
-            className="min-w-0 text-sm font-medium leading-6 tracking-tight text-balance break-words"
+            className="shrink-0 whitespace-nowrap text-sm font-medium leading-6 tracking-tight"
           >
             {title}
           </p>
-          <span className="truncate rounded-full border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+          <span className="min-w-0 shrink truncate rounded-full border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
             {slug}
           </span>
         </div>
