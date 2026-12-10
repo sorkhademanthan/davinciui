@@ -744,7 +744,7 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Premium Components",
     extraCategories: ["Visual Effects", "Interactions"],
     slug: "hallway-gallery",
-    previewImage: "/images/water-reflection-carousel/cobalt-pool.webp",
+    previewImage: "/preview-stills/hallway-gallery-light.webp",
     addedAt: "2026-12-09",
   },
   "water-reflection-carousel": {
@@ -763,7 +763,7 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Premium Components",
     extraCategories: ["Interactions"],
     slug: "phone-stack-carousel",
-    previewImage: "/images/spiral-3d-slider/prism-portrait.webp",
+    previewImage: "/preview-stills/phone-stack-carousel-light.webp",
     addedAt: "2026-12-10",
   },
   "curve-wall": {

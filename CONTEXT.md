@@ -23,6 +23,12 @@
 
 ## Active task
 
+- **Gallery preview posts for Phone Stack Carousel + Hallway Gallery (light/dark) — 2026-12-10 — DONE / verified; committing, pushing, deploying.**
+  - Request: add light + dark posters for these two components to use on the gallery preview card (they previously fell back to borrowed `previewImage` art, not the real component).
+  - Captured the live preview stages from `/experience/components/<slug>` with Playwright/system Chrome (DPR 2, overlays removed) in light + dark, then composed 960×512 WebP posters (1.875:1 to match the card preview surface) into `apps/web/public/preview-stills/`: `phone-stack-carousel-{light,dark}.webp` (contain + theme-bg pad so the full phone shows) and `hallway-gallery-{light,dark}.webp` (center crop).
+  - `apps/web/app/experience/components/components-gallery-client.tsx`: added both slugs to `STATIC_CARD_SLUGS`, so the grid renders the poster via `/preview-stills/<slug>-<theme>.webp` instead of the borrowed image; `apps/web/registry/index.ts` `previewImage` for both repointed to their new light poster.
+  - Verified Playwright (1440, light+dark): both gallery cards load `/preview-stills/<slug>-<theme>.webp` at natural 960×512, 0 page errors; card screenshots inspected. `pnpm --filter web typecheck`, targeted ESLint, `validate:docs`, `validate:registry` (170/146), `check:assets`, `pnpm --filter web build` all green.
+
 - **Phone Stack Carousel: autoplay + click only, no scroll move, no pause button — 2026-12-10 — DONE / verified; committed, pushed, deployed.**
   - Request: on `/experience/components/phone-stack-carousel`, it should not move on scroll, should navigate only via autoplay and click, and the pause/play button at the bottom should be removed.
   - `packages/ui/src/components/phone-stack-carousel.tsx`: `wheelNavigation`, `draggable`, `swipeable` are now opt-in (default `false`); wheel handler returns unless `wheelNavigation === true`. Drag/swipe disabled by default but pointer tracking retained so a plain click/tap still focuses a side card or opens the active slide (added `dragEnabled` to the drag state; `onPointerMove` ignores movement when disabled; drag-layer cursor is `pointer` unless `draggable`). Removed the autoplay pause/play button and the now-unused `userPaused` state/ref. Keyboard arrows kept for a11y.

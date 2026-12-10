@@ -47,6 +47,8 @@ const SCROLL_SLUGS = new Set([
 const STATIC_CARD_SLUGS = new Set([
   "cms-media-bento",
   "pixel-wipe-carousel",
+  "phone-stack-carousel",
+  "hallway-gallery",
 ]);
 
 // Fixed design-frame previews that must keep a 16:9 surface so the whole
