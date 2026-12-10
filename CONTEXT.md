@@ -23,6 +23,16 @@
 
 ## Active task
 
+- **Gallery: actually play the Contentful preview videos for Phone Stack Carousel + Hallway Gallery — 2026-12-10 — DONE / verified; committed, pushed, deployed.**
+  - Request: the Contentful video for these two was not playing on the gallery card; make sure it works and deploy.
+  - Cause: the previous session put both slugs in `STATIC_CARD_SLUGS` (poster-only branch wins), and neither was in `CONTENTFUL_PREVIEW_SLUGS`, so `GalleryCardMedia` never had a `cms` source (`hasVideo` false → no `<video>`). Their entries DID have published `previewLight`/`previewDark` by then.
+  - `apps/web/app/experience/components/components-gallery-client.tsx`: removed both from `STATIC_CARD_SLUGS` (now only `cms-media-bento`, `pixel-wipe-carousel`) so they use the poster-first video branch.
+  - `apps/web/lib/home-preview-media.ts`: added both to `CONTENTFUL_PREVIEW_SLUGS`; bumped `PREVIEW_MEDIA_VERSION` `8 → 9` (phone-stack poster bytes changed → bust 7-day CDN/browser cache).
+  - `apps/web/lib/contentful-preview-media.generated.ts`: regenerated from the Delivery API (`include=2`, absolute `https` URLs, alphabetical) → 66 → 68 entries, adding only `hallway-gallery` and `phone-stack-carousel` (kept `text-reveal`, excluded the deleted `scroll-media-expand`/`scroll-sync-gallery`).
+  - Posters: ran `node scripts/generate-posters.js --slug=…` for both from the now-mapped Contentful videos. Phone-stack posters replaced (old 480×631 brownish portrait → correct 480×232 wide 7-card layout, light bg / dark); hallway created (`preview-videos/home/hallway-gallery/hallway-gallery-{light,dark}.webp`, 480×226/222, 6.7/9.2 KB). The earlier `preview-stills/*.webp` + registry `previewImage` remain as a harmless fallback (unused while `hasVideo`).
+  - Verified Playwright (dev + prod `www.davinciui.com`), 1440×1000, light+dark: cards render `/preview-videos/home/<slug>/<slug>-<theme>.webp?v=9` at rest (0 video requests) with correct per-theme Contentful `currentSrc` on hover (`videos.ctfassets.net`); videos actually play (`paused:false`, `currentTime` advancing, readyState 4) and are torn down on pointer leave (0 `<video>`); mobile tap-to-play overlay mounts the video on first tap; 0 page/console errors. `pnpm --filter web typecheck`, targeted ESLint, `validate:docs` (134 examples pass), `validate:registry` (170/146), `check:assets`, `pnpm --filter web build` all green.
+  - Shipped: commit `98c7517b` pushed to `main`; Vercel production deployment `dpl_4h3YPwoiAtv7edP4qSSTmFVuFz8d` (`davinciui-lz6bvyrs5`, build 9m28s) READY, aliased to `www.davinciui.com`/`davinciui.com`.
+
 - **Gallery preview posts for Phone Stack Carousel + Hallway Gallery (light/dark) — 2026-12-10 — DONE / verified; committed, pushed, deployed.**
   - Request: add light + dark posters for these two components to use on the gallery preview card (they previously fell back to borrowed `previewImage` art, not the real component).
   - Captured the live preview stages from `/experience/components/<slug>` with Playwright/system Chrome (DPR 2, overlays removed) in light + dark, then composed 960×512 WebP posters (1.875:1 to match the card preview surface) into `apps/web/public/preview-stills/`: `phone-stack-carousel-{light,dark}.webp` (contain + theme-bg pad so the full phone shows) and `hallway-gallery-{light,dark}.webp` (center crop).
