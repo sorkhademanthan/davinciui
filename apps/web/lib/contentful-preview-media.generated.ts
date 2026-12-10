@@ -117,6 +117,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2iyxwdfAFdqz85CH7REtKe/03dedee0942aa2b5dd219ccb67c48864/gsap-text-light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4EmK9LDf8qa9PCVR5qWzEB/6a395c5d18a4ca4dc9272cbb1fb52567/gsap-text-dark.mp4"
   },
+  "hallway-gallery": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4s9JOhDe0wRM8Z1XlzHUxX/55d2e86b6723bed291543f6f8f946e48/hallaway-white-contentful.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2s3okRah0xKkqQyhEgvTU4/16eab008b9e4095d456e06bc9ff2c4aa/hallaway-dark-contentful.mp4"
+  },
   "hover-cards": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/387nNJojHjdX8w4UQ3vwzD/8007341bf1e9e9ef6be97d68246af679/Hover_Cards_Light_and_dark_contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/632e6JY8E06jA1E9SKCPyc/7a21fe4eec8e63729106baebe48f0821/Hover_Cards_Light_and_dark_contentful_.mp4"
@@ -168,6 +172,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "orbit-spiral-gallery": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3w0d4R9lk1Imw93Wx3PUCe/011c19761e7dd3722724658542df5eca/Orbit_Spiral_Gallery_Light__Contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5QPE6OduaBcdwgKS1it7MH/d35e69848a0e8f38968244bed70257d7/Orbit_Spiral_Gallery_Dark_Contentful_.mp4"
+  },
+  "phone-stack-carousel": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/7pEM2iuezmHEUJ1XkHXJCU/d11a68b0a1188cc23e71b238eafb77d1/Phone-Carousel-dark-contentful.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1ywYO2mmN2VfGUMFROSGS3/64be61bc318c98bd40e24022829980d8/phone-carousel-darks-contentful.mp4"
   },
   "pixel-flow": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3HtNkXAx6EG0p95hmvkUhW/daece44e06859cddb9dd1415fb9c5c17/pixel-flow-final-contentful.mp4",
