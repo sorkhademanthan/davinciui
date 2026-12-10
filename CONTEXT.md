@@ -23,9 +23,12 @@
 
 ## Active task
 
-- **Hallway Gallery merged to main + Contentful entry — 2026-12-10 — in progress.**
+- **Hallway Gallery merged to main + Contentful entry — 2026-12-10 — DONE / verified locally.**
   - Request: merge the `hallway-gallery` branch into `main` and create a Contentful entry for it.
-  - Merge: `git merge --no-ff hallway-gallery`; only `CONTEXT.md` conflicted (both branches added entries) — kept both.
+  - Merge: `git merge --no-ff hallway-gallery` (commit `8a715edf`); only `CONTEXT.md` conflicted (both branches added entries) — kept both. Auto-merged generated files landed cleanly (`docs-slugs.generated.ts` 134→136, `registry.json`, `registry/index.ts`, `lazy-registry.ts`, taxonomy, preview-contract, customize-panel).
+  - Verified post-merge: `generate:routes` → 136 docs + 136 experience (no duplicate slugs); `generate-registry hallway-gallery` produced no diff; `validate:docs` all pass; `validate:registry` OK (170 items / 146 slugs); web `tsc --noEmit` clean; targeted ESLint clean (web + ui); `pnpm --filter web build` exit 0 with `/docs/components/hallway-gallery` + `/experience/components/hallway-gallery` prerendered. (The 2 poster-step "Failures" are the existing phone-stack-carousel no-video warnings, unrelated.)
+  - Contentful: created + published entry `2PkmYZSrCML1ZGGYqWbxjE` (content type `component`, slug `hallway-gallery`, title "Hallway Gallery", description from registry, category "Premium Components"). No `previewLight`/`previewDark` (no preview video exists; optional). Delivery API now lists 72 published entries incl. Hallway Gallery.
+  - Working tree clean; only the merge commit (not pushed) and this context note remain to commit. No deploy requested.
 
 - **Phone Stack Carousel: larger side cards — 2026-12-10 — DONE / verified locally; uncommitted.**
   - Request: on `/experience/components/phone-stack-carousel`, increase the size of the 7 stacked media cards.
