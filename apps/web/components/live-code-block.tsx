@@ -6,6 +6,12 @@ import { CopyButton } from "@/components/copy-button";
 
 interface LiveCodeBlockProps {
     defaultCode: string;
+    /**
+     * Pre-highlighted HTML for `defaultCode`, produced at build time so the
+     * default state never calls the highlight API. Only personalized code
+     * (after a user edits a playground) hits `/api/docs/source`.
+     */
+    defaultHtml?: string;
     lang?: string;
     /**
      * Registry slug that owns this block. Generated playground code is only
@@ -16,13 +22,13 @@ interface LiveCodeBlockProps {
     slug: string;
 }
 
-export function LiveCodeBlock({ defaultCode, lang = "tsx", slug }: LiveCodeBlockProps) {
+export function LiveCodeBlock({ defaultCode, defaultHtml, lang = "tsx", slug }: LiveCodeBlockProps) {
     const code = usePlaygroundStore((state) => state.code);
     const codeSlug = usePlaygroundStore((state) => state.codeSlug);
     const isDirty = usePlaygroundStore((state) => state.dirtySlugs[slug] === true);
     const liveCode = codeSlug === slug && isDirty ? code : "";
     const [displayCode, setDisplayCode] = useState(defaultCode);
-    const [html, setHtml] = useState("");
+    const [html, setHtml] = useState(defaultHtml ?? "");
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
@@ -38,6 +44,10 @@ export function LiveCodeBlock({ defaultCode, lang = "tsx", slug }: LiveCodeBlock
     }, [liveCode]);
 
     useEffect(() => {
+        if (!liveCode && defaultHtml && displayCode === defaultCode) {
+            setHtml(defaultHtml);
+            return;
+        }
         let active = true;
         const fetchHtml = async () => {
             try {
@@ -57,7 +67,7 @@ export function LiveCodeBlock({ defaultCode, lang = "tsx", slug }: LiveCodeBlock
         };
         fetchHtml();
         return () => { active = false; };
-    }, [displayCode, lang]);
+    }, [defaultCode, defaultHtml, displayCode, lang, liveCode]);
 
     if (!isMounted) {
         return (

@@ -63,6 +63,8 @@ export function DynamicCodeBlock({
       personalizedSlug ? state.dirtySlugs[personalizedSlug] === true : false,
     )
   const [variantHtmlMap, setVariantHtmlMap] = React.useState<Record<number, string>>({})
+  const [loadingVariantIndex, setLoadingVariantIndex] = React.useState<number | null>(null)
+  const requestedVariantRef = React.useRef<Set<number>>(new Set())
   const [visibleHtml, setVisibleHtml] = React.useState(defaultHtml)
   const [isSwitching, setIsSwitching] = React.useState(false)
   const hasMountedRef = React.useRef(false)
@@ -159,40 +161,53 @@ export function DynamicCodeBlock({
     }
   }, [hideDefaultTab, activeVariantIndex, variantTitles.length, setActiveVariantIndex])
 
+  // Highlight a variant only once its tab is activated. Pre-fetching every
+  // variant on mount fired one Shiki request per example on every page load
+  // (several per docs page), which dominated serverless CPU. Tabs that are
+  // never opened now cost nothing.
   React.useEffect(() => {
-    let cancelled = false
-
-    const prefetchVariants = async () => {
-      const entries = await Promise.all(
-        variantCodes.map(async (code, index) => {
-          if (!code) return null
-          try {
-            const html = await fetchHighlightedTsx(code)
-            return { index, html }
-          } catch {
-            return null
-          }
-        })
-      )
-
-      if (cancelled) return
-
-      setVariantHtmlMap((prev) => {
-        const next = { ...prev }
-        for (const entry of entries) {
-          if (entry?.html) {
-            next[entry.index] = entry.html
-          }
-        }
-        return next
-      })
+    const idx = activeVariantIndex
+    if (idx < 0) {
+      setLoadingVariantIndex(null)
+      return
+    }
+    if (variantHtmlMap[idx]) {
+      setLoadingVariantIndex(null)
+      return
+    }
+    const code = variantCodes[idx]
+    if (!code) {
+      setLoadingVariantIndex(null)
+      return
+    }
+    if (requestedVariantRef.current.has(idx)) {
+      setLoadingVariantIndex(idx)
+      return
     }
 
-    prefetchVariants()
+    requestedVariantRef.current.add(idx)
+    let cancelled = false
+    setLoadingVariantIndex(idx)
+
+    fetchHighlightedTsx(code)
+      .then((html) => {
+        if (cancelled || !html) return
+        setVariantHtmlMap((prev) =>
+          prev[idx] ? prev : { ...prev, [idx]: html },
+        )
+      })
+      .catch(() => {})
+      .finally(() => {
+        requestedVariantRef.current.delete(idx)
+        if (!cancelled) {
+          setLoadingVariantIndex((current) => (current === idx ? null : current))
+        }
+      })
+
     return () => {
       cancelled = true
     }
-  }, [variantCodes])
+  }, [activeVariantIndex, variantCodes, variantHtmlMap])
 
   React.useEffect(() => {
     if (effectiveHtml) {
@@ -230,7 +245,7 @@ export function DynamicCodeBlock({
   }, [activeVariantIndex])
 
   const isLoadingActiveVariant =
-    activeVariantIndex >= 0 && !variantHtmlMap[activeVariantIndex]
+    activeVariantIndex >= 0 && loadingVariantIndex === activeVariantIndex
 
   return (
     <DocsCodePanel
