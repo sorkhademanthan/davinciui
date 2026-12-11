@@ -1,8 +1,51 @@
 import { docsConfig } from "@/config/docs"
-import { getDoc } from "@/lib/docs-mdx"
+import { getDoc, getDocSlugs } from "@/lib/docs-mdx"
+import { DOCS_SLUGS } from "@/lib/docs-slugs.generated"
 import { components } from "@/registry"
 
 export const dynamic = "force-static"
+
+type Params = { slug: string[] }
+
+function navSlugs(): string[][] {
+  const slugs: string[][] = []
+  const walk = (
+    items: { href: string; items?: unknown }[],
+  ) => {
+    for (const item of items) {
+      if (typeof item.href === "string" && item.href.startsWith("/docs/")) {
+        const path = item.href.split(/[?#]/)[0] ?? ""
+        if (path !== "/docs" && !path.startsWith("/docs/components/")) {
+          slugs.push(path.replace(/^\/docs\//, "").split("/"))
+        }
+      }
+      if (Array.isArray(item.items)) {
+        walk(item.items as typeof items)
+      }
+    }
+  }
+  for (const group of docsConfig.nav) {
+    walk(group.items)
+  }
+  return slugs
+}
+
+// Pre-render the markdown for every docs page, component and nav page so
+// `/docs/<slug>.md` is served from the CDN instead of invoking a function.
+export function generateStaticParams(): Params[] {
+  const all = [
+    ...getDocSlugs().map((slug) => ({ slug })),
+    ...DOCS_SLUGS.map((slug) => ({ slug: ["components", slug] })),
+    ...navSlugs().map((slug) => ({ slug })),
+  ]
+  const seen = new Set<string>()
+  return all.filter(({ slug }) => {
+    const key = slug.join("/")
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
 
 const headers = {
   "Content-Type": "text/markdown; charset=utf-8",

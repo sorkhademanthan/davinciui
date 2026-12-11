@@ -44,6 +44,10 @@ export function generateStaticParams(): Params[] {
   return getDocSlugs().map((slug) => ({ slug }))
 }
 
+// Every docs page is generated at build time. Unknown paths return 404
+// instead of spinning up a function to compile MDX on demand.
+export const dynamicParams = false
+
 export async function generateMetadata({
   params,
 }: {
