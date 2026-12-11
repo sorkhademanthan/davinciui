@@ -1,16 +1,26 @@
-import {
-  createHighlighter,
-  type Highlighter,
-  type BundledLanguage,
-  type BundledTheme,
-} from "shiki";
+import { createHighlighterCore, type HighlighterCore } from "shiki/core";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+import type { BundledLanguage, BundledTheme } from "shiki";
 import { dvDark, dvLight } from "@/lib/code-themes";
 
-// Singleton pattern - cache the highlighter instance
-let highlighterPromise: Promise<Highlighter> | null = null;
+import langTsx from "@shikijs/langs/tsx";
+import langTypescript from "@shikijs/langs/typescript";
+import langBash from "@shikijs/langs/bash";
+import langJson from "@shikijs/langs/json";
 
-// Pre-load only the languages we actually use
-const LANGS: BundledLanguage[] = ["tsx", "typescript", "bash", "json", "js", "jsx", "css", "html", "shell", "mdx", "diff"];
+// Singleton pattern - cache the highlighter instance
+let highlighterPromise: Promise<HighlighterCore> | null = null;
+
+// Fine-grained bundle: import only the grammars we use. The default `shiki`
+// entry pulls the whole `@shikijs/langs` registry into every server function
+// that imports this module (~245 grammar files), which bloated function
+// bundles for no benefit.
+const LANG_DEFINITIONS = [
+  langTsx,
+  langTypescript,
+  langBash,
+  langJson,
+];
 const THEMES = [dvLight, dvDark];
 
 /**
@@ -18,11 +28,14 @@ const THEMES = [dvLight, dvDark];
  * This is a CRITICAL performance optimization - creating a highlighter
  * is expensive (~200-500ms), so we only do it once.
  */
-export async function getHighlighter(): Promise<Highlighter> {
+export async function getHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
-    highlighterPromise = createHighlighter({
+    highlighterPromise = createHighlighterCore({
       themes: THEMES,
-      langs: LANGS,
+      langs: LANG_DEFINITIONS,
+      // The JavaScript regex engine avoids the ~600KB oniguruma wasm payload
+      // while supporting all grammars used on the site.
+      engine: createJavaScriptRegexEngine(),
     });
   }
   return highlighterPromise;
