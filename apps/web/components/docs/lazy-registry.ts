@@ -38,6 +38,10 @@ const docsImportMap: Record<
     import("@/components/docs/geometric-trail-cursor").then((m) => ({
       default: m.GeometricTrailCursorDocs,
     })),
+  "hover-trail": () =>
+    import("@/components/docs/hover-trail").then((m) => ({
+      default: m.HoverTrailDocs,
+    })),
   button: () =>
     import("@/components/docs/button").then((m) => ({
       default: m.ButtonDocs,

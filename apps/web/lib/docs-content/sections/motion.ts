@@ -120,6 +120,8 @@ export const motion: Record<string, string> = {
     "The panel animates opacity, scale and translate over 150ms with cubic-bezier(0.23,1,0.32,1) using starting and ending styles. openDelay and closeDelay control hover intent rather than animation; motion-reduce removes the transition, translation and scale.",
   "hover-cards":
     "The active card grows via flex-grow and the blurred backdrop crossfades opacity and scale over 680ms with cubic-bezier(0.22,1,0.36,1). useReducedMotion sets all transition durations to 0ms and disables auto-play; the image scale also has motion-reduce:transition-none.",
+  "hover-trail":
+    "One requestAnimationFrame loop writes transform, opacity and filter directly to pooled DOM nodes, so React never re-renders per frame. Each image eases its scale from entranceScale to 1 over 360ms, then fades from fadeOutStart to the end while scaling toward fadeScale and blurring toward blurAmount. rotationMode assigns angles — pattern steps by 15 degrees and wraps every 24 — and continuous spins over the lifetime. prefers-reduced-motion halts emission and clears any live images.",
   "hover-transition":
     "Eight effects transition clip-path, transform, opacity and filter using CSS timing from duration and easing. usePrefersReducedMotion sets the duration to zero and disables tilt, glare and pointer tracking; the controlled active prop can drive changes without hover.",
   "infinite-image-gallery":

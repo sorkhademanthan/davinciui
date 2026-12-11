@@ -60,6 +60,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "gsap-text": "Text Animations",
   "hover-card": "Overlays",
   "hover-cards": "Visual Effects",
+  "hover-trail": "Cursor Effects",
   "hover-transition": "Premium Components",
   "infinite-image-gallery": "Premium Components",
   "ink-flow": "Hero Backgrounds",

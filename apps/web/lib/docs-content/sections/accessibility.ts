@@ -120,6 +120,8 @@ export const accessibility: Record<string, string> = {
     "Built on Base UI Preview Card: the trigger is focusable and opens the panel on focus, Escape dismisses it, and the popup uses role=dialog with a fixed aria-label of Preview. The trigger has a focus-visible ring, and a safe polygon lets pointer travel reach the panel.",
   "hover-cards":
     "Cards are buttons inside a labelled list, with aria-pressed and an aria-label combining label and description. Focus activates a card, focus-visible rings are shown, and auto-play pauses on hover, focus, background tabs and offscreen; background art is aria-hidden.",
+  "hover-trail":
+    "The image layer is aria-hidden and pointer-events-none, so the trail is purely decorative and never intercepts clicks. Only pointer movement emits images; there is no focus or keyboard interaction and touch is ignored. The centred children stay fully interactive and readable, and with respectReducedMotion on the trail is suppressed so only the static composition remains.",
   "hover-transition":
     "The wrapper is a focusable role=group with an aria-label prop, and focus reveals the hover content with a focus-visible ring. Animated layers are aria-hidden, so assistive technology reads only the default content; there is no Escape or Enter handling.",
   "infinite-image-gallery":

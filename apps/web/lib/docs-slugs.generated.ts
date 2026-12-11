@@ -7,6 +7,7 @@ export const DOCS_SLUGS = [
   "elastic-blob-cursor",
   "tubes-cursor",
   "geometric-trail-cursor",
+  "hover-trail",
   "button",
   "button-group",
   "accordion",

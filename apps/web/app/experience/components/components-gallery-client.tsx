@@ -308,6 +308,7 @@ function hasLiveCardPreview(
   | "magic-cursor-pro"
   | "chromatic-cursor"
   | "geometric-trail-cursor"
+  | "hover-trail"
   | "elastic-blob-cursor"
   | BasicPreviewSlug {
   return (
@@ -393,6 +394,7 @@ function hasLiveCardPreview(
     slug === "magic-cursor-pro" ||
     slug === "chromatic-cursor" ||
     slug === "geometric-trail-cursor" ||
+    slug === "hover-trail" ||
     slug === "elastic-blob-cursor" ||
     isBasicPreviewSlug(slug)
   );

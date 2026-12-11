@@ -164,6 +164,7 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "focus-carousel",
   "glass-scene-dock",
   "hover-cards",
+  "hover-trail",
   "infinite-image-gallery",
   "interactive-media-accordion",
   "lens-drift-grid",
@@ -204,6 +205,10 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
     stageBackground: "plain",
   },
   "phone-stack-carousel": {
+    height: "tall",
+    stageBackground: "plain",
+  },
+  "hover-trail": {
     height: "tall",
     stageBackground: "plain",
   },

@@ -94,6 +94,15 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "geometric-trail-cursor",
     addedAt: "2026-09-21",
   },
+  "hover-trail": {
+    title: "Hover Trail",
+    description:
+      "Pointer movement leaves a ribbon of overlapping photographic stills, each rotated, faded, and stacked just above the last — a contact sheet dragged through the air with six rotation modes.",
+    category: "Cursor Effects",
+    extraCategories: ["Interactions"],
+    slug: "hover-trail",
+    addedAt: "2026-12-11",
+  },
   "hover-transition": {
     title: "Hover Transition",
     description:
