@@ -6,6 +6,8 @@ import {
   ShaderTextPlayground,
 } from "@/components/docs/previews/shader-text-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const basicUsageCode = `import { ShaderText } from "@/components/ui/shader-text"
 
@@ -33,6 +35,8 @@ export async function ShaderTextDocs() {
     (await readComponentSource("shader-text")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(basicUsageCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -44,7 +48,7 @@ export async function ShaderTextDocs() {
       installPackageName="shader-text"
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/shader-text.tsx"
-      usageCode={<LiveCodeBlock slug="shader-text" defaultCode={basicUsageCode} />}
+      usageCode={<LiveCodeBlock slug="shader-text" defaultCode={basicUsageCode} defaultHtml={usageHtml} />}
       fullWidthPreview
       examples={[
         {

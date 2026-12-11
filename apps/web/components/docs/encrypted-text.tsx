@@ -7,6 +7,8 @@ import {
   EncryptedTextPlayground,
 } from "@/components/docs/previews/encrypted-text-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const basicUsageCode = `import { EncryptedText } from "@/components/ui/encrypted-text"
 
@@ -20,6 +22,8 @@ export async function EncryptedTextDocs() {
     (await readComponentSource("encrypted-text")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(basicUsageCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -32,7 +36,7 @@ export async function EncryptedTextDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/encrypted-text.tsx"
       usageCode={
-        <LiveCodeBlock slug="encrypted-text" defaultCode={basicUsageCode} />
+        <LiveCodeBlock slug="encrypted-text" defaultCode={basicUsageCode} defaultHtml={usageHtml} />
       }
       fullWidthPreview
       examples={[

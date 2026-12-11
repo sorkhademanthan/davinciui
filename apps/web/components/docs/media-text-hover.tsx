@@ -7,6 +7,8 @@ import {
   MediaTextHoverPlayground,
 } from "@/components/docs/previews/media-text-hover-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { MediaTextHover } from "@/components/ui/media-text-hover"
 
@@ -22,6 +24,8 @@ export async function MediaTextHoverDocs() {
     (await readComponentSource("media-text-hover")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -35,7 +39,7 @@ export async function MediaTextHoverDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/media-text-hover.tsx"
       usageCode={
-        <LiveCodeBlock slug="media-text-hover" defaultCode={defaultCode} />
+        <LiveCodeBlock slug="media-text-hover" defaultCode={defaultCode} defaultHtml={usageHtml} />
       }
       fullWidthPreview
       examples={[

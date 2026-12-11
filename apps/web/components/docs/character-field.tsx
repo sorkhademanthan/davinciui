@@ -7,6 +7,8 @@ import {
   CharacterFieldPlayground,
 } from "@/components/docs/previews/character-field-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const basicUsageCode = `import { CharacterField } from "@/components/ui/character-field"
 
@@ -24,6 +26,8 @@ export async function CharacterFieldDocs() {
     (await readComponentSource("character-field")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(basicUsageCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -36,7 +40,7 @@ export async function CharacterFieldDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/character-field.tsx"
       usageCode={
-        <LiveCodeBlock slug="character-field" defaultCode={basicUsageCode} />
+        <LiveCodeBlock slug="character-field" defaultCode={basicUsageCode} defaultHtml={usageHtml} />
       }
       fullWidthPreview
       examples={[

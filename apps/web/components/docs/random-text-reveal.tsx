@@ -7,6 +7,8 @@ import {
   RandomTextRevealPlayground,
 } from "@/components/docs/previews/random-text-reveal-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { RandomTextReveal } from "@/components/ui/random-text-reveal"
 
@@ -27,6 +29,8 @@ export async function RandomTextRevealDocs() {
     (await readComponentSource("random-text-reveal")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -41,7 +45,7 @@ export async function RandomTextRevealDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/random-text-reveal.tsx"
       usageCode={
-        <LiveCodeBlock slug="random-text-reveal" defaultCode={defaultCode} />
+        <LiveCodeBlock slug="random-text-reveal" defaultCode={defaultCode} defaultHtml={usageHtml} />
       }
       examples={[
         {

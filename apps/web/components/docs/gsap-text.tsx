@@ -7,6 +7,8 @@ import {
 } from "@/components/docs/previews/gsap-text-preview";
 import { LiveCodeBlock } from "@/components/live-code-block";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { KineticText } from "@/components/ui/gsap-text"
 
@@ -24,6 +26,8 @@ export async function GSAPTextDocs() {
   const sourceCode =
     (await readComponentSource("gsap-text")) || "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -36,7 +40,7 @@ export async function GSAPTextDocs() {
       installDependencies="gsap"
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/gsap-text.tsx"
-      usageCode={<LiveCodeBlock slug="gsap-text" defaultCode={defaultCode} />}
+      usageCode={<LiveCodeBlock slug="gsap-text" defaultCode={defaultCode} defaultHtml={usageHtml} />}
       fullWidthPreview
       examples={[
         {

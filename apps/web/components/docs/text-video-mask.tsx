@@ -8,6 +8,8 @@ import {
   TextVideoMaskPlayground,
 } from "@/components/docs/previews/text-video-mask-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { TextVideoMask } from "@/components/ui/text-video-mask"
 
@@ -28,6 +30,8 @@ export async function TextVideoMaskDocs() {
     (await readComponentSource("text-video-mask")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -45,7 +49,7 @@ export async function TextVideoMaskDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/text-video-mask.tsx"
       usageCode={
-        <LiveCodeBlock slug="text-video-mask" defaultCode={defaultCode} />
+        <LiveCodeBlock slug="text-video-mask" defaultCode={defaultCode} defaultHtml={usageHtml} />
       }
       examples={[
         {

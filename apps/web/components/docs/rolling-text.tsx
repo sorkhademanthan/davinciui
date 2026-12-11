@@ -7,6 +7,8 @@ import {
 } from "@/components/docs/previews/rolling-text-preview";
 import { LiveCodeBlock } from "@/components/live-code-block";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { RollingText } from "@/components/ui/rolling-text"
 
@@ -20,6 +22,8 @@ export async function RollingTextDocs() {
     (await readComponentSource("rolling-text")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -32,7 +36,7 @@ export async function RollingTextDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/rolling-text.tsx"
       usageCode={
-        <LiveCodeBlock slug="rolling-text" defaultCode={defaultCode} />
+        <LiveCodeBlock slug="rolling-text" defaultCode={defaultCode} defaultHtml={usageHtml} />
       }
       fullWidthPreview
       examples={[

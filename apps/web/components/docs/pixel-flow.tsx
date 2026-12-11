@@ -4,6 +4,8 @@ import { DocsPageLayout } from "@/components/docs-page-layout";
 import { LiveCodeBlock } from "@/components/live-code-block";
 import { PixelFlowPlayground, PixelFlowPersonalizePanel } from "@/components/docs/previews/pixel-flow-preview";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const basicUsageCode = `import { PixelFlow } from "@/components/ui/pixel-flow"
 
@@ -21,6 +23,8 @@ export async function PixelFlowDocs() {
     (await readComponentSource("pixel-flow")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(basicUsageCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -33,7 +37,7 @@ export async function PixelFlowDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/pixel-flow.tsx"
       usageCode={
-        <LiveCodeBlock slug="pixel-flow" defaultCode={basicUsageCode} />
+        <LiveCodeBlock slug="pixel-flow" defaultCode={basicUsageCode} defaultHtml={usageHtml} />
       }
       examples={[
         {

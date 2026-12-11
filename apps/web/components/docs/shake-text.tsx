@@ -7,6 +7,8 @@ import {
 } from "@/components/docs/previews/shake-text-preview";
 import { LiveCodeBlock } from "@/components/live-code-block";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const defaultCode = `import { ShakeText } from "@/components/ui/shake-text"
 
@@ -20,6 +22,8 @@ export async function ShakeTextDocs() {
     (await readComponentSource("shake-text")) ||
     "// Unable to load source code";
 
+  const usageHtml = await highlightCode(defaultCode, "tsx" as BundledLanguage);
+
   return (
     <DocsPageLayout
       hideExamples
@@ -32,7 +36,7 @@ export async function ShakeTextDocs() {
       installDependencies="gsap"
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/shake-text.tsx"
-      usageCode={<LiveCodeBlock slug="shake-text" defaultCode={defaultCode} />}
+      usageCode={<LiveCodeBlock slug="shake-text" defaultCode={defaultCode} defaultHtml={usageHtml} />}
       fullWidthPreview
       examples={[
         {

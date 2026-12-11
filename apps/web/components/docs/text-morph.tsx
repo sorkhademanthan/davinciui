@@ -7,6 +7,8 @@ import {
   TextMorphPlayground,
 } from "@/components/docs/previews/text-morph-playground";
 import { readComponentSource } from "@/lib/source-code";
+import { highlightCode } from "@/lib/shiki";
+import type { BundledLanguage } from "shiki";
 
 const basicUsageCode = `import { TextMorph } from "@/components/ui/text-morph"
 
@@ -19,6 +21,8 @@ export async function TextMorphDocs() {
   const sourceCode =
     (await readComponentSource("text-morph")) ||
     "// Unable to load source code";
+
+  const usageHtml = await highlightCode(basicUsageCode, "tsx" as BundledLanguage);
 
   return (
     <DocsPageLayout
@@ -33,7 +37,7 @@ export async function TextMorphDocs() {
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/text-morph.tsx"
       usageCode={
-        <LiveCodeBlock slug="text-morph" defaultCode={basicUsageCode} />
+        <LiveCodeBlock slug="text-morph" defaultCode={basicUsageCode} defaultHtml={usageHtml} />
       }
       fullWidthPreview
       examples={[
