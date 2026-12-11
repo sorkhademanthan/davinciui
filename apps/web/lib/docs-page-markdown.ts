@@ -3,8 +3,6 @@ export interface DocsPageMarkdownInput {
   description: string
   installPackageName: string
   installDependencies?: string
-  installSourceCode?: string
-  installSourceFilename?: string
   usageCode: string
   examples?: { title: string; code: string }[]
   props?: { name: string; type: string; default?: string; description: string }[]
@@ -33,15 +31,6 @@ export function buildDocsPageMarkdown(props: DocsPageMarkdownInput): string {
     lines.push("**Dependencies:** " + props.installDependencies)
   }
   lines.push("")
-
-  if (props.installSourceCode) {
-    lines.push("## Source Code")
-    lines.push("")
-    lines.push("```tsx")
-    lines.push(props.installSourceCode)
-    lines.push("```")
-    lines.push("")
-  }
 
   const usageStr = typeof props.usageCode === "string" ? props.usageCode : ""
   if (usageStr) {

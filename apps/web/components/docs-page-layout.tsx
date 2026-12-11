@@ -159,8 +159,9 @@ export async function DocsPageLayout({
     description,
     installPackageName,
     installDependencies,
-    installSourceCode,
-    installSourceFilename,
+    // The source block is fetched on demand from /r/<slug>.json when the user
+    // copies or opens the markdown, so full component source is never
+    // serialized into the page HTML/RSC payload.
     usageCode: typeof usageCode === "string" ? usageCode : "",
     examples: hideExamples ? [] : examples,
     props,
@@ -277,7 +278,10 @@ export async function DocsPageLayout({
                 {description}
               </p>
               <div className="mt-4">
-                <PageContextMenu content={pageMarkdown} />
+                <PageContextMenu
+                  content={pageMarkdown}
+                  sourceSlug={installSourceCode ? installPackageName : undefined}
+                />
               </div>
             </header>
 

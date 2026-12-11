@@ -7,6 +7,12 @@ import { AI_ASSISTANTS } from "@/config/ai"
 
 interface PageContextMenuProps {
   content: string
+  /**
+   * Registry slug used to lazily append the full component source to the
+   * markdown. The source is binary-searched for only when the user copies,
+   * views or sends the page — keeping it out of the initial payload.
+   */
+  sourceSlug?: string
   className?: string
 }
 
@@ -64,10 +70,44 @@ const menuItemClass =
 const segmentClass =
   "relative overflow-hidden transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-0 before:bg-zinc-200/60 before:opacity-0 before:transition-opacity before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:opacity-100 active:scale-[0.985] dark:before:bg-zinc-800/70"
 
-export function PageContextMenu({ content, className }: PageContextMenuProps) {
+export function PageContextMenu({ content, sourceSlug, className }: PageContextMenuProps) {
   const [copied, setCopied] = React.useState(false)
   const [isOpen, setIsOpen] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
+  const sourceCacheRef = React.useRef<string | null>(null)
+  const sourcePromiseRef = React.useRef<Promise<string | null> | null>(null)
+
+  const loadSource = React.useCallback(async (): Promise<string | null> => {
+    if (!sourceSlug) return null
+    if (sourceCacheRef.current) return sourceCacheRef.current
+    if (!sourcePromiseRef.current) {
+      sourcePromiseRef.current = fetch(`/r/${sourceSlug}.json`)
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data: { files?: { content?: unknown }[] } | null) => {
+          const source = Array.isArray(data?.files)
+            ? data.files
+                .map((file) => file?.content)
+                .find((value): value is string => typeof value === "string")
+            : undefined
+          if (source) sourceCacheRef.current = source
+          return source ?? null
+        })
+        .catch(() => null)
+        .finally(() => {
+          sourcePromiseRef.current = null
+        })
+    }
+    return sourcePromiseRef.current
+  }, [sourceSlug])
+
+  const buildFullContent = React.useCallback(async () => {
+    const source = await loadSource()
+    if (!source) return content
+    const block = `## Source Code\n\n\`\`\`tsx\n${source.trim()}\n\`\`\`\n\n`
+    const usageIndex = content.indexOf("## Usage")
+    if (usageIndex === -1) return `${content}\n\n${block}`
+    return `${content.slice(0, usageIndex)}${block}${content.slice(usageIndex)}`
+  }, [content, loadSource])
 
   React.useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -88,7 +128,7 @@ export function PageContextMenu({ content, className }: PageContextMenuProps) {
   }, [])
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(content)
+    await navigator.clipboard.writeText(await buildFullContent())
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -101,13 +141,13 @@ export function PageContextMenu({ content, className }: PageContextMenuProps) {
     const url = new URL(window.location.pathname, "https://www.davinciui.com").toString()
     const prompt = getPrompt(url)
 
-    await navigator.clipboard.writeText(content)
+    await navigator.clipboard.writeText(await buildFullContent())
     window.open(assistant.url(prompt), "_blank", "noopener,noreferrer")
     setIsOpen(false)
   }
 
-  const viewMarkdown = () => {
-    const blob = new Blob([content], { type: "text/markdown" })
+  const viewMarkdown = async () => {
+    const blob = new Blob([await buildFullContent()], { type: "text/markdown" })
     const url = URL.createObjectURL(blob)
     window.open(url, "_blank")
     setIsOpen(false)
@@ -155,7 +195,13 @@ export function PageContextMenu({ content, className }: PageContextMenuProps) {
 
         <button
           type="button"
-          onClick={() => setIsOpen((open) => !open)}
+          onClick={() => {
+            if (!isOpen) void loadSource()
+            setIsOpen((open) => !open)
+          }}
+          onPointerEnter={() => {
+            if (sourceSlug) void loadSource()
+          }}
           aria-expanded={isOpen}
           aria-haspopup="menu"
           aria-label="More export options"
