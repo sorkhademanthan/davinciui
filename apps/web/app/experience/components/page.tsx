@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import ComponentsGalleryPage from "./components-gallery-client";
+import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
+import { getHomePreviewMedia } from "@/lib/contentful";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { canonical, metaDescription } from "@/lib/seo";
+
+// Scoped Contentful fetch so the gallery gets fresh CMS preview URLs without
+// forcing ISR on every other route.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Animated React Components Gallery",
@@ -12,9 +18,10 @@ export const metadata: Metadata = {
   alternates: canonical("/experience/components"),
 };
 
-export default function Page() {
+export default async function Page() {
+  const previewMedia = await getHomePreviewMedia();
   return (
-    <>
+    <HomePreviewMediaProvider value={previewMedia}>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -37,6 +44,6 @@ export default function Page() {
           }
         />
       </div>
-    </>
+    </HomePreviewMediaProvider>
   );
 }

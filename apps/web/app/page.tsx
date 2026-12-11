@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import HomePageClient from "@/components/landing/home-page-client";
+import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
+import { getHomePreviewMedia } from "@/lib/contentful";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
-// Home content is static markup; the only server data is the Contentful
-// preview-media map fetched in the root layout (revalidated daily). Let this
-// route inherit that interval instead of forcing its own 5-minute ISR writes.
+// Only this page (and the gallery) needs the live Contentful preview-media
+// map, so the fetch lives here instead of the root layout. This keeps the
+// daily ISR window scoped to the two pages that actually use it.
 export const revalidate = 86400;
 
 const description =
@@ -28,6 +30,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function HomePage() {
-  return <HomePageClient />;
+export default async function HomePage() {
+  const previewMedia = await getHomePreviewMedia();
+  return (
+    <HomePreviewMediaProvider value={previewMedia}>
+      <HomePageClient />
+    </HomePreviewMediaProvider>
+  );
 }

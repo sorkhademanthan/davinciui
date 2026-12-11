@@ -6,8 +6,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import "@workspace/ui/globals.css";
 import { Providers } from "@/components/providers";
-import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
-import { getHomePreviewMedia } from "@/lib/contentful";
 import { SkipToContent } from "@/components/skip-to-content";
 import { JsonLd } from "@/components/seo/json-ld";
 import { RouteScrollbarController } from "@/components/route-scrollbar-controller";
@@ -147,12 +145,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>): Promise<React.JSX.Element> {
-  const previewMedia = await getHomePreviewMedia();
+}>): React.JSX.Element {
+  // No data fetching here on purpose: a fetch in the root layout sets the
+  // `revalidate` floor for every route, which previously made all ~400 pages
+  // regenerate daily. CMS preview media is now scoped to the home/gallery
+  // pages (runtime overrides) and docs chrome (build-time generated map).
   // Vercel injects its analytics endpoints at runtime; loading them locally
   // only produces 404s and console errors. Umami is likewise production-only.
   const productionAnalytics = Boolean(process.env.VERCEL);
@@ -185,9 +186,7 @@ export default async function RootLayout({
         <div className="isolate relative flex min-h-svh flex-col">
           <SkipToContent />
           <RouteScrollbarController />
-          <HomePreviewMediaProvider value={previewMedia}>
-            <Providers>{children}</Providers>
-          </HomePreviewMediaProvider>
+          <Providers>{children}</Providers>
         </div>
         {productionAnalytics ? <SpeedInsights /> : null}
         {productionAnalytics ? (

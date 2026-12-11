@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComponentCardLivePreview } from "@/components/component-card-live-preview";
-import { CmsPreviewVideo } from "@/components/landing/video-preview-media";
+import { CmsPreviewVideo, HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
+import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { components } from "@/registry";
 
 // Scroll-driven experiences showcased on this page.
@@ -34,7 +35,8 @@ export default function ScrollAnimationsPage() {
   );
 
   return (
-    <div className="w-full max-w-[1280px] px-6 lg:px-8 py-6">
+    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
+      <div className="w-full max-w-[1280px] px-6 lg:px-8 py-6">
       <Breadcrumbs className="mb-4" />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -118,6 +120,7 @@ export default function ScrollAnimationsPage() {
           );
         })}
       </div>
-    </div>
+      </div>
+    </HomePreviewMediaProvider>
   );
 }
