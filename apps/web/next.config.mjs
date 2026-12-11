@@ -48,6 +48,9 @@ const nextConfig = {
     "/docs/[...slug]": ["./content/docs/**/*.mdx"],
     "/llms.txt": ["./content/docs/**/*.mdx"],
     "/llms-full.txt": ["./content/docs/**/*.mdx"],
+    // Source panels read registry JSON from disk at request time; trace the
+    // files explicitly instead of bundling every JSON into the JS graph.
+    "/api/docs/source": ["./public/r/**/*.json"],
   },
   async rewrites() {
     return [

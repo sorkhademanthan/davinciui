@@ -1,11 +1,31 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 // Cache for source code - persists across renders
 const sourceCache = new Map<string, string | null>();
+
+const SOURCE_DIR = path.join(process.cwd(), "public", "r");
+const SOURCE_SLUG = /^[a-z0-9-]+$/i;
+
+type RegistryFile = { content?: unknown };
+type RegistryJson = {
+  files?: RegistryFile[];
+  default?: { files?: RegistryFile[] };
+};
+
+function firstFileContent(registry: RegistryJson): string | null {
+  const file = registry.files?.[0] ?? registry.default?.files?.[0];
+  return file && typeof file.content === "string" ? file.content : null;
+}
 
 /**
  * Read component source code with caching.
  *
- * PERFORMANCE: Uses a simple in-memory cache to avoid
- * redundant dynamic imports and JSON parsing on repeated visits.
+ * PERFORMANCE: reads `public/r/<slug>.json` from disk instead of using a
+ * dynamic `import()`. A template-literal import made webpack emit a context
+ * module for every registry JSON, and Next traced all ~160 chunks (≈3 MB) into
+ * every docs function. A plain file read keeps those assets out of the page
+ * bundles and lets the API route trace them explicitly.
  */
 export async function readComponentSource(
   componentName: string,
@@ -16,22 +36,17 @@ export async function readComponentSource(
     return cached;
   }
 
+  if (!SOURCE_SLUG.test(componentName)) {
+    sourceCache.set(componentName, null);
+    return null;
+  }
+
   try {
-    // Dynamic import the registry JSON
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const registry = (await import(`@/public/r/${componentName}.json`)) as any;
-
-    let content: string | null = null;
-
-    if (registry.files && registry.files.length > 0) {
-      content = registry.files[0].content;
-    } else if (
-      registry.default &&
-      registry.default.files &&
-      registry.default.files.length > 0
-    ) {
-      content = registry.default.files[0].content;
-    }
+    const raw = await readFile(
+      path.join(SOURCE_DIR, `${componentName}.json`),
+      "utf8",
+    );
+    const content = firstFileContent(JSON.parse(raw) as RegistryJson);
 
     // Cache the result
     sourceCache.set(componentName, content);
