@@ -8,8 +8,8 @@ import { readComponentSource } from "@/lib/source-code";
 const defaultCode = `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
 
 <Interactive3DSVG
-  svgUrl="/images/logo/davinci-logo.svg"
-  ariaLabel="The DavinciUI mark as a holographic 3D object"
+  svgUrl="/images/logo/framer.svg"
+  ariaLabel="The Framer mark as a holographic 3D object"
   className="h-full w-full"
 />`;
 
@@ -17,7 +17,7 @@ const usageCode = `import { Interactive3DSVG } from "@/components/ui/interactive
 
 export function HolographicMark() {
   return (
-    <div className="h-[520px] w-full overflow-hidden rounded-2xl bg-[#030303]">
+    <div className="h-[520px] w-full overflow-hidden rounded-2xl bg-[#000000]">
       <Interactive3DSVG
         svgUrl="/images/logo/davinci-logo.svg"
         className="h-full w-full"
@@ -32,7 +32,7 @@ export function HolographicMark() {
 
 function ExampleStage({ children }: { children: ReactNode }) {
   return (
-    <div className="relative h-full min-h-[400px] w-full overflow-hidden bg-[#030303]">
+    <div className="relative h-full min-h-[400px] w-full overflow-hidden bg-[#000000]">
       {children}
     </div>
   );
@@ -72,7 +72,7 @@ export async function Interactive3DSVGDocs() {
           ),
           code: `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
 
-<div className="h-[400px] w-full bg-[#030303]">
+<div className="h-[400px] w-full bg-[#000000]">
   <Interactive3DSVG
     svgUrl="/images/logo/davinci-logo.svg"
     className="h-full w-full"
@@ -101,7 +101,7 @@ export async function Interactive3DSVGDocs() {
           ),
           code: `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
 
-<div className="h-[400px] w-full bg-[#030303]">
+<div className="h-[400px] w-full bg-[#000000]">
   <Interactive3DSVG
     svgUrl="/images/logo/davinci-logo.svg"
     className="h-full w-full"
@@ -164,7 +164,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "backgroundColor",
           type: "string",
-          default: '"#030303"',
+          default: '"#000000"',
           description:
             "Opaque canvas colour. Hex, rgb, or hsl. Ignored when transparentBackground is true.",
         },
@@ -185,7 +185,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "depth",
           type: "number",
-          default: "0.15",
+          default: "0.32",
           description:
             "Extrusion depth in normalized mesh units (the logo's longest side is 1.6).",
         },
@@ -199,7 +199,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "restingTilt",
           type: "[number, number, number]",
-          default: "[8, -22, 0]",
+          default: "[-3, 10, 4]",
           description:
             "Resting camera tilt in degrees, applied as [pitch, yaw, roll].",
         },
@@ -250,7 +250,7 @@ export async function Interactive3DSVGDocs() {
           type: "number",
           default: "0.3",
           description:
-            "Screen-space RGB separation, 0–1 (mapped to roughly 0–2.5 CSS px).",
+            "Screen-space RGB separation, 0–1 (mapped to roughly 0–5 CSS px).",
         },
         {
           name: "showOutline",
@@ -305,7 +305,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "spinRate",
           type: "number",
-          default: "0.025",
+          default: "0.18",
           description: "Autonomous rotation in radians per second.",
         },
         {
