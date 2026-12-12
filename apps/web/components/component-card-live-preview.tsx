@@ -86,6 +86,14 @@ const GeometricTrailCursorCardPreview = dynamic(
   { ssr: false },
 );
 
+const HoverTrailCardPreview = dynamic(
+  () =>
+    import("@/components/docs/previews/hover-trail-card-preview").then(
+      (module) => module.HoverTrailCardPreview,
+    ),
+  { ssr: false },
+);
+
 const ShakeText = dynamic(
   () =>
     import("@workspace/ui/components/shake-text").then(
@@ -685,6 +693,7 @@ type ComponentCardLivePreviewProps = {
     | "magic-cursor-pro"
     | "chromatic-cursor"
     | "geometric-trail-cursor"
+    | "hover-trail"
     | "elastic-blob-cursor"
     | "gsap-text"
     | "text-morph"
@@ -823,6 +832,8 @@ export function ComponentCardLivePreview({
         <ChromaticCursorCardPreview />
       ) : slug === "geometric-trail-cursor" ? (
         <GeometricTrailCursorCardPreview />
+      ) : slug === "hover-trail" ? (
+        <HoverTrailCardPreview />
       ) : slug === "elastic-blob-cursor" ? (
         <ElasticBlobCursorCardPreview />
       ) : slug === "shader-text" ? (
