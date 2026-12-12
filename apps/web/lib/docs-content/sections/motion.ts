@@ -136,6 +136,8 @@ export const motion: Record<string, string> = {
     "This is a static input group; only a CSS color transition on each slot changes state. There is no animation loop or transform motion, so prefers-reduced-motion needs no special handling.",
   "interaction-sound-kit":
     "Only hover lift, icon scale, and the temporary active border animate through CSS transitions; no timing or easing props exist. prefers-reduced-motion is not detected, so hover and active micro-motion still run.",
+  "interactive-3d-svg":
+    "One requestAnimationFrame loop drives autonomous spin, pointer-following tilt, drag inertia, and liquid flow; staticMode renders once and redraws only on deliberate interaction or resize. prefers-reduced-motion stops the loop, removes the spin and hover tilt, and freezes the flow while keeping drag available.",
   "interactive-media-accordion":
     "Card width, radius, media filter, gradient opacity, and text position transition using duration and easing; system reduced motion or the reducedMotion prop shortens duration to zero and caps radius. Autoplay pauses under reduced motion.",
   item: "There is no meaningful motion. Only a CSS transition-colors hover treatment on links and variants changes; no timing or easing props or reduced-motion checks are present because nothing moves.",

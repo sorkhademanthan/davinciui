@@ -711,6 +711,15 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "tilt-flip-polaroid",
     addedAt: "2026-10-23",
   },
+  "interactive-3d-svg": {
+    title: "Interactive 3D SVG",
+    description:
+      "Any SVG becomes a holographic liquid-glass object: sampled contours, real extruded front, back, chamfer, and sidewalls, GPU flow and pointer ripples, thin-film iridescence, and precise RGB fringing.",
+    category: "Premium Components",
+    extraCategories: ["Visual Effects"],
+    slug: "interactive-3d-svg",
+    addedAt: "2026-12-12",
+  },
   "crumpled-paper-reveal": {
     title: "Crumpled Paper Reveal",
     description:

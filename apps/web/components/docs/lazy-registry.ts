@@ -286,6 +286,10 @@ const docsImportMap: Record<
     import("@/components/docs/cms-media-bento").then((m) => ({
       default: m.CmsMediaBentoDocs,
     })),
+  "interactive-3d-svg": () =>
+    import("@/components/docs/interactive-3d-svg").then((m) => ({
+      default: m.Interactive3DSVGDocs,
+    })),
   "crumpled-paper-reveal": () =>
     import("@/components/docs/crumpled-paper-reveal").then((m) => ({
       default: m.CrumpledPaperRevealDocs,
