@@ -312,6 +312,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "interactive-3d-svg",
+      "type": "registry:ui"
+    },
+    {
       "name": "interactive-hover-button",
       "type": "registry:ui"
     },
