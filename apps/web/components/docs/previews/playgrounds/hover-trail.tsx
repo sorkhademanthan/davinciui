@@ -1,12 +1,40 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { HoverTrailDemo } from "@/components/docs/previews/hover-trail-demo";
 import { createComponentPlayground } from "@/components/docs/previews/generic-playground";
+import { HOVER_TRAIL_ROTATION_MODES } from "@workspace/ui/components/hover-trail";
 
 type StageProps = Record<string, unknown>;
+type Config = Record<string, string | number | boolean>;
 
-function buildCode(config: Record<string, string | number | boolean>) {
+const DEFAULT_CONFIG: Config = {
+  imageSize: 150,
+  spacing: 40,
+  maxTrailCount: 40,
+  lifetime: 900,
+  fadeOutStart: 0.6,
+  fadeScale: 0.5,
+  blurAmount: 5,
+  waveAmplitude: 24,
+  borderRadius: 4,
+  magneticStrength: 0,
+  jitter: 0,
+  respectReducedMotion: true,
+  rotationMode: "pattern",
+  rotationRange: 30,
+  rotationSpeed: 45,
+};
+
+function withPreset(overrides: Partial<Config>): Config {
+  const next: Config = { ...DEFAULT_CONFIG };
+  for (const [key, value] of Object.entries(overrides)) {
+    if (value !== undefined) next[key] = value;
+  }
+  return next;
+}
+
+function buildCode(config: Config) {
   return `"use client"
 
 import { HoverTrail } from "@/components/ui/hover-trail"
@@ -25,7 +53,9 @@ export default function HoverTrailDemo() {
     <div className="relative h-[600px] w-full overflow-hidden bg-[#f7f6f3]">
       <HoverTrail
         images={images}
-        rotationMode="pattern"
+        rotationMode="${config.rotationMode}"
+        rotationRange={${config.rotationRange}}
+        rotationSpeed={${config.rotationSpeed}}
         imageSize={${config.imageSize}}
         spacing={${config.spacing}}
         maxTrailCount={${config.maxTrailCount}}
@@ -40,7 +70,7 @@ export default function HoverTrailDemo() {
         className="absolute inset-0"
       >
         <span className="select-none font-mono text-5xl font-bold tracking-[-0.045em] text-zinc-950">
-          Hover Me
+          DAVINCIUI
         </span>
       </HoverTrail>
     </div>
@@ -55,21 +85,55 @@ export const {
   slug: "hover-trail",
   component: HoverTrailDemo as React.ComponentType<StageProps>,
   componentName: "HoverTrail",
-  defaults: {
-    imageSize: 150,
-    spacing: 40,
-    maxTrailCount: 40,
-    lifetime: 900,
-    fadeOutStart: 0.6,
-    fadeScale: 0.5,
-    blurAmount: 5,
-    waveAmplitude: 24,
-    borderRadius: 4,
-    magneticStrength: 0,
-    jitter: 0,
-    respectReducedMotion: true,
-  },
+  defaults: DEFAULT_CONFIG,
+  presets: [
+    { name: "Pattern", config: DEFAULT_CONFIG },
+    {
+      name: "Rotation",
+      config: withPreset({ rotationMode: "continuous", rotationSpeed: 60 }),
+    },
+    {
+      name: "Random",
+      config: withPreset({ rotationMode: "random", rotationRange: 45 }),
+    },
+    { name: "Velocity", config: withPreset({ rotationMode: "velocity" }) },
+    {
+      name: "Wave",
+      config: withPreset({ rotationMode: "wave", waveAmplitude: 32 }),
+    },
+    { name: "None", config: withPreset({ rotationMode: "none" }) },
+  ],
   fields: [
+    {
+      key: "rotationMode",
+      label: "Rotation mode",
+      type: "select",
+      options: HOVER_TRAIL_ROTATION_MODES.map((mode) => ({
+        label: mode.charAt(0).toUpperCase() + mode.slice(1),
+        value: mode,
+      })),
+      section: "Rotation",
+    },
+    {
+      key: "rotationRange",
+      label: "Random range",
+      type: "slider",
+      min: 0,
+      max: 90,
+      step: 1,
+      unit: "°",
+      section: "Rotation",
+    },
+    {
+      key: "rotationSpeed",
+      label: "Spin speed",
+      type: "slider",
+      min: 0,
+      max: 180,
+      step: 1,
+      unit: "°/s",
+      section: "Rotation",
+    },
     {
       key: "imageSize",
       label: "Image size",
@@ -186,5 +250,5 @@ export const {
   code: buildCode,
   stageClassName: "min-h-[600px]",
   intro:
-    "Move your pointer across the stage to lay down stills. The selector in the top left switches how each new image is rotated — Pattern is the reference behaviour.",
+    "Move your pointer across the stage to lay down stills. Pick a preset in Customize to switch how each new image is rotated — Pattern is the reference behaviour.",
 });

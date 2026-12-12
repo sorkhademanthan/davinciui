@@ -47,7 +47,7 @@ export function HoverTrailCardPreview() {
       className="absolute inset-0 bg-[#f6f5f2] [container-type:inline-size] dark:bg-[#0a0a0b]"
     >
       <span className="select-none whitespace-nowrap font-mono text-[clamp(1.6rem,10cqi,3.4rem)] font-bold leading-none tracking-[-0.045em] text-zinc-950 dark:text-white">
-        Hover Me
+        DAVINCIUI
       </span>
     </HoverTrail>
   );

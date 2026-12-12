@@ -15,7 +15,7 @@ const images = [
 ]
 
 <HoverTrail images={images} rotationMode="pattern">
-  <span className="font-mono text-5xl font-bold">Hover Me</span>
+  <span className="font-mono text-5xl font-bold">DAVINCIUI</span>
 </HoverTrail>`;
 
 const usageCode = `"use client"
@@ -45,7 +45,7 @@ export default function Hero() {
         className="absolute inset-0"
       >
         <h1 className="select-none font-mono text-6xl font-bold tracking-[-0.045em] text-zinc-950">
-          Hover Me
+          DAVINCIUI
         </h1>
       </HoverTrail>
     </section>
