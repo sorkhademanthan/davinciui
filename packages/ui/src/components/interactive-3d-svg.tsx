@@ -40,18 +40,18 @@ export interface Interactive3DSVGProps {
   /** Inline styles applied to the outer stage. */
   style?: React.CSSProperties;
 
-  /** Opaque canvas colour. Ignored when `transparentBackground` is true. Hex, rgb, or hsl. Default `#030303`. */
+  /** Opaque canvas colour. Ignored when `transparentBackground` is true. Hex, rgb, or hsl. Default `#000000`. */
   backgroundColor?: string;
   /** Leave the canvas transparent so the page shows through. Default `false`. */
   transparentBackground?: boolean;
 
   /** Framing multiplier. 1 fits the resting silhouette; values above 1 zoom in. Default `1`. */
   scale?: number;
-  /** Extrusion depth in normalized mesh units (the logo's longest side is 1.6). Default `0.15`. */
+  /** Extrusion depth in normalized mesh units (the logo's longest side is 1.6). Default `0.32`. */
   depth?: number;
   /** Chamfer size in normalized mesh units. 0 disables the chamfer. Default `0.006`. */
   bevelSize?: number;
-  /** Resting camera tilt in degrees, applied as `[pitch, yaw, roll]`. Default `[8, -22, 0]`. */
+  /** Resting camera tilt in degrees, applied as `[pitch, yaw, roll]`. Default `[-3, 10, 4]`. */
   restingTilt?: [number, number, number];
 
   /** Neutral dark glass tint. Hex, rgb, or hsl. Default `#8C8CA5`. */
@@ -70,7 +70,7 @@ export interface Interactive3DSVGProps {
   glowIntensity?: number;
   /** Bloom radius, 0–1. Default `0.25`. */
   glowSpread?: number;
-  /** Screen-space RGB separation, 0–1 (mapped to roughly 0–2.5 CSS px). Default `0.3`. */
+  /** Screen-space RGB separation, 0–1 (mapped to roughly 0–5 CSS px). Default `0.3`. */
   chromaticAberration?: number;
 
   /** Draw a thin optical contour on the SVG silhouette. Default `true`. */
@@ -91,7 +91,7 @@ export interface Interactive3DSVGProps {
 
   /** Slow autonomous rotation. Default `true`. */
   autoRotate?: boolean;
-  /** Autonomous rotation in radians per second. Default `0.025`. */
+  /** Autonomous rotation in radians per second. Default `0.18`. */
   spinRate?: number;
 
   /** Smooth pointer-following tilt. Default `true`. */
@@ -485,7 +485,7 @@ function resampleContour(points: number[], maxEdge: number): number[] {
     const turn = (inX * outX + inY * outY) / (inLen * outLen);
     const sharp = turn < cornerCos;
 
-    if (travelled >= maxEdge || (sharp && travelled >= maxEdge * 0.3)) {
+    if (travelled >= maxEdge || sharp) {
       out.push(x, y);
       travelled = 0;
     }
@@ -1318,6 +1318,7 @@ function buildMesh(
   const positions: number[] = [];
   const normals: number[] = [];
   const edges: number[] = [];
+  // Surface IDs shared with the mesh shaders: bevel -1, wall 0, front 1, back 2.
   const surfaces: number[] = [];
   let radius = 0.001;
 
@@ -1380,7 +1381,6 @@ function buildMesh(
   };
 
   // Front and back faces from the inset contours.
-  const faceBoundaryPoints: number[][] = [];
   for (const group of groups) {
     const faceOuter = insetContour(group.outer, bevel);
     const faceHoles = group.holes.map((hole) => insetContour(hole, bevel));
@@ -1393,7 +1393,6 @@ function buildMesh(
       holeIndices.push(data.length / 2);
       for (let i = 0; i < hole.length; i++) data.push(hole[i]!);
     }
-    faceBoundaryPoints.push(outer, ...holes);
 
     let tris = earcut(data, holeIndices);
     let points = data;
@@ -1404,20 +1403,34 @@ function buildMesh(
       tris = next.tris;
     }
 
-    const boundaryPoints: number[] = [];
-    for (const p of faceBoundaryPoints)
-      for (let i = 0; i < p.length; i++) boundaryPoints.push(p[i]!);
-    const falloff = 0.2;
-
-    const edgeDistance = (x: number, y: number): number => {
-      let best = falloff * falloff;
-      for (let i = 0; i < boundaryPoints.length; i += 2) {
-        const dx = x - boundaryPoints[i]!;
-        const dy = y - boundaryPoints[i + 1]!;
-        const d = dx * dx + dy * dy;
-        if (d < best) best = d;
+    // Subdivision creates new vertices on straight edges. Measure to
+    // segments so those vertices stay pinned to the chamfer during flow.
+    const boundaries = [outer, ...holes];
+    const distances: number[] = [];
+    const edgeDistance = (index: number): number => {
+      if (distances[index] !== undefined) return distances[index];
+      const x = points[index * 2]!;
+      const y = points[index * 2 + 1]!;
+      let best = 0.2 ** 2;
+      for (const ring of boundaries) {
+        for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+          const ax = ring[j]!,
+            ay = ring[j + 1]!;
+          const dx = ring[i]! - ax,
+            dy = ring[i + 1]! - ay;
+          const t = clamp(
+            ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1),
+            0,
+            1,
+          );
+          best = Math.min(
+            best,
+            (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2,
+          );
+        }
       }
-      return Math.min(falloff, Math.sqrt(best));
+      distances[index] = Math.sqrt(best);
+      return distances[index];
     };
 
     const pointCount = points.length / 2;
@@ -1445,7 +1458,7 @@ function buildMesh(
         0,
         0,
         1,
-        edgeDistance(points[a * 2]!, points[a * 2 + 1]!),
+        edgeDistance(a),
         1,
       );
       addVertex(
@@ -1455,7 +1468,7 @@ function buildMesh(
         0,
         0,
         1,
-        edgeDistance(points[b * 2]!, points[b * 2 + 1]!),
+        edgeDistance(b),
         1,
       );
       addVertex(
@@ -1465,7 +1478,7 @@ function buildMesh(
         0,
         0,
         1,
-        edgeDistance(points[c * 2]!, points[c * 2 + 1]!),
+        edgeDistance(c),
         1,
       );
       addVertex(
@@ -1475,7 +1488,7 @@ function buildMesh(
         0,
         0,
         -1,
-        edgeDistance(points[a * 2]!, points[a * 2 + 1]!),
+        edgeDistance(a),
         2,
       );
       addVertex(
@@ -1485,7 +1498,7 @@ function buildMesh(
         0,
         0,
         -1,
-        edgeDistance(points[c * 2]!, points[c * 2 + 1]!),
+        edgeDistance(c),
         2,
       );
       addVertex(
@@ -1495,7 +1508,7 @@ function buildMesh(
         0,
         0,
         -1,
-        edgeDistance(points[b * 2]!, points[b * 2 + 1]!),
+        edgeDistance(b),
         2,
       );
     }
@@ -1532,8 +1545,8 @@ function buildMesh(
       const outward: Vec3 = [nax + nbx, nay + nby, 0];
 
       if (bevel > 0) {
-        emitQuad(fi, foi, foj, fj, [outward[0], outward[1], 1], 0, 0);
-        emitQuad(bi, boi, boj, bj, [outward[0], outward[1], -1], 0, 0);
+        emitQuad(fi, foi, foj, fj, [outward[0], outward[1], 1], 0, -1);
+        emitQuad(bi, boi, boj, bj, [outward[0], outward[1], -1], 0, -1);
       }
       emitQuad(foi, boi, boj, foj, outward, 0, 0);
     }
@@ -1713,7 +1726,7 @@ void main() {
     ripple += wave * spatial * temporal * r.w;
   }
 
-  p += n * (ambient + ripple * uRippleStrength * 0.62) * edgeWeight * motion;
+  p += n * (ambient * 0.28 + ripple * uRippleStrength * 0.62) * edgeWeight * motion;
 
   vec4 world = uModel * vec4(p, 1.0);
   vWorldPos = world.xyz;
@@ -1780,106 +1793,40 @@ void main() {
   float ndv = clamp(abs(dot(N, V)), 0.0, 1.0);
   float fresnel = pow(1.0 - ndv, 2.2);
   float face = step(0.5, vSurface);
-  float back = step(1.5, vSurface);
-  float side = 1.0 - face;
-
-  float t = uTime * max(uIridescenceSpeed, 0.001);
+  float t = uTime * uIridescenceSpeed;
   vec3 p = vLocalPos * 2.2;
-  vec3 warp = vec3(
-    fbm(p + vec3(t * 0.21, -t * 0.17, t * 0.13)),
-    fbm(p + vec3(5.2, 1.3, 7.1) + vec3(-t * 0.15, t * 0.19, -t * 0.11)),
-    fbm(p + vec3(2.7, 8.1, 3.4) + vec3(t * 0.12, -t * 0.14, t * 0.16))
-  );
-
-  float n1 = fbm(p + warp * 1.7 + vec3(0.0, 0.0, t * 0.25));
-  float n2 = fbm(p * 2.05 - warp * 1.15 + vec3(1.7, 9.2, 4.3) - vec3(t * 0.22));
-  float n3 = fbm(p * 4.8 + warp * 0.8 + vec3(t * 0.62, -t * 0.41, t * 0.29));
-  float hueLow = fbm(vLocalPos * 1.25 + vec3(t * 0.06, -t * 0.05, t * 0.04));
-
-  float mottle = smoothstep(-0.05, 0.5, n1 * 0.9 + n2 * 0.45 + 0.16);
-  float veins = smoothstep(0.08, 0.66, n3 * 0.92 + n1 * 0.46);
-  float hot = smoothstep(0.3, 0.86, n2 * 0.7 + fresnel * 0.7 + mottle * 0.34);
-
-  // Warp the normal so highlights break across the face instead of reading
-  // as one flat slab.
-  vec3 bump = vec3(
-    fbm(p * 2.4 + vec3(11.3, 4.1, 7.7)),
-    fbm(p * 2.4 + vec3(3.9, 15.2, 1.4)),
-    0.0
-  );
-  N = normalize(N + bump * (0.18 + fresnel * 0.34));
-  float ndvBumped = clamp(abs(dot(N, V)), 0.0, 1.0);
-  fresnel = mix(fresnel, pow(1.0 - ndvBumped, 1.7), 0.72);
-
-  float film = 0.5 + hueLow * 2.4 + n1 * 1.1 + n2 * 0.5 + n3 * 0.2 + fresnel * 1.3 + vFlow * 0.45 + t * 0.03;
-  float dispersion = 0.04 + fresnel * 0.11;
-  vec3 irid;
-  irid.r = spectrum(film + dispersion).r;
-  irid.g = spectrum(film).g;
-  irid.b = spectrum(film - dispersion).b;
-
-  vec3 base = uBaseTint * 0.14;
-  vec3 col = base + irid * (0.4 + mottle * 2.15) * (0.78 + fresnel * 2.2) * uIridescence;
-
-  // Dark interference pockets keep some regions nearly black.
-  float pocket = smoothstep(0.1, 0.54, n1 * 0.55 + n3 * 0.45);
-  col *= mix(0.34, 1.08, pocket);
-
-  // Sidewalls carry denser, more uniform colour plus banded striations.
-  float bands = 0.5 + 0.5 * sin(vLocalPos.z * 340.0 + vLocalPos.y * 44.0 + n3 * 16.0);
-  col += irid * side * (0.26 + veins * 0.5) * (0.4 + bands * 0.9) * uIridescence;
-
-  // Localized moving specular glints.
-  vec3 L1 = normalize(vec3(-0.35, 0.72, 0.85));
-  vec3 L2 = normalize(vec3(0.62, -0.48, 0.72));
-  vec3 H1 = normalize(V + L1);
-  vec3 H2 = normalize(V + L2);
-  float spec1 = pow(max(dot(N, H1), 0.0), 38.0);
-  float spec2 = pow(max(dot(N, H2), 0.0), 56.0);
-  col += vec3(0.72, 0.95, 1.0) * spec1 * (0.3 + hot * 1.1) * uIridescence;
-  col += vec3(1.0, 0.38, 0.88) * spec2 * (0.2 + veins * 0.8) * uIridescence * 0.6;
-
-  // Pointer ripple light, computed in object space.
-  float rippleLight = 0.0;
-  for (int i = 0; i < 8; i++) {
-    if (i >= uRippleCount) break;
+  float cloud = fbm(p + vec3(t * 0.19, -t * 0.13, t * 0.27));
+  float film = snoise(p * 1.7 + cloud + vec3(0.0, t * 0.3, 0.0));
+  vec3 irid = spectrum(film * 0.55 + vFlow * 0.4 + fresnel + t * 0.08);
+  float ripple = 0.0;
+  for (int i = 0; i < uRippleCount; i++) {
     vec4 r = uRipples[i];
     float d = distance(vLocalPos.xy, r.xy);
-    rippleLight += sin(d * uRippleFrequency - r.z * 8.5) * exp(-d * 3.4) * exp(-r.z * 2.0) * r.w;
+    ripple += sin(d * uRippleFrequency - r.z * 8.5) * exp(-d * 3.4 - r.z * 2.0) * r.w;
   }
-  col += irid * max(rippleLight, 0.0) * uRippleStrength * 1.9 * (0.3 + fresnel);
+  float veil = smoothstep(0.02, 0.65, cloud + film * 0.28);
+  vec3 glass = uBaseTint * 0.022 + irid * uIridescence * (0.012 + veil * 0.24 + abs(ripple) * uRippleStrength * 4.0);
 
-  // Optical contour along the SVG silhouette.
-  float outline = 1.0 - smoothstep(0.0, 0.003, vEdge);
-  outline *= face;
-  col += uOutlineColor * outline * uOutlineIntensity * (0.9 + fresnel * 3.2);
+  // Independent RGB grains on both panes. Anchor them to the object so
+  // their parallax follows the extrusion as it turns.
+  vec2 uv = vLocalPos.xy + vLocalPos.z * vec2(0.61, 0.38);
+  vec2 cell = floor(uv * 245.0);
+  vec3 grain = vec3(hash21(cell), hash21(cell + 17.3), hash21(cell + 51.8));
+  vec3 sparks = pow(grain, vec3(11.0));
+  float scan = 0.5 + 0.5 * cos(vLocalPos.y * 640.0 + film * 2.0);
+  glass += sparks * uSurfaceGrain * (7.0 + 7.0 * scan) * (1.0 + veil) * mix(0.35, 1.0, face);
 
-  // Fresnel rim and coarse optical grain / dither.
-  col += irid * fresnel * 1.05 * uIridescence;
-
-  // Coarse, channel-separated dithering: the reference reads like a CRT
-  // hologram with chunky RGB noise rather than smooth shading.
-  vec2 cell = floor(gl_FragCoord.xy / 3.0);
-  float dR = hash21(cell + 11.3);
-  float dG = hash21(cell + 37.9);
-  float dB = hash21(cell + 71.1);
-  vec3 dither = vec3(dR, dG, dB) - 0.5;
-  float coarse = uSurfaceGrain * (0.22 + 0.9 * fresnel + 0.5 * hot + side * 0.45);
-  col *= 1.0 + dither * coarse * 0.95;
-  col += dither * coarse * 0.05;
-
-  float fine = hash21(gl_FragCoord.xy * 1.13 + floor(vLocalPos.xy * 1400.0) * 0.53);
-  col += (fine - 0.5) * uSurfaceGrain * 0.1;
-
-  float scan = 0.5 + 0.5 * sin(vLocalPos.y * 420.0 + n1 * 24.0 + vLocalPos.z * 90.0);
-  col *= mix(0.78, 1.18, scan);
-
-  float alpha = uOpacity * (0.26 + mottle * 0.64 + fresnel * 0.72 + veins * 0.3 + spec1 * 0.55);
-  alpha += side * 0.24;
-  alpha *= 1.0 - back * 0.26;
-  alpha = clamp(alpha, 0.0, 0.96);
-  col *= 0.92;
-  outColor = vec4(col * alpha, alpha);
+  // Trace both rims, leaving the space between them optically thin.
+  float rim = face * (1.0 - smoothstep(0.0, 0.014, vEdge));
+  float bevel = step(0.5, -vSurface);
+  float bands = pow(0.5 + 0.5 * cos(vLocalPos.z * 142.0), 6.0);
+  float wall = (1.0 - face) * (0.016 + bands * 0.09 + fresnel * 0.19);
+  float contour = (rim + bevel * 1.8) * uOutlineIntensity;
+  glass += (wall + contour) * (0.77 + scan) * (irid * uIridescence + uOutlineColor);
+  // Keep the rear contour visible through overlapping walls.
+  float alpha = uOpacity * clamp(0.18 + veil * 0.12 + wall + contour, 0.0, 1.0);
+  vec3 emission = glass * uOpacity * (0.44 + contour * 0.5);
+  outColor = vec4(emission, alpha);
 }
 `;
 
@@ -2011,6 +1958,9 @@ void main() {
   vec2 texel = 1.0 / max(uResolution, vec2(1.0));
   vec2 dir = normalize(vUv - 0.5 + vec2(0.0001));
   vec2 offset = (dir * 0.7 + vec2(1.0, 0.0) * 0.3) * uAberrationPx * texel;
+  // Stagger the colour separation slightly between scanlines.
+  float jitter = hash21(vec2(floor(gl_FragCoord.y), 3.7)) - 0.5;
+  offset.x += jitter * uAberrationPx * texel.x;
   vec4 center = texture(uScene, vUv);
   vec4 red = texture(uScene, vUv + offset);
   vec4 blue = texture(uScene, vUv - offset);
@@ -2075,11 +2025,11 @@ function resolveConfig(
     (props.respectReducedMotion ?? true) && systemReducedMotion;
   return {
     transparentBackground: props.transparentBackground ?? false,
-    backgroundColor: hexToRgb(props.backgroundColor ?? "#030303"),
+    backgroundColor: hexToRgb(props.backgroundColor ?? "#000000"),
     scale: clamp(props.scale ?? 1, 0.15, 6),
-    depth: clamp(props.depth ?? 0.15, 0.01, 0.6),
+    depth: clamp(props.depth ?? 0.32, 0.01, 0.6),
     bevelSize: clamp(props.bevelSize ?? 0.006, 0, 0.04),
-    restingTilt: props.restingTilt ?? [8, -22, 0],
+    restingTilt: props.restingTilt ?? [-3, 10, 4],
     baseTint: hexToRgb(props.baseTint ?? "#8C8CA5"),
     opacity: clamp(props.opacity ?? 0.72, 0, 1),
     surfaceGrain: clamp(props.surfaceGrain ?? 0.12, 0, 1),
@@ -2096,7 +2046,7 @@ function resolveConfig(
     rippleStrength: clamp(props.rippleStrength ?? 0.12, 0, 1),
     rippleFrequency: clamp(props.rippleFrequency ?? 10, 0.5, 60),
     autoRotate: (props.autoRotate ?? true) && !reducedMotion,
-    spinRate: props.spinRate ?? 0.025,
+    spinRate: props.spinRate ?? 0.18,
     enableHover: (props.enableHover ?? true) && !reducedMotion,
     enableDrag: props.enableDrag ?? true,
     hoverSensitivity: clamp(props.hoverSensitivity ?? 0.65, 0, 2),
@@ -2323,7 +2273,6 @@ class HologramRenderer {
     ),
   );
   private hover: Quat = quatIdentity();
-  private hovering = false;
   private dragging = false;
   private pointerInside = false;
   private pointerX = 0;
@@ -2671,7 +2620,6 @@ class HologramRenderer {
     this.ripples = this.ripples.filter(
       (ripple) => ripple.age < RIPPLE_LIFETIME,
     );
-    this.hovering = target !== quatIdentity();
   }
 
   private computeHoverTarget(): Quat {
@@ -2702,8 +2650,8 @@ class HologramRenderer {
     const radius = this.mesh?.radius ?? 1.2;
     const tan = Math.tan(FOV * 0.5);
     let dist = Math.max(
-      radius / (tan * 0.66),
-      radius / (tan * Math.max(this.aspect, 0.2) * 0.74),
+      radius / (tan * 0.68),
+      radius / (tan * this.aspect * 0.68),
     );
     dist /= Math.max(c.scale, 0.15);
     this.camDist = dist;
@@ -2711,11 +2659,7 @@ class HologramRenderer {
     const far = dist + radius * 3.5 + 6;
     this.proj = mat4Perspective(FOV, this.aspect, near, far);
     const view = mat4TranslationZ(-dist);
-    this.viewProj = mat4Multiply(
-      new Float32Array(16),
-      this.proj,
-      mat4Multiply(new Float32Array(16), view, this.modelMatrix),
-    );
+    this.viewProj = mat4Multiply(new Float32Array(16), this.proj, view);
   }
 
   private drawMesh(time: number) {
@@ -2879,7 +2823,6 @@ class HologramRenderer {
     if (!this.config.enableDrag || event.button !== 0) return;
     event.preventDefault();
     this.dragging = true;
-    this.hovering = false;
     this.lastPointerX = event.clientX;
     this.lastPointerY = event.clientY;
     this.lastPointerTime = event.timeStamp;
@@ -2909,12 +2852,10 @@ class HologramRenderer {
       0.06,
     );
 
-    if (this.dragging) {
-      this.applyDrag(dx, dy, dt);
-      this.lastPointerX = event.clientX;
-      this.lastPointerY = event.clientY;
-      this.lastPointerTime = event.timeStamp;
-    }
+    if (this.dragging) this.applyDrag(dx, dy, dt);
+    this.lastPointerX = event.clientX;
+    this.lastPointerY = event.clientY;
+    this.lastPointerTime = event.timeStamp;
 
     if (
       !this.config.reducedMotion &&
@@ -2951,9 +2892,10 @@ class HologramRenderer {
 
   private onPointerLeave = () => {
     this.pointerInside = false;
-    this.hover = quatIdentity();
-    if (this.config.staticMode || this.config.reducedMotion)
+    if (this.config.staticMode || this.config.reducedMotion) {
+      this.hover = quatIdentity();
       this.requestStaticFrame();
+    }
   };
 
   private applyDrag(dx: number, dy: number, dt: number) {
@@ -3070,7 +3012,7 @@ export function Interactive3DSVG(
     svgUrl,
     className,
     style,
-    backgroundColor = "#030303",
+    backgroundColor = "#000000",
     transparentBackground = false,
     enableDrag = true,
     ariaLabel = "Interactive 3D logo",
