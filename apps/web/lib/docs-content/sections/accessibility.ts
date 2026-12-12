@@ -136,6 +136,8 @@ export const accessibility: Record<string, string> = {
     "A role group labelled 'One-time code' contains per-slot inputs labelled 'Digit n of N'. Arrow keys, Home, End, Backspace, Delete, and paste are handled, focus auto-advances, and disabled or aria-invalid states follow the props.",
   "interaction-sound-kit":
     "Action buttons are native buttons with visible labels; compact mode adds aria-label, and the mute toggle exposes aria-pressed and a changing label. Focus-visible rings are defined. Sounds are user-triggered, and decorative SVG icons are aria-hidden.",
+  "interactive-3d-svg":
+    "The stage is exposed as a labelled role='img' while the canvas and fallback markup are aria-hidden, so assistive technology gets one description. Dragging and hover tilt are pointer-only enhancements with no keyboard surface; the mark stays visible with motion disabled, and a static SVG fallback renders if WebGL2 is unavailable.",
   "interactive-media-accordion":
     "Each card is a button with aria-expanded, aria-current, and a label from title or alt, inside a group labelled 'Interactive media gallery'. Focus activates a card and focus-visible rings are provided; focus activation does not scroll the page in scroll mode.",
   item: "Item is a presentational flex container of divs with no roles; the optional render prop can turn it into an anchor or custom element with native semantics. Interactive controls in ItemActions keep their own keyboard behavior; title and description are not associated semantically.",

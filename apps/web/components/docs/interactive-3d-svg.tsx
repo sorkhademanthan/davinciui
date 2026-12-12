@@ -410,8 +410,6 @@ export async function Interactive3DSVGDocs() {
             "Called with parse, shader, or context errors. The static SVG fallback remains visible.",
         },
       ]}
-      accessibilityNote="The stage is exposed as a labelled image while the canvas and fallback markup are hidden from assistive technology. Dragging is an enhancement only: the mark remains visible with motion disabled and the component renders a static SVG fallback if WebGL2 is unavailable."
-      motionNote="Resting tilt, autonomous spin, pointer-following tilt, drag inertia, and liquid flow are separate motion layers. Respecting reduced motion removes autonomous spin and pointer tilt, freezes the liquid, and renders only on deliberate interaction or resize."
       customizationNote="Geometry is rebuilt when depth, bevelSize, quality, particleCount, or enableParticles change. Material and motion props update uniforms in place without rebuilding the mesh."
     />
   );
