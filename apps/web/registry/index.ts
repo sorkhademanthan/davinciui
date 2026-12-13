@@ -718,6 +718,7 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Premium Components",
     extraCategories: ["Visual Effects"],
     slug: "interactive-3d-svg",
+    previewImage: "/preview-stills/interactive-3d-svg-light.webp",
     addedAt: "2026-12-12",
   },
   "crumpled-paper-reveal": {
