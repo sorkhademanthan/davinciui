@@ -1,21 +1,21 @@
-import type { ReactNode } from "react";
-import { Interactive3DSVG } from "@workspace/ui/components/interactive-3d-svg";
-
 import { DocsPageLayout } from "@/components/docs-page-layout";
-import { Interactive3DSVGPreview } from "@/components/docs/previews/interactive-3d-svg-preview";
+import {
+  Interactive3DSVGPlayground,
+  Interactive3DSVGPersonalizePanel,
+} from "@/components/docs/previews/playgrounds/interactive-3d-svg";
 import { readComponentSource } from "@/lib/source-code";
 
 const defaultCode = `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
 
 <Interactive3DSVG
-  svgUrl="/images/logo/framer.svg"
-  ariaLabel="The Framer mark as a holographic 3D object"
+  svgUrl="/images/logo/davinci-logo.svg"
+  ariaLabel="The Davinci mark as a holographic 3D object"
   className="h-full w-full"
 />`;
 
 const usageCode = `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
 
-export function HolographicMark() {
+export function DavinciMark() {
   return (
     <div className="h-[520px] w-full overflow-hidden rounded-2xl bg-[#000000]">
       <Interactive3DSVG
@@ -30,14 +30,6 @@ export function HolographicMark() {
   )
 }`;
 
-function ExampleStage({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative h-full min-h-[400px] w-full overflow-hidden bg-[#000000]">
-      {children}
-    </div>
-  );
-}
-
 export async function Interactive3DSVGDocs() {
   const sourceCode =
     (await readComponentSource("interactive-3d-svg")) ||
@@ -45,103 +37,18 @@ export async function Interactive3DSVGDocs() {
 
   return (
     <DocsPageLayout
+      hideExamples
       title="Interactive 3D SVG"
       description="An interactive holographic liquid-glass object built from any SVG. The source is sampled in the browser, triangulated with hole support, extruded into real front, back, chamfer, and sidewall geometry, then rendered with a dependency-free WebGL2 material."
       fullWidthPreview
-      preview={<Interactive3DSVGPreview />}
+      preview={<Interactive3DSVGPlayground />}
+      personalizeContent={<Interactive3DSVGPersonalizePanel />}
       previewCode={defaultCode}
       usageCode={usageCode}
       installPackageName="interactive-3d-svg"
       installSourceCode={sourceCode}
       installSourceFilename="components/ui/interactive-3d-svg.tsx"
       installationNote="The component is self-contained and has no runtime dependencies. Ship it with an SVG that uses filled geometry; strokes and embedded raster images are ignored."
-      examples={[
-        {
-          title: "Static poster",
-          preview: (
-            <ExampleStage>
-              <Interactive3DSVG
-                svgUrl="/images/logo/davinci-logo.svg"
-                className="h-full w-full"
-                staticMode
-                restingTilt={[10, -20, 0]}
-                depth={0.22}
-                glowIntensity={0.26}
-              />
-            </ExampleStage>
-          ),
-          code: `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
-
-<div className="h-[400px] w-full bg-[#000000]">
-  <Interactive3DSVG
-    svgUrl="/images/logo/davinci-logo.svg"
-    className="h-full w-full"
-    staticMode
-    restingTilt={[10, -20, 0]}
-    depth={0.22}
-    glowIntensity={0.26}
-  />
-</div>`,
-        },
-        {
-          title: "Warm glass",
-          preview: (
-            <ExampleStage>
-              <Interactive3DSVG
-                svgUrl="/images/logo/davinci-logo.svg"
-                className="h-full w-full"
-                baseTint="#C99A7E"
-                outlineColor="#FFD9C2"
-                iridescence={1.45}
-                glowIntensity={0.3}
-                chromaticAberration={0.55}
-                spinRate={0.2}
-              />
-            </ExampleStage>
-          ),
-          code: `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
-
-<div className="h-[400px] w-full bg-[#000000]">
-  <Interactive3DSVG
-    svgUrl="/images/logo/davinci-logo.svg"
-    className="h-full w-full"
-    baseTint="#C99A7E"
-    outlineColor="#FFD9C2"
-    iridescence={1.45}
-    glowIntensity={0.3}
-    chromaticAberration={0.55}
-    spinRate={0.2}
-  />
-</div>`,
-        },
-        {
-          title: "Transparent stage",
-          preview: (
-            <div className="relative flex h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#2b1b46_0%,#0b0813_58%,#050308_100%)]">
-              <Interactive3DSVG
-                svgUrl="/images/logo/davinci-logo.svg"
-                className="h-full w-full"
-                transparentBackground
-                enableParticles={false}
-                outlineColor="#E7C6FF"
-                iridescence={1.25}
-              />
-            </div>
-          ),
-          code: `import { Interactive3DSVG } from "@/components/ui/interactive-3d-svg"
-
-<div className="h-[400px] w-full bg-[radial-gradient(circle_at_50%_45%,#2b1b46_0%,#0b0813_58%,#050308_100%)]">
-  <Interactive3DSVG
-    svgUrl="/images/logo/davinci-logo.svg"
-    className="h-full w-full"
-    transparentBackground
-    enableParticles={false}
-    outlineColor="#E7C6FF"
-    iridescence={1.25}
-  />
-</div>`,
-        },
-      ]}
       props={[
         {
           name: "svg",
@@ -218,7 +125,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "surfaceGrain",
           type: "number",
-          default: "0.12",
+          default: "0.07",
           description: "Fine optical grain, 0–1.",
         },
         {
@@ -300,13 +207,14 @@ export async function Interactive3DSVGDocs() {
           name: "autoRotate",
           type: "boolean",
           default: "true",
-          description: "Slow autonomous rotation.",
+          description:
+            "Gentle autonomous sway around the resting pose (never spins fully away).",
         },
         {
           name: "spinRate",
           type: "number",
-          default: "0.18",
-          description: "Autonomous rotation in radians per second.",
+          default: "0.35",
+          description: "Autonomous sway speed in radians per second.",
         },
         {
           name: "enableHover",
@@ -323,7 +231,7 @@ export async function Interactive3DSVGDocs() {
         {
           name: "hoverSensitivity",
           type: "number",
-          default: "0.65",
+          default: "0.4",
           description: "Hover tilt multiplier, 0–2.",
         },
         {
@@ -335,15 +243,16 @@ export async function Interactive3DSVGDocs() {
         {
           name: "damping",
           type: "number",
-          default: "8",
+          default: "6",
           description:
-            "Frame-rate-independent smoothing coefficient in inverse seconds.",
+            "Frame-rate-independent smoothing coefficient in inverse seconds. Lower is smoother and slower.",
         },
         {
           name: "dragFriction",
           type: "number",
-          default: "3.5",
-          description: "Drag inertia decay coefficient in inverse seconds.",
+          default: "2.4",
+          description:
+            "Drag inertia decay coefficient in inverse seconds. Lower glides longer.",
         },
         {
           name: "enableParticles",

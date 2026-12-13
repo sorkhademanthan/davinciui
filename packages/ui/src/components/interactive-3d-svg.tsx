@@ -58,7 +58,7 @@ export interface Interactive3DSVGProps {
   baseTint?: string;
   /** Overall surface opacity, 0–1. Default `0.72`. */
   opacity?: number;
-  /** Fine optical grain, 0–1. Default `0.12`. */
+  /** Fine optical grain, 0–1. Default `0.07`. */
   surfaceGrain?: number;
 
   /** Iridescent colour strength, 0–2. Default `0.85`. */
@@ -89,22 +89,22 @@ export interface Interactive3DSVGProps {
   /** Pointer ripple spatial frequency (radians per normalized unit). Default `10`. */
   rippleFrequency?: number;
 
-  /** Slow autonomous rotation. Default `true`. */
+  /** Gentle autonomous sway around the resting pose (never spins fully away). Default `true`. */
   autoRotate?: boolean;
-  /** Autonomous rotation in radians per second. Default `0.18`. */
+  /** Sway speed in radians per second. Default `0.35`. */
   spinRate?: number;
 
   /** Smooth pointer-following tilt. Default `true`. */
   enableHover?: boolean;
   /** Click-drag, touch-drag 360° rotation. Default `true`. */
   enableDrag?: boolean;
-  /** Hover tilt multiplier, 0–2. Default `0.65`. */
+  /** Hover tilt multiplier, 0–2. Default `0.4`. */
   hoverSensitivity?: number;
   /** Drag rotation multiplier, 0–3. Default `1`. */
   dragSensitivity?: number;
-  /** Frame-rate-independent smoothing coefficient in inverse seconds. Default `8`. */
+  /** Frame-rate-independent smoothing coefficient in inverse seconds. Lower is smoother/slower. Default `6`. */
   damping?: number;
-  /** Drag inertia decay coefficient in inverse seconds. Default `3.5`. */
+  /** Drag inertia decay coefficient in inverse seconds. Lower glides longer. Default `2.4`. */
   dragFriction?: number;
 
   /** Subtle volumetric particles around and inside the mesh. Default `true`. */
@@ -167,7 +167,7 @@ const SUBDIVISION_PASSES: Record<RenderQuality, number> = {
  * The DavinciUI mark, traced from the brand asset. Kept inline so the component
  * is useful with no asset wiring at all; previews can override with svgUrl.
  */
-const DEFAULT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5000 5000"><path fill="#fff" d="M1520 3854c0-85 32-241 71-346 78-211 206-405 389-588 129-130 243-221 415-330 379-241 496-331 600-465 175-224 220-471 128-703-14-35-23-65-21-68 10-10 170 121 242 197 126 134 207 282 264 486 25 91 27 111 27 288-1 178-2 197-29 295-49 177-109 300-207 425-190 243-495 395-889 444-47 6-150 15-230 21-252 18-379 51-500 128-71 45-156 133-210 216-24 36-44 66-46 66-2 0-4-30-4-66z"/><path fill="#fff" d="M1424 2944c3-26 6-424 6-886l0-839 638 3 637 4 95 26c98 27 150 47 150 57 0 3-13 20-28 36-38 42-289 321-332 369-19 22-64 72-100 111-36 39-162 178-280 310-561 623-773 855-783 855-6 0-7-20-3-46z"/></svg>`;
+const DEFAULT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5000 5000"><g transform="translate(0 5000) scale(1 -1)"><path fill="#fff" d="M1520 3854c0-85 32-241 71-346 78-211 206-405 389-588 129-130 243-221 415-330 379-241 496-331 600-465 175-224 220-471 128-703-14-35-23-65-21-68 10-10 170 121 242 197 126 134 207 282 264 486 25 91 27 111 27 288-1 178-2 197-29 295-49 177-109 300-207 425-190 243-495 395-889 444-47 6-150 15-230 21-252 18-379 51-500 128-71 45-156 133-210 216-24 36-44 66-46 66-2 0-4-30-4-66z"/><path fill="#fff" d="M1424 2944c3-26 6-424 6-886l0-839 638 3 637 4 95 26c98 27 150 47 150 57 0 3-13 20-28 36-38 42-289 321-332 369-19 22-64 72-100 111-36 39-162 178-280 310-561 623-773 855-783 855-6 0-7-20-3-46z"/></g></svg>`;
 
 /* =============================================================================
  * 3. MATH
@@ -1805,7 +1805,7 @@ void main() {
     ripple += sin(d * uRippleFrequency - r.z * 8.5) * exp(-d * 3.4 - r.z * 2.0) * r.w;
   }
   float veil = smoothstep(0.02, 0.65, cloud + film * 0.28);
-  vec3 glass = uBaseTint * 0.022 + irid * uIridescence * (0.012 + veil * 0.24 + abs(ripple) * uRippleStrength * 4.0);
+  vec3 glass = uBaseTint * 0.45 + irid * uIridescence * (0.012 + veil * 0.24 + abs(ripple) * uRippleStrength * 4.0);
 
   // Independent RGB grains on both panes. Anchor them to the object so
   // their parallax follows the extrusion as it turns.
@@ -2032,7 +2032,7 @@ function resolveConfig(
     restingTilt: props.restingTilt ?? [-3, 10, 4],
     baseTint: hexToRgb(props.baseTint ?? "#8C8CA5"),
     opacity: clamp(props.opacity ?? 0.72, 0, 1),
-    surfaceGrain: clamp(props.surfaceGrain ?? 0.12, 0, 1),
+    surfaceGrain: clamp(props.surfaceGrain ?? 0.07, 0, 1),
     iridescence: clamp(props.iridescence ?? 0.85, 0, 2),
     iridescenceSpeed: clamp(props.iridescenceSpeed ?? 0.35, 0, 4),
     glowIntensity: clamp(props.glowIntensity ?? 0.18, 0, 1),
@@ -2046,13 +2046,13 @@ function resolveConfig(
     rippleStrength: clamp(props.rippleStrength ?? 0.12, 0, 1),
     rippleFrequency: clamp(props.rippleFrequency ?? 10, 0.5, 60),
     autoRotate: (props.autoRotate ?? true) && !reducedMotion,
-    spinRate: props.spinRate ?? 0.18,
+    spinRate: props.spinRate ?? 0.35,
     enableHover: (props.enableHover ?? true) && !reducedMotion,
     enableDrag: props.enableDrag ?? true,
-    hoverSensitivity: clamp(props.hoverSensitivity ?? 0.65, 0, 2),
+    hoverSensitivity: clamp(props.hoverSensitivity ?? 0.4, 0, 2),
     dragSensitivity: clamp(props.dragSensitivity ?? 1, 0, 3),
-    damping: clamp(props.damping ?? 8, 0.1, 40),
-    dragFriction: clamp(props.dragFriction ?? 3.5, 0.1, 30),
+    damping: clamp(props.damping ?? 6, 0.1, 40),
+    dragFriction: clamp(props.dragFriction ?? 2.4, 0.1, 30),
     enableParticles: props.enableParticles ?? true,
     particleCount: Math.max(0, Math.floor(props.particleCount ?? 300)),
     particleOpacity: clamp(props.particleOpacity ?? 0.15, 0, 1),
@@ -2273,6 +2273,8 @@ class HologramRenderer {
     ),
   );
   private hover: Quat = quatIdentity();
+  private sway: Quat = quatIdentity();
+  private swayTime = 0;
   private dragging = false;
   private pointerInside = false;
   private pointerX = 0;
@@ -2377,6 +2379,8 @@ class HologramRenderer {
       ),
     );
     this.hover = quatIdentity();
+    this.sway = quatIdentity();
+    this.swayTime = 0;
     this.ripples = [];
     this.dragVelX = 0;
     this.dragVelY = 0;
@@ -2589,12 +2593,23 @@ class HologramRenderer {
       this.ripples = [];
       return;
     }
+    // Autonomous motion is a gentle sway around the resting pose rather
+    // than a continuous full spin: the mark stays readable (never edge-on
+    // or backwards) while still feeling alive. Dragging owns the base
+    // orientation; sway eases back to neutral while the user is in control.
     if (c.autoRotate && !this.dragging) {
-      this.orientation = quatNormalize(
-        quatMultiply(
-          quatFromAxisAngle([0, 1, 0], c.spinRate * dt),
-          this.orientation,
-        ),
+      this.swayTime += dt;
+      const phase = this.swayTime * c.spinRate;
+      const swayTarget = quatMultiply(
+        quatFromAxisAngle([0, 1, 0], Math.sin(phase) * 0.5),
+        quatFromAxisAngle([1, 0, 0], Math.sin(phase * 0.63) * 0.14),
+      );
+      this.sway = quatSlerp(this.sway, swayTarget, 1 - Math.exp(-3 * dt));
+    } else {
+      this.sway = quatSlerp(
+        this.sway,
+        quatIdentity(),
+        1 - Math.exp(-2.5 * dt),
       );
     }
     const velocity = Math.hypot(this.dragVelX, this.dragVelY);
@@ -2608,6 +2623,14 @@ class HologramRenderer {
     const friction = Math.exp(-c.dragFriction * dt);
     this.dragVelX *= friction;
     this.dragVelY *= friction;
+
+    // Decay the stored pointer back to centre while outside so re-entry
+    // starts from neutral instead of snapping to the entry edge.
+    if (!this.pointerInside) {
+      const decay = Math.exp(-8 * dt);
+      this.pointerX *= decay;
+      this.pointerY *= decay;
+    }
 
     const target =
       c.enableHover && !this.dragging && this.pointerInside
@@ -2642,7 +2665,10 @@ class HologramRenderer {
       quatFromAxisAngle([0, 0, 1], c.restingTilt[2] * DEG),
     );
     const final = quatNormalize(
-      quatMultiply(quatMultiply(this.hover, tilt), this.orientation),
+      quatMultiply(
+        this.sway,
+        quatMultiply(quatMultiply(this.hover, tilt), this.orientation),
+      ),
     );
     this.modelQuat = final;
     this.modelMatrix = quatToMat4(final);
@@ -2840,8 +2866,22 @@ class HologramRenderer {
   private onPointerMove = (event: PointerEvent) => {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    this.pointerX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointerY = 1 - ((event.clientY - rect.top) / rect.height) * 2;
+    // First move after (re-)entering: reset drag/ripple deltas so the jump
+    // from the stale exit position cannot inject a velocity/ripple burst,
+    // and soften the raw pointer so hover eases in instead of snapping.
+    const entered =
+      !this.pointerInside ||
+      Math.hypot(event.clientX - this.lastPointerX, event.clientY - this.lastPointerY) > 120;
+    if (entered) {
+      this.lastPointerX = event.clientX;
+      this.lastPointerY = event.clientY;
+      this.lastPointerTime = event.timeStamp;
+    }
+    const rawX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const rawY = 1 - ((event.clientY - rect.top) / rect.height) * 2;
+    const pointerSmoothing = entered ? 0.22 : 0.45;
+    this.pointerX += (rawX - this.pointerX) * pointerSmoothing;
+    this.pointerY += (rawY - this.pointerY) * pointerSmoothing;
     this.pointerInside = true;
 
     const dx = event.clientX - this.lastPointerX;
@@ -2897,6 +2937,22 @@ class HologramRenderer {
       this.requestStaticFrame();
     }
   };
+
+  /** Clear transient pointer/drag state (stage offscreen or tab hidden). */
+  resetPointerState() {
+    this.pointerInside = false;
+    this.pointerX = 0;
+    this.pointerY = 0;
+    this.lastPointerX = 0;
+    this.lastPointerY = 0;
+    this.lastPointerTime = 0;
+    this.dragVelX = 0;
+    this.dragVelY = 0;
+    if (this.dragging) {
+      this.dragging = false;
+      this.canvas.style.cursor = this.config.enableDrag ? "grab" : "default";
+    }
+  }
 
   private applyDrag(dx: number, dy: number, dt: number) {
     const c = this.config;
@@ -3290,8 +3346,12 @@ export function Interactive3DSVG(
     if (!container) return;
 
     const onVisibility = () => {
-      if (document.hidden) stopLoop();
-      else startLoop();
+      if (document.hidden) {
+        rendererRef.current?.resetPointerState();
+        stopLoop();
+      } else {
+        startLoop();
+      }
     };
     document.addEventListener("visibilitychange", onVisibility);
 
@@ -3302,8 +3362,12 @@ export function Interactive3DSVG(
           const entry = entries[0];
           if (!entry) return;
           visibleRef.current = entry.isIntersecting;
-          if (entry.isIntersecting) startLoop();
-          else if (configRef.current.pauseWhenOffscreen) stopLoop();
+          if (entry.isIntersecting) {
+            startLoop();
+          } else {
+            rendererRef.current?.resetPointerState();
+            if (configRef.current.pauseWhenOffscreen) stopLoop();
+          }
         },
         { rootMargin: "200px" },
       );
@@ -3350,7 +3414,7 @@ export function Interactive3DSVG(
           ready && !failed ? "opacity-100" : "opacity-0",
           failed && "pointer-events-none",
         )}
-        style={{ touchAction: enableDrag ? "none" : "auto" }}
+        style={{ touchAction: enableDrag ? "pan-y" : "auto" }}
       />
     </div>
   );
