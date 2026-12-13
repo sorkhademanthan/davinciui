@@ -309,13 +309,14 @@ export async function ParticleMorphDocs() {
           name: "showStatus",
           type: "boolean",
           default: "true",
-          description: "Show the formation status pill.",
+          description: "Show the formation status in the caption bar below the stage.",
         },
         {
           name: "showInstructions",
           type: "boolean",
           default: "true",
-          description: "Show the top-left zoom instruction.",
+          description:
+            "Show the zoom instruction in the caption bar below the stage.",
         },
         {
           name: "maxDpr",

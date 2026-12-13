@@ -2303,15 +2303,14 @@ export const ParticleMorph = React.forwardRef<
           ? `Shape: ${label} (Click to morph)`
           : `Shape: ${label}`;
 
+  const showCaption = showStatus || (showInstructions && enableZoom);
   const stageBaseClass = isDark
-    ? "relative isolate h-full w-full overflow-hidden text-white"
-    : "relative isolate h-full w-full overflow-hidden text-black";
-  const statusPillClass = isDark
-    ? "pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[rgba(15,17,24,0.82)] px-4 py-2 font-sans text-[13px] font-normal tracking-[0.01em] text-[#aab4c8] backdrop-blur-sm"
-    : "pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-black/10 bg-[rgba(255,255,255,0.85)] px-4 py-2 font-sans text-[13px] font-normal tracking-[0.01em] text-black/70 backdrop-blur-sm";
-  const hintTextClass = isDark
-    ? "pointer-events-none absolute left-4 top-4 z-10 font-sans text-[13px] font-normal text-white/45"
-    : "pointer-events-none absolute left-4 top-4 z-10 font-sans text-[13px] font-normal text-black/45";
+    ? "relative isolate min-h-0 w-full flex-1 overflow-hidden text-white"
+    : "relative isolate min-h-0 w-full flex-1 overflow-hidden text-black";
+  const captionBarClass = isDark
+    ? "flex w-full shrink-0 items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 font-sans text-[12px] font-normal tracking-[0.01em] text-[#aab4c8]"
+    : "flex w-full shrink-0 items-center justify-between gap-3 border-t border-black/10 px-4 py-2.5 font-sans text-[12px] font-normal tracking-[0.01em] text-black/60";
+  const captionHintClass = isDark ? "text-white/40" : "text-black/40";
   const initializingOverlayClass = isDark
     ? "pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-[13px] text-white/45"
     : "pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-[13px] text-black/45";
@@ -2323,65 +2322,66 @@ export const ParticleMorph = React.forwardRef<
     : "absolute inset-0 z-20 flex items-center justify-center bg-gradient-to-br from-zinc-100 via-white to-zinc-50 px-6 text-center text-sm text-black/70";
 
   return (
-    <div
-      ref={stageRef}
-      className={cn(
-        stageBaseClass,
-        enableClickMorph && "cursor-pointer",
-        className,
-      )}
-      style={{ backgroundColor: resolvedBackgroundColor }}
-      role={enableClickMorph ? "button" : "img"}
-      tabIndex={enableClickMorph ? 0 : -1}
-      aria-label={
-        enableClickMorph
-          ? `Interactive particle formation showing a ${label}. Press Enter to morph to the next shape. Use the scroll wheel to change its size.`
-          : `Particle formation showing a ${label}.`
-      }
-      aria-busy={phase === "morphing"}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-    >
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 block h-full w-full touch-none select-none"
-        aria-hidden="true"
-      />
+    <div className={cn("flex h-full w-full flex-col", className)}>
+      <div
+        ref={stageRef}
+        className={cn(stageBaseClass, enableClickMorph && "cursor-pointer")}
+        style={{ backgroundColor: resolvedBackgroundColor }}
+        role={enableClickMorph ? "button" : "img"}
+        tabIndex={enableClickMorph ? 0 : -1}
+        aria-label={
+          enableClickMorph
+            ? `Interactive particle formation showing a ${label}. Press Enter to morph to the next shape. Use the scroll wheel to change its size.`
+            : `Particle formation showing a ${label}.`
+        }
+        aria-busy={phase === "morphing"}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+      >
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 block h-full w-full touch-none select-none"
+          aria-hidden="true"
+        />
 
-      {showStatus ? (
-        <div aria-hidden="true" className={statusPillClass}>
-          {statusText}
-        </div>
-      ) : null}
+        <p className="sr-only" aria-live="polite">
+          {phase === "morphing"
+            ? "Morphing to the next formation."
+            : `${label} formation.`}
+        </p>
 
-      {showInstructions && enableZoom ? (
-        <div aria-hidden="true" className={hintTextClass}>
-          Scroll to change the size
-        </div>
-      ) : null}
+        {phase === "initializing" && !failed ? (
+          <div className={initializingOverlayClass}>
+            Initializing particles...
+          </div>
+        ) : null}
 
-      <p className="sr-only" aria-live="polite">
-        {phase === "morphing"
-          ? "Morphing to the next formation."
-          : `${label} formation.`}
-      </p>
+        {contextLost ? (
+          <div className={contextLostOverlayClass}>Restoring graphics...</div>
+        ) : null}
 
-      {phase === "initializing" && !failed ? (
-        <div className={initializingOverlayClass}>
-          Initializing particles...
-        </div>
-      ) : null}
+        {failed ? (
+          <div className={failedOverlayClass}>
+            <p>
+              This particle experience needs WebGL, which is unavailable on this
+              device or browser.
+            </p>
+          </div>
+        ) : null}
+      </div>
 
-      {contextLost ? (
-        <div className={contextLostOverlayClass}>Restoring graphics...</div>
-      ) : null}
-
-      {failed ? (
-        <div className={failedOverlayClass}>
-          <p>
-            This particle experience needs WebGL, which is unavailable on this
-            device or browser.
-          </p>
+      {showCaption ? (
+        <div
+          aria-hidden="true"
+          className={captionBarClass}
+          style={{ backgroundColor: resolvedBackgroundColor }}
+        >
+          <span className="min-w-0 truncate">{showStatus ? statusText : null}</span>
+          {showInstructions && enableZoom ? (
+            <span className={cn("shrink-0", captionHintClass)}>
+              Scroll to change the size
+            </span>
+          ) : null}
         </div>
       ) : null}
     </div>
