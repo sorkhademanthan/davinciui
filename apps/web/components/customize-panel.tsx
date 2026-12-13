@@ -756,6 +756,7 @@ export function CustomizePanel({
         <div
           ref={bodyRef}
           data-customize-body
+          data-lenis-prevent
           className="max-h-[456px] space-y-2 overflow-y-auto overscroll-contain py-3 pr-1 [scrollbar-width:thin]"
         >
           {presetOptions.length > 0 && onPresetChange ? (
