@@ -15,7 +15,7 @@ const BASE = (
  * served with a 7-day max-age, so bump this whenever poster bytes change to
  * force browsers and the CDN to fetch the new image.
  */
-export const PREVIEW_MEDIA_VERSION = "9";
+export const PREVIEW_MEDIA_VERSION = "10";
 
 export type HomePreviewTheme = "light" | "dark";
 
@@ -39,6 +39,7 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "noiser",
   "sunlight-effect",
   "hover-cards",
+  "hover-trail",
   "pixel-flow",
   "gsap-text",
   "text-video-mask",
@@ -114,6 +115,7 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "noise-texture",
   "orbit-spiral-gallery",
   "particle-galaxy",
+  "particle-morph",
   "phone-stack-carousel",
   "pixel-wipe-carousel",
   "preloader-pro",

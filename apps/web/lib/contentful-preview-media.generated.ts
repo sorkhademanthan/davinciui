@@ -125,6 +125,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/387nNJojHjdX8w4UQ3vwzD/8007341bf1e9e9ef6be97d68246af679/Hover_Cards_Light_and_dark_contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/632e6JY8E06jA1E9SKCPyc/7a21fe4eec8e63729106baebe48f0821/Hover_Cards_Light_and_dark_contentful_.mp4"
   },
+  "hover-trail": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1OBTJ3Cnp67jmU3GdXj1QA/874fcad5dfdddb8ae5be8d5a505af71b/image-trail-cursor-contentful-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/Ae0Ip9k4iP2ICTH9IsXe3/e09e0525b13f2d466864ec432773b0aa/Image-trial-cursor-contentful-dark.mp4"
+  },
   "infinite-image-gallery": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1bdLpCObIOYROgz15k6kPo/fa9758a5a579202127f56e08ae451db8/Infinite-Image-Gallery-COntentful-Light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2slr3fmCrqmv1gq8CeLgpt/a72b73e6d4359ae7be636e388c894ee5/Infinite-Image-Gallery-Contentful-Dark.mp4"
@@ -172,6 +176,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "orbit-spiral-gallery": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3w0d4R9lk1Imw93Wx3PUCe/011c19761e7dd3722724658542df5eca/Orbit_Spiral_Gallery_Light__Contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5QPE6OduaBcdwgKS1it7MH/d35e69848a0e8f38968244bed70257d7/Orbit_Spiral_Gallery_Dark_Contentful_.mp4"
+  },
+  "particle-morph": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5sH4I9283R0VjesFAVMWLx/8aa226f8d711a674b19eee6ca80b44bd/particle-morph-contentful.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/74IgtQrXjDptq8rTYOlaBj/c8c8149e8240d80dfdd5c04c588dad27/particle-morph-contentful.mp4"
   },
   "phone-stack-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/7pEM2iuezmHEUJ1XkHXJCU/d11a68b0a1188cc23e71b238eafb77d1/Phone-Carousel-dark-contentful.mp4",
