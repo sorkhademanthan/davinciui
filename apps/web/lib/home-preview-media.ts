@@ -15,7 +15,7 @@ const BASE = (
  * served with a 7-day max-age, so bump this whenever poster bytes change to
  * force browsers and the CDN to fetch the new image.
  */
-export const PREVIEW_MEDIA_VERSION = "10";
+export const PREVIEW_MEDIA_VERSION = "12";
 
 export type HomePreviewTheme = "light" | "dark";
 
@@ -49,7 +49,6 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "electric-vijdi-cursor",
   "chromatic-cursor",
   "magic-cursor-pro",
-  "circle-cursor",
   "elastic-blob-cursor",
   "curved-inline-type",
   "shake-text",
@@ -58,7 +57,6 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "random-text-reveal",
   "text-morph",
   "shader-text",
-  "fluid-particle-text",
   "encrypted-text",
   "glitch-liquid-text",
   "editorial-curtain-preloader",
@@ -68,24 +66,19 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "glitch-shred-preloader",
   "editorial-card-arc-preloader",
   "masked-arc-preloader",
-  "staircase-preloader",
-  "geometric-preloader",
   "editorial-wipe-preloader",
   "wavy-flow-carousel",
   "scroll-timeline",
   "interactive-media-accordion",
-  "stacked-scroll-gallery",
   "circular-gallery",
   "water-reflection-carousel",
   "arcwave-carousel",
   "streamline-carousel",
   "depth-carousel-3d",
   "curve-wall",
-  "crumpled-paper-reveal",
   "tilt-flip-polaroid",
   "liquid-reveal-button",
   "glass-scene-dock",
-  "nudge-button",
   "team-slide-reveal",
   "3d-flow-gallery",
   "ambient-audio-toggle",
@@ -117,13 +110,11 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "particle-galaxy",
   "particle-morph",
   "phone-stack-carousel",
-  "pixel-wipe-carousel",
   "preloader-pro",
   "preloader-pro-v1",
   "preloader-pro-v4",
   "preloader-pro-v5",
   "premium-preloader",
-  "profile-carousel",
   "pulsating-button",
   "radial-fan-deck",
   "scrub-input",
