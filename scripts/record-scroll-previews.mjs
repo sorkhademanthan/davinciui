@@ -24,7 +24,6 @@ const TARGETS = {
   "wavy-flow-carousel": { selector: 'html[data-wavy-ready="1"]' },
   "scroll-timeline": { selector: '[data-testid="scroll-timeline-track"]' },
   "interactive-media-accordion": { selector: '[data-slot="interactive-media-accordion"]' },
-  "stacked-scroll-gallery": { selector: '[data-testid="stacked-scroll-gallery-track"]', query: "?smoothing=0" },
 };
 
 const SLUGS = Object.keys(TARGETS);

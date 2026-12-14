@@ -22,22 +22,6 @@ test("component docs render content and toggle fullscreen preview", async ({
   ).toHaveCount(0);
 });
 
-test("fluid particle text preview stays inside the stage", async ({ page }) => {
-  await page.goto("/experience/components/fluid-particle-text");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Fluid Particle Text" }),
-  ).toBeVisible();
-
-  const host = page.locator("[data-glyph-width-ratio]").first();
-  await expect(host).toBeVisible();
-
-  const ratio = Number(
-    await host.evaluate((el) => (el as HTMLElement).dataset.glyphWidthRatio),
-  );
-  expect(ratio).toBeGreaterThan(0.5);
-  expect(ratio).toBeLessThan(0.9);
-});
-
 test("docs pages have no horizontal overflow", async ({ page }) => {
   for (const path of ["/docs", "/docs/components", "/docs/components/button"]) {
     const response = await page.goto(path);

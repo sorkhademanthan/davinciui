@@ -40,7 +40,6 @@ const SLUGS = {
   "text-morph": { interaction: "autoplay", keyframeInterval: 1, firstFrameMinGradient: 0.9 },
   "text-reveal": { interaction: "scroll", linearScroll: true },
   "shader-text": { interaction: "autoplay", firstFrameMinGradient: 1.3, motionThreshold: 0.25 },
-  "fluid-particle-text": { route: "/demo/fluid-particle-text", root: "html", interaction: "figure8" },
   "encrypted-text": { interaction: "autoplayReplayLoop", replayEvery: 1.2, startReplayAt: WARMUP_S + 0.2 },
   "glitch-liquid-text": { interaction: "figure8" },
 };

@@ -18,7 +18,6 @@ const SLUGS = [
   "text-morph",
   "text-reveal",
   "shader-text",
-  "fluid-particle-text",
   "encrypted-text",
   "glitch-liquid-text",
   "editorial-curtain-preloader",
@@ -28,13 +27,10 @@ const SLUGS = [
   "glitch-shred-preloader",
   "editorial-card-arc-preloader",
   "masked-arc-preloader",
-  "staircase-preloader",
-  "geometric-preloader",
   "editorial-wipe-preloader",
   "wavy-flow-carousel",
   "scroll-timeline",
   "interactive-media-accordion",
-  "stacked-scroll-gallery",
 ];
 
 function flag(name) {

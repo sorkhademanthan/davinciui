@@ -38,7 +38,7 @@ test("important routes return 200", async ({ request }) => {
     "/docs/components",
     "/docs/components/button",
     "/experience/components",
-    "/experience/components/fluid-particle-text",
+    "/experience/components/spiral-media-gallery",
     "/sitemap",
   ]) {
     const response = await request.get(path);

@@ -27,7 +27,6 @@ const MOTION_MS = 4000;
 /** Desktop media box of each homepage bento card + retina capture scale. */
 const SIZES = {
   "cinematic-card-carousel": { width: 656, height: 380, scale: 1.2 },
-  "pixel-wipe-carousel": { width: 312, height: 380, scale: 2 },
   "sunlight-effect": { width: 312, height: 380, scale: 2 },
   "hover-cards": { width: 885, height: 340, scale: 0.9 },
   "pixel-flow": { width: 427, height: 340, scale: 1.8 },
@@ -48,7 +47,6 @@ function stageSize(slug) {
 
 const ALL_SLUGS = [
   "cinematic-card-carousel",
-  "pixel-wipe-carousel",
   "sunlight-effect",
   "hover-cards",
   "pixel-flow",

@@ -29,8 +29,6 @@ const SLUGS = [
   "glitch-shred-preloader",
   "editorial-card-arc-preloader",
   "masked-arc-preloader",
-  "staircase-preloader",
-  "geometric-preloader",
   "editorial-wipe-preloader",
 ];
 

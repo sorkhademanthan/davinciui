@@ -44,12 +44,6 @@ const WIDTH = 480;
 const PREFER_LOCAL_SOURCES = new Set(["sunlight-effect"]);
 
 const KNOWN_BAD_SOURCES = {
-  "circle-cursor": {
-    light: {
-      reason: "Contentful light asset is Chromatic Cursor",
-      fallbackTheme: "dark",
-    },
-  },
   "cinematic-panel-preloader": {
     dark: { reason: "Contentful asset is Preloader Pro", keepExisting: true },
     light: { reason: "Contentful asset is Preloader Pro", keepExisting: true },
