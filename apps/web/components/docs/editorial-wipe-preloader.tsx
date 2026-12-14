@@ -245,7 +245,7 @@ export async function EditorialWipePreloaderDocs() {
         {
           name: "counterDarkColor / counterLightColor",
           type: "string / string",
-          default: '"#8A8A8A" / "#AAA0A1"',
+          default: '"#8A8A8A" / "#615A52"',
           description:
             "Giant counter ink over the dark field and over the cream field.",
         },

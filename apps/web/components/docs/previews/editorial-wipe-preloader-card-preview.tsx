@@ -160,7 +160,7 @@ export function EditorialWipePreloaderCardPreview() {
             <span
               ref={labelLightRef}
               className="mb-1 block text-[6px] font-normal uppercase"
-              style={{ letterSpacing: "0.02em", color: "#AAA0A1" }}
+              style={{ letterSpacing: "0.02em", color: "#615A52" }}
             >
               LOADING
             </span>
@@ -171,7 +171,7 @@ export function EditorialWipePreloaderCardPreview() {
                 fontSize: "24cqw",
                 lineHeight: 0.72,
                 letterSpacing: "-0.05em",
-                color: "#AAA0A1",
+                color: "#615A52",
               }}
             >
               0

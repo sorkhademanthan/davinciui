@@ -58,7 +58,7 @@ export const {
     lightColor: "#E4E0D7",
     accentColor: "#C7B39E",
     counterDarkColor: "#8A8A8A",
-    counterLightColor: "#AAA0A1",
+    counterLightColor: "#615A52",
     showLoadingLabel: true,
     loadingLabel: "LOADING",
     startValue: 0,
