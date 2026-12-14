@@ -79,10 +79,8 @@ const TALL_STAGE_SLUGS: ReadonlySet<string> = new Set([
   "3d-flow-gallery",
   "cms-media-bento",
   "fill-preloader",
-  "staircase-preloader",
   "pixel-preloader",
   "editorial-wipe-preloader",
-  "geometric-preloader",
   "infinite-image-gallery",
   "cinematic-panel-preloader",
   "glitch-shred-preloader",
@@ -103,7 +101,6 @@ const TALL_STAGE_SLUGS: ReadonlySet<string> = new Set([
  */
 const COMPACT_STAGE_SLUGS: ReadonlySet<string> = new Set([
   "liquid-reveal-button",
-  "nudge-button",
   "animated-pill-button",
   "animated-metric",
   "slider",
@@ -158,7 +155,6 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "burn-plus",
   "character-field",
   "cinematic-card-carousel",
-  "crumpled-paper-reveal",
   "cms-media-bento",
   "curved-inline-type",
   "wavy-flow-carousel",
@@ -174,10 +170,8 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "motion-hamburger",
   "neon-mesh-bg",
   "noiser",
-  "nudge-button",
   "orbit-spiral-gallery",
   "pixel-flow",
-  "pixel-wipe-carousel",
   "radial-fan-deck",
   "services-showcase",
   "shader-text",
@@ -247,7 +241,6 @@ const KEEP_MOUNTED_SLUGS: ReadonlySet<string> = NON_DECORATIVE_SLUGS;
 /** Card surfaces with a bespoke background. */
 const CARD_BACKGROUNDS: Readonly<Record<string, string>> = {
   "ambient-audio-toggle": "bg-[#eef4f0] dark:bg-[#101815]",
-  "crumpled-paper-reveal": "bg-[#ece6da] dark:bg-[#12110f]",
   "infinite-image-gallery": "bg-[#f3f1ec] dark:bg-[#11100e]",
   "tilt-flip-polaroid": "bg-[#FAFAFA] dark:bg-[#0A0A0B]",
 };

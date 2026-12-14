@@ -59,14 +59,10 @@ export const accessibility: Record<string, string> = {
     "It is a decorative canvas marked aria-hidden and pointer-events-none, so it adds nothing for assistive technology. The effect is mouse-only, and the optional custom cursor hides the native one only while active.",
   "cinematic-card-carousel":
     "The deck is a focusable carousel region with left and right arrows. Only the active card is tabbable and can be promoted with Enter or Space, and a polite live region announces card and title.",
-  "crumpled-paper-reveal":
-    "The interactive sheet is a labelled role img with tabIndex 0, and Enter or Space toggles the reveal; the canvas and flat fallback are aria-hidden. When a link is supplied the overlay is a real anchor whose label is the alt text. previewMode removes the overlay from the tab order and pointer events, and reduced motion renders the finished print instead of animating.",
   "circular-gallery":
     "A labeled region contains an aria-hidden WebGL canvas and a visually hidden list of links that repeats every alt text. Each link is keyboard focusable, focuses its panel to the front, and ArrowLeft or ArrowRight rotates the ring. Panels without an href remain focusable text-only links.",
   "curve-wall":
     "Every tile is a labeled button with aria-expanded, and the active tile is the only one reachable while its viewer is open because the rest become inert. Enter or Space opens and closes the viewer, Escape and outside clicks close it, focus returns to the tile, and ArrowLeft, ArrowRight, ArrowUp, and ArrowDown pan the closed wall.",
-  "circle-cursor":
-    "It is a decorative aria-hidden, pointer-events-none div that never receives focus. The effect runs only on fine pointers and disables itself for coarse pointers or reduced motion, restoring the native cursor.",
   "cms-media-bento":
     "Each tile is a native button, so Enter and Space open the lightbox without custom key handling; the bento itself adds no roving tabindex and every tile is reachable in source order. Lightbox dialogs use aria-modal, focus the close control on open, cycle Tab inside, close on Escape, and restore focus to the tile. Images keep meaningful alt text and honor lazy loading outside the first five tiles.",
   collapsible:
@@ -101,13 +97,9 @@ export const accessibility: Record<string, string> = {
     "FieldControl wires a child control's id, aria-invalid, and aria-describedby to the Field-generated description and error ids; FieldLabel falls back to that id. FieldError renders role='alert' with an icon, and FieldSeparator exposes role='separator'. FieldSet uses native fieldset and legend.",
   "fill-preloader":
     "The overlay exposes role=progressbar with aria-label Page loading and aria-valuenow updated as progress changes. The visible percentage counter and fill are aria-hidden, scroll is locked, and there is no keyboard dismiss or skip control.",
-  "fluid-particle-text":
-    "The container exposes role=img with aria-label defaulting to the text, while the canvas is aria-hidden. Pointer movement drives the effect and touch is ignored; there is no focusable control or keyboard alternative, so the deformation is purely decorative.",
   "focus-carousel":
     "The root is a region with aria-roledescription='carousel'. Cards are buttons whose accessible names combine title and subtitle; the active card carries aria-current. Looping clones are hidden from assistive technology and removed from the tab order. Left/Right arrows move one card, Home/End jump to the ends, and the toggle is a radiogroup with arrow-key selection. A polite live region announces the active title.",
   form: "FieldContext generates stable ids and auto-wires labels via htmlFor, plus aria-invalid and aria-describedby on the control. FormMessage renders role=alert with an icon, so errors are announced; behavior otherwise relies on native form and input semantics.",
-  "geometric-preloader":
-    "The overlay is a role=progressbar labelled Page loading, with aria-valuenow updated in 25 percent milestones; decorative squares and the counter are aria-hidden. Page scroll is locked during the sequence, and there is no keyboard dismissal or skip action.",
   "geometric-trail-cursor":
     "The host and canvas are aria-hidden and pointer-events-none, so the trail is purely decorative and does not intercept clicks. Only pointer movement and pointer down create geometry; there is no focus or keyboard interaction and touch is opt-in via enableTouch.",
   "glass-scene-dock":
@@ -176,8 +168,6 @@ export const accessibility: Record<string, string> = {
     "The background is aria-hidden and pointer-events none, so it contributes no content or focus targets. A CSS radial-gradient fallback renders when WebGL is unavailable, and the component is safe behind foreground content.",
   noiser:
     "Noiser is a decorative overlay marked aria-hidden with pointer-events none, and its SVG is focusable false, so it adds no content or focus targets. Foreground content remains fully accessible.",
-  "nudge-button":
-    "A native button keeps Enter and Space activation; keyboard focus triggers the ring burst from center while pointer use uses the entry point. Decorative rings are aria-hidden and focus-visible draws a 2px outline.",
   "orbit-spiral-gallery":
     "A region with aria-label wraps the WebGL canvas, and every slide alt is duplicated into an sr-only list. The gallery supports wheel, drag, and swipe interaction; there are no focusable controls or keyboard paging, and reduced-motion disables auto-rotation while preserving manual control.",
   pagination:
@@ -186,8 +176,6 @@ export const accessibility: Record<string, string> = {
     "Purely decorative: the host and fallback both set aria-hidden and pointer-events none, so the shader exposes no text, controls, or keyboard interaction to assistive technology.",
   "pixel-preloader":
     "The overlay exposes role progressbar with aria-label Page loading and aria-valuenow updated on integer changes; canvas and HUD are aria-hidden and scroll is locked. It is not marked modal and moves no focus.",
-  "pixel-wipe-carousel":
-    "A region with carousel roledescription and aria-label contains an aria-hidden canvas, while the current alt is announced through an aria-live polite span. There are no keyboard controls, and autoplay pauses only on hover when pauseOnHover is set.",
   popover:
     "Base UI supplies trigger aria-expanded and aria-controls, dialog semantics, portal focus handling, Escape to close, and focus return. The wrapper adds no accessible name, so pass aria-label or render PopoverTitle inside.",
   "cinematic-panel-preloader":
@@ -200,8 +188,6 @@ export const accessibility: Record<string, string> = {
     "A role status with aria-live polite announces the intro, brand, and reveal phases while the arc cards and image title are aria-hidden. Scroll is locked while active, Escape skips the loader, and the overlay is not modal and moves no focus. Reduced-motion users get a static composed arc with a short fade.",
   "editorial-curtain-preloader":
     "A role status with aria-label Loading announces only the overlay state; the tagline, wordmark, marks, and cards are aria-hidden decoration. Fullscreen mode locks scroll and marks background branches inert until the reveal, then restores them exactly. There are no focusable controls, and reduced-motion users get a short fade instead of the sequence.",
-  "profile-carousel":
-    "A focusable region with carousel roledescription and the fixed label Team profiles supports Left and Right arrow navigation and labeled previous and next buttons. A polite live region announces Profile X of N, and hover or focus pauses autoplay.",
   progress:
     "Base UI renders a progressbar with min, max, and now from value, min, and max, linking ProgressLabel and ProgressValue; format and getAriaValueText customize spoken output. A null value produces indeterminate semantics without a numeric now.",
   questionnaire:
@@ -248,10 +234,6 @@ export const accessibility: Record<string, string> = {
     "The wrapper exposes role status with aria-label Loading and also renders hidden Loading text. The Lucide icon is decorative. The duplicated label may be announced twice, and callers can override aria-label but not the hidden text.",
   "spiral-media-gallery":
     "The root is a labelled region with aria-roledescription gallery. The 3D card stage is aria-hidden, and passing imageAlts adds a screen-reader-only list describing the source images. The region is focusable: ArrowUp and ArrowDown step one card, PageUp and PageDown step four, and Home resets. Drag and wheel are pointer-only, so the arrow keys provide an equivalent rotation path.",
-  "stacked-scroll-gallery":
-    "The section has an aria-label, inactive cards are aria-hidden, each image or video has alt or aria-label, and a polite live region announces the active item. There is no keyboard control beyond normal scrolling.",
-  "staircase-preloader":
-    "The overlay exposes role status with aria-label Page loading, and strips are aria-hidden. Scroll is locked, but focus is not trapped or moved, so keyboard users can tab to content behind the curtain until it exits.",
   "sunlight-effect":
     "The canvas and fallback are aria-hidden with pointer-events-none, so the effect is excluded from the accessibility tree. It is decorative and provides no focusable elements, labels, or content.",
   switch:

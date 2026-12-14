@@ -8,7 +8,6 @@ import { SunlightEffectCardPreview } from "@/components/docs/previews/sunlight-e
 import { GeometricTrailCursorCardPreview } from "@/components/docs/previews/geometric-trail-cursor-card-preview";
 import { PixelFlowCardPreview } from "@/components/docs/previews/pixel-flow-card-preview";
 import { TextVideoMaskPlayground } from "@/components/docs/previews/text-video-mask-preview";
-import { PixelWipeCarouselCardPreview } from "@/components/docs/previews/pixel-wipe-carousel-card-preview";
 import { ScrollRevealImageAutoCardPreview } from "@/components/docs/previews/scroll-reveal-image-auto-card-preview";
 import { GSAPTextCardPreview } from "@/components/docs/previews/gsap-text-card-preview";
 import { LensDriftGridCardPreview } from "@/components/docs/previews/lens-drift-grid-card-preview";
@@ -16,7 +15,6 @@ import { LensDriftGridCardPreview } from "@/components/docs/previews/lens-drift-
 /** Desktop media box of each homepage bento card (measured at 1440px). */
 const SIZES: Record<string, { width: number; height: number }> = {
   "cinematic-card-carousel": { width: 656, height: 380 },
-  "pixel-wipe-carousel": { width: 312, height: 380 },
   "sunlight-effect": { width: 312, height: 380 },
   "hover-cards": { width: 885, height: 340 },
   "pixel-flow": { width: 427, height: 340 },
@@ -30,7 +28,6 @@ const SIZES: Record<string, { width: number; height: number }> = {
 /** Render above 1× (capped to 800px) so posters/videos stay sharp on retina. */
 const SCALES: Record<string, number> = {
   "cinematic-card-carousel": 1.2,
-  "pixel-wipe-carousel": 2,
   "sunlight-effect": 2,
   "hover-cards": 0.9,
   "pixel-flow": 1.8,
@@ -52,11 +49,6 @@ function getEntry(slug: string): CaptureEntry | null {
       return {
         node: <CinematicCardCarouselCardPreview />,
         mediaClass: "pointer-events-none absolute inset-0 scale-[1.6]",
-      };
-    case "pixel-wipe-carousel":
-      return {
-        node: <PixelWipeCarouselCardPreview />,
-        mediaClass: "pointer-events-none absolute inset-0",
       };
     case "sunlight-effect":
       return {

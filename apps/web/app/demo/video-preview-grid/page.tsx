@@ -10,7 +10,6 @@ const HOME_CATALOG = [
   "hover-cards",
   "lens-drift-grid",
   "pixel-flow",
-  "pixel-wipe-carousel",
   "scroll-reveal-image",
   "sunlight-effect",
   "text-video-mask",

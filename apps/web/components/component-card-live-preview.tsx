@@ -30,14 +30,6 @@ const KineticText = dynamic(
   { ssr: false },
 );
 
-const CircleCursorCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/circle-cursor-card-preview").then(
-      (module) => module.CircleCursorCardPreview,
-    ),
-  { ssr: false },
-);
-
 const ElectricVijdiCursorCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/electric-vijdi-cursor-card-preview").then(
@@ -110,14 +102,6 @@ const EncryptedText = dynamic(
   { ssr: false },
 );
 
-const FluidParticleText = dynamic(
-  () =>
-    import("@/components/docs/previews/fluid-particle-text-card-preview").then(
-      (module) => module.FluidParticleTextCardPreview,
-    ),
-  { ssr: false },
-);
-
 const GlitchLiquidText = dynamic(
   () =>
     import("@/components/docs/previews/glitch-liquid-text-card-preview").then(
@@ -162,14 +146,6 @@ const PixelFlowCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/pixel-flow-card-preview").then(
       (module) => module.PixelFlowCardPreview,
-    ),
-  { ssr: false },
-);
-
-const PixelWipeCarouselCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/pixel-wipe-carousel-card-preview").then(
-      (module) => module.PixelWipeCarouselCardPreview,
     ),
   { ssr: false },
 );
@@ -246,14 +222,6 @@ const TiltFlipPolaroidCardPreview = dynamic(
   { ssr: false },
 );
 
-const CrumpledPaperRevealCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/crumpled-paper-reveal-card-preview").then(
-      (module) => module.CrumpledPaperRevealCardPreview,
-    ),
-  { ssr: false },
-);
-
 const NeonMeshBGCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/neon-mesh-bg-card-preview").then(
@@ -298,14 +266,6 @@ const HoverCardsCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/hover-cards-card-preview").then(
       (module) => module.HoverCardsCardPreview,
-    ),
-  { ssr: false },
-);
-
-const ProfileCarouselCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/profile-carousel-card-preview").then(
-      (module) => module.ProfileCarouselCardPreview,
     ),
   { ssr: false },
 );
@@ -414,14 +374,6 @@ const AnimatedMetricCardPreview = dynamic(
   { ssr: false },
 );
 
-const NudgeButtonCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/nudge-button-card-preview").then(
-      (module) => module.NudgeButtonCardPreview,
-    ),
-  { ssr: false },
-);
-
 const AnimatedPillButtonCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/animated-pill-button-card-preview").then(
@@ -515,14 +467,6 @@ const ScrollRevealImageCardPreview = dynamic(
   { ssr: false },
 );
 
-const StackedScrollGalleryCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/stacked-scroll-gallery-card-preview").then(
-      (module) => module.StackedScrollGalleryCardPreview,
-    ),
-  { ssr: false },
-);
-
 const ScrollTimelineCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/scroll-timeline-card-preview").then(
@@ -563,14 +507,6 @@ const FillPreloaderCardPreview = dynamic(
   { ssr: false },
 );
 
-const StaircasePreloaderCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/staircase-preloader-card-preview").then(
-      (module) => module.StaircasePreloaderCardPreview,
-    ),
-  { ssr: false },
-);
-
 const PixelPreloaderCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/pixel-preloader-card-preview").then(
@@ -583,14 +519,6 @@ const EditorialWipePreloaderCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/editorial-wipe-preloader-card-preview").then(
       (module) => module.EditorialWipePreloaderCardPreview,
-    ),
-  { ssr: false },
-);
-
-const GeometricPreloaderCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/geometric-preloader-card-preview").then(
-      (module) => module.GeometricPreloaderCardPreview,
     ),
   { ssr: false },
 );
@@ -687,7 +615,6 @@ const RollingTextCardPreview = dynamic(
 
 type ComponentCardLivePreviewProps = {
   slug:
-    | "circle-cursor"
     | "electric-vijdi-cursor"
     | "tubes-cursor"
     | "magic-cursor-pro"
@@ -699,7 +626,6 @@ type ComponentCardLivePreviewProps = {
     | "text-morph"
     | "shake-text"
     | "encrypted-text"
-    | "fluid-particle-text"
     | "glitch-liquid-text"
     | "ink-flow"
     | "silk-aurora"
@@ -712,7 +638,6 @@ type ComponentCardLivePreviewProps = {
     | "character-field"
     | "curved-inline-type"
     | "pixel-flow"
-    | "pixel-wipe-carousel"
     | "cinematic-card-carousel"
     | "focus-carousel"
     | "ambient-strip"
@@ -721,7 +646,6 @@ type ComponentCardLivePreviewProps = {
     | "streamline-carousel"
     | "depth-carousel-3d"
     | "tilt-flip-polaroid"
-    | "crumpled-paper-reveal"
     | "radial-fan-deck"
     | "neon-mesh-bg"
     | "spectra-noise"
@@ -729,7 +653,6 @@ type ComponentCardLivePreviewProps = {
     | "sunlight-effect"
     | "vertical-image-marquee"
     | "hover-cards"
-    | "profile-carousel"
     | "services-showcase"
     | "glass-scene-dock"
     | "lens-drift-grid"
@@ -742,7 +665,6 @@ type ComponentCardLivePreviewProps = {
     | "wavy-flow-carousel"
     | "liquid-reveal-button"
     | "animated-metric"
-    | "nudge-button"
     | "animated-pill-button"
     | "burn-plus"
     | "team-slide-reveal"
@@ -757,13 +679,10 @@ type ComponentCardLivePreviewProps = {
     | "scroll-reveal-image"
     | "cms-media-bento"
     | "interactive-media-accordion"
-    | "stacked-scroll-gallery"
     | "scroll-timeline"
     | "fill-preloader"
-    | "staircase-preloader"
     | "pixel-preloader"
     | "editorial-wipe-preloader"
-    | "geometric-preloader"
     | "cinematic-panel-preloader"
     | "glitch-shred-preloader"
     | "editorial-card-arc-preloader"
@@ -783,7 +702,7 @@ export function ComponentCardLivePreview({
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
-  const staticLabel = slug === "fluid-particle-text" ? "INK" : "DAVINCIUI";
+  const staticLabel = "DAVINCIUI";
   // One shared rulebook for card behavior — sizing, background, assistive
   // exposure, and reduced-motion policy come from the preview contract
   // instead of inline slug lists.
@@ -820,8 +739,6 @@ export function ComponentCardLivePreview({
         <span className="text-3xl font-black tracking-[-0.055em] text-foreground sm:text-4xl">
           {staticLabel}
         </span>
-      ) : slug === "circle-cursor" ? (
-        <CircleCursorCardPreview />
       ) : slug === "electric-vijdi-cursor" ? (
         <ElectricVijdiCursorCardPreview />
       ) : slug === "tubes-cursor" ? (
@@ -868,8 +785,6 @@ export function ComponentCardLivePreview({
           encryptedColor={isDark ? "#8fb58b" : "#466944"}
           revealedColor={isDark ? "#f5f5f4" : "#18181b"}
         />
-      ) : slug === "fluid-particle-text" ? (
-        <FluidParticleText />
       ) : slug === "glitch-liquid-text" ? (
         <GlitchLiquidText />
       ) : slug === "ink-flow" ? (
@@ -899,8 +814,6 @@ export function ComponentCardLivePreview({
         <CurvedInlineTypeCardPreview />
       ) : slug === "pixel-flow" ? (
         <PixelFlowCardPreview />
-      ) : slug === "pixel-wipe-carousel" ? (
-        <PixelWipeCarouselCardPreview />
       ) : slug === "cinematic-card-carousel" ? (
         <CinematicCardCarouselCardPreview />
       ) : slug === "focus-carousel" ? (
@@ -917,8 +830,6 @@ export function ComponentCardLivePreview({
         <DepthCarousel3DCardPreview />
       ) : slug === "tilt-flip-polaroid" ? (
         <TiltFlipPolaroidCardPreview />
-      ) : slug === "crumpled-paper-reveal" ? (
-        <CrumpledPaperRevealCardPreview />
       ) : slug === "radial-fan-deck" ? (
         <RadialFanDeckCardPreview />
       ) : slug === "neon-mesh-bg" ? (
@@ -933,8 +844,6 @@ export function ComponentCardLivePreview({
         <VerticalImageMarqueeCardPreview />
       ) : slug === "hover-cards" ? (
         <HoverCardsCardPreview />
-      ) : slug === "profile-carousel" ? (
-        <ProfileCarouselCardPreview />
       ) : slug === "services-showcase" ? (
         <ServicesShowcaseCardPreview />
       ) : slug === "glass-scene-dock" ? (
@@ -959,8 +868,6 @@ export function ComponentCardLivePreview({
         <LiquidRevealButtonCardPreview />
       ) : slug === "animated-metric" ? (
         <AnimatedMetricCardPreview />
-      ) : slug === "nudge-button" ? (
-        <NudgeButtonCardPreview />
       ) : slug === "animated-pill-button" ? (
         <AnimatedPillButtonCardPreview />
       ) : slug === "burn-plus" ? (
@@ -989,20 +896,14 @@ export function ComponentCardLivePreview({
         <CmsMediaBentoCardPreview />
       ) : slug === "interactive-media-accordion" ? (
         <InteractiveMediaAccordionCardPreview />
-      ) : slug === "stacked-scroll-gallery" ? (
-        <StackedScrollGalleryCardPreview />
       ) : slug === "scroll-timeline" ? (
         <ScrollTimelineCardPreview />
       ) : slug === "fill-preloader" ? (
         <FillPreloaderCardPreview />
-      ) : slug === "staircase-preloader" ? (
-        <StaircasePreloaderCardPreview />
       ) : slug === "pixel-preloader" ? (
         <PixelPreloaderCardPreview />
       ) : slug === "editorial-wipe-preloader" ? (
         <EditorialWipePreloaderCardPreview />
-      ) : slug === "geometric-preloader" ? (
-        <GeometricPreloaderCardPreview />
       ) : slug === "cinematic-panel-preloader" ? (
         <PreloaderProCardPreview />
       ) : slug === "glitch-shred-preloader" ? (

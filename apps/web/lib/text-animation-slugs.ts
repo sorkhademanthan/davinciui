@@ -8,7 +8,6 @@ export const TEXT_ANIMATION_ORDER = [
   "random-text-reveal",
   "text-morph",
   "shader-text",
-  "fluid-particle-text",
   "encrypted-text",
   "glitch-liquid-text",
 ] as const;

@@ -35,7 +35,6 @@ const BASIC_ALL = Object.values(BASIC_SLUGS).flat();
 // Scroll-driven experiences showcased under Components > Scroll.
 const SCROLL_SLUGS = new Set([
   "interactive-media-accordion",
-  "stacked-scroll-gallery",
   "scroll-reveal-image",
   "scroll-timeline",
   "wavy-flow-carousel",
@@ -46,7 +45,6 @@ const SCROLL_SLUGS = new Set([
 // events. The card itself still links to the component page.
 const STATIC_CARD_SLUGS = new Set([
   "cms-media-bento",
-  "pixel-wipe-carousel",
 ]);
 
 // Fixed design-frame previews that must keep a 16:9 surface so the whole
@@ -238,7 +236,6 @@ function hasLiveCardPreview(
   | "text-morph"
   | "shake-text"
   | "encrypted-text"
-  | "fluid-particle-text"
   | "glitch-liquid-text"
   | "ink-flow"
   | "silk-aurora"
@@ -252,7 +249,6 @@ function hasLiveCardPreview(
   | "curved-inline-type"
   | "wavy-flow-carousel"
   | "pixel-flow"
-  | "pixel-wipe-carousel"
   | "cinematic-card-carousel"
   | "focus-carousel"
   | "ambient-strip"
@@ -261,14 +257,12 @@ function hasLiveCardPreview(
   | "streamline-carousel"
   | "depth-carousel-3d"
   | "tilt-flip-polaroid"
-  | "crumpled-paper-reveal"
   | "radial-fan-deck"
   | "neon-mesh-bg"
   | "spectra-noise"
   | "noiser"
   | "sunlight-effect"
   | "hover-cards"
-  | "profile-carousel"
   | "glass-scene-dock"
   | "lens-drift-grid"
   | "orbit-spiral-gallery"
@@ -279,7 +273,6 @@ function hasLiveCardPreview(
   | "3d-flow-gallery"
   | "liquid-reveal-button"
   | "animated-metric"
-  | "nudge-button"
   | "ambient-audio-toggle"
   | "interaction-sound-kit"
   | "voice-recorder"
@@ -290,20 +283,16 @@ function hasLiveCardPreview(
   | "scroll-reveal-image"
   | "cms-media-bento"
   | "interactive-media-accordion"
-  | "stacked-scroll-gallery"
   | "scroll-timeline"
   | "fill-preloader"
-  | "staircase-preloader"
   | "pixel-preloader"
   | "editorial-wipe-preloader"
-  | "geometric-preloader"
   | "cinematic-panel-preloader"
   | "glitch-shred-preloader"
   | "editorial-card-arc-preloader"
   | "masked-arc-preloader"
   | "wave-bars-loader"
   | "electric-vijdi-cursor"
-  | "circle-cursor"
   | "tubes-cursor"
   | "magic-cursor-pro"
   | "chromatic-cursor"
@@ -316,7 +305,6 @@ function hasLiveCardPreview(
     slug === "text-morph" ||
     slug === "shake-text" ||
     slug === "encrypted-text" ||
-    slug === "fluid-particle-text" ||
     slug === "glitch-liquid-text" ||
     slug === "ink-flow" ||
     slug === "silk-aurora" ||
@@ -331,7 +319,6 @@ function hasLiveCardPreview(
     slug === "curved-inline-type" ||
     slug === "wavy-flow-carousel" ||
     slug === "pixel-flow" ||
-    slug === "pixel-wipe-carousel" ||
     slug === "cinematic-card-carousel" ||
     slug === "focus-carousel" ||
     slug === "ambient-strip" ||
@@ -340,7 +327,6 @@ function hasLiveCardPreview(
     slug === "streamline-carousel" ||
     slug === "depth-carousel-3d" ||
     slug === "tilt-flip-polaroid" ||
-    slug === "crumpled-paper-reveal" ||
     slug === "radial-fan-deck" ||
     slug === "neon-mesh-bg" ||
     slug === "spectra-noise" ||
@@ -348,7 +334,6 @@ function hasLiveCardPreview(
     slug === "sunlight-effect" ||
     slug === "vertical-image-marquee" ||
     slug === "hover-cards" ||
-    slug === "profile-carousel" ||
     slug === "services-showcase" ||
     slug === "glass-scene-dock" ||
     slug === "lens-drift-grid" ||
@@ -360,7 +345,6 @@ function hasLiveCardPreview(
     slug === "3d-flow-gallery" ||
     slug === "liquid-reveal-button" ||
     slug === "animated-metric" ||
-    slug === "nudge-button" ||
     slug === "animated-pill-button" ||
     slug === "burn-plus" ||
     slug === "team-slide-reveal" ||
@@ -375,13 +359,10 @@ function hasLiveCardPreview(
     slug === "scroll-reveal-image" ||
     slug === "cms-media-bento" ||
     slug === "interactive-media-accordion" ||
-    slug === "stacked-scroll-gallery" ||
     slug === "scroll-timeline" ||
     slug === "fill-preloader" ||
-    slug === "staircase-preloader" ||
     slug === "pixel-preloader" ||
     slug === "editorial-wipe-preloader" ||
-    slug === "geometric-preloader" ||
     slug === "cinematic-panel-preloader" ||
     slug === "glitch-shred-preloader" ||
     slug === "editorial-card-arc-preloader" ||
@@ -389,7 +370,6 @@ function hasLiveCardPreview(
     slug === "editorial-curtain-preloader" ||
     slug === "wave-bars-loader" ||
     slug === "electric-vijdi-cursor" ||
-    slug === "circle-cursor" ||
     slug === "tubes-cursor" ||
     slug === "magic-cursor-pro" ||
     slug === "chromatic-cursor" ||

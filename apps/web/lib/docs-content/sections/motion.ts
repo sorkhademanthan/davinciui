@@ -59,14 +59,10 @@ export const motion: Record<string, string> = {
     "A pointer-driven canvas trail eases toward the target using tension, with trailLength, fadeSpeed and splitDistance shaping persistence and channel separation. prefers-reduced-motion is checked on pointermove and clears the trail, effectively stopping the effect.",
   "cinematic-card-carousel":
     "Cards move with a Framer Motion spring at stiffness 170 and damping 26, driven by drag, wheel, arrows or autoplay. useReducedMotion swaps the spring for a 200ms tween, removes blur and brightness depth, and disables autoplay.",
-  "crumpled-paper-reveal":
-    "A hand-integrated spring with a time warp and settle blend drives the unfold, while eased out-of-plane billow and corner curl add paper memory; duration, easing, shape, creaseDepth, ballSize, shadow, and curl tune it. Pointer light eases toward the cursor. prefers-reduced-motion skips the RAF work and renders the finished sheet; autoPlayInterval also disables.",
   "circular-gallery":
     "Idle rotation runs at spinSpeed with exponential smoothing, pausing off-screen, in hidden tabs, and on hover when pauseOnHover is set. Drag and wheel update the target angle, release momentum decays at 0.95 per 60fps frame, and prefers-reduced-motion stops idle spin while leaving drag and wheel available.",
   "curve-wall":
     "Each tile is projected from a shared bowed vertex grid through a homography every frame. Drag and wheel feed an inertial glide that settles at 0.92 per 60fps frame, while hover lifts a small surface bump through the same projection so neighbours stay attached. Clicking a tile animates its four corners into a flat viewer over 550ms; reduced motion removes the lift and makes the viewer transition instant.",
-  "circle-cursor":
-    "A requestAnimationFrame loop interpolates position using followSpeed, while opacity and color transition over 120ms and 200ms. prefers-reduced-motion is watched live and disables the follower, restoring the native cursor.",
   "cms-media-bento":
     "A weighted slicing tree re-solves every split when the hovered tile's weight is multiplied by hoverGrow, and the resulting left, top, width, and height values transition over transitionMs with cubic-bezier(0.22,1,0.36,1). Media scales to hoverZoom, the focus veil fades over 300ms, and tiles enter with a 14px rise and 0.985 scale staggered 60ms apart. prefers-reduced-motion removes layout, entrance, zoom, and lightbox motion while keeping captions and the lightbox itself.",
   collapsible:
@@ -101,13 +97,9 @@ export const motion: Record<string, string> = {
     "Field is a static layout primitive with no animation; its parts only apply spacing, borders, and typography. No transitions are defined and reduced-motion handling is unnecessary.",
   "fill-preloader":
     "Framer Motion animates the blue fill via scaleY and slides the overlay up on exit using a fixed cubic-bezier ease. duration, completionHold and exitDuration set timing; useReducedMotion caps progress at 400ms and exit at 250ms while keeping the same sequence.",
-  "fluid-particle-text":
-    "Particles advect along the cursor path and spring home, tuned by pointerFollow, advectionStrength, pressureStrength, shearStrength, homeStrength, trailLifetime and trailLength. prefers-reduced-motion is detected via matchMedia; when it matches, the canvas shows the resting glyph and the simulation loop does not run.",
   "focus-carousel":
     "Navigation runs on a single motion value, so React never re-renders per frame. Only transform, filter, and opacity animate. The caption fades out in 120ms, then the title and subtitle enter through overflow masks, with the subtitle trailing by 60ms. Reduced motion swaps travel for a crossfade. Cards use will-change only while near the active slot.",
   form: "Static composition primitive with no animation, transitions or timing props. It does not check prefers-reduced-motion because it has no motion to reduce.",
-  "geometric-preloader":
-    "Nine nested squares counter-rotate continuously while a staged progress value ignites them, then the overlay exits through an eased diamond clip-path. duration, holdDuration and exitDuration control timing. prefers-reduced-motion shortens each phase, replaces the clip-path reveal with a fade, and disables square rotation through CSS.",
   "geometric-trail-cursor":
     "Polygons spawn along the pointer path, inflate with speed, settle rotation and scale, then fade from activeColor through hue cycling to ghostColor. activeDuration, colorFadeDuration, ghostDuration, persistence and colorCycleSpeed control timing. With respectReducedMotion enabled, a static background is painted once and no trail is generated.",
   "glass-scene-dock":
@@ -176,8 +168,6 @@ export const motion: Record<string, string> = {
     "The WebGL ribbon evolves using speed and animate, pauses offscreen and when the tab is hidden, and respectReducedMotion defaults true so prefers-reduced-motion renders a single static frame. quality and maxDpr trade resolution for performance.",
   noiser:
     "The turbulence seed advances at the fps rate while animated is true, pausing offscreen and when the page is hidden. If prefers-reduced-motion matches at mount, the effect returns early and grain stays static; later preference changes are not observed.",
-  "nudge-button":
-    "Four aria-hidden rings scale outward with staggered delays on hover, press, or keyboard focus, and duration scales the 850ms base timeline. matchMedia detects prefers-reduced-motion and replaces rings with a 220ms background tint.",
   "orbit-spiral-gallery":
     "The spiral advances via rotationSpeed, follows wheel, drag, and swipe input scaled by scrollSensitivity, and eases toward its target using smoothing. matchMedia reduced motion stops auto-rotation and removes smoothing while user-controlled movement remains.",
   pagination:
@@ -186,8 +176,6 @@ export const motion: Record<string, string> = {
     "A requestAnimationFrame loop advances noise time, with speed setting the rate, flowStrength and warpStrength shaping movement, and animate freezing it. respectReducedMotion uses matchMedia to draw one static frame, and offscreen rendering pauses by default.",
   "pixel-preloader":
     "The column frontier, spikes, percentage, and fade exit animate; duration, completionHold, and exitDuration control timing. matchMedia reduced motion caps loading at 500ms, skips column simulation, and shortens the fade, though HUD bars still pulse.",
-  "pixel-wipe-carousel":
-    "A rightward reveal wipes in a mosaic that resolves from pixelSize blocks to sharp imagery, timed by interval and transitionDuration with an ease-out quint curve. matchMedia reduced motion disables autoplay entirely and leaves a static first frame.",
   popover:
     "The popup animates 150ms ease-out opacity and scale from 95 percent with a side-dependent slide, driven by Base UI starting and ending data attributes. No timing props exist, and motion-reduce transition-none removes the animation.",
   "cinematic-panel-preloader":
@@ -200,8 +188,6 @@ export const motion: Record<string, string> = {
     "A single requestAnimationFrame timeline derives the masked intro and title, staggered arc entry, orbit drift, convergence, featured expansion, image title, split phase, and split, lift, or iris exit; animationDuration, staggerDelay, cardMovementSpeed, transitionDuration, and animationEasing control timing. matchMedia reduced motion shows a static composed arc with a short opacity fade.",
   "editorial-curtain-preloader":
     "One GSAP timeline runs both sequences: three tagline words blur upward, then either the wordmark leads or 20 cards fly along mirrored quadratic paths with a 0.145s stagger before the logo lands at 3.1s. The right panel slides down and the left panel up, and fonts plus the first three images gate playback for at most 1.5s. matchMedia reduced motion skips the choreography and fades the overlay in 0.4s.",
-  "profile-carousel":
-    "The track translates with a cubic-bezier ease over transitionDuration and snaps back below the 22 percent drag threshold, while autoplay steps on autoplayInterval. matchMedia reduced motion sets duration to zero, normalizes loop position instantly, and disables autoplay.",
   progress:
     "Determinate fills transition width over 300ms ease-out, and a null value runs a 1.2s infinite horizontal sweep. motion-reduce utilities disable both the width transition and the keyframe animation, and no timing props are exposed.",
   questionnaire:
@@ -248,10 +234,6 @@ export const motion: Record<string, string> = {
     "Both the wrapper and Loader2 icon use the Tailwind animate-spin rotation, with no duration, easing, or reduced-motion handling. Size does not change animation timing.",
   "spiral-media-gallery":
     "One requestAnimationFrame loop writes transform, opacity, and z-index to the cards and nothing else. Drag and wheel feed a degrees-per-frame velocity that decays by dragFriction, while autoRotate adds autoRotateSpeed once the helix is idle. The loop pauses offscreen and on hidden tabs. prefers-reduced-motion is watched live and disables auto-rotation, though user-initiated drag, wheel, and arrow steps still rotate the helix.",
-  "stacked-scroll-gallery":
-    "Card transforms and dimming follow scroll progress, with smoothing, easing, dimming, and dimStrength props; videos pause when offscreen. prefers-reduced-motion disables smoothing and autoplay but not the stacked movement itself.",
-  "staircase-preloader":
-    "Columns lift upward with a cubic-bezier(0.76,0,0.24,1) ease, controlled by holdDuration, exitDuration, and stagger. useReducedMotion caps the hold, removes stagger, and shortens exit to 250ms while still moving the strips.",
   "sunlight-effect":
     "Shader time advances by speed while intensity, density, spotty, bloom, and transform props shape the rays. prefers-reduced-motion is checked on mount and on change; the frame loop stops and holds a static frame.",
   switch:
