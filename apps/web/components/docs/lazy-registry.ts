@@ -10,10 +10,6 @@ const docsImportMap: Record<
     | { [key: string]: React.ComponentType<Record<string, unknown>> }
   >
 > = {
-  "circle-cursor": () =>
-    import("@/components/docs/circle-cursor").then((m) => ({
-      default: m.CircleCursorDocs,
-    })),
   "chromatic-cursor": () =>
     import("@/components/docs/chromatic-cursor").then((m) => ({
       default: m.ChromaticCursorDocs,
@@ -190,10 +186,6 @@ const docsImportMap: Record<
     import("@/components/docs/hover-cards").then((m) => ({
       default: m.HoverCardsDocs,
     })),
-  "profile-carousel": () =>
-    import("@/components/docs/profile-carousel").then((m) => ({
-      default: m.ProfileCarouselDocs,
-    })),
   "glass-scene-dock": () =>
     import("@/components/docs/glass-scene-dock").then((m) => ({
       default: m.GlassSceneDockDocs,
@@ -205,10 +197,6 @@ const docsImportMap: Record<
   "animated-metric": () =>
     import("@/components/docs/animated-metric").then((m) => ({
       default: m.AnimatedMetricDocs,
-    })),
-  "nudge-button": () =>
-    import("@/components/docs/nudge-button").then((m) => ({
-      default: m.NudgeButtonDocs,
     })),
   "animated-pill-button": () =>
     import("@/components/docs/animated-pill-button").then((m) => ({
@@ -250,10 +238,6 @@ const docsImportMap: Record<
     import("@/components/docs/pixel-flow").then((m) => ({
       default: m.PixelFlowDocs,
     })),
-  "pixel-wipe-carousel": () =>
-    import("@/components/docs/pixel-wipe-carousel").then((m) => ({
-      default: m.PixelWipeCarouselDocs,
-    })),
   "cinematic-card-carousel": () =>
     import("@/components/docs/cinematic-card-carousel").then((m) => ({
       default: m.CinematicCardCarouselDocs,
@@ -290,10 +274,6 @@ const docsImportMap: Record<
     import("@/components/docs/interactive-3d-svg").then((m) => ({
       default: m.Interactive3DSVGDocs,
     })),
-  "crumpled-paper-reveal": () =>
-    import("@/components/docs/crumpled-paper-reveal").then((m) => ({
-      default: m.CrumpledPaperRevealDocs,
-    })),
   "curved-inline-type": () =>
     import("@/components/docs/curved-inline-type").then((m) => ({
       default: m.CurvedInlineTypeDocs,
@@ -310,17 +290,9 @@ const docsImportMap: Record<
     import("@/components/docs/scroll-reveal-image").then((m) => ({
       default: m.ScrollRevealImageDocs,
     })),
-  "stacked-scroll-gallery": () =>
-    import("@/components/docs/stacked-scroll-gallery").then((m) => ({
-      default: m.StackedScrollGalleryDocs,
-    })),
   "scroll-timeline": () =>
     import("@/components/docs/scroll-timeline").then((m) => ({
       default: m.ScrollTimelineDocs,
-    })),
-  "fluid-particle-text": () =>
-    import("@/components/docs/fluid-particle-text").then((m) => ({
-      default: m.FluidParticleTextDocs,
     })),
   "text-morph": () =>
     import("@/components/docs/text-morph").then((m) => ({
@@ -547,10 +519,6 @@ const docsImportMap: Record<
     import("@/components/docs/fill-preloader").then((m) => ({
       default: m.FillPreloaderDocs,
     })),
-  "staircase-preloader": () =>
-    import("@/components/docs/staircase-preloader").then((m) => ({
-      default: m.StaircasePreloaderDocs,
-    })),
   "pixel-preloader": () =>
     import("@/components/docs/pixel-preloader").then((m) => ({
       default: m.PixelPreloaderDocs,
@@ -558,10 +526,6 @@ const docsImportMap: Record<
   "editorial-wipe-preloader": () =>
     import("@/components/docs/editorial-wipe-preloader").then((m) => ({
       default: m.EditorialWipePreloaderDocs,
-    })),
-  "geometric-preloader": () =>
-    import("@/components/docs/geometric-preloader").then((m) => ({
-      default: m.GeometricPreloaderDocs,
     })),
   "cinematic-panel-preloader": () =>
     import("@/components/docs/cinematic-panel-preloader").then((m) => ({

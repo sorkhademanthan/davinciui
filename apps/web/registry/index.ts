@@ -37,14 +37,6 @@ export function isNewComponent(component: ComponentMetadata): boolean {
 }
 
 export const components: Record<string, ComponentMetadata> = {
-  "circle-cursor": {
-    title: "Circle Cursor",
-    description:
-      "A single solid orange follower circle with smooth inertia, viewport-wide tracking, and automatic touch-device disablement.",
-    category: "Cursor Effects",
-    slug: "circle-cursor",
-    addedAt: "2026-09-20",
-  },
   "chromatic-cursor": {
     title: "Chromatic Cursor",
     description:
@@ -110,14 +102,6 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Interactions",
     slug: "hover-transition",
     addedAt: "2026-08-08",
-  },
-  "fluid-particle-text": {
-    title: "Fluid Particle Text",
-    description:
-      "Interactive particle typography sampled from rasterized text — solid at rest, liquid around your cursor.",
-    category: "Text Animations",
-    slug: "fluid-particle-text",
-    addedAt: "2026-09-10",
   },
   "text-morph": {
     title: "Text Morph",
@@ -651,14 +635,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "scroll-reveal-image",
     addedAt: "2026-09-15",
   },
-  "stacked-scroll-gallery": {
-    title: "Stacked Scroll Gallery",
-    description:
-      "Pinned layered media stack — the next panel rises from below and physically covers the current one, driven directly by scroll.",
-    category: "Scroll",
-    slug: "stacked-scroll-gallery",
-    addedAt: "2026-09-15",
-  },
   "scroll-timeline": {
     title: "Scroll Timeline",
     description:
@@ -720,15 +696,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "interactive-3d-svg",
     previewImage: "/preview-stills/interactive-3d-svg-light.webp",
     addedAt: "2026-12-12",
-  },
-  "crumpled-paper-reveal": {
-    title: "Crumpled Paper Reveal",
-    description:
-      "A faceted paper wad that unfolds into a flat print with creases intact, driven by a procedural WebGL2 spring with hover, click, scroll, and in-view triggers.",
-    category: "Visual Effects",
-    extraCategories: ["Interactions"],
-    slug: "crumpled-paper-reveal",
-    addedAt: "2026-11-03",
   },
   "orbit-spiral-gallery": {
     title: "Orbit Spiral Gallery",
@@ -909,14 +876,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "fill-preloader",
     addedAt: "2026-09-18",
   },
-  "staircase-preloader": {
-    title: "Staircase Preloader",
-    description:
-      "A fullscreen orange stepped-curtain loader that exits upward with a left-to-right staircase edge and a top-right finish.",
-    category: "Preloaders",
-    slug: "staircase-preloader",
-    addedAt: "2026-09-15",
-  },
   "pixel-preloader": {
     title: "Pixel Preloader",
     description:
@@ -933,14 +892,6 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Preloaders",
     slug: "editorial-wipe-preloader",
     addedAt: "2026-09-18",
-  },
-  "geometric-preloader": {
-    title: "Geometric Preloader",
-    description:
-      "A fullscreen geometric loader with nested rotating squares and a diamond-scale reveal.",
-    category: "Preloaders",
-    slug: "geometric-preloader",
-    addedAt: "2026-09-15",
   },
   "cinematic-panel-preloader": {
     title: "Cinematic Panel Preloader",
@@ -983,15 +934,6 @@ export const components: Record<string, ComponentMetadata> = {
     addedAt: "2026-11-10",
   },
   // Visual Effects
-  "pixel-wipe-carousel": {
-    title: "Pixel Wipe Carousel",
-    description:
-      "An editorial image carousel with fast right-to-left mosaic wipes that resolve into crisp stills.",
-    category: "Visual Effects",
-    extraCategories: ["Premium Components"],
-    slug: "pixel-wipe-carousel",
-    addedAt: "2026-09-22",
-  },
   "burn-plus": {
     title: "Burn Plus",
     description:
@@ -1044,14 +986,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "hover-cards",
     addedAt: "2026-09-23",
   },
-  "profile-carousel": {
-    title: "Profile Carousel",
-    description:
-      "An editorial team carousel with full portrait cards, one traveling profile detail card, edge clipping, and seamless looping.",
-    category: "Visual Effects",
-    slug: "profile-carousel",
-    addedAt: "2026-09-23",
-  },
   "services-showcase": {
     title: "Services Showcase",
     description:
@@ -1082,14 +1016,6 @@ export const components: Record<string, ComponentMetadata> = {
       "An editorial count-up statistic — the number eases to its exact final figure on viewport entry, with a subtle rise-and-fade entrance and a screen-reader-friendly final value.",
     category: "Motion",
     slug: "animated-metric",
-    addedAt: "2026-09-24",
-  },
-  "nudge-button": {
-    title: "Nudge Button",
-    description:
-      "A white pill CTA with a directional nudge interaction — concentric blue, red, and yellow rings burst from the pointer entry point before a white reveal pushes them out through the clipped edges.",
-    category: "Interactions",
-    slug: "nudge-button",
     addedAt: "2026-09-24",
   },
   "animated-pill-button": {
@@ -1295,7 +1221,6 @@ export const FEATURED_SLUGS = [
   "cms-media-bento",
   "pixel-flow",
   "pixel-preloader",
-  "crumpled-paper-reveal",
   "hover-cards",
   "ambient-strip",
   "rolling-text",
@@ -1304,9 +1229,7 @@ export const FEATURED_SLUGS = [
   "media-text-hover",
   "sunlight-effect",
   "tubes-cursor",
-  "pixel-wipe-carousel",
   "soft-fluid-gradient",
-  "profile-carousel",
   "scroll-timeline",
   "electric-vijdi-cursor",
   "random-text-reveal",
@@ -1330,14 +1253,9 @@ export const FEATURED_SLUGS = [
   "ink-flow",
   "magic-cursor-pro",
   "shader-text",
-  "staircase-preloader",
   "glass-scene-dock",
   "motion-hamburger",
   "character-field",
-  "circle-cursor",
-  "fluid-particle-text",
-  "geometric-preloader",
-  "nudge-button",
   "hover-transition",
   "vertical-image-marquee",
   "liquid-chrome-button",
