@@ -207,6 +207,8 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
     height: "tall",
     stageBackground: "plain",
   },
+  "morphing-orb-loader": { height: "tall", stageBackground: "plain" },
+  "atomic-globe": {height: "tall", stageBackground: "plain"},
   "particle-morph": {
     height: "tall",
     stageBackground: "plain",

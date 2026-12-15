@@ -547,6 +547,14 @@ const docsImportMap: Record<
     import("@/components/docs/editorial-curtain-preloader").then((m) => ({
       default: m.PremiumPreloaderDocs,
     })),
+  "morphing-orb-loader": () =>
+    import("@/components/docs/morphing-orb-loader").then((m) => ({
+      default: m.MorphingOrbLoaderDocs,
+    })),
+  "atomic-globe": () =>
+    import("@/components/docs/atomic-globe").then((m) => ({
+      default: m.AtomicGlobeDocs,
+    })),
   "particle-morph": () =>
     import("@/components/docs/particle-morph").then((m) => ({
       default: m.ParticleMorphDocs,

@@ -267,6 +267,9 @@ export const accessibility: Record<string, string> = {
     "The carousel is a labelled, focusable region when interactive. Left and Right move one panel, and Home and End jump to the first and last items. A visually hidden list exposes project titles and links. Reduced motion keeps manual navigation available and disables animated ripples.",
   "phone-stack-carousel":
     "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
+  "morphing-orb-loader": "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
+  "atomic-globe":
+    "Focus the globe and use the arrow keys to rotate. Visible place markers are named buttons. Escape closes the open place card. Tap land on touchscreens to display its country name.",
   "particle-morph":
     "The stage is a focusable button when click-to-morph is on, named with the current formation and the keyboard instructions, and marked aria-busy while transitioning. Enter, Space, and Right advance, Left goes back, and a polite live region announces the active formation. The status pill, zoom hint, canvas, and starfield are decorative and hidden from assistive tech. Reduced motion keeps every control available.",
   "wave-bars-loader":

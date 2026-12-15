@@ -608,6 +608,7 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Premium Components",
     extraCategories: ["Layout"],
     slug: "cms-media-bento",
+    previewImage: "/preview-stills/cms-media-bento-light.webp",
     addedAt: "2026-11-09",
   },
   "curved-inline-type": {
@@ -751,6 +752,24 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "phone-stack-carousel",
     previewImage: "/preview-stills/phone-stack-carousel-light.webp",
     addedAt: "2026-12-10",
+  },
+  "morphing-orb-loader": {
+    title: "Morphing Orb Loader",
+    description: "A thermal WebGL orb that morphs between a star, circle, and clover.",
+    category: "Motion",
+    extraCategories: ["Visual Effects"],
+    slug: "morphing-orb-loader",
+    previewImage: "/preview-stills/morphing-orb-loader.webp",
+    addedAt: "2026-12-15",
+  },
+  "atomic-globe": {
+    title: "Atomic Globe",
+    description: "A WebGL particle globe with country hover, flight paths, and interactive place markers.",
+    category: "Premium Components",
+    extraCategories: ["Interactions", "Visual Effects"],
+    slug: "atomic-globe",
+    previewImage: "/preview-stills/atomic-globe-dark.webp",
+    addedAt: "2026-12-15",
   },
   "particle-morph": {
     title: "Particle Morph",

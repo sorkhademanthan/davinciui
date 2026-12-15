@@ -267,6 +267,9 @@ export const motion: Record<string, string> = {
     "The glass lens eases toward the pointer and fades as it leaves a panel. Moving through the reflection creates a trail of overlapping ripples. Each wave spreads from its original position and settles after about 1.65 seconds. The ring supports idle rotation, drag momentum, wheel input, and keyboard navigation. Reduced motion stops idle rotation and water movement.",
   "phone-stack-carousel":
     "One continuous spring position drives the stack, so cards grow toward the phone and shrink as they leave with no per-card animations to desync. Drag follows the pointer with velocity-based settling, wheel deltas move the position directly and snap on idle, and the phone screen reveals incoming media with a liquid clip while the outgoing media settles at a smaller scale. Reduced motion swaps the spring and liquid reveal for short fades and stops autoplay.",
+  "morphing-orb-loader": "The silhouette and thermal field move at independent rates. Reduced motion and zero speed hold a still frame.",
+  "atomic-globe":
+    "Reduced motion displays the assembled globe immediately and stops automatic rotation, route travel, and beacon pulsing. Dragging and keyboard rotation remain available.",
   "particle-morph":
     "Each transition interpolates particles along curved control points for the full morph duration, with seeded dispersion and swirl plus layered simplex noise. A damped camera orbit, pointer easing, and an eased wheel zoom run alongside. Reduced motion caps morphs at 900ms, cuts dispersion and swirl to 30 percent, quietens the noise, and stops the idle camera orbit while keeping manual morphing and zoom.",
   "wave-bars-loader":
