@@ -15,7 +15,7 @@ const BASE = (
  * served with a 7-day max-age, so bump this whenever poster bytes change to
  * force browsers and the CDN to fetch the new image.
  */
-export const PREVIEW_MEDIA_VERSION = "12";
+export const PREVIEW_MEDIA_VERSION = "13";
 
 export type HomePreviewTheme = "light" | "dark";
 
