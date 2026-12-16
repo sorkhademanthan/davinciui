@@ -80,8 +80,7 @@ export default function ThemingPage() {
             same role. Status tokens (<code className="font-mono">--info</code>,{" "}
             <code className="font-mono">--success</code>, <code className="font-mono">--warning</code>) and
             chart tokens (<code className="font-mono">--chart-1</code>…<code className="font-mono">--chart-5</code>)
-            follow the same pattern. The full inventory is documented in{" "}
-            <Link href="/docs/foundations/colors" className="underline underline-offset-4">Foundations → Colors</Link>.
+            follow the same pattern. The full inventory lives in your theme CSS.
           </p>
         </Section>
 
@@ -150,7 +149,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <li>Keep animations on transform and opacity where possible — they stay smooth regardless of theme.</li>
             <li>Check every overridden token pair (<code className="font-mono">--primary</code> on <code className="font-mono">--primary-foreground</code>, muted text on page background) for readable contrast in <em>both</em> modes.</li>
             <li>Never use muted text on a muted surface — it fails contrast at small sizes. See <Link href="/docs/typeset" className="underline underline-offset-4">Typeset</Link> for the rule.</li>
-            <li>Honor <code className="font-mono">prefers-reduced-motion</code>: animated components already gate motion behind it (see <Link href="/docs/foundations/motion" className="underline underline-offset-4">Foundations → Motion</Link>). Custom animation wrappers should do the same.</li>
+            <li>Honor <code className="font-mono">prefers-reduced-motion</code>: animated components already gate motion behind it. Custom animation wrappers should do the same.</li>
           </ul>
         </Section>
 
@@ -164,29 +163,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
         <Section title="Token playground" id="token-playground">
           <ThemingPlayground />
-        </Section>
-
-        <Section title="Related foundations" id="related-foundations">
-          <div className="flex flex-wrap gap-1.5">
-            {(
-              [
-                ["Colors", "/docs/foundations/colors"],
-                ["Typography", "/docs/foundations/typography"],
-                ["Borders", "/docs/foundations/borders"],
-                ["Border Radius", "/docs/foundations/border-radius"],
-                ["Shadows", "/docs/foundations/shadows"],
-                ["Motion", "/docs/foundations/motion"],
-              ] as const
-            ).map(([label, href]) => (
-              <Link
-                key={label}
-                href={href}
-                className="rounded-full border bg-background px-2.5 py-1 text-xs hover:bg-accent"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
         </Section>
       </div>
     </div>

@@ -173,14 +173,7 @@ export default function TypesetPage() {
           <p className="mt-6 text-[15px] leading-7 text-muted-foreground">
             The scale below is what the presets render. One sans (Geist), one
             mono (JetBrains Mono), tight tracking on headings and relaxed
-            leading on body. See{" "}
-            <Link
-              href="/docs/foundations/typography"
-              className="underline underline-offset-4"
-            >
-              Foundations → Typography
-            </Link>{" "}
-            for the underlying tokens.
+            leading on body.
           </p>
         </section>
         <section>
@@ -284,7 +277,7 @@ export default function TypesetPage() {
             <li>Muted text must sit on the page background, never on muted surfaces — contrast fails otherwise.</li>
             <li>Left-align body copy; avoid centered paragraphs longer than two lines.</li>
             <li>Give links visible affordances (underline + offset) rather than color alone.</li>
-            <li>Pair icon-only meaning with text or an accessible label — see <Link href="/docs/foundations/icons" className="underline underline-offset-4">Foundations → Icons</Link>.</li>
+            <li>Pair icon-only meaning with text or an accessible label.</li>
           </ul>
         </section>
 

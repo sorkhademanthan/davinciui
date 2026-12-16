@@ -237,11 +237,6 @@ export default function Page() {
               — the live gallery: previews, install commands, source, and props per component.
             </li>
             <li>
-              <Link href="/docs/foundations/colors" className="underline underline-offset-4">Foundations</Link>{" "}
-              — colors, typography, spacing, radius, shadows, motion, and the other
-              design tokens components are built on.
-            </li>
-            <li>
               <Link href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
               — the distribution model: items, namespaces, updates, and troubleshooting.
             </li>
@@ -317,31 +312,6 @@ export default function Page() {
             ))}
           </div>
         </Section>
-
-        <div className="rounded-lg border border-dashed bg-muted/30 p-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-medium">Foundations</span>
-            <span className="text-muted-foreground">—</span>
-            <div className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  ["Colors", "/docs/foundations/colors"],
-                  ["Typography", "/docs/foundations/typography"],
-                  ["Spacing", "/docs/foundations/spacing"],
-                  ["Motion", "/docs/foundations/motion"],
-                ] as const
-              ).map(([label, href]) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="rounded-full border bg-background px-2.5 py-1 text-xs hover:bg-accent"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
 
       </div>
       </div>

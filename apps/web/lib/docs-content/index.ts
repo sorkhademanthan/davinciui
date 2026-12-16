@@ -5,7 +5,6 @@ import { accessibility } from "./sections/accessibility";
 import { composition } from "./sections/composition";
 import { customization } from "./sections/customization";
 import { motion } from "./sections/motion";
-import { related } from "./sections/related";
 import type { DocsContent, DocsLink } from "./types";
 
 const contentBySlug = new Map<string, DocsContent>();
@@ -32,10 +31,6 @@ for (const [slug, data] of Object.entries(composition)) {
 
 for (const [slug, data] of Object.entries(customization)) {
   if (data.customization) contentFor(slug).customization = data.customization;
-}
-
-for (const [slug, data] of Object.entries(related)) {
-  if (data.related) contentFor(slug).related = data.related;
 }
 
 const ACRONYMS = new Set([

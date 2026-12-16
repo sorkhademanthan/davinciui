@@ -105,7 +105,6 @@ const compositionSource = read(
 const customizationSource = read(
   path.join(contentDir, "sections/customization.ts"),
 );
-const relatedSource = read(path.join(contentDir, "sections/related.ts"));
 
 const accessibilityKeys = mapKeys(accessibilitySource);
 const motionKeys = mapKeys(motionSource);
@@ -204,26 +203,6 @@ for (const { slug, body } of customizationEntries) {
   }
 }
 
-const relatedEntries = entriesWithBody(relatedSource);
-for (const { slug, body } of relatedEntries) {
-  if (!docsSlugs.includes(slug)) {
-    fail(`Related entry "${slug}" does not have a docs page.`);
-    continue;
-  }
-  for (const match of body.matchAll(/href:\s*"([^"]+)"/g)) {
-    const href = match[1];
-    if (!href.startsWith("/docs/")) {
-      fail(`Related entry "${slug}" has a non-docs href "${href}".`);
-      continue;
-    }
-    if (!href.startsWith("/docs/components/")) continue;
-    const target = href.replace("/docs/components/", "");
-    if (!docsSlugs.includes(target)) {
-      fail(`Related entry "${slug}" links to missing page "${target}".`);
-    }
-  }
-}
-
 const examplesCount = fs
   .readdirSync(docsDir)
   .filter((file) => file.endsWith(".tsx") && file !== "index.tsx")
@@ -237,7 +216,6 @@ console.log(`  accessibility: ${accessibilityKeys.length}`);
 console.log(`  motion:        ${motionKeys.length}`);
 console.log(`  composition:   ${compositionEntries.length}`);
 console.log(`  customization: ${customizationEntries.length}`);
-console.log(`  related:       ${relatedEntries.length}`);
 console.log(`  with examples: ${examplesCount}`);
 
 for (const message of warnings) console.warn(`warning: ${message}`);
