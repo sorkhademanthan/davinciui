@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import DocsPage from "@/app/docs/foundations/border-radius/page"
+import DocsPage from "@/components/design-system/foundations-pages/border-radius"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export const metadata: Metadata = {
