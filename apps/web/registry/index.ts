@@ -748,7 +748,7 @@ export const components: Record<string, ComponentMetadata> = {
   "morphing-orb-loader": {
     title: "Morphing Orb Loader",
     description: "A thermal WebGL orb that morphs between a star, circle, and clover.",
-    category: "Motion",
+    category: "Preloaders",
     extraCategories: ["Visual Effects"],
     slug: "morphing-orb-loader",
     previewImage: "/preview-stills/morphing-orb-loader.webp",
