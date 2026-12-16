@@ -15,7 +15,7 @@ type NavGroup = {
 
 // DavinciUI docs IA mirrors shadcn/ui:
 // Sections (Introduction → Components → Installation → … → Changelog),
-// then Components grouped by category, then Foundations.
+// then Components grouped by category.
 // Dark mode lives inside Theming. Components at /docs/components + /docs/components/[slug]
 
 const sections: NavGroup = {
@@ -93,21 +93,6 @@ function experienceComponentGroups(): NavGroup[] {
   }));
 }
 
-const foundations: NavGroup = {
-  title: "Foundations",
-  items: [
-    { title: "Colors", href: "/docs/foundations/colors" },
-    { title: "Typography", href: "/docs/foundations/typography" },
-    { title: "Spacing", href: "/docs/foundations/spacing" },
-    { title: "Sizing", href: "/docs/foundations/sizing" },
-    { title: "Borders", href: "/docs/foundations/borders" },
-    { title: "Border Radius", href: "/docs/foundations/border-radius" },
-    { title: "Shadows", href: "/docs/foundations/shadows" },
-    { title: "Breakpoints", href: "/docs/foundations/breakpoints" },
-    { title: "Icons", href: "/docs/foundations/icons" },
-  ],
-};
-
 const guides: NavGroup = {
   title: "Guides",
   items: [
@@ -135,13 +120,12 @@ export type DocsNavGroup = NavGroup;
 /** Sidebar tree for each top-level docs tab. */
 export function getDocsNavForTab(tab: DocsTabId): NavGroup[] {
   if (tab === "guides") return [guides];
-  return [sections, foundations, mcp, ...experienceComponentGroups()];
+  return [sections, mcp, ...experienceComponentGroups()];
 }
 
 const navGroups: NavGroup[] = [
   sections,
   ...componentCategoryGroups(),
-  foundations,
   guides,
   mcp,
 ];

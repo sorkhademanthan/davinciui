@@ -76,8 +76,6 @@ export function getSitemapEntries(): SitemapEntry[] {
   };
   for (const group of docsConfig.nav) collect(group.items);
   for (const slug of getDocSlugs()) docPaths.add(`/docs/${slug.join("/")}`);
-  // Real page that lives outside the sidebar nav.
-  docPaths.add("/docs/foundations/motion");
 
   const categorySitemap: SitemapEntry[] = docsComponentCategories().map(
     (category) => ({

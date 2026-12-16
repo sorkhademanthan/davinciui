@@ -62,7 +62,6 @@ const SITE_SECTIONS: SiteLink[] = [
       { title: "Registry", href: "/docs/registry" },
       { title: "MCP server", href: "/docs/mcp" },
       { title: "Changelog", href: "/docs/changelog" },
-      { title: "Foundations", href: "/docs/foundations/colors" },
     ],
   },
   {
@@ -77,7 +76,6 @@ const SITE_SECTIONS: SiteLink[] = [
       })),
     ],
   },
-  { title: "Design system", href: "/design-system/new" },
   { title: "About", href: "/about" },
   { title: "Sponsors", href: "/sponsors" },
   { title: "Privacy policy", href: "/privacy-policy" },

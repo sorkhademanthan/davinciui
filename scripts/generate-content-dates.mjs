@@ -73,16 +73,6 @@ const routeFiles = {
   "/docs/guides/scroll-driven-animations-nextjs":
     "apps/web/content/docs/guides/scroll-driven-animations-nextjs.mdx",
   "/docs/guides/vite": "apps/web/content/docs/guides/vite.mdx",
-  "/docs/foundations/colors": "apps/web/app/docs/foundations/colors/page.tsx",
-  "/docs/foundations/typography": "apps/web/app/docs/foundations/typography/page.tsx",
-  "/docs/foundations/spacing": "apps/web/app/docs/foundations/spacing/page.tsx",
-  "/docs/foundations/sizing": "apps/web/app/docs/foundations/sizing/page.tsx",
-  "/docs/foundations/borders": "apps/web/app/docs/foundations/borders/page.tsx",
-  "/docs/foundations/border-radius": "apps/web/app/docs/foundations/border-radius/page.tsx",
-  "/docs/foundations/shadows": "apps/web/app/docs/foundations/shadows/page.tsx",
-  "/docs/foundations/breakpoints": "apps/web/app/docs/foundations/breakpoints/page.tsx",
-  "/docs/foundations/icons": "apps/web/app/docs/foundations/icons/page.tsx",
-  "/docs/foundations/motion": "apps/web/app/docs/foundations/motion/page.tsx",
 };
 
 const route = {};

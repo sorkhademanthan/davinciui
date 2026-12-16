@@ -140,6 +140,7 @@ const nextConfig = {
       { source: "/docs/components", destination: "/experience/components", permanent: true },
       { source: "/docs/components-json", destination: "/docs/configuration", permanent: true },
       { source: "/docs/monorepo", destination: "/docs/installation", permanent: true },
+      { source: "/docs/foundations/:path*", destination: "/docs/theming", permanent: true },
       { source: "/experience/components/pixel-drift", destination: "/experience/components/pixel-flow", permanent: true },
       { source: "/experience/components/paper-ink-background", destination: "/experience/components/ink-flow", permanent: true },
       { source: "/docs/components/preloader-pro", destination: "/docs/components/cinematic-panel-preloader", permanent: true },
