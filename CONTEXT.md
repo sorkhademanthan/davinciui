@@ -23,6 +23,10 @@
 
 ## Active task
 
+- **Branch cleanup: deleted merged local/remote branches — 2026-12-16.**
+  - Deleted local branches (all fully merged into `main`): `3d-reflection-carousel`, `hallway-gallery`, `image-trail-cursor`, `phone-carousel`.
+  - Deleted remote branches: `origin/3d-reflection-carousel`, `origin/hallway-gallery`, `origin/phone-carousel` (image-trail-cursor had no remote counterpart).
+  - Kept: `perf/gallery-preview-guardrails` (local only) — NOT merged; it has unique commit `3d9761a1` "perf(gallery): add live preview concurrency cap and runtime guardrails (A1.1-A1.5)".
 - **Batch commit: Atomic Globe atlas theme + removal of 5 components + cms-media-bento hidden — 2026-12-16 — DONE locally; committed in 5 commits (push + deploy pending).**
   - Working-tree changes committed:
     - Atomic Globe: new `atlas` theme (copper particles, latitude/longitude graticule lines, diamond pin icon), pointer-drag velocity smoothing, drag-release decay, keyboard resume reset, marker dismiss, graticule shader lines; demo theme buttons + docs description/props updates; `apps/web/public/r/atomic-globe.json` regenerated (trailing newline).
