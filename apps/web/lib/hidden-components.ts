@@ -17,6 +17,8 @@ export const HIDDEN_COMPONENT_SLUGS = new Set<string>([
   "team-slide-reveal",
   "hover-card",
   "liquid-reveal-button",
+  // Kept in the library for future blocks, hidden from the public site for now
+  "cms-media-bento",
 ]);
 
 export function isHiddenComponentSlug(slug: string): boolean {

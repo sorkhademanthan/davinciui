@@ -252,7 +252,6 @@ function hasLiveCardPreview(
   | "pixel-flow"
   | "cinematic-card-carousel"
   | "focus-carousel"
-  | "ambient-strip"
   | "arc-carousel"
   | "arcwave-carousel"
   | "streamline-carousel"
@@ -264,12 +263,9 @@ function hasLiveCardPreview(
   | "noiser"
   | "sunlight-effect"
   | "hover-cards"
-  | "glass-scene-dock"
   | "lens-drift-grid"
-  | "orbit-spiral-gallery"
   | "infinite-image-gallery"
   | "circular-gallery"
-  | "curve-wall"
   | "spiral-media-gallery"
   | "3d-flow-gallery"
   | "liquid-reveal-button"
@@ -295,7 +291,6 @@ function hasLiveCardPreview(
   | "wave-bars-loader"
   | "electric-vijdi-cursor"
   | "tubes-cursor"
-  | "magic-cursor-pro"
   | "chromatic-cursor"
   | "geometric-trail-cursor"
   | "hover-trail"
@@ -322,7 +317,6 @@ function hasLiveCardPreview(
     slug === "pixel-flow" ||
     slug === "cinematic-card-carousel" ||
     slug === "focus-carousel" ||
-    slug === "ambient-strip" ||
     slug === "arc-carousel" ||
     slug === "arcwave-carousel" ||
     slug === "streamline-carousel" ||
@@ -336,12 +330,9 @@ function hasLiveCardPreview(
     slug === "vertical-image-marquee" ||
     slug === "hover-cards" ||
     slug === "services-showcase" ||
-    slug === "glass-scene-dock" ||
     slug === "lens-drift-grid" ||
-    slug === "orbit-spiral-gallery" ||
     slug === "infinite-image-gallery" ||
     slug === "circular-gallery" ||
-    slug === "curve-wall" ||
     slug === "spiral-media-gallery" ||
     slug === "3d-flow-gallery" ||
     slug === "liquid-reveal-button" ||
@@ -372,7 +363,6 @@ function hasLiveCardPreview(
     slug === "wave-bars-loader" ||
     slug === "electric-vijdi-cursor" ||
     slug === "tubes-cursor" ||
-    slug === "magic-cursor-pro" ||
     slug === "chromatic-cursor" ||
     slug === "geometric-trail-cursor" ||
     slug === "hover-trail" ||

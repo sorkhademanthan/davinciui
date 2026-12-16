@@ -5,10 +5,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/IVs9NyTixb3uO2xD9TkTV/596c1011d2d335f4a5ac1a3647acf088/3d-flow-gallery-contentful.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2FOPo0IcbEFrEO1phXwtGs/43502dc1b451c6d35cc51c3f607faffc/3d-flow-gallery-contentful.mp4"
   },
-  "ambient-strip": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3AYsBMKIu3eNcOFEaJPMgK/4c902f3d4a14c142e3e73ae74ea8e553/Ambient-Strip-Contentful.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/66lz80snHTTD9iKTnvT3kG/eaefd774276cc936072dccec888d3df4/Ambient-Strip-Contentful.mp4"
-  },
   "arc-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/403MntSKk8HkojOXCb5dt3/f01e5d88b3f9c35e0b65054fe5d0586f/Arc_Carousel_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2pEKZ16Tid6Aa8smJPXQ2Y/0e70c02ee0e2f7ebc952fe1e16b39f61/Arc_Carousel_Dark_.mp4"
@@ -36,10 +32,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "circular-gallery": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2ZI2wGdIx3N62CyuptkMHd/2f94db725d560faff57f6b89b81c26db/Circular_Gallery_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1YcWzQRBBIu6CQKUXQj9HK/50bef9e9cf20825e5d4d24ec9432c305/Circular_Gallery_Dark_.mp4"
-  },
-  "curve-wall": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4E3tr5l1VWr2EEuCEJ0Oab/1fc5c128c5ecc6c015f7f2f9cd647bbb/Curve_Wall_Light_.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/11EZMjjmZ6NVIEOMn3MOGl/7bd04a3dea71a712d3c965eba9e16440/Curve_Wall_Dark_.mp4"
   },
   "curved-inline-type": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/J8J2ABU9O96o9HBNCJ0RR/6af64071584049d6c2b99cdf7f318f87/curved-inline-type-light.mp4",
@@ -85,10 +77,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5cE4bGanWWj3u16bfDbqUW/a0eb3e834c39d89822bbba1c940dfea3/geometric-trail-cursor-light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/3oihbT4PmnJwK1Oh4pCM9t/2f4bcf31e98af6181140206d8cc090fc/geometric-trail-cursor-dark.mp4"
   },
-  "glass-scene-dock": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/6XlvbEqs7P1lAqxHq2p5fy/c5768b52e4f057a29fdc6b53da8f6095/Glass_Scene_Dock_Light_.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/9MTdrwGiijNZhZPJRHChi/d5f8fec9a635244b02fb966477692015/Glass_Scene_Dock_Dark_.mp4"
-  },
   "glitch-liquid-text": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4hBYUl0Am0WZEsbGM4vk3t/ee815b2ecd561336b612dc13e5d39725/Glitch-Liquid-Text-Contentful-Light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4yBaGG4rgGU8qqK5K5RMUM/cceddb4fb68d289bdb5191234c25d52d/Glitch-Liquid-Text-Contentful-Dark.mp4"
@@ -133,10 +121,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2TcGuPBD4l3Tvg3vwEaU5R/da90c9fbec45ab3ec24ffeede666216a/Liquid_Reveal_Button_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1DJHi6NfmQTNBLJAuIPH5Y/ecfff86096c20e03c353ab312eb319d0/Liquid_Reveal_Button_Dark_.mp4"
   },
-  "magic-cursor-pro": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/6hd5L0Ra9qNQIKcyFa90Sm/aa559a99625fb8a91e770ad345e7b3d9/Magic_Pro_Cursor_Light_.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/6y8D0yEMd8RgShJJlZKx7l/a9ba436c02df192dbb2789d078b29c2e/Magic_Cursor_Pro_Dark_.mp4"
-  },
   "masked-arc-preloader": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/6945cKGjGvqxYhr6HzCrWz/f64fe3162375984fd45ab05990fee857/Masked_Arc_Preloader_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/3KC1xvI0EkEoo0fKW2JA8t/90469afae2cdcb47b3f5df3d91131e4a/Masked_Arc_Preloader_Dark_.mp4"
@@ -152,10 +136,6 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "noiser": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/lbpS2r4XIthNQKJk9kqCP/9d48f1ad0655c090fd1c72100d4b95b4/Noise-Contentful.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/52pLUGkA10qqCrR4G51mbb/ed7d999756309745be0163c7fa0261ec/Noise-Contentful.mp4"
-  },
-  "orbit-spiral-gallery": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3w0d4R9lk1Imw93Wx3PUCe/011c19761e7dd3722724658542df5eca/Orbit_Spiral_Gallery_Light__Contentful_.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5QPE6OduaBcdwgKS1it7MH/d35e69848a0e8f38968244bed70257d7/Orbit_Spiral_Gallery_Dark_Contentful_.mp4"
   },
   "particle-morph": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5sH4I9283R0VjesFAVMWLx/8aa226f8d711a674b19eee6ca80b44bd/particle-morph-contentful.mp4",

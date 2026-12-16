@@ -14,10 +14,6 @@ const docsImportMap: Record<
     import("@/components/docs/chromatic-cursor").then((m) => ({
       default: m.ChromaticCursorDocs,
     })),
-  "magic-cursor-pro": () =>
-    import("@/components/docs/magic-cursor-pro").then((m) => ({
-      default: m.MagicCursorProDocs,
-    })),
   "electric-vijdi-cursor": () =>
     import("@/components/docs/electric-vijdi-cursor").then((m) => ({
       default: m.ElectricVijdiCursorDocs,
@@ -185,10 +181,6 @@ const docsImportMap: Record<
   "hover-cards": () =>
     import("@/components/docs/hover-cards").then((m) => ({
       default: m.HoverCardsDocs,
-    })),
-  "glass-scene-dock": () =>
-    import("@/components/docs/glass-scene-dock").then((m) => ({
-      default: m.GlassSceneDockDocs,
     })),
   "liquid-reveal-button": () =>
     import("@/components/docs/liquid-reveal-button").then((m) => ({
@@ -391,10 +383,6 @@ const docsImportMap: Record<
     import("@/components/docs/radial-fan-deck").then((m) => ({
       default: m.RadialFanDeckDocs,
     })),
-  "orbit-spiral-gallery": () =>
-    import("@/components/docs/orbit-spiral-gallery").then((m) => ({
-      default: m.OrbitSpiralGalleryDocs,
-    })),
   "infinite-image-gallery": () =>
     import("@/components/docs/infinite-image-gallery").then((m) => ({
       default: m.InfiniteImageGalleryDocs,
@@ -402,10 +390,6 @@ const docsImportMap: Record<
   "circular-gallery": () =>
     import("@/components/docs/circular-gallery").then((m) => ({
       default: m.CircularGalleryDocs,
-    })),
-  "curve-wall": () =>
-    import("@/components/docs/curve-wall").then((m) => ({
-      default: m.CurveWallDocs,
     })),
   "hallway-gallery": () =>
     import("@/components/docs/hallway-gallery").then((m) => ({
@@ -422,10 +406,6 @@ const docsImportMap: Record<
   "3d-flow-gallery": () =>
     import("@/components/docs/3d-flow-gallery").then((m) => ({
       default: m.FlowGalleryDocs,
-    })),
-  "ambient-strip": () =>
-    import("@/components/docs/ambient-strip").then((m) => ({
-      default: m.AmbientStripDocs,
     })),
   "navigation-menu": () =>
     import("@/components/docs/navigation-menu").then((m) => ({

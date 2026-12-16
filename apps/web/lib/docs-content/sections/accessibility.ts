@@ -10,8 +10,6 @@ export const accessibility: Record<string, string> = {
     "Base UI Dialog traps focus, closes on Escape, and restores focus on close, with Title and Description wired for labelling. AlertDialogAction and Cancel are plain Buttons, so they do not close the dialog automatically.",
   "ambient-audio-toggle":
     "Renders a native button with a dynamic aria-label, aria-pressed playback state, and a visible focus ring; Enter and Space work natively. The waveform is aria-hidden, so status is conveyed by label text unless hideLabel removes it.",
-  "ambient-strip":
-    "Each frame is a labelled group with a screen-reader caption built from its title and subtitle (falling back to alt). Only one tiled set stays in the tab order, arrow keys move between frames, and focus outlines stay visible against the ambient artwork.",
   "animated-metric":
     "The root exposes role='img' with an aria-label combining the final value and label, while the animated figure is aria-hidden, so screen readers get the exact result once. No keyboard interaction is involved.",
   "animated-pill-button":
@@ -61,8 +59,6 @@ export const accessibility: Record<string, string> = {
     "The deck is a focusable carousel region with left and right arrows. Only the active card is tabbable and can be promoted with Enter or Space, and a polite live region announces card and title.",
   "circular-gallery":
     "A labeled region contains an aria-hidden WebGL canvas and a visually hidden list of links that repeats every alt text. Each link is keyboard focusable, focuses its panel to the front, and ArrowLeft or ArrowRight rotates the ring. Panels without an href remain focusable text-only links.",
-  "curve-wall":
-    "Every tile is a labeled button with aria-expanded, and the active tile is the only one reachable while its viewer is open because the rest become inert. Enter or Space opens and closes the viewer, Escape and outside clicks close it, focus returns to the tile, and ArrowLeft, ArrowRight, ArrowUp, and ArrowDown pan the closed wall.",
   "cms-media-bento":
     "Each tile is a native button, so Enter and Space open the lightbox without custom key handling; the bento itself adds no roving tabindex and every tile is reachable in source order. Lightbox dialogs use aria-modal, focus the close control on open, cycle Tab inside, close on Escape, and restore focus to the tile. Images keep meaningful alt text and honor lazy loading outside the first five tiles.",
   collapsible:
@@ -102,8 +98,6 @@ export const accessibility: Record<string, string> = {
   form: "FieldContext generates stable ids and auto-wires labels via htmlFor, plus aria-invalid and aria-describedby on the control. FormMessage renders role=alert with an icon, so errors are announced; behavior otherwise relies on native form and input semantics.",
   "geometric-trail-cursor":
     "The host and canvas are aria-hidden and pointer-events-none, so the trail is purely decorative and does not intercept clicks. Only pointer movement and pointer down create geometry; there is no focus or keyboard interaction and touch is opt-in via enableTouch.",
-  "glass-scene-dock":
-    "Dock items are native buttons with aria-label and aria-current inside a nav labelled Scene navigation; focus-visible rings are provided and focus moves the glass highlight. Inactive scenes are aria-hidden and an aria-live region announces the active scene title.",
   "glitch-liquid-text":
     "A visually hidden semantic element carries aria-label and the text content, while the canvas and custom cursor are aria-hidden. Interaction is pointer-only with no focus or keyboard path; the container is not focusable, so keyboard users see the static render.",
   "gsap-text":
@@ -146,8 +140,6 @@ export const accessibility: Record<string, string> = {
     "Renders a native button or anchor with a default 'Liquid chrome button' label, so Enter and Space work and focus-visible shows a ring. Pass a descriptive ariaLabel; decorative mode is aria-hidden and non-interactive. The WebGL canvas is hidden from assistive tech.",
   "liquid-reveal-button":
     "The native button or anchor keeps its label and keyboard activation, and ariaLabel sets an accessible name. Focus expands the reveal and focus-visible draws a 2px outline. The duplicate reveal label and demo cursor are aria-hidden; disabled is not forwarded to anchors.",
-  "magic-cursor-pro":
-    "The cursor overlay is aria-hidden and pointer-events none, so it adds no semantics. It disables itself on coarse pointers and prefers-reduced-motion, but hiding the system cursor can still disorient users; the effect has no keyboard interaction.",
   marker:
     "Marker is a presentational div by default, so consumers choose semantics; render as an anchor or button adds focusability and a focus-visible ring. Icons and dots are aria-hidden, and lines in separators are decorative. Icon-only markers need aria-label.",
   "media-text-hover":
@@ -168,8 +160,6 @@ export const accessibility: Record<string, string> = {
     "The background is aria-hidden and pointer-events none, so it contributes no content or focus targets. A CSS radial-gradient fallback renders when WebGL is unavailable, and the component is safe behind foreground content.",
   noiser:
     "Noiser is a decorative overlay marked aria-hidden with pointer-events none, and its SVG is focusable false, so it adds no content or focus targets. Foreground content remains fully accessible.",
-  "orbit-spiral-gallery":
-    "A region with aria-label wraps the WebGL canvas, and every slide alt is duplicated into an sr-only list. The gallery supports wheel, drag, and swipe interaction; there are no focusable controls or keyboard paging, and reduced-motion disables auto-rotation while preserving manual control.",
   pagination:
     "A nav with aria-label pagination holds Button elements; the active link sets aria-current page, edge controls carry descriptive aria-labels, and the ellipsis is aria-hidden with sr-only More pages. Keyboard behavior comes from native buttons.",
   "pixel-flow":

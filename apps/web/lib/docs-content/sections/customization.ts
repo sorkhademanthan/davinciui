@@ -4,11 +4,6 @@ import type { DocsContentMap } from "../types";
 // Slugs come from data-slot attributes in the component source. Keep entries
 // alphabetical and only list hooks that are actually rendered today.
 export const customization = {
-  "ambient-strip": {
-    customization: {
-      note: "Drive layout through cardWidth, gap, and expandScale. Use restColor for the flat surface behind the strip and blur for the ambient backdrop; className handles the host section, including its minimum height.",
-    },
-  },
   button: {
     customization: {
       note: "Use the variant and size props for the built-in styles, then layer layout or color classes through className. The button renders a single data-slot hook for targeted overrides.",

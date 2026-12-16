@@ -10,8 +10,6 @@ export const motion: Record<string, string> = {
     "The dialog has no open or close animation in this implementation; overlay and popup appear instantly with backdrop blur. No prefers-reduced-motion handling exists because nothing transitions.",
   "ambient-audio-toggle":
     "While playing, waveform dash-offset or bar scale animates; animationSpeed sets duration and intensity amplitude. transition sets color and height crossfades. An inline prefers-reduced-motion media query stops the keyframes but keeps property transitions.",
-  "ambient-strip":
-    "Expansion and ambient crossfades use spring and ease-out motion. When the user prefers reduced motion, transitions shorten to near-instant fades and the ambient drift is disabled.",
   "animated-metric":
     "The count eases with a cubic-bezier(0.22,1,0.36,1) curve over duration, staggered by delay; value and label fade up over 600ms and 500ms. A matchMedia check and CSS media query skip counting and transitions under reduced motion.",
   "animated-pill-button":
@@ -61,8 +59,6 @@ export const motion: Record<string, string> = {
     "Cards move with a Framer Motion spring at stiffness 170 and damping 26, driven by drag, wheel, arrows or autoplay. useReducedMotion swaps the spring for a 200ms tween, removes blur and brightness depth, and disables autoplay.",
   "circular-gallery":
     "Idle rotation runs at spinSpeed with exponential smoothing, pausing off-screen, in hidden tabs, and on hover when pauseOnHover is set. Drag and wheel update the target angle, release momentum decays at 0.95 per 60fps frame, and prefers-reduced-motion stops idle spin while leaving drag and wheel available.",
-  "curve-wall":
-    "Each tile is projected from a shared bowed vertex grid through a homography every frame. Drag and wheel feed an inertial glide that settles at 0.92 per 60fps frame, while hover lifts a small surface bump through the same projection so neighbours stay attached. Clicking a tile animates its four corners into a flat viewer over 550ms; reduced motion removes the lift and makes the viewer transition instant.",
   "cms-media-bento":
     "A weighted slicing tree re-solves every split when the hovered tile's weight is multiplied by hoverGrow, and the resulting left, top, width, and height values transition over transitionMs with cubic-bezier(0.22,1,0.36,1). Media scales to hoverZoom, the focus veil fades over 300ms, and tiles enter with a 14px rise and 0.985 scale staggered 60ms apart. prefers-reduced-motion removes layout, entrance, zoom, and lightbox motion while keeping captions and the lightbox itself.",
   collapsible:
@@ -102,8 +98,6 @@ export const motion: Record<string, string> = {
   form: "Static composition primitive with no animation, transitions or timing props. It does not check prefers-reduced-motion because it has no motion to reduce.",
   "geometric-trail-cursor":
     "Polygons spawn along the pointer path, inflate with speed, settle rotation and scale, then fade from activeColor through hue cycling to ghostColor. activeDuration, colorFadeDuration, ghostDuration, persistence and colorCycleSpeed control timing. With respectReducedMotion enabled, a static background is painted once and no trail is generated.",
-  "glass-scene-dock":
-    "Scroll progress drives scene opacity and small scale and translate through a spring tuned by transitionDuration, while the highlight glides with a layout spring. useReducedMotion makes the spring near-instant, removes scale and translate drift, disables hover and smooth scrolling, and a media query removes icon transitions.",
   "glitch-liquid-text":
     "The shader distorts glyphs around the pointer, with velocity smear, noise, chromatic separation and glitch slices tuned by distortionStrength, distortionDecay, noiseSpeed and autoAnimate. prefers-reduced-motion disables autoAnimate and glitch, scales down chromatic and light intensity, and slows the shader clock, though direct hover distortion stays active.",
   "gsap-text":
@@ -146,8 +140,6 @@ export const motion: Record<string, string> = {
     "The WebGL chrome ring animates continuously and speed scales its motion; speed 0 freezes it. Rendering pauses offscreen, and prefers-reduced-motion stops the loop on a static frame. The 300ms hover and press scale is disabled under motion-reduce.",
   "liquid-reveal-button":
     "A pointer-driven circle clip-path expands and retracts through requestAnimationFrame lerping with fixed rates, not configurable timing props. prefers-reduced-motion is checked and jumps the mask instantly, disables demo-cursor easing, and turns off CSS transitions.",
-  "magic-cursor-pro":
-    "A spring loop follows the pointer, controlled by stiffness, damping, and mass, while clickSquish adds a 130ms cubic-bezier icon compression. prefers-reduced-motion disables the effect entirely, restores the system cursor, and removes click feedback.",
   marker:
     "Interactive markers and icon chips use 150ms ease-out colour transitions, and the live dot pings via animate-ping. Both are suppressed with motion-reduce, and the marker disables its transition. There are no timing or easing props.",
   "media-text-hover":
@@ -168,8 +160,6 @@ export const motion: Record<string, string> = {
     "The WebGL ribbon evolves using speed and animate, pauses offscreen and when the tab is hidden, and respectReducedMotion defaults true so prefers-reduced-motion renders a single static frame. quality and maxDpr trade resolution for performance.",
   noiser:
     "The turbulence seed advances at the fps rate while animated is true, pausing offscreen and when the page is hidden. If prefers-reduced-motion matches at mount, the effect returns early and grain stays static; later preference changes are not observed.",
-  "orbit-spiral-gallery":
-    "The spiral advances via rotationSpeed, follows wheel, drag, and swipe input scaled by scrollSensitivity, and eases toward its target using smoothing. matchMedia reduced motion stops auto-rotation and removes smoothing while user-controlled movement remains.",
   pagination:
     "Static layout primitives with no animation of their own. Only the shared Button styles provide short hover and focus color transitions, and this file implements no reduced-motion handling.",
   "pixel-flow":

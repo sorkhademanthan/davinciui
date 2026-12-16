@@ -149,7 +149,6 @@ const SCROLLABLE_SLUGS: ReadonlySet<string> = new Set([]);
 const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "3d-flow-gallery",
   "ambient-audio-toggle",
-  "ambient-strip",
   "animated-metric",
   "animated-pill-button",
   "burn-plus",
@@ -159,7 +158,6 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "curved-inline-type",
   "wavy-flow-carousel",
   "focus-carousel",
-  "glass-scene-dock",
   "hover-cards",
   "hover-trail",
   "infinite-image-gallery",
@@ -170,7 +168,6 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "motion-hamburger",
   "neon-mesh-bg",
   "noiser",
-  "orbit-spiral-gallery",
   "pixel-flow",
   "radial-fan-deck",
   "services-showcase",
@@ -187,10 +184,6 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
 
 /** Detail preview overrides for specific components. */
 const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
-  "orbit-spiral-gallery": {
-    height: "tall",
-    stageBackground: "plain",
-  },
   "hallway-gallery": {
     height: "tall",
     stageBackground: "plain",

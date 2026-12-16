@@ -38,14 +38,6 @@ const ElectricVijdiCursorCardPreview = dynamic(
   { ssr: false },
 );
 
-const MagicCursorProCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/magic-cursor-pro-card-preview").then(
-      (module) => module.MagicCursorProCardPreview,
-    ),
-  { ssr: false },
-);
-
 const ChromaticCursorCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/chromatic-cursor-card-preview").then(
@@ -166,14 +158,6 @@ const FocusCarouselCardPreview = dynamic(
   { ssr: false },
 );
 
-const AmbientStripCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/ambient-strip-card-preview").then(
-      (module) => module.AmbientStripCardPreview,
-    ),
-  { ssr: false },
-);
-
 const RadialFanDeckCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/radial-fan-deck-card-preview").then(
@@ -278,26 +262,10 @@ const ServicesShowcaseCardPreview = dynamic(
   { ssr: false },
 );
 
-const GlassSceneDockCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/glass-scene-dock-card-preview").then(
-      (module) => module.GlassSceneDockCardPreview,
-    ),
-  { ssr: false },
-);
-
 const LensDriftGridCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/lens-drift-grid-card-preview").then(
       (module) => module.LensDriftGridCardPreview,
-    ),
-  { ssr: false },
-);
-
-const OrbitSpiralGalleryCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/orbit-spiral-gallery-card-preview").then(
-      (module) => module.OrbitSpiralGalleryCardPreview,
     ),
   { ssr: false },
 );
@@ -322,14 +290,6 @@ const CircularGalleryCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/circular-gallery-card-preview").then(
       (module) => module.CircularGalleryCardPreview,
-    ),
-  { ssr: false },
-);
-
-const CurveWallCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/curve-wall-card-preview").then(
-      (module) => module.CurveWallCardPreview,
     ),
   { ssr: false },
 );
@@ -617,7 +577,6 @@ type ComponentCardLivePreviewProps = {
   slug:
     | "electric-vijdi-cursor"
     | "tubes-cursor"
-    | "magic-cursor-pro"
     | "chromatic-cursor"
     | "geometric-trail-cursor"
     | "hover-trail"
@@ -640,7 +599,6 @@ type ComponentCardLivePreviewProps = {
     | "pixel-flow"
     | "cinematic-card-carousel"
     | "focus-carousel"
-    | "ambient-strip"
     | "arc-carousel"
     | "arcwave-carousel"
     | "streamline-carousel"
@@ -654,12 +612,9 @@ type ComponentCardLivePreviewProps = {
     | "vertical-image-marquee"
     | "hover-cards"
     | "services-showcase"
-    | "glass-scene-dock"
     | "lens-drift-grid"
-    | "orbit-spiral-gallery"
     | "infinite-image-gallery"
     | "circular-gallery"
-    | "curve-wall"
     | "spiral-media-gallery"
     | "3d-flow-gallery"
     | "wavy-flow-carousel"
@@ -743,8 +698,6 @@ export function ComponentCardLivePreview({
         <ElectricVijdiCursorCardPreview />
       ) : slug === "tubes-cursor" ? (
         <TubesCursorCardPreview />
-      ) : slug === "magic-cursor-pro" ? (
-        <MagicCursorProCardPreview />
       ) : slug === "chromatic-cursor" ? (
         <ChromaticCursorCardPreview />
       ) : slug === "geometric-trail-cursor" ? (
@@ -818,8 +771,6 @@ export function ComponentCardLivePreview({
         <CinematicCardCarouselCardPreview />
       ) : slug === "focus-carousel" ? (
         <FocusCarouselCardPreview />
-      ) : slug === "ambient-strip" ? (
-        <AmbientStripCardPreview />
       ) : slug === "arc-carousel" ? (
         <ArcCarouselCardPreview />
       ) : slug === "arcwave-carousel" ? (
@@ -846,18 +797,12 @@ export function ComponentCardLivePreview({
         <HoverCardsCardPreview />
       ) : slug === "services-showcase" ? (
         <ServicesShowcaseCardPreview />
-      ) : slug === "glass-scene-dock" ? (
-        <GlassSceneDockCardPreview />
       ) : slug === "lens-drift-grid" ? (
         <LensDriftGridCardPreview />
-      ) : slug === "orbit-spiral-gallery" ? (
-        <OrbitSpiralGalleryCardPreview />
       ) : slug === "infinite-image-gallery" ? (
         <InfiniteImageGalleryCardPreview />
       ) : slug === "circular-gallery" ? (
         <CircularGalleryCardPreview />
-      ) : slug === "curve-wall" ? (
-        <CurveWallCardPreview />
       ) : slug === "spiral-media-gallery" ? (
         <SpiralMediaGalleryCardPreview />
       ) : slug === "3d-flow-gallery" ? (

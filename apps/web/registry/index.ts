@@ -45,14 +45,6 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "chromatic-cursor",
     addedAt: "2026-09-19",
   },
-  "magic-cursor-pro": {
-    title: "Magic Cursor Pro",
-    description:
-      "A spring-driven outlined cursor with tactile click feedback, blend-mode contrast, and automatic touch-device disablement.",
-    category: "Cursor Effects",
-    slug: "magic-cursor-pro",
-    addedAt: "2026-09-19",
-  },
   "electric-vijdi-cursor": {
     title: "Electric Vijdi Cursor",
     description:
@@ -698,14 +690,6 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/interactive-3d-svg-light.webp",
     addedAt: "2026-12-12",
   },
-  "orbit-spiral-gallery": {
-    title: "Orbit Spiral Gallery",
-    description:
-      "A compact, autoplaying image gallery that responds to scroll along a smooth 3D spiral.",
-    category: "Premium Components",
-    slug: "orbit-spiral-gallery",
-    addedAt: "2026-08-08",
-  },
   "infinite-image-gallery": {
     title: "Infinite Image Gallery",
     description:
@@ -781,15 +765,6 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/particle-morph-light.webp",
     addedAt: "2026-12-12",
   },
-  "curve-wall": {
-    title: "Curve Wall",
-    description:
-      "A full-bleed wall of portrait media bowed into a soft lens, with drag momentum, a shared-wall hover lift, a spotlight vignette, and an in-place media viewer.",
-    category: "Premium Components",
-    extraCategories: ["Interactions"],
-    slug: "curve-wall",
-    addedAt: "2026-11-04",
-  },
   "spiral-media-gallery": {
     title: "Spiral Media Gallery",
     description:
@@ -805,14 +780,6 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Premium Components",
     slug: "3d-flow-gallery",
     addedAt: "2026-11-07",
-  },
-  "ambient-strip": {
-    title: "Ambient Strip",
-    description:
-      "A horizontal portrait strip that expands the active frame while a blurred, full-bleed copy of the same artwork crossfades behind it — drag, wheel, keyboard, and center-snap on touch.",
-    category: "Visual Effects",
-    slug: "ambient-strip",
-    addedAt: "2026-10-21",
   },
   // Hero Backgrounds
   "silk-aurora": {
@@ -1012,14 +979,6 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Visual Effects",
     slug: "services-showcase",
     addedAt: "2026-09-23",
-  },
-  "glass-scene-dock": {
-    title: "Glass Scene Dock",
-    description:
-      "A floating glass navigation dock pinned over scroll-driven gradient scenes with zero image dependencies — a travelling glass highlight glides between icons while scrolling crossfades the backdrop. Light/dark aware, photography optional per scene.",
-    category: "Interactions",
-    slug: "glass-scene-dock",
-    addedAt: "2026-09-24",
   },
   "liquid-reveal-button": {
     title: "Liquid Reveal Button",
@@ -1230,7 +1189,6 @@ export const FEATURED_SLUGS = [
   "gsap-text",
   "silk-aurora",
   "arc-carousel",
-  "curve-wall",
   "glitch-liquid-text",
   "infinite-image-gallery",
   "arcwave-carousel",
@@ -1241,9 +1199,7 @@ export const FEATURED_SLUGS = [
   "pixel-flow",
   "pixel-preloader",
   "hover-cards",
-  "ambient-strip",
   "rolling-text",
-  "orbit-spiral-gallery",
   "tilt-flip-polaroid",
   "media-text-hover",
   "sunlight-effect",
@@ -1270,9 +1226,7 @@ export const FEATURED_SLUGS = [
   "services-showcase",
   "radial-fan-deck",
   "ink-flow",
-  "magic-cursor-pro",
   "shader-text",
-  "glass-scene-dock",
   "motion-hamburger",
   "character-field",
   "hover-transition",
