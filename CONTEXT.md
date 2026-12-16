@@ -23,6 +23,15 @@
 
 ## Active task
 
+- **Batch commit: Atomic Globe atlas theme + removal of 5 components + cms-media-bento hidden — 2026-12-16 — DONE locally; committed in 5 commits (push + deploy pending).**
+  - Working-tree changes committed:
+    - Atomic Globe: new `atlas` theme (copper particles, latitude/longitude graticule lines, diamond pin icon), pointer-drag velocity smoothing, drag-release decay, keyboard resume reset, marker dismiss, graticule shader lines; demo theme buttons + docs description/props updates; `apps/web/public/r/atomic-globe.json` regenerated (trailing newline).
+    - Removal of 5 components: `ambient-strip`, `curve-wall`, `glass-scene-dock`, `magic-cursor-pro`, `orbit-spiral-gallery` (source in `packages/ui/src/components`, docs pages, preview/playground files, demo route, registry item JSONs, preview posters under `public/preview-videos/home/*`).
+    - Wiring removals for those 5 + `cms-media-bento` added to `HIDDEN_COMPONENT_SLUGS`: `apps/web/registry/index.ts`, `apps/web/public/r/registry.json`, `apps/web/components/docs/lazy-registry.ts`, `apps/web/components/component-card-live-preview.tsx`, `apps/web/app/experience/components/components-gallery-client.tsx`, `apps/web/components/docs/previews/premium-playgrounds.tsx`, generated content-date/docs-slug/contentful-preview-media maps, `lib/home-preview-media.ts`, `lib/preview-contract.ts`, `lib/design-system/component-manifest.ts`, `lib/docs-content/categories.ts` + sections (accessibility/customization/motion).
+    - Content updates: `apps/web/app/docs/changelog/page.tsx` (magic-cursor-pro → chromatic-cursor; "first four pieces" → "first three"), `skills/davinciui/SKILL.md` category lists, `docs/preview-scalability-checklist.md` slug removals.
+  - Commit plan (5): (1) atomic-globe atlas/interaction, (2) remove the 5 components from registry/wiring + hide cms-media-bento, (3) delete the 5 component files, (4) changelog/skills/checklist updates, (5) CONTEXT.md.
+  - Verified: `pnpm validate:registry` (161 items / 137 slugs), `pnpm validate:docs` (137 pages pass), `pnpm --filter web typecheck` clean (126 docs + 126 exp, 6 hidden skipped), `pnpm --filter web lint` clean, `pnpm --filter ui lint` clean, `pnpm --filter web build` green; no tracked references to the 5 slugs remain (`git grep` clean).
+  - Next steps: push to origin/main (5 commits) and deploy via Vercel (avoid `[vercel skip]` in commit messages).
 - **Atomic Globe capitals + hide Design System from public site — 2026-12-15 — DONE locally; uncommitted (lists docs cleanup candidates for user review).**
   - User first asked to replace Atomic Globe's default places with major capitals. `packages/ui/src/components/atomic-globe.tsx` `locations` now: New York, Brasília, London, Paris, Cairo, Tokyo, Sydney (id/name/description/coords); regenerated `apps/web/public/r/atomic-globe.json` via `node scripts/generate-registry.js atomic-globe`. Posters do not show labels; no recapture needed.
   - User then: hide Design System from the official public site for now (keep routes/code for later) and list docs content that needs removing.
