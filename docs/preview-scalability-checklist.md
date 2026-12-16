@@ -43,13 +43,13 @@ _Apply via infra/assets/card-preview wrappers only — no edits to `packages/ui/
 
 - [ ] **A3.1 — P0 (never live in gallery; use poster or short CDN video)**
   - [ ] WebGL/Three/shaders/particles: `tubes-cursor`, `fluid-cursor`, `glitch-liquid-text`, `ink-flow`, `silk-aurora`, `soft-fluid-gradient`, `pixel-flow`, `shader-text`, `neon-mesh-bg`, `spectra-noise`, `sunlight-effect`, `liquid-chrome-button`
-  - [ ] Video/media-decode & SVG-anim heavy: `text-video-mask` (remove remote live decode in card), `focus-carousel`, `ambient-strip`, `curve-wall`, `media-text-hover` (if video), `noiser`
+  - [ ] Video/media-decode & SVG-anim heavy: `text-video-mask` (remove remote live decode in card), `focus-carousel`, `media-text-hover` (if video), `noiser`
 - [ ] **A3.2 — P1 (frozen/static frame or poster/video; no continuous loop)**
   - [ ] Preloaders: `cinematic-panel-preloader`, `glitch-shred-preloader`, `editorial-card-arc-preloader`, `masked-arc-preloader` (use frozen frame approach where available), `fill-preloader`, `pixel-preloader`, `editorial-wipe-preloader`, `wave-bars-loader`
-  - [ ] Scroll sims, galleries, bento/accordion: `scroll-reveal-image`, `cms-media-bento`, `cms-scroll-gallery`, `interactive-media-accordion`, `scroll-timeline`, `infinite-image-gallery`, `orbit-spiral-gallery`, `spiral-media-gallery`, `3d-flow-gallery`, `circular-gallery`, `editorial-image-stack`
-  - [ ] Auto-motion carousels/marquees/reveals: `vertical-image-marquee`, `cinematic-card-carousel`, `segmented-image-carousel`, `arc-carousel`, `arcwave-carousel`, `streamline-carousel`, `depth-carousel-3d`, `wavy-flow-carousel`, `team-slide-reveal`, `hover-transition`, `radial-fan-deck`, `tilt-flip-polaroid`, `lens-drift-grid`, `services-showcase`, `glass-scene-dock`
+  - [ ] Scroll sims, galleries, bento/accordion: `scroll-reveal-image`, `cms-media-bento`, `cms-scroll-gallery`, `interactive-media-accordion`, `scroll-timeline`, `infinite-image-gallery`, `spiral-media-gallery`, `3d-flow-gallery`, `circular-gallery`, `editorial-image-stack`
+  - [ ] Auto-motion carousels/marquees/reveals: `vertical-image-marquee`, `cinematic-card-carousel`, `segmented-image-carousel`, `arc-carousel`, `arcwave-carousel`, `streamline-carousel`, `depth-carousel-3d`, `wavy-flow-carousel`, `team-slide-reveal`, `hover-transition`, `radial-fan-deck`, `tilt-flip-polaroid`, `lens-drift-grid`, `services-showcase`
 - [ ] **A3.3 — P2 (play-once or hover/focus-to-play, capped)**
-  - [ ] Cursors/effects: `magic-cursor-pro`, `elastic-blob-cursor`, `electric-vijdi-cursor`, `chromatic-cursor`, `geometric-trail-cursor`
+  - [ ] Cursors/effects: `elastic-blob-cursor`, `electric-vijdi-cursor`, `chromatic-cursor`, `geometric-trail-cursor`
   - [ ] Animated text/interaction: `gsap-text`, `text-morph`, `shake-text`, `encrypted-text`, `random-text-reveal`, `text-reveal`, `rolling-text`, `animated-metric`, `motion-hamburger`, `animated-pill-button`, `burn-plus`, `bookshelf`, `liquid-reveal-button`, `curved-inline-type`, `character-field`, `hover-cards`, `fanned-deck` (as needed)
 - [ ] **A3.4 — P3 (live allowed, low cost, in-view only)**
   - [ ] All basic primitives in `basic-component-card-slugs.ts` via `BasicComponentCardPreview` remain lightweight live/static-miniature per policy.
@@ -130,7 +130,7 @@ Captured: **2026-11-13** (local). Command: `pnpm --filter web build` (Next.js 16
 
 - **Route table (from build log):** Next 16/Turbopack output lists route types but does **not** emit legacy per-route `Size` / `First Load JS` columns in this run.
   - `○ /experience/components` — Static
-  - `● /experience/components/[slug]` — SSG via `generateStaticParams` (150 paths shown in build log, e.g. `/experience/components/hover-trail`, `.../chromatic-cursor`, `.../magic-cursor-pro`, +147 more)
+  - `● /experience/components/[slug]` — SSG via `generateStaticParams` (150 paths shown in build log, e.g. `/experience/components/hover-trail`, `.../chromatic-cursor`, +147 more)
   - `● /docs/components/[slug]` — SSG (150 paths)
   - `○ /demo/masked-arc-preloader` — Static (and other demo routes static/dynamic as listed)
   - `ƒ /experience/components/opengraph-image` — Dynamic (edge runtime warning shown during build)
@@ -212,8 +212,6 @@ Legend: deps/tech flags are **code-based** (card preview + underlying UI/compone
 | `liquid-chrome-button` | yes | `.../liquid-chrome-button-card-preview.tsx`, `packages/ui/src/components/liquid-chrome-button.tsx` | `canvas/WebGL`, `RAF/timers` | not uniquely attributable |
 | `text-video-mask` | yes | `packages/ui/src/components/text-video-mask.tsx` (direct; card uses remote video URL) | `video`, `canvas/WebGL` | `0a774d74f4b44cb8.js` raw 1,231,811 / gzip 332,300 (shared, 9 candidates) |
 | `focus-carousel` | yes | `.../focus-carousel-card-preview.tsx`, `packages/ui/src/components/focus-carousel.tsx` | `video`, `RAF/timers`, `framer-motion`, `three/WebGL` (code refs) | not uniquely attributable |
-| `ambient-strip` | yes | `.../ambient-strip-card-preview.tsx`, `packages/ui/src/components/ambient-strip.tsx` | `video`, `canvas/WebGL`, `RAF/timers`, `framer-motion` | not uniquely attributable |
-| `curve-wall` | yes | `.../curve-wall-card-preview.tsx`, `packages/ui/src/components/curve-wall.tsx` | `video`, `RAF/timers` | not uniquely attributable |
 | `media-text-hover` | yes | `.../media-text-hover-card-preview.tsx`, `packages/ui/src/components/media-text-hover.tsx` | `video` (if media), `framer-motion` | not uniquely attributable |
 | `noiser` | yes | `.../noiser-card-preview.tsx`, `packages/ui/src/components/noiser.tsx` | `RAF/timers` (SVG/filter animation pattern) | not uniquely attributable |
 
@@ -235,7 +233,6 @@ Legend: deps/tech flags are **code-based** (card preview + underlying UI/compone
 | `interactive-media-accordion` | yes | `.../interactive-media-accordion-card-preview.tsx`, `packages/ui/src/components/interactive-media-accordion.tsx` | `RAF/timers`, `framer-motion`, `video` | not uniquely attributable |
 | `scroll-timeline` | yes | `.../scroll-timeline-card-preview.tsx`, `packages/ui/src/components/scroll-timeline.tsx` | `RAF/timers`, `canvas/WebGL`, `framer-motion`, `three/WebGL` (code refs) | not uniquely attributable |
 | `infinite-image-gallery` | yes | `.../infinite-image-gallery-card-preview.tsx`, `packages/ui/src/components/infinite-image-gallery.tsx` | `RAF/timers`, `framer-motion` | not uniquely attributable |
-| `orbit-spiral-gallery` | yes | `.../orbit-spiral-gallery-card-preview.tsx`, `packages/ui/src/components/orbit-spiral-gallery.tsx` | `canvas/WebGL`, `three/WebGL` | not uniquely attributable |
 | `spiral-media-gallery` | yes | `.../spiral-media-gallery-card-preview.tsx`, `packages/ui/src/components/spiral-media-gallery.tsx` | `RAF/timers` | not uniquely attributable |
 | `3d-flow-gallery` | yes | `.../3d-flow-gallery-card-preview.tsx`, `packages/ui/src/components/3d-flow-gallery.tsx` | `RAF/timers`, `canvas/WebGL`, `three/WebGL` | not uniquely attributable |
 | `circular-gallery` | yes | `.../circular-gallery-card-preview.tsx`, `packages/ui/src/components/circular-gallery.tsx` | `RAF/timers`, `canvas/WebGL`, `framer-motion`, `three/WebGL` | not uniquely attributable |
@@ -254,7 +251,6 @@ Legend: deps/tech flags are **code-based** (card preview + underlying UI/compone
 | `tilt-flip-polaroid` | yes | `.../tilt-flip-polaroid-card-preview.tsx`, `packages/ui/src/components/tilt-flip-polaroid.tsx` | `RAF/timers`, `framer-motion` | not uniquely attributable |
 | `lens-drift-grid` | yes | `.../lens-drift-grid-card-preview.tsx`, `packages/ui/src/components/lens-drift-grid.tsx` | `RAF/timers`, `canvas/WebGL`, `framer-motion` | not uniquely attributable |
 | `services-showcase` | yes | `.../services-showcase-card-preview.tsx`, `packages/ui/src/components/services-showcase.tsx` | `RAF/timers`, `three/WebGL` (code refs) | not uniquely attributable |
-| `glass-scene-dock` | yes | `.../glass-scene-dock-card-preview.tsx`, `packages/ui/src/components/glass-scene-dock.tsx` | `framer-motion` | not uniquely attributable |
 
 #### Flags (A3 list validation)
 

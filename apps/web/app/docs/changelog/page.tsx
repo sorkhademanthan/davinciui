@@ -120,7 +120,7 @@ export default function ChangelogPage() {
             themselves on touch devices and never block interaction:
           </p>
           <DocsSnippet
-            code={`pnpm dlx shadcn@latest add @davinciui/magic-cursor-pro`}
+            code={`pnpm dlx shadcn@latest add @davinciui/chromatic-cursor`}
           />
           <p className="text-sm leading-6 text-muted-foreground">
             Browse the full set in{" "}
@@ -181,8 +181,8 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
 
         <Section title="August 2026 — First components" id="august-2026-first">
           <p className="text-sm leading-6 text-muted-foreground">
-            The registry opened with its first four pieces — text-morph,
-            hover-transition, lens-drift-grid, and orbit-spiral-gallery —
+            The registry opened with its first three pieces — text-morph,
+            hover-transition, and lens-drift-grid —
             establishing the copy-paste distribution model under the{" "}
             <code className="font-mono">@davinciui</code> namespace. See{" "}
             <Link href="/docs/registry" className="underline underline-offset-4">

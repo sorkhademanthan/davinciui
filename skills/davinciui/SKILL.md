@@ -44,11 +44,11 @@ Verify these; fix before adding components, not after:
 
 - **Text Animations:** text-morph, encrypted-text, gsap-text, glitch-liquid-text, media-text-hover, shader-text, text-video-mask, random-text-reveal, text-reveal, shake-text, rolling-text
 - **Hero Backgrounds:** silk-aurora, ink-flow, soft-fluid-gradient, neon-mesh-bg, spectra-noise, sunlight-effect, liquid-chrome, character-field, pixel-flow
-- **Premium Components:** hover-transition, lens-drift-grid, interactive-media-accordion, scroll-reveal-image, scroll-timeline, orbit-spiral-gallery, arc-carousel, ambient-strip, tilt-flip-polaroid
+- **Premium Components:** hover-transition, lens-drift-grid, interactive-media-accordion, scroll-reveal-image, scroll-timeline, arc-carousel, tilt-flip-polaroid
 - **Visual Effects:** burn-plus, cinematic-card-carousel, vertical-image-marquee, hover-cards, services-showcase
-- **Cursor Effects:** chromatic-cursor, magic-cursor-pro, electric-vijdi-cursor, elastic-blob-cursor, tubes-cursor, geometric-trail-cursor
+- **Cursor Effects:** chromatic-cursor, electric-vijdi-cursor, elastic-blob-cursor, tubes-cursor, geometric-trail-cursor
 - **Preloaders:** fill-preloader, pixel-preloader, editorial-wipe-preloader, cinematic-panel-preloader
-- **Interactions:** glass-scene-dock, liquid-reveal-button, animated-pill-button, team-slide-reveal
+- **Interactions:** liquid-reveal-button, animated-pill-button, team-slide-reveal
 - **Motion:** wave-bars-loader, motion-hamburger, liquid-chrome-button, radial-fan-deck, animated-metric
 - **Sound:** ambient-audio-toggle, interaction-sound-kit, voice-recorder, keyboard-command-sounds, upload-sound-status
 - **Primitives (shadcn-compatible):** Actions (button-group, toggle-group), Forms (date-picker, input-group, input-otp, native-select), Navigation (navigation-menu), Overlays (alert-dialog, dropdown-menu, context-menu, hover-card), Layout (aspect-ratio, scroll-area), Data Display (message-scroller)
