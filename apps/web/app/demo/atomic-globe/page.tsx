@@ -7,7 +7,7 @@ import {
 
 export default function AtomicGlobeDemo() {
   const [theme, setTheme] = useState<GlobeTheme>("midnight");
-  const dark = theme === "midnight" || theme === "aurora";
+  const dark = theme === "midnight" || theme === "aurora" || theme === "atlas";
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       <AtomicGlobe key={theme} theme={theme} />
@@ -21,25 +21,27 @@ export default function AtomicGlobeDemo() {
           borderColor: dark ? "#ffffff24" : "#0000001f",
         }}
       >
-        {(["midnight", "aurora", "daylight", "paper"] as const).map((value) => (
-          <button
-            type="button"
-            key={value}
-            aria-pressed={value === theme}
-            onClick={() => setTheme(value)}
-            className="cursor-pointer rounded-full px-3 py-2 capitalize"
-            style={
-              value === theme
-                ? {
-                    background: dark ? "#edf2f5" : "#262b32",
-                    color: dark ? "#10202b" : "#fff",
-                  }
-                : undefined
-            }
-          >
-            {value}
-          </button>
-        ))}
+        {(["midnight", "aurora", "daylight", "paper", "atlas"] as const).map(
+          (value) => (
+            <button
+              type="button"
+              key={value}
+              aria-pressed={value === theme}
+              onClick={() => setTheme(value)}
+              className="cursor-pointer rounded-full px-2 sm:px-3 py-2 capitalize"
+              style={
+                value === theme
+                  ? {
+                      background: dark ? "#edf2f5" : "#262b32",
+                      color: dark ? "#10202b" : "#fff",
+                    }
+                  : undefined
+              }
+            >
+              {value}
+            </button>
+          ),
+        )}
       </div>
     </main>
   );

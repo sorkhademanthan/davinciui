@@ -14,7 +14,7 @@ export async function AtomicGlobeDocs() {
   return (
     <DocsPageLayout
       title="Atomic Globe"
-      description="Explore a globe made of luminous particles. Hover over a country to trace its borders, drag to rotate, or select a city to fly to it."
+      description="Explore a globe made of luminous particles. Hover over a country to trace its borders, drag and release to spin, or select a city to fly to it."
       fullWidthPreview
       hideDefaultPreviewVariant
       hideExamples
@@ -32,7 +32,7 @@ export async function AtomicGlobeDocs() {
           name: "theme / colors",
           type: "GlobeTheme / Partial<Palette>",
           description:
-            "Choose midnight, aurora, daylight, or paper. Override background, land, accent, and ink with hex colours.",
+            "Choose midnight, aurora, daylight, paper, or atlas. Atlas pairs copper particles with latitude and longitude lines. Override background, land, accent, and ink with hex colours.",
         },
         {
           name: "places / routes",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 
-export type GlobeTheme = "midnight" | "aurora" | "daylight" | "paper";
+export type GlobeTheme = "midnight" | "aurora" | "daylight" | "paper" | "atlas";
 type Formation = "sweep" | "bloom" | "scatter" | "drift" | "instant";
 type CursorEffect = "sonar" | "halo" | "wake";
 type RouteStyle = "solid" | "dashed" | "beads" | "pulse" | "comet";
@@ -47,6 +47,12 @@ export interface AtomicGlobeProps {
   style?: CSSProperties;
 }
 const palettes: Record<GlobeTheme, Palette> = {
+  atlas: {
+    background: "#211919",
+    land: "#edc699",
+    accent: "#fc9164",
+    ink: "#fff1df",
+  },
   midnight: {
     background: "#090e1e",
     land: "#d4dfff",
@@ -73,6 +79,13 @@ const palettes: Record<GlobeTheme, Palette> = {
   },
 };
 const presets = {
+  atlas: {
+    formation: "sweep",
+    cursor: "halo",
+    route: "dashed",
+    marker: "pin",
+    density: 132000,
+  },
   midnight: {
     formation: "bloom",
     cursor: "halo",
@@ -230,7 +243,7 @@ export function AtomicGlobe({
   formation,
   cursorEffect,
   marker,
-  pinIcon = "needle",
+  pinIcon = theme === "atlas" ? "diamond" : "needle",
   density,
   pointSize = 1.5,
   rotationSpeed = 0.055,
@@ -249,6 +262,8 @@ export function AtomicGlobe({
     tip = useRef<HTMLDivElement>(null);
   const focus = useRef<GlobePlace | null>(null),
     callback = useRef(onCountryHover);
+  const markerHover = useRef(false);
+  const markerFocus = useRef(false);
   const [selected, setSelected] = useState<GlobePlace | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -264,6 +279,14 @@ export function AtomicGlobe({
   const open = (place: GlobePlace | null) => {
     focus.current = place;
     setSelected(place);
+  };
+  const dismiss = () => {
+    const index = places.findIndex((place) => place.id === focus.current?.id);
+    open(null);
+    const button = labels.current[index];
+    (button && !button.hidden ? button : canvas.current)?.focus({
+      preventScroll: true,
+    });
   };
   useEffect(() => {
     const root = host.current!,
@@ -353,14 +376,21 @@ export function AtomicGlobe({
       depthWrite: false,
       uniforms: {
         countries: { value: countries },
+        atlas: { value: theme === "atlas" ? 1 : 0 },
         picked: uniforms.picked,
         accent: uniforms.accent,
       },
       vertexShader: `varying vec3 local; void main(){local=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `uniform sampler2D countries;uniform float picked;uniform vec3 accent;varying vec3 local;
+      fragmentShader: `uniform sampler2D countries;uniform float picked,atlas;uniform vec3 accent;varying vec3 local;
         void main(){vec3 p=normalize(local);vec2 uv=vec2(fract(atan(p.x,p.z)/6.2831853+.5),.5-asin(clamp(p.y,-1.,1.))/3.14159265);
-        if(abs(texture2D(countries,uv).r*255.-picked)>.5)discard;
-        gl_FragColor=vec4(accent,.32);
+        float selected = 1.-step(.5,abs(texture2D(countries,uv).r*255.-picked));
+        // A 30-degree graticule with screen-space antialiasing.
+        vec2 cell = uv*vec2(12.,6.);
+        vec2 edge = abs(fract(cell+.5)-.5)/max(fwidth(cell),vec2(.0001));
+        float line = 1.-smoothstep(.15,1.05,min(edge.x,edge.y));
+        float alpha = max(.32*selected,atlas*line*.28);
+        if(alpha<.005) discard;
+        gl_FragColor=vec4(accent,alpha);
         #include <colorspace_fragment>
         }`,
     });
@@ -467,7 +497,10 @@ export function AtomicGlobe({
       py = 0,
       downX = 0,
       downY = 0,
-      vel = 0,
+      yawSpeed = 0,
+      pitchSpeed = 0,
+      lastMove = 0,
+      resumeAt = 0,
       previousId = 0;
     const globePoint = new THREE.Vector3(),
       oldHit = new THREE.Vector3(),
@@ -477,7 +510,7 @@ export function AtomicGlobe({
     function pick(id: number) {
       const item = COUNTRIES[id - 1];
       uniforms.picked.value = item && countryTooltips ? id : -1;
-      shell.visible = uniforms.picked.value > 0;
+      shell.visible = theme === "atlas" || uniforms.picked.value > 0;
       tooltip.hidden = !item || !countryTooltips;
       if (id !== previousId) {
         previousId = id;
@@ -510,7 +543,9 @@ export function AtomicGlobe({
       downX = px;
       downY = py;
       moved = false;
-      vel = 0;
+      yawSpeed = pitchSpeed = 0;
+      lastMove = e.timeStamp;
+      el.style.cursor = "grabbing";
       el.setPointerCapture(e.pointerId);
       open(null);
     }
@@ -520,18 +555,40 @@ export function AtomicGlobe({
         y = py;
       locate(e);
       if (drag !== null) {
-        moved ||= Math.hypot(px - downX, py - downY) > 3;
-        yaw += (px - x) / radius;
-        vel = THREE.MathUtils.clamp(((px - x) / radius) * 35, -2, 2);
-        if (verticalTilt)
-          pitch = THREE.MathUtils.clamp(pitch + (py - y) / radius, -1.48, 1.48);
+        if (!moved && Math.hypot(px - downX, py - downY) < 4) return;
+        const dx = (px - (moved ? x : downX)) / radius;
+        const dy = verticalTilt ? (py - (moved ? y : downY)) / radius : 0;
+        moved = true;
+        const elapsed = Math.max(0.004, (e.timeStamp - lastMove) / 1000);
+        const blend = 1 - Math.exp(-elapsed * 24);
+        yaw += dx;
+        pitch = THREE.MathUtils.clamp(pitch + dy, -1.48, 1.48);
+        yawSpeed = THREE.MathUtils.lerp(
+          yawSpeed,
+          THREE.MathUtils.clamp(dx / elapsed, -4, 4),
+          blend,
+        );
+        pitchSpeed = THREE.MathUtils.lerp(
+          pitchSpeed,
+          THREE.MathUtils.clamp(dy / elapsed, -3, 3),
+          blend,
+        );
+        lastMove = e.timeStamp;
       }
     }
     function release(e: PointerEvent) {
       if (drag !== e.pointerId) return;
       drag = null;
-      pointer =
-        e.type !== "pointercancel" && (!moved || e.pointerType === "mouse");
+      const cancelled = e.type !== "pointerup";
+      el.style.cursor = "grab";
+      pointer = !moved && !cancelled;
+      const releaseGain =
+        cancelled || !moved || motion.matches
+          ? 0
+          : Math.exp(-Math.max(0, e.timeStamp - lastMove) / 65);
+      yawSpeed *= releaseGain;
+      pitchSpeed *= releaseGain;
+      resumeAt = performance.now() + 700;
       if (el.hasPointerCapture(e.pointerId))
         el.releasePointerCapture(e.pointerId);
     }
@@ -547,6 +604,8 @@ export function AtomicGlobe({
       if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
         return;
       e.preventDefault();
+      yawSpeed = pitchSpeed = 0;
+      resumeAt = performance.now() + 900;
       open(null);
       pointer = false;
       if (e.key === "ArrowLeft") yaw -= 0.16;
@@ -563,6 +622,7 @@ export function AtomicGlobe({
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", release);
     el.addEventListener("pointercancel", release);
+    el.addEventListener("lostpointercapture", release);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("keydown", key);
     function draw(now: number) {
@@ -574,6 +634,7 @@ export function AtomicGlobe({
       const blend = still ? 1 : 1 - Math.exp(-dt * 6);
       const place = focus.current;
       if (place) {
+        yawSpeed = pitchSpeed = 0;
         yaw +=
           Math.atan2(
             Math.sin(-place.lng * RAD - yaw),
@@ -581,10 +642,24 @@ export function AtomicGlobe({
           ) * blend;
         pitch += (place.lat * RAD - pitch) * blend;
       } else if (drag === null) {
-        if (!pointer && !still) {
-          yaw += (rotationSpeed + vel) * dt;
-          vel *= Math.exp(-dt * 5);
-          if (springBack) pitch += (0.32 - pitch) * (1 - Math.exp(-dt * 1.4));
+        const overGlobe =
+          pointer && Math.hypot(px - w / 2, py - h / 2) <= radius;
+        if (still || overGlobe || markerHover.current || markerFocus.current) {
+          yawSpeed = pitchSpeed = 0;
+        } else {
+          const damping = Math.exp(-5 * dt);
+          yaw += (yawSpeed * (1 - damping)) / 5;
+          pitch = THREE.MathUtils.clamp(
+            pitch + (pitchSpeed * (1 - damping)) / 5,
+            -1.48,
+            1.48,
+          );
+          yawSpeed *= damping;
+          pitchSpeed *= damping;
+          if (now >= resumeAt) {
+            yaw += rotationSpeed * dt;
+            if (springBack) pitch += (0.32 - pitch) * (1 - Math.exp(-dt * 1.4));
+          }
         }
       }
       group.rotation.set(pitch, yaw, 0);
@@ -660,6 +735,7 @@ export function AtomicGlobe({
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", release);
       el.removeEventListener("pointercancel", release);
+      el.removeEventListener("lostpointercapture", release);
       el.removeEventListener("pointerleave", leave);
       el.removeEventListener("keydown", key);
       geometry.dispose();
@@ -746,6 +822,18 @@ export function AtomicGlobe({
           }}
           hidden
           type="button"
+          onPointerEnter={() => {
+            markerHover.current = true;
+          }}
+          onPointerLeave={() => {
+            markerHover.current = false;
+          }}
+          onFocus={() => {
+            markerFocus.current = true;
+          }}
+          onBlur={() => {
+            markerFocus.current = false;
+          }}
           onClick={() => open(p)}
           aria-label={"Explore " + p.name}
           style={{
@@ -793,7 +881,7 @@ export function AtomicGlobe({
         <aside
           aria-label={selected.name}
           onKeyDown={(e) => {
-            if (e.key === "Escape") open(null);
+            if (e.key === "Escape") dismiss();
           }}
           style={{
             ...pill,
@@ -812,7 +900,7 @@ export function AtomicGlobe({
             autoFocus
             type="button"
             aria-label="Close place details"
-            onClick={() => open(null)}
+            onClick={dismiss}
             style={{ float: "right", cursor: "pointer" }}
           >
             ×
