@@ -24,6 +24,7 @@ export const DOCS_SLUGS = [
   "switch",
   "skeleton",
   "spinner",
+  "ascii-wake",
   "wave-bars-loader",
   "progress",
   "toast",

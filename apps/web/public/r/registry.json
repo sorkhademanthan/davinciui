@@ -49,6 +49,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "ascii-wake",
+      "type": "registry:ui"
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui"
     },

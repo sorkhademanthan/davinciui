@@ -134,6 +134,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "morphing-orb-loader": "Motion",
   "atomic-globe": "Premium Components",
   "particle-morph": "Premium Components",
+  "ascii-wake": "Interactions",
   "wave-bars-loader": "Motion",
   "wavy-flow-carousel": "Premium Components",
 };

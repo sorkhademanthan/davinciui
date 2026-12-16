@@ -196,6 +196,7 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
     height: "tall",
     stageBackground: "plain",
   },
+  "ascii-wake": { height: "tall", stageBackground: "plain" },
   "hover-trail": {
     height: "tall",
     stageBackground: "plain",
