@@ -302,6 +302,14 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "spinner",
     addedAt: "2026-09-04",
   },
+  "ascii-wake": {
+    title: "ASCII Wake",
+    description: "A dotted butterfly with pointer-reactive characters and click ripples.",
+    category: "Interactions",
+    slug: "ascii-wake",
+    previewImage: "/preview-stills/ascii-wake.webp",
+    addedAt: "2026-12-15",
+  },
   "wave-bars-loader": {
     title: "Wave Bars Loader",
     description:

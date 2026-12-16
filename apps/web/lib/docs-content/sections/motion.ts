@@ -269,6 +269,7 @@ export const motion: Record<string, string> = {
     "One continuous spring position drives the stack, so cards grow toward the phone and shrink as they leave with no per-card animations to desync. Drag follows the pointer with velocity-based settling, wheel deltas move the position directly and snap on idle, and the phone screen reveals incoming media with a liquid clip while the outgoing media settles at a smaller scale. Reduced motion swaps the spring and liquid reveal for short fades and stops autoplay.",
   "particle-morph":
     "Each transition interpolates particles along curved control points for the full morph duration, with seeded dispersion and swirl plus layered simplex noise. A damped camera orbit, pointer easing, and an eased wheel zoom run alongside. Reduced motion caps morphs at 900ms, cuts dispersion and swirl to 30 percent, quietens the noise, and stops the idle camera orbit while keeping manual morphing and zoom.",
+  "ascii-wake": "Moving the pointer turns dots into tilted glyphs along its path. Each cell decays independently, and clicks send expanding rings through the mask.",
   "wave-bars-loader":
     "Four bars morph height through keyframes with linear easing; speed divides a 1.8s base duration, and paused freezes playback. A prefers-reduced-motion media query disables the animation, leaving static staircase heights.",
 };

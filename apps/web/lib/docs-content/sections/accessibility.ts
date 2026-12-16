@@ -269,6 +269,7 @@ export const accessibility: Record<string, string> = {
     "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
   "particle-morph":
     "The stage is a focusable button when click-to-morph is on, named with the current formation and the keyboard instructions, and marked aria-busy while transitioning. Enter, Space, and Right advance, Left goes back, and a polite live region announces the active formation. The status pill, zoom hint, canvas, and starfield are decorative and hidden from assistive tech. Reduced motion keeps every control available.",
+  "ascii-wake": "The canvas sits inside a named button or link. Keyboard activation sends a centered ripple. Reduced motion keeps the dotted print still.",
   "wave-bars-loader":
     "The wrapper uses role=status with aria-label, defaulting to Loading, and the bars are aria-hidden, so screen readers get one status announcement. The ariaLabel prop customizes the announced text.",
 };

@@ -110,6 +110,10 @@ const docsImportMap: Record<
     import("@/components/docs/spinner").then((m) => ({
       default: m.SpinnerDocs,
     })),
+  "ascii-wake": () =>
+    import("@/components/docs/ascii-wake").then((m) => ({
+      default: m.AsciiWakeDocs,
+    })),
   "wave-bars-loader": () =>
     import("@/components/docs/wave-bars-loader").then((m) => ({
       default: m.WaveBarsLoaderDocs,
