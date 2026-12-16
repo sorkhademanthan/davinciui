@@ -42,7 +42,6 @@ const footerGroups = [
     links: [
       { label: "Components", href: "/experience/components" },
       { label: "Blocks", href: "/blocks" },
-      { label: "Design system", href: "/design-system" },
     ],
   },
   {

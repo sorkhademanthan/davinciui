@@ -135,7 +135,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   category: "technology",
-  classification: "Design System",
+  classification: "UI Component Library",
   other: {
     "msapplication-TileImage": "/opengraph-image.png",
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {

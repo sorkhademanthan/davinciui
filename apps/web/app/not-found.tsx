@@ -14,7 +14,6 @@ const POPULAR_LINKS = [
   { label: "Components", href: "/experience/components" },
   { label: "Installation", href: "/docs/installation" },
   { label: "MCP setup", href: "/docs/mcp" },
-  { label: "Design system", href: "/design-system" },
 ] as const;
 
 export default function NotFound() {

@@ -56,16 +56,6 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
         }
     }, [])
 
-    const isDesignSystemActive =
-        pathname.startsWith("/design-system") ||
-        pathname.startsWith("/docs/foundations") ||
-        pathname.startsWith("/docs/tokens") ||
-        pathname.startsWith("/docs/theming") ||
-        pathname.startsWith("/docs/primitives") ||
-        pathname === "/docs" ||
-        pathname.startsWith("/docs/installation") ||
-        pathname.startsWith("/docs/quick-start") ||
-        pathname.startsWith("/docs/configuration")
     const isExperienceActive =
         pathname.startsWith("/experience") ||
         pathname.startsWith("/blocks") ||
@@ -80,7 +70,6 @@ export function SiteHeader({ sidebarToggle, landingGutter }: SiteHeaderProps) {
     const navItems = [
         { href: "/docs", label: "Docs", active: isDocsActive },
         { href: "/experience/components", label: "Components", active: isExperienceActive },
-        { href: "/design-system", label: "Design System", active: isDesignSystemActive },
         { href: "/blocks", label: "Blocks", active: pathname.startsWith("/blocks") || pathname.startsWith("/experience/blocks") },
         { href: "/docs/mcp", label: "MCP", active: pathname.startsWith("/docs/mcp") },
     ] as const

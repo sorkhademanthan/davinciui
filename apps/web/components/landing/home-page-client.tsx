@@ -95,10 +95,6 @@ const loadComponentWorkbench = () =>
   import("@/components/landing/component-workbench").then(
     (m) => m.ComponentWorkbench,
   );
-const loadDesignSystemWorkbench = () =>
-  import("@/components/landing/design-system-workbench").then(
-    (m) => m.DesignSystemWorkbench,
-  );
 const loadCustomWorkCta = () =>
   import("@/components/landing/custom-work-cta").then((m) => m.CustomWorkCta);
 
@@ -116,10 +112,6 @@ function DeferredPlaceholder({ height }: { height: string }) {
 const ComponentWorkbench = dynamic(loadComponentWorkbench, {
   ssr: false,
   loading: () => <DeferredPlaceholder height="h-[1100px] lg:h-[720px]" />,
-});
-const DesignSystemWorkbench = dynamic(loadDesignSystemWorkbench, {
-  ssr: false,
-  loading: () => <DeferredPlaceholder height="h-[900px] lg:h-[620px]" />,
 });
 const CustomWorkCta = dynamic(loadCustomWorkCta, {
   ssr: false,
@@ -469,12 +461,6 @@ export default function Home() {
             fallback={<DeferredPlaceholder height="h-[1100px] lg:h-[720px]" />}
           >
             <ComponentWorkbench />
-          </DeferredSection>
-          <DeferredSection
-            load={loadDesignSystemWorkbench}
-            fallback={<DeferredPlaceholder height="h-[900px] lg:h-[620px]" />}
-          >
-            <DesignSystemWorkbench />
           </DeferredSection>
         </LandingGutter>
       </main>

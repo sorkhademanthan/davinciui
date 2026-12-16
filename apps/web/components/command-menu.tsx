@@ -113,8 +113,8 @@ function flattenNavItems(groups: typeof navGroups) {
 }
 const allComponentItems = dedupeByHref(flattenNavItems(componentGroups)).sort((a, b) => a.title.localeCompare(b.title))
 
-// Phase 4: Search grouped by Design System / Experience (spec §17)
-function flattenNavigationSections(sections: typeof navigation.designSystem.sections) {
+// Phase 4: Search grouped by Experience (spec §17)
+function flattenNavigationSections(sections: typeof navigation.experience.sections) {
   const flat: { title: string; href: string; group: string }[] = []
   for (const sec of sections) {
     for (const item of sec.items) {
@@ -127,7 +127,6 @@ function flattenNavigationSections(sections: typeof navigation.designSystem.sect
   }
   return flat
 }
-const designSystemItems = flattenNavigationSections(navigation.designSystem.sections)
 const experienceItems = flattenNavigationSections(navigation.experience.sections)
 
 // Base and premium entries can describe the same route with the same title
@@ -241,17 +240,6 @@ const commandGroups: CommandMenuGroup[] = [
         icon: <span className="text-[13px] leading-none">𝕏</span>,
       }),
     ],
-  },
-  {
-    value: "Design System",
-    items: dedupeByHref(designSystemItems).map((item) =>
-      createItem("Design System", {
-        title: item.title,
-        subtitle: item.group,
-        href: item.href,
-        icon: <CircleDashed />,
-      }),
-    ),
   },
   {
     value: "Components",

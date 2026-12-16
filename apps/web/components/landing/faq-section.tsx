@@ -52,22 +52,18 @@ const faqs: Faq[] = [
       "Yes. Every component has a Markdown page, there is an llms.txt index, and an MCP server. Follow the MCP setup docs to let your AI install components correctly.",
   },
   {
-    q: "What's the difference between components, blocks and the design system?",
+    q: "What's the difference between components and blocks?",
     a: (
       <>
         Components handle one focused job — a cursor, a carousel, a text effect.{" "}
         <Link href="/blocks" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           Blocks
         </Link>{" "}
-        combine pieces into full sections like heroes and pricing. The{" "}
-        <Link href="/design-system" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
-          design system builder
-        </Link>{" "}
-        defines your tokens — palette, type, spacing — and exports production CSS or JSON.
+        combine pieces into full sections like heroes and pricing.
       </>
     ),
     plain:
-      "Components handle one focused job. Blocks combine pieces into full sections like heroes and pricing. The design system builder defines tokens and exports production CSS or JSON.",
+      "Components handle one focused job like a cursor, a carousel, or a text effect. Blocks combine pieces into full sections like heroes and pricing.",
   },
   {
     q: "Can I restyle everything?",

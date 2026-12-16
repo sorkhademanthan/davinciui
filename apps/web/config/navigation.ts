@@ -295,7 +295,6 @@ export const navigation = {
 export const primaryNav = [
   { label: "Docs", href: "/docs" },
   { label: "Components", href: "/experience/components" },
-  { label: "Design System", href: "/design-system" },
 ] as const
 
 export function isDesignSystemPath(pathname: string) {

@@ -6,7 +6,6 @@ export type SiteNavItem = {
 export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
   { href: "/docs", label: "Docs" },
   { href: "/experience/components", label: "Components" },
-  { href: "/design-system", label: "Design System" },
   { href: "/blocks", label: "Blocks" },
   { href: "/docs/mcp", label: "MCP" },
 ] as const;
@@ -33,14 +32,6 @@ export function isSiteNavItemActive(pathname: string, href: string): boolean {
         pathname.startsWith("/docs/motion") ||
         pathname.startsWith("/docs/scroll") ||
         pathname.startsWith("/docs/registry")
-      );
-    case "/design-system":
-      return (
-        pathname.startsWith("/design-system") ||
-        pathname.startsWith("/docs/foundations") ||
-        pathname.startsWith("/docs/tokens") ||
-        pathname.startsWith("/docs/theming") ||
-        pathname.startsWith("/docs/primitives")
       );
     case "/blocks":
       return (
