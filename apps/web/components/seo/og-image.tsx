@@ -11,19 +11,19 @@ const albertSans600 = fetch(
 const INK = "#F5F8FF";
 const DEFAULT_TAGS = ["Tailwind CSS", "Framer Motion", "TypeScript"];
 
-/** The DavinciUI three-tile mark used across the app and component cards. */
+/** The DavinciUI leaf mark used across the app and component cards. */
 function Mark({ size = 52, color = INK }: { size?: number; color?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="380 350 500 520"
+      viewBox="1421.6 1080 2213.4 2701"
       width={size}
       height={size}
+      preserveAspectRatio="xMidYMid meet"
     >
-      <g fill={color}>
-        <path d="M493 376 C467 383 448 394 430 411 C417 432 409 454 409 460 L409 749 C414 769 421 785 431 800 C447 816 464 827 478 833 C489 836 501 838 586 838 C603 828 610 817 610 813 L610 695 C610 651 584 614 543 600 C531 596 525 591 525 584 C525 576 531 571 544 567 C586 554 610 519 610 474 L610 401 C610 389 601 379 589 376 Z" />
-        <rect x="634" y="376" width="210" height="206" rx="42" />
-        <rect x="634" y="633" width="210" height="205" rx="42" />
+      <g fill={color} transform="translate(0 5000) scale(1 -1)">
+        <path d="M1520 3854 c0 -85 32 -241 71 -346 78 -211 206 -405 389 -588 129 -130 243 -221 415 -330 379 -241 496 -331 600 -465 175 -224 220 -471 128 -703 -14 -35 -23 -65 -21 -68 10 -10 170 121 242 197 126 134 207 282 264 486 25 91 27 111 27 288 -1 178 -2 197 -29 295 -49 177 -109 300 -207 425 -190 243 -495 395 -889 444 -47 6 -150 15 -230 21 -252 18 -379 51 -500 128 -71 45 -156 133 -210 216 -24 36 -44 66 -46 66 -2 0 -4 -30 -4 -66z" />
+        <path d="M1424 2944 c3 -26 6 -424 6 -886 l0 -839 638 3 637 4 95 26 c98 27 150 47 150 57 0 3 -13 20 -28 36 -38 42 -289 321 -332 369 -19 22 -64 72 -100 111 -36 39 -162 178 -280 310 -561 623 -773 855 -783 855 -6 0 -7 -20 -3 -46z" />
       </g>
     </svg>
   );
