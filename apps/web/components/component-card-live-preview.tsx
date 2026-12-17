@@ -662,14 +662,13 @@ export function ComponentCardLivePreview({
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
-    let slot: ReturnType<typeof registerLivePreviewSlot> | undefined;
-    slot = registerLivePreviewSlot(slug, host, () => {
-      setSlotAllowed(slot?.isAllowed() ?? false);
+    const slot = registerLivePreviewSlot(slug, host, () => {
+      setSlotAllowed(slot.isAllowed());
     });
     slot.update(shouldRender);
     setSlotAllowed(slot.isAllowed());
     return () => {
-      slot?.unregister();
+      slot.unregister();
     };
   }, [slug, shouldRender]);
 
