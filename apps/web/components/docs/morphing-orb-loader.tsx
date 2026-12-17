@@ -60,10 +60,16 @@ export async function MorphingOrbLoaderDocs() {
             "Playback multiplier. Defaults to 1. Set to 0 to hold the current frame.",
         },
         {
+          name: "theme",
+          type: "OrbTheme",
+          description:
+            'Follows the surrounding page theme ("system" by default) or forces "light" or "dark".',
+        },
+        {
           name: "background",
           type: "string",
           description:
-            "Any CSS background, including transparent. Defaults to #050505.",
+            "Any CSS background, including transparent. Defaults to the resolved theme background: #050505 in dark, #ffffff in light.",
         },
         {
           name: "label",

@@ -24,15 +24,43 @@ export const orbShapes = [
 ] as const;
 export type OrbShape = "classic" | "extended" | (typeof orbShapes)[number];
 
+export type OrbTheme = "light" | "dark" | "system";
+
 export interface MorphingOrbLoaderProps {
   preset?: OrbPreset;
   shape?: OrbShape;
   scale?: number;
   speed?: number;
+  /** Follow the surrounding page theme, or force a colour scheme. */
+  theme?: OrbTheme;
+  /** Any CSS background, including transparent. Defaults to the resolved theme background. */
   background?: string;
   label?: string;
   className?: string;
   style?: CSSProperties;
+}
+
+const defaultBackgrounds = { light: "#ffffff", dark: "#050505" } as const;
+
+function resolveOrbTheme(
+  theme: OrbTheme,
+  stage: HTMLElement | null,
+): "light" | "dark" {
+  if (theme !== "system") return theme;
+  for (let node: HTMLElement | null = stage; node; node = node.parentElement) {
+    const scope = node.dataset.previewTheme ?? node.dataset.theme;
+    if (scope === "light" || scope === "dark") return scope;
+    if (node.classList.contains("light")) return "light";
+    if (node.classList.contains("dark")) return "dark";
+  }
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
 }
 
 const vertex = `
@@ -49,6 +77,7 @@ varying vec2 uv;
 uniform float time;
 uniform float palette;
 uniform float pixel;
+uniform float light;
 uniform vec3 morph;
 
 vec3 spectrum(float heat) {
@@ -71,9 +100,10 @@ vec3 spectrum(float heat) {
     cold = vec3(.87,.16,.025); hot = vec3(.96,.74,.05);
     ice = vec3(1.,.81,.53); flare = vec3(1.,1.,.81);
   }
-  vec3 base = vec3(.018,.009,.035);
-  if (heat < 0.) return mix(mix(base,cold,smoothstep(.015,.53,-heat)),ice,smoothstep(.52,1.05,-heat));
-  return mix(mix(base,hot,smoothstep(.03,.64,heat)),flare,smoothstep(.63,1.08,heat));
+  vec3 base = mix(vec3(.018,.009,.035),vec3(.82,.84,.97),light);
+  float peak = mix(1.,.45,light);
+  if (heat < 0.) return mix(mix(base,cold,smoothstep(.015,.53,-heat)),ice,smoothstep(.52,1.05,-heat)*peak);
+  return mix(mix(base,hot,smoothstep(.03,.64,heat)),flare,smoothstep(.63,1.08,heat)*peak);
 }
 
 float radius(float shape, float a) {
@@ -120,6 +150,7 @@ void main() {
   float outside = max(0.,d);
   float bloomDistance = mix(outside,max(0.,length(uv)-.44),smoothstep(.0,.33,outside));
   float halo = .68*exp(-outside*15.)+.31*exp(-bloomDistance*6.);
+  halo *= 1.-smoothstep(.68,1.,length(uv));
   float coverage = 1.-smoothstep(-pixel,pixel,d);
   vec3 edge = mix(glow,spectrum(.66+.35*side),exp(-outside*105.));
   float alpha = mix(halo,1.,coverage);
@@ -141,21 +172,50 @@ export function MorphingOrbLoader({
   shape = "classic",
   scale = 0.8,
   speed = 1,
-  background = "#050505",
+  theme = "system",
+  background,
   label = "Loading",
   className,
   style,
 }: MorphingOrbLoaderProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const settings = useRef({ preset, shape, speed });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const settings = useRef({ preset, shape, speed, light: 0 });
   const refresh = useRef<() => void>(() => {});
   const [generation, setGeneration] = useState(0);
   const [ready, setReady] = useState(false);
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(
+    theme === "light" ? "light" : "dark",
+  );
 
   useEffect(() => {
-    settings.current = { preset, shape, speed };
+    if (theme !== "system") {
+      setResolvedTheme(theme);
+      return;
+    }
+    const stage = stageRef.current;
+    if (!stage) return;
+    const resolve = () => setResolvedTheme(resolveOrbTheme(theme, stage));
+    const observer = new MutationObserver(resolve);
+    for (let node: HTMLElement | null = stage; node; node = node.parentElement) {
+      observer.observe(node, {
+        attributes: true,
+        attributeFilter: ["class", "data-theme", "data-preview-theme"],
+      });
+    }
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    resolve();
+    mediaQuery.addEventListener("change", resolve);
+    return () => {
+      observer.disconnect();
+      mediaQuery.removeEventListener("change", resolve);
+    };
+  }, [theme]);
+
+  useEffect(() => {
+    settings.current = { preset, shape, speed, light: resolvedTheme === "light" ? 1 : 0 };
     refresh.current();
-  }, [preset, shape, speed]);
+  }, [preset, shape, speed, resolvedTheme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -194,6 +254,7 @@ export function MorphingOrbLoader({
     const palette = gl.getUniformLocation(program, "palette");
     const morph = gl.getUniformLocation(program, "morph");
     const pixel = gl.getUniformLocation(program, "pixel");
+    const light = gl.getUniformLocation(program, "light");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0,
       elapsed = 0,
@@ -226,6 +287,7 @@ export function MorphingOrbLoader({
       gl.uniform1f(time, elapsed);
       gl.uniform1f(palette, orbPresets.indexOf(settings.current.preset));
       gl.uniform1f(pixel, 1 / Math.max(1, canvas.width));
+      gl.uniform1f(light, settings.current.light);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!motion.matches && rate > 0) frame = requestAnimationFrame(draw);
     }
@@ -283,8 +345,11 @@ export function MorphingOrbLoader({
   }, [generation]);
 
   const [cold, hot] = fallbackColors[preset];
+  const isDark = resolvedTheme === "dark";
+  const resolvedBackground = background ?? defaultBackgrounds[resolvedTheme];
   return (
     <div
+      ref={stageRef}
       className={className}
       role={label ? "status" : undefined}
       aria-label={label || undefined}
@@ -297,7 +362,7 @@ export function MorphingOrbLoader({
         placeItems: "center",
         overflow: "hidden",
         containerType: "size",
-        background,
+        background: resolvedBackground,
         ...style,
       }}
     >
@@ -315,7 +380,7 @@ export function MorphingOrbLoader({
               position: "absolute",
               inset: "26%",
               borderRadius: "37%",
-              background: `linear-gradient(145deg,#101020,${cold} 50%,#fff)`,
+              background: `linear-gradient(145deg,${isDark ? "#101020" : "#e8eaf8"},${cold} 50%,#fff)`,
               boxShadow: `0 0 3px 2px ${hot}, 0 0 24px ${cold}`,
             }}
           />
