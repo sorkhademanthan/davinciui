@@ -754,6 +754,15 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/morphing-orb-loader.webp",
     addedAt: "2026-12-15",
   },
+  "helix-scroll-gallery": {
+    title: "Helix Scroll Gallery",
+    description: "A scroll-driven spiral of photographs with perspective and depth shading.",
+    category: "Scroll",
+    extraCategories: ["Interactions"],
+    slug: "helix-scroll-gallery",
+    previewImage: "/preview-stills/helix-scroll-gallery.webp",
+    addedAt: "2026-12-17",
+  },
   "atomic-globe": {
     title: "Atomic Globe",
     description: "A WebGL particle globe with country hover, flight paths, and interactive place markers.",

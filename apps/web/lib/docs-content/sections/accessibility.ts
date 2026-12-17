@@ -258,6 +258,8 @@ export const accessibility: Record<string, string> = {
   "phone-stack-carousel":
     "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
   "morphing-orb-loader": "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
+  "helix-scroll-gallery":
+    "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
   "atomic-globe":
     "Focus the globe and use the arrow keys to rotate. Visible place markers are named buttons. Escape closes the open place card. Tap land on touchscreens to display its country name.",
   "particle-morph":
