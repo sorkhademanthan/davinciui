@@ -260,6 +260,7 @@ export const accessibility: Record<string, string> = {
   "morphing-orb-loader": "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
   "helix-scroll-gallery":
     "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
+  "arcflow-gallery": "Use Previous and Next or focus the carousel and press the arrow keys. Enter opens the active item. Escape closes the modal viewer.",
   "atomic-globe":
     "Focus the globe and use the arrow keys to rotate. Visible place markers are named buttons. Escape closes the open place card. Tap land on touchscreens to display its country name.",
   "particle-morph":

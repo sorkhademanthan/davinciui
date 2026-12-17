@@ -761,6 +761,13 @@ export const components: Record<string, ComponentMetadata> = {
     extraCategories: ["Interactions"],
     slug: "helix-scroll-gallery",
     previewImage: "/preview-stills/helix-scroll-gallery.webp",
+  "arcflow-gallery": {
+    title: "Arcflow Gallery",
+    description: "An interactive curved ribbon of images and video with a fullscreen viewer.",
+    category: "Interactions",
+    extraCategories: ["Visual Effects"],
+    slug: "arcflow-gallery",
+    previewImage: "/preview-stills/arcflow-gallery.webp",
     addedAt: "2026-12-17",
   },
   "atomic-globe": {

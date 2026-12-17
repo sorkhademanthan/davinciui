@@ -45,6 +45,7 @@ const SCROLL_SLUGS = new Set([
 // events. The card itself still links to the component page.
 const STATIC_CARD_SLUGS = new Set([
   "helix-scroll-gallery",
+  "arcflow-gallery",
   "atomic-globe",
   "cms-media-bento",
 ]);

@@ -45,6 +45,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "arcflow-gallery",
+      "type": "registry:ui"
+    },
+    {
       "name": "arcwave-carousel",
       "type": "registry:ui"
     },

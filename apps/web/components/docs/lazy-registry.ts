@@ -538,6 +538,9 @@ const docsImportMap: Record<
   "helix-scroll-gallery": () =>
     import("@/components/docs/helix-scroll-gallery").then((m) => ({
       default: m.HelixScrollGalleryDocs,
+  "arcflow-gallery": () =>
+    import("@/components/docs/arcflow-gallery").then((m) => ({
+      default: m.ArcflowGalleryDocs,
     })),
   "atomic-globe": () =>
     import("@/components/docs/atomic-globe").then((m) => ({

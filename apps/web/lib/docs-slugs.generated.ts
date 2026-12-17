@@ -126,6 +126,7 @@ export const DOCS_SLUGS = [
   "editorial-curtain-preloader",
   "morphing-orb-loader",
   "helix-scroll-gallery",
+  "arcflow-gallery",
   "atomic-globe",
   "particle-morph",
 ] as const;

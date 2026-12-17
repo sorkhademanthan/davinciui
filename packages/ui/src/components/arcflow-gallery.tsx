@@ -1,0 +1,567 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import * as THREE from "three";
+
+export interface ArcflowItem {
+  src: string;
+  title: string;
+  subtitle?: string;
+  type?: "image" | "video";
+  poster?: string;
+  href?: string;
+  alt?: string;
+}
+
+export interface ArcflowGalleryProps {
+  items: readonly ArcflowItem[];
+  cardWidth?: number;
+  cardHeight?: number;
+  gap?: number;
+  cornerRadius?: number;
+  curvature?: number;
+  smoothing?: number;
+  drift?: number;
+  intro?: boolean;
+  background?: string;
+  captionStyle?: CSSProperties;
+  className?: string;
+}
+
+const vertexShader = `
+  uniform vec2 size;
+  uniform float center, viewportWidth, curvature, opening;
+  varying vec2 mediaUV;
+  void main() {
+    mediaUV = uv;
+    vec2 p = position.xy * size;
+    p.x += center;
+    float eccentricity = p.x / (viewportWidth * .5);
+    p.y *= 1. + curvature * eccentricity * eccentricity;
+    float angle = opening * .48;
+    p = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * p;
+    gl_Position = projectionMatrix * vec4(p, -1., 1.);
+  }`;
+const fragmentShader = `
+  uniform sampler2D picture;
+  uniform vec2 size, cover;
+  uniform float radius;
+  varying vec2 mediaUV;
+  void main() {
+    vec2 p = abs((mediaUV - .5) * size) - size * .5 + radius;
+    float d = length(max(p, 0.)) + min(max(p.x, p.y), 0.) - radius;
+    if(d > 0.) discard;
+    gl_FragColor = texture2D(picture, (mediaUV - .5) * cover + .5);
+    #include <colorspace_fragment>
+  }`;
+const wrap = (n: number, length: number) => ((n % length) + length) % length;
+const css = `
+.af-gallery { display:grid; grid-template-rows:minmax(0,1fr) auto; height:100%; min-height:280px; overflow:hidden; color:#edece7; }
+.af-stage { position:relative; overflow:hidden; touch-action:pan-y; user-select:none; cursor:grab; }
+.af-stage:active { cursor:grabbing; }
+.af-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.af-card { position:absolute; top:50%; left:50%; padding:0; border:0; overflow:hidden; background:transparent; cursor:inherit; }
+.af-card img,.af-card video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.af-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 clamp(18px,5vw,80px); padding:16px 0 24px; border-top:1px solid currentColor; }
+.af-caption { flex:1; min-width:0; }
+.af-caption strong,.af-caption small { display:block; }
+.af-controls { display:flex; gap:8px; }
+.af-controls button,.af-dialog button { background:transparent; border:1px solid currentColor; color:inherit; border-radius:100px; padding:7px 14px; cursor:pointer; }
+.af-dialog[open] { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; padding:clamp(16px,4vw,52px); border:0; box-sizing:border-box; background:#141713; color:#f7f6f1; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:16px; }
+.af-dialog button { justify-self:end; }
+.af-dialog img,.af-dialog video { width:100%; height:100%; object-fit:contain; min-height:0; }
+.af-dialog footer { display:flex; align-items:center; gap:20px; }
+.af-dialog a { color:inherit; }
+@media(prefers-reduced-motion:no-preference){.af-dialog[open] > img,.af-dialog[open] > video { animation:af-reveal .32s ease-out; } @keyframes af-reveal {from {opacity:.35;transform:scale(.96)} }}
+`;
+
+export function ArcflowGallery({
+  items,
+  cardWidth = 290,
+  cardHeight = 310,
+  gap = 18,
+  cornerRadius = 12,
+  curvature = 0.55,
+  smoothing = 90,
+  drift = 0.12,
+  intro = true,
+  background = "#22261f",
+  captionStyle,
+  className = "",
+}: ArcflowGalleryProps) {
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const navigate = useRef<(step: number) => void>(() => {});
+  const openItem = useRef<(index: number) => void>(() => {});
+  const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const item = selected === null ? undefined : items[selected];
+  const caption = items[active] ?? items[0];
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (item && modal && !modal.open) modal.showModal();
+    if (!item && modal?.open) modal.close();
+  }, [item]);
+
+  useEffect(() => {
+    const host = stage.current,
+      surface = canvas.current;
+    if (!host || !surface || !items.length) return;
+    const buttons = Array.from(
+      host.querySelectorAll<HTMLButtonElement>(".af-card"),
+    );
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let renderer: THREE.WebGLRenderer | undefined;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: surface,
+        alpha: true,
+        antialias: true,
+      });
+    } catch {
+      /* HTML media provide the fallback. */
+    }
+    renderer?.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+    const geometry = new THREE.PlaneGeometry(1, 1, 32, 2);
+    const cards = buttons.map((button) => {
+      const media = button.firstElementChild as
+        | HTMLImageElement
+        | HTMLVideoElement;
+      const video = media instanceof HTMLVideoElement;
+      const texture = video
+        ? new THREE.VideoTexture(media)
+        : new THREE.Texture(media);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const uniforms = {
+        picture: { value: texture },
+        size: { value: new THREE.Vector2() },
+        cover: { value: new THREE.Vector2(1, 1) },
+        radius: { value: 0 },
+        center: { value: 0 },
+        viewportWidth: { value: 1 },
+        curvature: { value: 0 },
+        opening: { value: 0 },
+      };
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader,
+        fragmentShader,
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+      return { button, media, video, texture, mesh, uniforms, loaded: false };
+    });
+    let width = 0,
+      height = 0,
+      w = 0,
+      h = 0,
+      pitch = 1,
+      target = 0,
+      position = 0,
+      velocity = 0;
+    let frame = 0,
+      last = 0,
+      elapsed = 0,
+      visible = true,
+      hover = false,
+      focus = false;
+    let pointer: number | null = null,
+      startX = 0,
+      lastX = 0,
+      moved = false,
+      lastMove = 0;
+    let activeIndex = -1;
+    const count = items.length;
+    function resize() {
+      width = host!.clientWidth;
+      height = host!.clientHeight;
+      w = Math.max(1, Math.min(cardWidth, width * 0.66));
+      h = Math.max(
+        1,
+        Math.min(
+          (cardHeight * w) / Math.max(1, cardWidth),
+          (height * 0.8) / (1 + Math.max(0, curvature)),
+        ),
+      );
+      pitch = w + Math.max(0, gap);
+      renderer?.setSize(width, height, false);
+      camera.left = -width / 2;
+      camera.right = width / 2;
+      camera.top = height / 2;
+      camera.bottom = -height / 2;
+      camera.updateProjectionMatrix();
+    }
+    function tick(time: number) {
+      frame = 0;
+      if (!visible) return;
+      const dt = last ? Math.min(50, time - last) : 16;
+      last = time;
+      elapsed += dt;
+      const reduced = motion.matches,
+        paused = dialog.current?.open;
+      const opening =
+        intro && !reduced ? Math.pow(Math.max(0, 1 - elapsed / 1100), 3) : 0;
+      if (!paused && pointer === null && count > 1) {
+        if (!hover && !focus && !reduced) target += (drift * dt) / 1000;
+        target += velocity * dt;
+        velocity *= Math.exp(-dt / 210);
+      }
+      position +=
+        (target - position) *
+        (reduced || smoothing <= 0 || pointer !== null
+          ? 1
+          : -Math.expm1(-dt / smoothing));
+      const center = position + opening * (count === 1 ? 0 : 2);
+      const nearest = wrap(Math.round(center), count);
+      if (nearest !== activeIndex) {
+        activeIndex = nearest;
+        setActive(nearest);
+      }
+      cards.forEach((card, index) => {
+        const x =
+          (wrap(index - center + cards.length / 2, cards.length) -
+            cards.length / 2) *
+          pitch;
+        const onScreen = Math.abs(x) < (width + w) / 2 + 10;
+        const { button, media, uniforms } = card;
+        const video = media instanceof HTMLVideoElement;
+        const mw = video ? media.videoWidth : media.naturalWidth;
+        const mh = video ? media.videoHeight : media.naturalHeight;
+        const ready =
+          !!renderer &&
+          media.crossOrigin === "anonymous" &&
+          mw > 0 &&
+          mh > 0 &&
+          (video ? media.readyState >= 2 : media.complete);
+        if (ready && !card.loaded) {
+          card.texture.needsUpdate = true;
+          card.loaded = true;
+        }
+        const bend = Math.max(-0.7, Math.min(2, curvature));
+        const stretch = 1 + bend * (x / Math.max(1, width / 2)) ** 2;
+        card.mesh.visible = onScreen && ready;
+        button.style.visibility = onScreen ? "visible" : "hidden";
+        button.style.width = w + "px";
+        button.style.height = h + "px";
+        button.style.transform = `translate(-50%,-50%) translateX(${x}px) scaleY(${Math.max(0.2, stretch)})`;
+        media.style.opacity = ready ? "0" : "1";
+
+        if (video) {
+          const play = onScreen && !paused && !reduced;
+          if (play && media.paused && media.readyState >= 2)
+            void media.play().catch(() => {});
+          if (!play && !media.paused) media.pause();
+        }
+        if (!card.mesh.visible) return;
+        uniforms.size.value.set(w, h);
+        uniforms.center.value = x;
+        uniforms.viewportWidth.value = width;
+        uniforms.radius.value = Math.min(
+          w / 2,
+          h / 2,
+          Math.max(0, cornerRadius),
+        );
+        uniforms.curvature.value = bend;
+        uniforms.opening.value = opening;
+        const ratio = w / h / (mw / mh);
+        uniforms.cover.value.set(Math.min(1, ratio), Math.min(1, 1 / ratio));
+      });
+      renderer?.render(scene, camera);
+      frame = requestAnimationFrame(tick);
+    }
+    const down = (e: PointerEvent) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      pointer = e.pointerId;
+      startX = lastX = e.clientX;
+      lastMove = e.timeStamp;
+      moved = false;
+      velocity = 0;
+      target = position;
+    };
+    const move = (e: PointerEvent) => {
+      if (pointer !== e.pointerId || count < 2) return;
+      if (!moved && Math.abs(e.clientX - startX) < 5) return;
+      if (!moved) host!.setPointerCapture(e.pointerId);
+      moved = true;
+      const delta = (lastX - e.clientX) / pitch;
+      target += delta;
+      velocity = Math.max(
+        -0.012,
+        Math.min(0.012, delta / Math.max(8, e.timeStamp - lastMove)),
+      );
+      lastX = e.clientX;
+      lastMove = e.timeStamp;
+    };
+    const up = (e: PointerEvent) => {
+      if (pointer !== e.pointerId) return;
+      pointer = null;
+      if (
+        motion.matches ||
+        e.type === "pointercancel" ||
+        e.timeStamp - lastMove > 100
+      )
+        velocity = 0;
+    };
+    const click = (e: MouseEvent) => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      const button = (e.target as Element).closest<HTMLButtonElement>(
+        ".af-card",
+      );
+      if (button) openItem.current(Number(button.dataset.index));
+    };
+    navigate.current = (step) => {
+      if (count < 2) return;
+      target = Math.round(target) + step;
+      velocity = 0;
+    };
+    openItem.current = (index) => {
+      velocity = 0;
+      target = position;
+      host.focus({ preventScroll: true });
+      setSelected(index);
+    };
+    const wheel = (e: WheelEvent) => {
+      const horizontal = e.shiftKey ? e.deltaY : e.deltaX;
+      if (
+        count < 2 ||
+        !horizontal ||
+        (!e.shiftKey && Math.abs(horizontal) < Math.abs(e.deltaY))
+      )
+        return;
+      e.preventDefault();
+      target +=
+        (horizontal *
+          (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? width : 1)) /
+        pitch;
+      velocity = 0;
+    };
+    const enter = () => {
+        hover = true;
+      },
+      leave = () => {
+        hover = false;
+      },
+      focusIn = () => {
+        focus = true;
+      },
+      focusOut = () => {
+        focus = false;
+      };
+    const lost = (e: Event) => {
+      e.preventDefault();
+      renderer?.dispose();
+      renderer = undefined;
+    };
+    const size = new ResizeObserver(resize);
+    size.observe(host);
+    resize();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      if (visible && !frame) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      }
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        cards.forEach(({ media }) => {
+          if (media instanceof HTMLVideoElement) media.pause();
+        });
+      }
+    });
+    observer.observe(host);
+    const events = {
+      pointerdown: down,
+      pointermove: move,
+      pointerup: up,
+      pointercancel: up,
+      lostpointercapture: up,
+      click,
+      wheel,
+      pointerenter: enter,
+      pointerleave: leave,
+      focusin: focusIn,
+      focusout: focusOut,
+    };
+    for (const [name, fn] of Object.entries(events))
+      host.addEventListener(name, fn as EventListener, {
+        passive: name !== "wheel",
+      });
+    surface.addEventListener("webglcontextlost", lost);
+    return () => {
+      size.disconnect();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      for (const [name, fn] of Object.entries(events))
+        host.removeEventListener(name, fn as EventListener);
+      surface.removeEventListener("webglcontextlost", lost);
+      cards.forEach(({ texture, mesh, media }) => {
+        texture.dispose();
+        mesh.material.dispose();
+        if (media instanceof HTMLVideoElement) media.pause();
+      });
+      geometry.dispose();
+      renderer?.dispose();
+    };
+  }, [
+    items,
+    cardWidth,
+    cardHeight,
+    gap,
+    cornerRadius,
+    curvature,
+    smoothing,
+    drift,
+    intro,
+  ]);
+
+  function retryWithoutCors(media: HTMLImageElement | HTMLVideoElement) {
+    if (media.crossOrigin !== "anonymous") return;
+    media.removeAttribute("crossorigin");
+    const src = media.getAttribute("src");
+    if (src) media.src = src;
+  }
+  if (!caption) return null;
+  const copies = items.length === 1 ? 1 : Math.ceil(9 / items.length);
+  return (
+    <section
+      className={`af-gallery ${className}`}
+      style={{ background }}
+      aria-label="Arcflow gallery"
+    >
+      <style>{css}</style>
+      <div
+        className="af-stage"
+        ref={stage}
+        tabIndex={0}
+        role="region"
+        aria-label="Media carousel. Use arrow keys to browse and Enter to expand."
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            navigate.current(e.key === "ArrowRight" ? 1 : -1);
+          }
+          if (e.key === "Enter") {
+            e.preventDefault();
+            openItem.current(items.indexOf(caption));
+          }
+        }}
+      >
+        {Array.from({ length: items.length * copies }, (_, i) => {
+          const index = i % items.length,
+            entry = items[index]!;
+          return (
+            <button
+              key={i}
+              className="af-card"
+              data-index={index}
+              tabIndex={-1}
+              aria-hidden="true"
+              type="button"
+              style={{ borderRadius: cornerRadius }}
+            >
+              {entry.type === "video" ? (
+                <video
+                  key={entry.src}
+                  crossOrigin="anonymous"
+                  onError={(e) => retryWithoutCors(e.currentTarget)}
+                  src={entry.src}
+                  poster={entry.poster}
+                  preload="auto"
+                  playsInline
+                  muted
+                  loop
+                />
+              ) : (
+                <img
+                  crossOrigin="anonymous"
+                  onError={(e) => retryWithoutCors(e.currentTarget)}
+                  src={entry.src}
+                  alt=""
+                  draggable={false}
+                />
+              )}
+            </button>
+          );
+        })}
+        <canvas ref={canvas} aria-hidden="true" />
+      </div>
+      <footer className="af-bar">
+        <div className="af-caption" style={captionStyle}>
+          <strong>{caption.title}</strong>
+          <small>{caption.subtitle}</small>
+        </div>
+        <div className="af-controls">
+          {items.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous item"
+                onClick={() => navigate.current(-1)}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next item"
+                onClick={() => navigate.current(1)}
+              >
+                →
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => openItem.current(items.indexOf(caption))}
+          >
+            Expand
+          </button>
+        </div>
+      </footer>
+      <dialog
+        className="af-dialog"
+        ref={dialog}
+        aria-label={item?.title}
+        onClose={() => setSelected(null)}
+      >
+        {item && (
+          <>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => dialog.current?.close()}
+            >
+              Close
+            </button>
+            {item.type === "video" ? (
+              <video
+                src={item.src}
+                poster={item.poster}
+                controls
+                playsInline
+                autoPlay
+              />
+            ) : (
+              <img src={item.src} alt={item.alt ?? item.title} />
+            )}
+            <footer>
+              <div className="af-caption" style={captionStyle}>
+                <strong>{item.title}</strong>
+                <small>{item.subtitle}</small>
+              </div>
+              {item.href && <a href={item.href}>View project ↗</a>}
+            </footer>
+          </>
+        )}
+      </dialog>
+    </section>
+  );
+}
