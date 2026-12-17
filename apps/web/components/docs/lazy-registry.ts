@@ -535,6 +535,10 @@ const docsImportMap: Record<
     import("@/components/docs/morphing-orb-loader").then((m) => ({
       default: m.MorphingOrbLoaderDocs,
     })),
+  "helix-scroll-gallery": () =>
+    import("@/components/docs/helix-scroll-gallery").then((m) => ({
+      default: m.HelixScrollGalleryDocs,
+    })),
   "atomic-globe": () =>
     import("@/components/docs/atomic-globe").then((m) => ({
       default: m.AtomicGlobeDocs,
