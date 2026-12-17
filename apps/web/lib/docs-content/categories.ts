@@ -132,6 +132,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "water-reflection-carousel": "Premium Components",
   "phone-stack-carousel": "Premium Components",
   "morphing-orb-loader": "Preloaders",
+  "arcflow-gallery": "Interactions",
   "atomic-globe": "Premium Components",
   "particle-morph": "Premium Components",
   "ascii-wake": "Interactions",

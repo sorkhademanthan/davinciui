@@ -44,6 +44,7 @@ const SCROLL_SLUGS = new Set([
 // mounted here, no video/timer/RAF runs, and the preview area ignores pointer
 // events. The card itself still links to the component page.
 const STATIC_CARD_SLUGS = new Set([
+  "arcflow-gallery",
   "atomic-globe",
   "cms-media-bento",
 ]);

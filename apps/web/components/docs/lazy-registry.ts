@@ -535,6 +535,10 @@ const docsImportMap: Record<
     import("@/components/docs/morphing-orb-loader").then((m) => ({
       default: m.MorphingOrbLoaderDocs,
     })),
+  "arcflow-gallery": () =>
+    import("@/components/docs/arcflow-gallery").then((m) => ({
+      default: m.ArcflowGalleryDocs,
+    })),
   "atomic-globe": () =>
     import("@/components/docs/atomic-globe").then((m) => ({
       default: m.AtomicGlobeDocs,

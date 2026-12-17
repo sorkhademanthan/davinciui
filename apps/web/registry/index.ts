@@ -754,6 +754,15 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/morphing-orb-loader.webp",
     addedAt: "2026-12-15",
   },
+  "arcflow-gallery": {
+    title: "Arcflow Gallery",
+    description: "An interactive curved ribbon of images and video with a fullscreen viewer.",
+    category: "Interactions",
+    extraCategories: ["Visual Effects"],
+    slug: "arcflow-gallery",
+    previewImage: "/preview-stills/arcflow-gallery.webp",
+    addedAt: "2026-12-17",
+  },
   "atomic-globe": {
     title: "Atomic Globe",
     description: "A WebGL particle globe with country hover, flight paths, and interactive place markers.",
