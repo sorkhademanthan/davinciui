@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   isBasicPreviewSlug,
   isStaticBasicPreviewSlug,
@@ -12,6 +12,7 @@ import {
   useGalleryCardVisibility,
   usePrefersReducedMotion,
 } from "@/components/gallery-card-runtime";
+import { registerLivePreviewSlot } from "@/lib/live-preview-slots";
 import { getPreviewDefinition } from "@/lib/preview-contract";
 
 const TextMorph = dynamic(
@@ -653,9 +654,24 @@ export function ComponentCardLivePreview({
   const hostRef = useRef<HTMLDivElement>(null);
   const shouldRender = useGalleryCardVisibility(hostRef);
   const reducedMotion = usePrefersReducedMotion();
+  const [slotAllowed, setSlotAllowed] = useState(false);
   const [hasFocusWithin, setHasFocusWithin] = useState(false);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    let slot: ReturnType<typeof registerLivePreviewSlot> | undefined;
+    slot = registerLivePreviewSlot(slug, host, () => {
+      setSlotAllowed(slot?.isAllowed() ?? false);
+    });
+    slot.update(shouldRender);
+    setSlotAllowed(slot.isAllowed());
+    return () => {
+      slot?.unregister();
+    };
+  }, [slug, shouldRender]);
 
   const staticLabel = "DAVINCIUI";
   // One shared rulebook for card behavior — sizing, background, assistive
@@ -664,6 +680,14 @@ export function ComponentCardLivePreview({
   const previewDef = getPreviewDefinition(slug);
   const isStaticPreview = isStaticBasicPreviewSlug(slug);
   const hideFromAssistiveTech = previewDef.ariaHidden && !hasFocusWithin;
+
+  // Respect the shared preview contract plus the global live-preview slot cap;
+  // overflow cards fall back to the static label.
+  const allowLiveWithReducedMotion =
+    !reducedMotion || previewDef.reduceMotionSafe;
+
+  const canMountLive =
+    shouldRender && slotAllowed && allowLiveWithReducedMotion;
 
   return (
     <div
@@ -688,9 +712,7 @@ export function ComponentCardLivePreview({
       }
       className={`absolute inset-0 flex items-center justify-center overflow-hidden ${previewDef.cardBackground}`}
     >
-      {slug === "ambient-audio-toggle" &&
-      !shouldRender ? null : !shouldRender ||
-        (reducedMotion && !previewDef.reduceMotionSafe) ? (
+      {slug === "ambient-audio-toggle" && !shouldRender ? null : !canMountLive ? (
         <span className="text-3xl font-black tracking-[-0.055em] text-foreground sm:text-4xl">
           {staticLabel}
         </span>
