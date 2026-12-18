@@ -104,7 +104,7 @@ function generateCode(config: BurnPlusConfig) {
   direction=${JSON.stringify(config.direction)}
   transition=${JSON.stringify(config.transition)}
   background=${JSON.stringify(background)}
-  media="/images/spiral-3d-slider/orange-haze.webp"
+  media="/images/water-reflection-carousel/amber-dunes.webp"
 />`;
 }
 
@@ -141,7 +141,7 @@ export function BurnPlusPreview() {
         {...config}
         background={resolvedBackground}
         className="h-full min-h-0 w-full"
-        media="/images/spiral-3d-slider/orange-haze.webp"
+        media="/images/water-reflection-carousel/amber-dunes.webp"
         fit="fill"
         ariaLabel="Burn reveal demo — portrait emerging through an organic burn mask"
       />

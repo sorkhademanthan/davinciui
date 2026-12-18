@@ -17,7 +17,7 @@ export function BurnPlusCardPreview() {
       )}
     >
       <AshReveal
-        media="/images/spiral-3d-slider/orange-haze.webp"
+        media="/images/water-reflection-carousel/amber-dunes.webp"
         fit="fill"
         trigger="load"
         start={0.08}

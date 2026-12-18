@@ -4,8 +4,8 @@ import { CircularGallery } from "@workspace/ui/components/circular-gallery";
 
 const CARD_ITEMS = [
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Soft orange floral haze in macro focus",
+    src: "/images/editorial-studies/vermilion-veil.webp",
+    alt: "Close-up portrait veiled in translucent vermilion fabric",
   },
   {
     src: "/images/spiral-3d-slider/red-blue-figure.webp",

@@ -9,7 +9,7 @@ const images = [
   "/images/spiral-3d-slider/blue-motion.webp",
   "/images/spiral-3d-slider/crimson-profile.webp",
   "/images/spiral-3d-slider/dark-glitch.webp",
-  "/images/spiral-3d-slider/orange-haze.webp",
+  "/images/editorial-studies/jade-fold.webp",
   "/images/spiral-3d-slider/red-echo.webp",
   "/images/spiral-3d-slider/visor-portrait.webp",
 ].map((src) => ({ src }));
