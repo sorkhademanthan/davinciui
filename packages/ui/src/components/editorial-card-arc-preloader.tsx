@@ -47,11 +47,11 @@ export interface PreloaderProV4Handle {
 
 export const DEFAULT_PRELOADER_PRO_V4_CARDS: PreloaderProV4Card[] = [
   {
-    src: "/images/spiral-3d-slider/camera-reflection.webp",
+    src: "/images/editorial-studies/cobalt-stride.webp",
     title: "Field study",
   },
   { src: "/images/spiral-3d-slider/white-motion.webp", title: "Quiet rooms" },
-  { src: "/images/spiral-3d-slider/orange-haze.webp", title: "North light" },
+  { src: "/images/editorial-studies/saffron-turn.webp", title: "North light" },
   {
     src: "/images/spiral-3d-slider/prism-portrait.webp",
     expandSrc: "/images/spiral-3d-slider/prism-portrait-16x9.webp",

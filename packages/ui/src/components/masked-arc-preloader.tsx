@@ -85,8 +85,8 @@ export const DEFAULT_PRELOADER_PRO_V5_IMAGES: PreloaderProV5Image[] = [
     alt: "Portrait in green light",
   },
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Portrait in warm orange haze",
+    src: "/images/editorial-studies/vermilion-veil.webp",
+    alt: "Portrait veiled in translucent vermilion fabric",
   },
   {
     src: "/images/spiral-3d-slider/ghosted-portrait.webp",
