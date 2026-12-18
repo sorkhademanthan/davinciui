@@ -260,7 +260,7 @@ export const motion: Record<string, string> = {
   "morphing-orb-loader": "The silhouette and thermal field move at independent rates. Reduced motion and zero speed hold a still frame.",
   "helix-scroll-gallery":
     "Page scroll controls both the rotation and the vertical position. The smoothing time sets how quickly the spiral catches up when scrolling stops.",
-  "arcflow-gallery": "Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
+  "arcflow-gallery": "The entrance reveals upright thumbnails around a rotating ring, draws them into a central stack, then opens the curved ribbon. Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
   "atomic-globe":
     "Reduced motion displays the assembled globe immediately and stops automatic rotation, route travel, and beacon pulsing. Dragging and keyboard rotation remain available.",
   "particle-morph":

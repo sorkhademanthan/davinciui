@@ -30,7 +30,7 @@ export interface ArcflowGalleryProps {
 
 const vertexShader = `
   uniform vec2 size;
-  uniform float center, viewportWidth, curvature, opening;
+  uniform float center, viewportWidth, curvature, lift;
   varying vec2 mediaUV;
   void main() {
     mediaUV = uv;
@@ -38,41 +38,45 @@ const vertexShader = `
     p.x += center;
     float eccentricity = p.x / (viewportWidth * .5);
     p.y *= 1. + curvature * eccentricity * eccentricity;
-    float angle = opening * .48;
-    p = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * p;
+    p.y += lift;
     gl_Position = projectionMatrix * vec4(p, -1., 1.);
   }`;
 const fragmentShader = `
   uniform sampler2D picture;
   uniform vec2 size, cover;
-  uniform float radius;
+  uniform float radius, opacity;
   varying vec2 mediaUV;
   void main() {
     vec2 p = abs((mediaUV - .5) * size) - size * .5 + radius;
     float d = length(max(p, 0.)) + min(max(p.x, p.y), 0.) - radius;
     if(d > 0.) discard;
     gl_FragColor = texture2D(picture, (mediaUV - .5) * cover + .5);
+    gl_FragColor.a *= opacity;
     #include <colorspace_fragment>
   }`;
 const wrap = (n: number, length: number) => ((n % length) + length) % length;
+const introDuration = 3650;
+function transition(time: number, start: number, duration: number) {
+  const t = Math.min(1, Math.max(0, (time - start) / duration));
+  return t * t * (3 - 2 * t);
+}
 const css = `
 .af-gallery { display:grid; grid-template-rows:minmax(0,1fr) auto; height:100%; min-height:280px; overflow:hidden; color:#edece7; }
 .af-stage { position:relative; overflow:hidden; touch-action:pan-y; user-select:none; cursor:grab; }
 .af-stage:active { cursor:grabbing; }
 .af-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.af-card { position:absolute; top:50%; left:50%; padding:0; border:0; overflow:hidden; background:transparent; cursor:inherit; }
+.af-card { visibility:hidden; position:absolute; top:50%; left:50%; padding:0; border:0; overflow:hidden; background:transparent; cursor:inherit; }
 .af-card img,.af-card video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-.af-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 clamp(18px,5vw,80px); padding:16px 0 24px; border-top:1px solid currentColor; }
+.af-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 clamp(18px,5vw,80px); padding:16px 0 24px; border-top:1px solid #ffffff36; }
 .af-caption { flex:1; min-width:0; }
 .af-caption strong,.af-caption small { display:block; }
 .af-controls { display:flex; gap:8px; }
 .af-controls button,.af-dialog button { background:transparent; border:1px solid currentColor; color:inherit; border-radius:100px; padding:7px 14px; cursor:pointer; }
-.af-dialog[open] { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; padding:clamp(16px,4vw,52px); border:0; box-sizing:border-box; background:#141713; color:#f7f6f1; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:16px; }
+.af-dialog[open] { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; padding:clamp(16px,4vw,52px); border:0; box-sizing:border-box; background:#101619; color:#f7f6f1; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:16px; }
 .af-dialog button { justify-self:end; }
 .af-dialog img,.af-dialog video { width:100%; height:100%; object-fit:contain; min-height:0; }
 .af-dialog footer { display:flex; align-items:center; gap:20px; }
 .af-dialog a { color:inherit; }
-@media(prefers-reduced-motion:no-preference){.af-dialog[open] > img,.af-dialog[open] > video { animation:af-reveal .32s ease-out; } @keyframes af-reveal {from {opacity:.35;transform:scale(.96)} }}
 `;
 
 export function ArcflowGallery({
@@ -91,6 +95,7 @@ export function ArcflowGallery({
 }: ArcflowGalleryProps) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const origin = useRef<DOMRect | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const navigate = useRef<(step: number) => void>(() => {});
   const openItem = useRef<(index: number) => void>(() => {});
@@ -101,7 +106,30 @@ export function ArcflowGallery({
 
   useEffect(() => {
     const modal = dialog.current;
-    if (item && modal && !modal.open) modal.showModal();
+    if (item && modal && !modal.open) {
+      modal.showModal();
+      const media = modal.querySelector<HTMLElement>("img,video");
+      const start = origin.current;
+      if (
+        media &&
+        start &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const end = media.getBoundingClientRect();
+        const dx = start.left + start.width / 2 - end.left - end.width / 2;
+        const dy = start.top + start.height / 2 - end.top - end.height / 2;
+        media.animate(
+          [
+            {
+              transform: `translate(${dx}px,${dy}px) scale(${Math.min(start.width / end.width, start.height / end.height)})`,
+              opacity: 0.78,
+            },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: 460, easing: "cubic-bezier(.2,.75,.16,1)" },
+        );
+      }
+    }
     if (!item && modal?.open) modal.close();
   }, [item]);
 
@@ -118,6 +146,7 @@ export function ArcflowGallery({
       renderer = new THREE.WebGLRenderer({
         canvas: surface,
         alpha: true,
+        powerPreference: "high-performance",
         antialias: true,
       });
     } catch {
@@ -144,10 +173,14 @@ export function ArcflowGallery({
         center: { value: 0 },
         viewportWidth: { value: 1 },
         curvature: { value: 0 },
-        opening: { value: 0 },
+        lift: { value: 0 },
+        opacity: { value: 1 },
       };
       const material = new THREE.ShaderMaterial({
         uniforms,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false,
         vertexShader,
         fragmentShader,
       });
@@ -177,6 +210,9 @@ export function ArcflowGallery({
       lastMove = 0;
     let activeIndex = -1;
     const count = items.length;
+    let waiting = 0;
+    let started = false;
+    const bend = Math.max(-0.7, Math.min(2, curvature));
     function resize() {
       width = host!.clientWidth;
       height = host!.clientHeight;
@@ -189,6 +225,17 @@ export function ArcflowGallery({
         ),
       );
       pitch = w + Math.max(0, gap);
+      for (const { button, uniforms } of cards) {
+        button.style.width = w + "px";
+        button.style.height = h + "px";
+        uniforms.size.value.set(w, h);
+        uniforms.viewportWidth.value = Math.max(1, width);
+        uniforms.radius.value = Math.max(
+          0,
+          Math.min(cornerRadius, w / 2, h / 2),
+        );
+        uniforms.curvature.value = bend;
+      }
       renderer?.setSize(width, height, false);
       camera.left = -width / 2;
       camera.right = width / 2;
@@ -201,33 +248,68 @@ export function ArcflowGallery({
       if (!visible) return;
       const dt = last ? Math.min(50, time - last) : 16;
       last = time;
-      elapsed += dt;
+
       const reduced = motion.matches,
         paused = dialog.current?.open;
-      const opening =
-        intro && !reduced ? Math.pow(Math.max(0, 1 - elapsed / 1100), 3) : 0;
-      if (!paused && pointer === null && count > 1) {
+      if (!intro || reduced || count === 1) elapsed = introDuration;
+      if (elapsed < introDuration && !started) {
+        waiting += dt;
+        const available = cards
+          .slice(0, count)
+          .filter(({ media }) =>
+            media instanceof HTMLVideoElement
+              ? media.readyState >= 2
+              : media.complete && media.naturalWidth > 0,
+          ).length;
+        started =
+          width > 0 &&
+          height > 0 &&
+          (available >= Math.min(count, 3) ||
+            (waiting > 1600 && available > 0));
+      }
+      if (started && !paused) elapsed = Math.min(introDuration, elapsed + dt);
+      const entering = elapsed < introDuration;
+      const spread = transition(elapsed, 2790, 860);
+      const orbitRadius =
+        Math.min(width * 0.28, height * 0.235) *
+        (1 - transition(elapsed, 1970, 520));
+      // The cards stay upright as their centers orbit, then settle together.
+      const rotation =
+        1.65 * Math.PI * (1 - (1 - Math.min(1, elapsed / 2030)) ** 3);
+      const thumb = Math.min(w * 0.36, width * 0.18, height * 0.16);
+      if (!entering && !paused && pointer === null && count > 1) {
         if (!hover && !focus && !reduced) target += (drift * dt) / 1000;
-        target += velocity * dt;
-        velocity *= Math.exp(-dt / 210);
+        const decay = Math.exp(-dt / 300);
+        target += velocity * 300 * (1 - decay);
+        velocity *= decay;
       }
       position +=
         (target - position) *
-        (reduced || smoothing <= 0 || pointer !== null
+        (reduced || smoothing <= 0
           ? 1
-          : -Math.expm1(-dt / smoothing));
-      const center = position + opening * (count === 1 ? 0 : 2);
+          : -Math.expm1(
+              -dt / (pointer === null ? smoothing : Math.min(28, smoothing)),
+            ));
+      const center = position;
       const nearest = wrap(Math.round(center), count);
       if (nearest !== activeIndex) {
         activeIndex = nearest;
         setActive(nearest);
       }
       cards.forEach((card, index) => {
-        const x =
+        const ribbonX =
           (wrap(index - center + cards.length / 2, cards.length) -
             cards.length / 2) *
           pitch;
-        const onScreen = Math.abs(x) < (width + w) / 2 + 10;
+        const slot = index / cards.length;
+        const angle = slot * Math.PI * 2 + rotation;
+        const reveal = entering ? transition(elapsed, slot * 510, 210) : 1;
+        const x =
+          spread * ribbonX + (1 - spread) * Math.cos(angle) * orbitRadius;
+        const y = (1 - spread) * Math.sin(angle) * orbitRadius;
+        const cw = thumb + (w - thumb) * spread,
+          ch = thumb + (h - thumb) * spread;
+        const onScreen = reveal > 0 && Math.abs(x) < (width + cw) / 2 + 10;
         const { button, media, uniforms } = card;
         const video = media instanceof HTMLVideoElement;
         const mw = video ? media.videoWidth : media.naturalWidth;
@@ -242,14 +324,13 @@ export function ArcflowGallery({
           card.texture.needsUpdate = true;
           card.loaded = true;
         }
-        const bend = Math.max(-0.7, Math.min(2, curvature));
-        const stretch = 1 + bend * (x / Math.max(1, width / 2)) ** 2;
+
+        const stretch = 1 + bend * spread * (x / Math.max(1, width / 2)) ** 2;
         card.mesh.visible = onScreen && ready;
         button.style.visibility = onScreen ? "visible" : "hidden";
-        button.style.width = w + "px";
-        button.style.height = h + "px";
-        button.style.transform = `translate(-50%,-50%) translateX(${x}px) scaleY(${Math.max(0.2, stretch)})`;
-        media.style.opacity = ready ? "0" : "1";
+        if (!onScreen && !video) return;
+        button.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${cw / w},${(ch / h) * Math.max(0.2, stretch)})`;
+        media.style.opacity = ready ? "0" : String(reveal);
 
         if (video) {
           const play = onScreen && !paused && !reduced;
@@ -258,17 +339,13 @@ export function ArcflowGallery({
           if (!play && !media.paused) media.pause();
         }
         if (!card.mesh.visible) return;
-        uniforms.size.value.set(w, h);
         uniforms.center.value = x;
-        uniforms.viewportWidth.value = width;
-        uniforms.radius.value = Math.min(
-          w / 2,
-          h / 2,
-          Math.max(0, cornerRadius),
-        );
-        uniforms.curvature.value = bend;
-        uniforms.opening.value = opening;
-        const ratio = w / h / (mw / mh);
+        uniforms.lift.value = -y;
+        uniforms.curvature.value = spread * bend;
+        uniforms.size.value.set(cw, ch);
+        uniforms.opacity.value = reveal;
+        card.mesh.renderOrder = index === 0 ? cards.length : index;
+        const ratio = cw / ch / (mw / mh);
         uniforms.cover.value.set(Math.min(1, ratio), Math.min(1, 1 / ratio));
       });
       renderer?.render(scene, camera);
@@ -287,13 +364,13 @@ export function ArcflowGallery({
       if (pointer !== e.pointerId || count < 2) return;
       if (!moved && Math.abs(e.clientX - startX) < 5) return;
       if (!moved) host!.setPointerCapture(e.pointerId);
+      elapsed = introDuration;
       moved = true;
       const delta = (lastX - e.clientX) / pitch;
       target += delta;
-      velocity = Math.max(
-        -0.012,
-        Math.min(0.012, delta / Math.max(8, e.timeStamp - lastMove)),
-      );
+      const sampleTime = Math.max(1, e.timeStamp - lastMove);
+      const sample = Math.max(-0.012, Math.min(0.012, delta / sampleTime));
+      velocity += (sample - velocity) * -Math.expm1(-sampleTime / 42);
       lastX = e.clientX;
       lastMove = e.timeStamp;
     };
@@ -315,16 +392,28 @@ export function ArcflowGallery({
       const button = (e.target as Element).closest<HTMLButtonElement>(
         ".af-card",
       );
-      if (button) openItem.current(Number(button.dataset.index));
+      if (button) {
+        openItem.current(Number(button.dataset.index));
+        origin.current = button.getBoundingClientRect();
+      }
     };
     navigate.current = (step) => {
       if (count < 2) return;
+      elapsed = introDuration;
       target = Math.round(target) + step;
       velocity = 0;
     };
     openItem.current = (index) => {
       velocity = 0;
       target = position;
+      origin.current =
+        cards
+          .find(
+            ({ button }) =>
+              Number(button.dataset.index) === index &&
+              button.style.visibility === "visible",
+          )
+          ?.button.getBoundingClientRect() ?? null;
       host.focus({ preventScroll: true });
       setSelected(index);
     };
@@ -337,6 +426,7 @@ export function ArcflowGallery({
       )
         return;
       e.preventDefault();
+      elapsed = introDuration;
       target +=
         (horizontal *
           (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? width : 1)) /
