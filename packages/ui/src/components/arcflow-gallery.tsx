@@ -13,6 +13,8 @@ export interface ArcflowItem {
   alt?: string;
 }
 
+export type ArcflowTheme = "light" | "dark" | "system";
+
 export interface ArcflowGalleryProps {
   items: readonly ArcflowItem[];
   cardWidth?: number;
@@ -23,9 +25,38 @@ export interface ArcflowGalleryProps {
   smoothing?: number;
   drift?: number;
   intro?: boolean;
+  /** Follow the surrounding page theme, or force a colour scheme. */
+  theme?: ArcflowTheme;
+  /** Any CSS background, including transparent. Defaults to the resolved theme background. */
   background?: string;
   captionStyle?: CSSProperties;
   className?: string;
+}
+
+const defaultBackgrounds = { light: "#f1f3f4", dark: "#142025" } as const;
+const defaultForegrounds = { light: "#1c2423", dark: "#edece7" } as const;
+const defaultDialogBackgrounds = { light: "#f8f9f9", dark: "#101619" } as const;
+const defaultDialogForegrounds = { light: "#17201f", dark: "#f7f6f1" } as const;
+
+function resolveArcflowTheme(
+  theme: ArcflowTheme,
+  target: HTMLElement | null,
+): "light" | "dark" {
+  if (theme !== "system") return theme;
+  for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+    const scope = node.dataset.previewTheme ?? node.dataset.theme;
+    if (scope === "light" || scope === "dark") return scope;
+    if (node.classList.contains("light")) return "light";
+    if (node.classList.contains("dark")) return "dark";
+  }
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
 }
 
 const vertexShader = `
@@ -61,18 +92,16 @@ function transition(time: number, start: number, duration: number) {
   return t * t * (3 - 2 * t);
 }
 const css = `
-.af-gallery { display:grid; grid-template-rows:minmax(0,1fr) auto; height:100%; min-height:280px; overflow:hidden; color:#edece7; }
+.af-gallery { display:grid; grid-template-rows:minmax(0,1fr); height:100%; min-height:280px; overflow:hidden; color:var(--af-fg); }
 .af-stage { position:relative; overflow:hidden; touch-action:pan-y; user-select:none; cursor:grab; }
 .af-stage:active { cursor:grabbing; }
 .af-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .af-card { visibility:hidden; position:absolute; top:50%; left:50%; padding:0; border:0; overflow:hidden; background:transparent; cursor:inherit; }
 .af-card img,.af-card video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-.af-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 clamp(18px,5vw,80px); padding:16px 0 24px; border-top:1px solid #ffffff36; }
 .af-caption { flex:1; min-width:0; }
 .af-caption strong,.af-caption small { display:block; }
-.af-controls { display:flex; gap:8px; }
-.af-controls button,.af-dialog button { background:transparent; border:1px solid currentColor; color:inherit; border-radius:100px; padding:7px 14px; cursor:pointer; }
-.af-dialog[open] { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; padding:clamp(16px,4vw,52px); border:0; box-sizing:border-box; background:#101619; color:#f7f6f1; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:16px; }
+.af-dialog button { background:transparent; border:1px solid currentColor; color:inherit; border-radius:100px; padding:7px 14px; cursor:pointer; }
+.af-dialog[open] { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; padding:clamp(16px,4vw,52px); border:0; box-sizing:border-box; background:var(--af-dialog-bg); color:var(--af-dialog-fg); display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:16px; }
 .af-dialog button { justify-self:end; }
 .af-dialog img,.af-dialog video { width:100%; height:100%; object-fit:contain; min-height:0; }
 .af-dialog footer { display:flex; align-items:center; gap:20px; }
@@ -89,10 +118,12 @@ export function ArcflowGallery({
   smoothing = 90,
   drift = 0.12,
   intro = true,
-  background = "#22261f",
+  theme = "system",
+  background,
   captionStyle,
   className = "",
 }: ArcflowGalleryProps) {
+  const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const origin = useRef<DOMRect | null>(null);
@@ -103,6 +134,33 @@ export function ArcflowGallery({
   const [selected, setSelected] = useState<number | null>(null);
   const item = selected === null ? undefined : items[selected];
   const caption = items[active] ?? items[0];
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(
+    theme === "light" ? "light" : theme === "dark" ? "dark" : "light",
+  );
+
+  useEffect(() => {
+    if (theme !== "system") {
+      setResolvedTheme(theme);
+      return;
+    }
+    const target = root.current;
+    if (!target) return;
+    const resolve = () => setResolvedTheme(resolveArcflowTheme(theme, target));
+    const observer = new MutationObserver(resolve);
+    for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+      observer.observe(node, {
+        attributes: true,
+        attributeFilter: ["class", "data-theme", "data-preview-theme"],
+      });
+    }
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    resolve();
+    mediaQuery.addEventListener("change", resolve);
+    return () => {
+      observer.disconnect();
+      mediaQuery.removeEventListener("change", resolve);
+    };
+  }, [theme]);
 
   useEffect(() => {
     const modal = dialog.current;
@@ -418,18 +476,14 @@ export function ArcflowGallery({
       setSelected(index);
     };
     const wheel = (e: WheelEvent) => {
-      const horizontal = e.shiftKey ? e.deltaY : e.deltaX;
-      if (
-        count < 2 ||
-        !horizontal ||
-        (!e.shiftKey && Math.abs(horizontal) < Math.abs(e.deltaY))
-      )
-        return;
+      if (count < 2) return;
+      const delta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!delta) return;
       e.preventDefault();
       elapsed = introDuration;
       target +=
-        (horizontal *
-          (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? width : 1)) /
+        (delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1)) /
         pitch;
       velocity = 0;
     };
@@ -523,8 +577,17 @@ export function ArcflowGallery({
   const copies = items.length === 1 ? 1 : Math.ceil(9 / items.length);
   return (
     <section
+      ref={root}
       className={`af-gallery ${className}`}
-      style={{ background }}
+      style={
+        {
+          background: background ?? defaultBackgrounds[resolvedTheme],
+          "--af-fg": defaultForegrounds[resolvedTheme],
+          "--af-dialog-bg": defaultDialogBackgrounds[resolvedTheme],
+          "--af-dialog-fg": defaultDialogForegrounds[resolvedTheme],
+          colorScheme: resolvedTheme,
+        } as CSSProperties
+      }
       aria-label="Arcflow gallery"
     >
       <style>{css}</style>
@@ -533,7 +596,7 @@ export function ArcflowGallery({
         ref={stage}
         tabIndex={0}
         role="region"
-        aria-label="Media carousel. Use arrow keys to browse and Enter to expand."
+        aria-label="Media carousel. Scroll, drag, or use arrow keys to browse; press Enter or click a card to expand."
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault();
@@ -584,38 +647,6 @@ export function ArcflowGallery({
         })}
         <canvas ref={canvas} aria-hidden="true" />
       </div>
-      <footer className="af-bar">
-        <div className="af-caption" style={captionStyle}>
-          <strong>{caption.title}</strong>
-          <small>{caption.subtitle}</small>
-        </div>
-        <div className="af-controls">
-          {items.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="Previous item"
-                onClick={() => navigate.current(-1)}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                aria-label="Next item"
-                onClick={() => navigate.current(1)}
-              >
-                →
-              </button>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={() => openItem.current(items.indexOf(caption))}
-          >
-            Expand
-          </button>
-        </div>
-      </footer>
       <dialog
         className="af-dialog"
         ref={dialog}
