@@ -7,9 +7,9 @@ import { readComponentSource } from "@/lib/source-code";
 const defaultCode = `import { PreloaderProV4 } from "@/components/ui/editorial-card-arc-preloader"
 
 const cards = [
-  { src: "/images/spiral-3d-slider/camera-reflection.webp", title: "Field study" },
+  { src: "/images/editorial-studies/cobalt-stride.webp", title: "Field study" },
   { src: "/images/spiral-3d-slider/white-motion.webp", title: "Quiet rooms" },
-  { src: "/images/spiral-3d-slider/orange-haze.webp", title: "North light" },
+  { src: "/images/editorial-studies/saffron-turn.webp", title: "North light" },
   {
     src: "/images/spiral-3d-slider/red-echo.webp",
     expandSrc: "/images/spiral-3d-slider/red-echo-16x9.webp",

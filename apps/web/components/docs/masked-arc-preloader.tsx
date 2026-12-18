@@ -15,7 +15,7 @@ const images = [
     expandSrc: "/images/spiral-3d-slider/red-echo-16x9.webp",
   },
   { src: "/images/spiral-3d-slider/green-portrait.webp" },
-  { src: "/images/spiral-3d-slider/orange-haze.webp" },
+  { src: "/images/editorial-studies/vermilion-veil.webp" },
   { src: "/images/spiral-3d-slider/ghosted-portrait.webp" },
 ]
 

@@ -11,14 +11,14 @@ const items: ArcCarouselItem[] = [
   { src: "/images/work/red-echo.jpg", alt: "Red echo portrait" },
   { src: "/images/work/prism-portrait.jpg", alt: "Prism portrait" },
   { src: "/images/work/silver-motion.jpg", alt: "Silver motion study" },
-  { src: "/images/work/orange-haze.jpg", alt: "Orange haze figure" },
+  { src: "/images/editorial-studies/jade-fold.webp", alt: "Portrait framed by a sculptural jade collar" },
   { src: "/images/work/green-portrait.jpg", alt: "Green lit portrait" },
   { src: "/images/work/red-blue-figure.jpg", alt: "Two-tone figure" },
   { src: "/images/work/crimson-profile.jpg", alt: "Crimson profile" },
   { src: "/images/work/teal-echo.jpg", alt: "Teal echo" },
   { src: "/images/work/visor-portrait.jpg", alt: "Visor portrait" },
   { src: "/images/work/white-motion.jpg", alt: "White motion study" },
-  { src: "/images/work/camera-reflection.jpg", alt: "Camera reflection" },
+  { src: "/images/editorial-studies/cobalt-stride.webp", alt: "Cobalt stride" },
 ]
 
 export default function Work() {
@@ -68,8 +68,8 @@ const arcExampleItems = [
     alt: "Silver motion study",
   },
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Orange haze figure",
+    src: "/images/editorial-studies/jade-fold.webp",
+    alt: "Portrait framed by a sculptural jade collar",
   },
   {
     src: "/images/spiral-3d-slider/green-portrait.webp",
