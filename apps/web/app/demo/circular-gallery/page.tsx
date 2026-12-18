@@ -7,8 +7,8 @@ import {
 
 const items: CircularGalleryItem[] = [
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Soft orange floral haze in macro focus",
+    src: "/images/editorial-studies/saffron-turn.webp",
+    alt: "Portrait in a saffron-orange gown against a deep teal wall",
   },
   {
     src: "/images/spiral-3d-slider/red-blue-figure.webp",
