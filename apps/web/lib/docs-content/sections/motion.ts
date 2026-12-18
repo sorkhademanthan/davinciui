@@ -258,7 +258,7 @@ export const motion: Record<string, string> = {
   "phone-stack-carousel":
     "One continuous spring position drives the stack, so cards grow toward the phone and shrink as they leave with no per-card animations to desync. Drag follows the pointer with velocity-based settling, wheel deltas move the position directly and snap on idle, and the phone screen reveals incoming media with a liquid clip while the outgoing media settles at a smaller scale. Reduced motion swaps the spring and liquid reveal for short fades and stops autoplay.",
   "morphing-orb-loader": "The silhouette and thermal field move at independent rates. Reduced motion and zero speed hold a still frame.",
-  "arcflow-gallery": "Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
+  "arcflow-gallery": "The entrance reveals upright thumbnails around a rotating ring, draws them into a central stack, then opens the curved ribbon. Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
   "atomic-globe":
     "Reduced motion displays the assembled globe immediately and stops automatic rotation, route travel, and beacon pulsing. Dragging and keyboard rotation remain available.",
   "particle-morph":
