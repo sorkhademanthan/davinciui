@@ -373,10 +373,10 @@ export const PHONE_STACK_DEFAULT_SLIDES: PhoneStackSlide[] = [
   { id: "visor", type: "image", src: "/images/spiral-3d-slider/visor-portrait.webp", alt: "Visor portrait" },
   { id: "blue-profile", type: "image", src: "/images/spiral-3d-slider/blue-profile.webp", alt: "Blue profile portrait" },
   { id: "red-echo", type: "image", src: "/images/spiral-3d-slider/red-echo.webp", alt: "Red echo portrait" },
-  { id: "orange-haze", type: "image", src: "/images/spiral-3d-slider/orange-haze.webp", alt: "Orange haze" },
+  { id: "saffron-turn", type: "image", src: "/images/editorial-studies/saffron-turn.webp", alt: "Saffron portrait" },
   { id: "teal-echo", type: "image", src: "/images/spiral-3d-slider/teal-echo.webp", alt: "Teal echo portrait" },
   { id: "crimson", type: "image", src: "/images/spiral-3d-slider/crimson-profile.webp", alt: "Crimson profile" },
-  { id: "camera", type: "image", src: "/images/spiral-3d-slider/camera-reflection.webp", alt: "Camera reflection" },
+  { id: "cobalt-stride", type: "image", src: "/images/editorial-studies/cobalt-stride.webp", alt: "Cobalt stride" },
 ];
 
 /* =============================================================================

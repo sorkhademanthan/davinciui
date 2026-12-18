@@ -30,8 +30,8 @@ export interface ServicesShowcaseProps
 
 const DEFAULT_IMAGES: ServiceImage[] = [
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Portrait wrapped in warm orange haze",
+    src: "/images/editorial-studies/jade-fold.webp",
+    alt: "Portrait framed by a sculptural jade collar",
   },
   {
     src: "/images/spiral-3d-slider/dark-glitch.webp",

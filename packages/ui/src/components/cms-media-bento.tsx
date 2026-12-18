@@ -137,7 +137,7 @@ export const BENTO_DEFAULT_ITEMS: BentoItem[] = [
     alt: "Green Room",
   },
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
+    src: "/images/editorial-studies/saffron-turn.webp",
     title: "Clay",
     category: "Texture",
     description: "Warm earth tones softened by a slow orange haze.",

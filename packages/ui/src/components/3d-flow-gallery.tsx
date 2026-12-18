@@ -9,7 +9,7 @@ import { cn } from "@workspace/ui/lib/utils";
  */
 export const FLOW_GALLERY_DEFAULT_IMAGES: string[] = [
   "/images/spiral-3d-slider/ghosted-portrait.webp",
-  "/images/spiral-3d-slider/orange-haze.webp",
+  "/images/editorial-studies/jade-fold.webp",
   "/images/spiral-3d-slider/blue-double.webp",
   "/images/spiral-3d-slider/prism-portrait.webp",
   "/images/spiral-3d-slider/visor-portrait.webp",

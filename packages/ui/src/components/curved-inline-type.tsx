@@ -166,8 +166,8 @@ export const DEFAULT_LINES: CurvedInlineLine[] = [
     after: "Space",
     media: {
       type: "image",
-      src: "/images/spiral-3d-slider/orange-haze.webp",
-      alt: "Orange haze portrait",
+      src: "/images/editorial-studies/vermilion-veil.webp",
+      alt: "Portrait veiled in translucent vermilion fabric",
     },
   },
 ];
