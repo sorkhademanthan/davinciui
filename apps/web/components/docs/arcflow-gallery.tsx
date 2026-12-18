@@ -21,7 +21,7 @@ export async function ArcflowGalleryDocs() {
   return (
     <DocsPageLayout
       title="Arcflow Gallery"
-      description="A horizontally drifting ribbon of images and film. Drag to browse, then open a work for its full frame and project link."
+      description="A horizontally drifting ribbon of images and film. Scroll or drag to browse, then open a work for its full frame and project link."
       fullWidthPreview
       hideDefaultPreviewVariant
       hideExamples
@@ -64,10 +64,22 @@ export async function ArcflowGalleryDocs() {
             "Easing time in milliseconds, automatic travel in cards per second, and the rotating entrance. Zero drift enables manual browsing.",
         },
         {
-          name: "captionStyle / background",
-          type: "CSSProperties / string",
+          name: "captionStyle",
+          type: "CSSProperties",
           description:
-            "Control caption typography, color and text alignment, and set the stage background.",
+            "Control caption typography, color and text alignment inside the expanded viewer.",
+        },
+        {
+          name: "theme",
+          type: "ArcflowTheme",
+          description:
+            'Follows the surrounding page theme ("system" by default) or forces "light" or "dark".',
+        },
+        {
+          name: "background",
+          type: "string",
+          description:
+            "Any CSS background, including transparent. Defaults to the resolved theme background: #f1f3f4 in light, #142025 in dark.",
         },
       ]}
     />

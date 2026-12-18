@@ -42,7 +42,6 @@ export default function ArcflowDemo() {
         gap={11}
         cornerRadius={8}
         curvature={0.7}
-        background="#142025"
       />
     </main>
   );
