@@ -40,10 +40,10 @@ export const arcwaveCarouselDemoItems: ArcwaveSlide[] = [
   {
     type: "image",
     image: {
-      src: "/images/spiral-3d-slider/orange-haze.webp",
-      alt: "Orange haze drifting across a high-contrast figure",
+      src: "/images/editorial-studies/saffron-turn.webp",
+      alt: "Portrait in a saffron-orange gown against deep teal",
     },
-    title: "Orange Haze",
+    title: "Saffron Turn",
     description: "Warm atmospheric portrait",
   },
   {
@@ -103,10 +103,10 @@ export const arcwaveCarouselDemoItems: ArcwaveSlide[] = [
   {
     type: "image",
     image: {
-      src: "/images/spiral-3d-slider/camera-reflection.webp",
-      alt: "Camera reflection in a dark mirror surface",
+      src: "/images/water-reflection-carousel/cobalt-pool.webp",
+      alt: "Cobalt pool reflected in rippling water",
     },
-    title: "Reflection",
-    description: "Mirror study",
+    title: "Cobalt Pool",
+    description: "Water reflection study",
   },
 ];

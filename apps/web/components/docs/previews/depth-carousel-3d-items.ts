@@ -31,10 +31,10 @@ export const depthCarousel3dDemoItems: DepthCarousel3DItem[] = [
   },
   {
     image: {
-      src: "/images/spiral-3d-slider/orange-haze.webp",
-      alt: "Orange haze drifting across a high-contrast figure",
+      src: "/images/editorial-studies/vermilion-veil.webp",
+      alt: "Close-up portrait veiled in translucent vermilion fabric",
     },
-    alt: "Orange haze portrait",
+    alt: "Vermilion veil portrait",
   },
   {
     image: {
@@ -80,9 +80,9 @@ export const depthCarousel3dDemoItems: DepthCarousel3DItem[] = [
   },
   {
     image: {
-      src: "/images/spiral-3d-slider/camera-reflection.webp",
-      alt: "Camera reflection in a dark mirror surface",
+      src: "/images/editorial-studies/cobalt-stride.webp",
+      alt: "Figure in cobalt-blue pleats striding against an orange wall",
     },
-    alt: "Camera reflection",
+    alt: "Cobalt stride",
   },
 ];

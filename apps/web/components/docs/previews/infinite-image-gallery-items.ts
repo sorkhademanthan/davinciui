@@ -42,8 +42,8 @@ export const infiniteImageGalleryItems: InfiniteImageGalleryImage[] = [
     alt: "Blue studio portrait split into a double exposure",
   },
   {
-    src: "/images/spiral-3d-slider/camera-reflection.webp",
-    alt: "Monochrome photographer reflected through moving glass",
+    src: "/images/water-reflection-carousel/emerald-blossoms.webp",
+    alt: "Emerald blossoms mirrored in water",
   },
   {
     src: "/images/spiral-3d-slider/prism-portrait.webp",
@@ -54,8 +54,8 @@ export const infiniteImageGalleryItems: InfiniteImageGalleryImage[] = [
     alt: "Wind-shaped tree on a pale coastal hillside",
   },
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Warm portrait dissolving through a soft orange exposure",
+    src: "/images/editorial-studies/saffron-turn.webp",
+    alt: "Portrait in a saffron-orange gown against deep teal",
   },
   {
     src: "/images/spiral-3d-slider/silver-motion.webp",

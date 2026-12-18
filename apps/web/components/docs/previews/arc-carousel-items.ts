@@ -18,8 +18,8 @@ export const arcCarouselDemoItems: ArcCarouselItem[] = [
     alt: "Silver portrait stretched through a soft horizontal exposure",
   },
   {
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Orange haze drifting across a high-contrast figure",
+    src: "/images/editorial-studies/saffron-turn.webp",
+    alt: "Portrait in a saffron-orange gown against deep teal",
   },
   {
     src: "/images/spiral-3d-slider/green-portrait.webp",
@@ -46,7 +46,7 @@ export const arcCarouselDemoItems: ArcCarouselItem[] = [
     alt: "White motion study with a soft blurred figure",
   },
   {
-    src: "/images/spiral-3d-slider/camera-reflection.webp",
-    alt: "Camera reflection in a dark mirror surface",
+    src: "/images/editorial-studies/cobalt-stride.webp",
+    alt: "Figure in cobalt-blue pleats striding against an orange wall",
   },
 ];

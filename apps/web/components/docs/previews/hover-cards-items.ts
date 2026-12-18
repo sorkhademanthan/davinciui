@@ -3,8 +3,8 @@ import type { HoverCardsItem } from "@workspace/ui/components/hover-cards";
 export const hoverCardsDemoItems: readonly HoverCardsItem[] = [
   {
     id: "soft-focus",
-    src: "/images/spiral-3d-slider/orange-haze.webp",
-    alt: "Warm orange portrait softened by motion",
+    src: "/images/editorial-studies/vermilion-veil.webp",
+    alt: "Portrait veiled in translucent vermilion fabric",
     label: "Soft Focus",
     description:
       "A quiet portrait shaped by warm light, subtle motion, and effortless expression.",

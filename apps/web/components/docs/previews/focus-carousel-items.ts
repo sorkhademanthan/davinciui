@@ -115,8 +115,8 @@ export const focusCarouselDemoItems: FocusCarouselItem[] = [
     title: "Ochre",
     subtitle: "Desert Light Series",
     image: {
-      src: "/images/spiral-3d-slider/orange-haze.webp",
-      alt: "Warm orange haze across a portrait",
+      src: "/images/editorial-studies/saffron-turn.webp",
+      alt: "Warm portrait in a saffron-orange gown",
     },
   },
 ];

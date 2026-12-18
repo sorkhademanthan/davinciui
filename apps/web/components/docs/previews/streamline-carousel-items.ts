@@ -32,8 +32,8 @@ export const streamlineCarouselDemoItems: StreamlineItem[] = [
   {
     kind: "image",
     image: {
-      src: "/images/spiral-3d-slider/orange-haze.webp",
-      alt: "Orange haze drifting across a high-contrast figure",
+      src: "/images/editorial-studies/jade-fold.webp",
+      alt: "Portrait framed by a sculptural jade collar",
     },
   },
   {
@@ -81,8 +81,8 @@ export const streamlineCarouselDemoItems: StreamlineItem[] = [
   {
     kind: "image",
     image: {
-      src: "/images/spiral-3d-slider/camera-reflection.webp",
-      alt: "Camera reflection in a dark mirror surface",
+      src: "/images/water-reflection-carousel/silver-frame.webp",
+      alt: "Silver frame reflected in still water",
     },
   },
 ];
