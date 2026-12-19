@@ -772,6 +772,16 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/arcflow-gallery.webp",
     addedAt: "2026-12-17",
   },
+  "book-gallery": {
+    title: "Book Gallery",
+    description:
+      "A 3D book of stacked image pages that flips open and shut with staggered, physics-like page turns. Click, drag, or auto-flip; each page pivots around its spine.",
+    category: "Premium Components",
+    extraCategories: ["Interactions"],
+    slug: "book-gallery",
+    previewImage: "/preview-stills/book-gallery-dark.webp",
+    addedAt: "2026-12-18",
+  },
   "atomic-globe": {
     title: "Atomic Globe",
     description: "A WebGL particle globe with country hover, flight paths, and interactive place markers.",

@@ -46,6 +46,7 @@ const SCROLL_SLUGS = new Set([
 const STATIC_CARD_SLUGS = new Set([
   "helix-scroll-gallery",
   "arcflow-gallery",
+  "book-gallery",
   "atomic-globe",
   "cms-media-bento",
 ]);

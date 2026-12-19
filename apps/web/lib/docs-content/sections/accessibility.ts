@@ -261,6 +261,8 @@ export const accessibility: Record<string, string> = {
   "helix-scroll-gallery":
     "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
   "arcflow-gallery": "Scroll, drag, or use the left and right arrow keys to browse. Click a card or press Enter to expand the active item. Escape closes the modal viewer.",
+  "book-gallery":
+    "The gallery is a labelled region and each page is a named button with aria-pressed showing whether it is open. Enter or Space flips the focused page, and a visible focus ring marks keyboard focus. Page faces expose their alt text, and videos carry the same label. The title is decorative and the hint is a non-interactive instruction.",
   "atomic-globe":
     "Focus the globe and use the arrow keys to rotate. Visible place markers are named buttons. Escape closes the open place card. Tap land on touchscreens to display its country name.",
   "particle-morph":

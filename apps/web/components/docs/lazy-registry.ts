@@ -543,6 +543,10 @@ const docsImportMap: Record<
     import("@/components/docs/arcflow-gallery").then((m) => ({
       default: m.ArcflowGalleryDocs,
     })),
+  "book-gallery": () =>
+    import("@/components/docs/book-gallery").then((m) => ({
+      default: m.BookGalleryDocs,
+    })),
   "atomic-globe": () =>
     import("@/components/docs/atomic-globe").then((m) => ({
       default: m.AtomicGlobeDocs,
