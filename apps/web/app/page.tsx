@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import HomePageClient from "@/components/landing/home-page-client";
 import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
-import { getHomePreviewMedia } from "@/lib/contentful";
+import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-
-// Only this page (and the gallery) needs the live Contentful preview-media
-// map, so the fetch lives here instead of the root layout. This keeps the
-// daily ISR window scoped to the two pages that actually use it.
-export const revalidate = 86400;
 
 const description =
   "Explore free animated React components, interactive UI effects and beautifully crafted experiences. Copy, customize and build with DavinciUI.";
@@ -30,10 +25,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default async function HomePage() {
-  const previewMedia = await getHomePreviewMedia();
+export default function HomePage() {
   return (
-    <HomePreviewMediaProvider value={previewMedia}>
+    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
       <HomePageClient />
     </HomePreviewMediaProvider>
   );
