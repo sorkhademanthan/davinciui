@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { getComponent } from "@/registry";
+import { components, getComponent } from "@/registry";
 import { galleryHrefForSlug } from "@/lib/component-groups";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
 import { docsMetadata } from "@/components/docs-component-page";
+import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
+
+// Every registry slug that does not have a dedicated generated docs route is
+// pre-rendered here (hidden slugs redirect, registry-only slugs redirect to
+// the gallery). Unknown slugs then 404 without invoking a function.
+const DOCUMENTED_SLUGS = new Set<string>(DOCS_SLUGS);
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return Object.keys(components)
+        .filter((slug) => !DOCUMENTED_SLUGS.has(slug))
+        .map((slug) => ({ slug }));
+}
 
 // Documented components are emitted as static per-slug routes by
 // scripts/generate-component-routes.mjs. This dynamic route is only the
