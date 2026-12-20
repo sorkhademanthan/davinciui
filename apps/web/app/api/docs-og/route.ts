@@ -1,7 +1,5 @@
 import { brandOgImage } from "@/components/seo/og-image"
 
-export const runtime = "edge"
-
 const CACHE_CONTROL =
   "public, s-maxage=31536000, stale-while-revalidate=86400, immutable"
 

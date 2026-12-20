@@ -51,6 +51,9 @@ const nextConfig = {
     // Source panels read registry JSON from disk at request time; trace the
     // files explicitly instead of bundling every JSON into the JS graph.
     "/api/docs/source": ["./public/r/**/*.json"],
+    // Social cards read the local Albert Sans files instead of fetching from
+    // Google Fonts at request time.
+    "/api/docs-og": ["./assets/fonts/**/*.ttf"],
   },
   async rewrites() {
     return [
@@ -62,6 +65,8 @@ const nextConfig = {
   },
   async headers() {
     const mediaCache = "public, max-age=604800, stale-while-revalidate=86400";
+    const ogCache =
+      "public, max-age=0, s-maxage=31536000, stale-while-revalidate=86400, immutable";
     return [
       {
         source: "/:path*",
@@ -121,6 +126,34 @@ const nextConfig = {
               "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
           },
         ],
+      },
+      {
+        source: "/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/docs/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/docs/mcp/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/blocks/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/sponsors/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/experience/components/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
+      },
+      {
+        source: "/docs/components/:slug/opengraph-image",
+        headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {
         source: "/sitemap.xml",

@@ -1,7 +1,13 @@
 import { renderOgCard } from "@/components/seo/og-image";
+import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { getComponent } from "@/registry";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return DOCS_SLUGS.map((slug) => ({ slug }));
+}
 
 export const size = {
   width: 1200,

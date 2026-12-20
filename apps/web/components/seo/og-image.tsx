@@ -1,12 +1,11 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 const fontSans = "Albert Sans, Arial, sans-serif";
-const albertSans500 = fetch(
-  "https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHmZP_rA.ttf",
-).then((res) => res.arrayBuffer());
-const albertSans600 = fetch(
-  "https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHdZT_rA.ttf",
-).then((res) => res.arrayBuffer());
+const fontsDir = path.join(process.cwd(), "assets", "fonts");
+const albertSans500 = readFile(path.join(fontsDir, "albert-sans-500.ttf"));
+const albertSans600 = readFile(path.join(fontsDir, "albert-sans-600.ttf"));
 
 const INK = "#F5F8FF";
 const DEFAULT_TAGS = ["Tailwind CSS", "Framer Motion", "TypeScript"];
