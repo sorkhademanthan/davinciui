@@ -14,7 +14,7 @@ function starsResponse(stars: number) {
     {
       headers: {
         "Cache-Control":
-          "public, s-maxage=3600, stale-while-revalidate=86400",
+          "public, s-maxage=86400, stale-while-revalidate=86400",
       },
     },
   );
@@ -23,7 +23,7 @@ function starsResponse(stars: number) {
 /**
  * Star count proxy. Browsers share a tiny unauthenticated GitHub quota, so
  * every visitor fetching api.github.com directly gets rate-limited and sees
- * a stale number forever. This route fetches once per hour (cached) for all
+ * a stale number forever. This route fetches once per day (cached) for all
  * visitors, with an optional token for a higher quota.
  */
 export async function GET() {
@@ -37,7 +37,7 @@ export async function GET() {
     }
     const response = await fetch(`https://api.github.com/repos/${REPO}`, {
       headers,
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
     });
     if (!response.ok) {
       return starsResponse(FALLBACK_STARS);

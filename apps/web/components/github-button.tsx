@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const GITHUB_REPO = "sorkhademanthan/davinciui"
 const STARS_CACHE_KEY = "github-stars-cache-v2"
-const STARS_CACHE_TTL = 15 * 60 * 1000
+const STARS_CACHE_TTL = 24 * 60 * 60 * 1000
 
 function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
