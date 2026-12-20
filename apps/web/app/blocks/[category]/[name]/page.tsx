@@ -72,14 +72,14 @@ export default async function BlockDetailPage({
           {block.description}
         </p>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link
+          <Link prefetch={false}
             href={`/blocks/${category}`}
             className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
             {categoryItem.title}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={getBlockCategoryHref(block)}
             className="text-sm text-muted-foreground transition hover:text-foreground"
           >

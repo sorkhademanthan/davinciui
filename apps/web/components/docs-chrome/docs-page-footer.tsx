@@ -70,7 +70,7 @@ export function DocsPageFooter() {
       <div className="mt-16 space-y-10">
         <nav aria-label="Page navigation" className="grid gap-4 sm:grid-cols-2">
           {previous ? (
-            <Link
+            <Link prefetch={false}
               href={previous.href}
               className="group flex min-h-[74px] flex-col justify-center rounded-[14px] border border-border px-4 py-3 transition-colors hover:border-foreground/25"
             >
@@ -86,7 +86,7 @@ export function DocsPageFooter() {
             <span aria-hidden="true" />
           )}
           {next ? (
-            <Link
+            <Link prefetch={false}
               href={next.href}
               className="group flex min-h-[74px] flex-col items-end justify-center rounded-[14px] border border-border px-4 py-3 text-right transition-colors hover:border-foreground/25"
             >

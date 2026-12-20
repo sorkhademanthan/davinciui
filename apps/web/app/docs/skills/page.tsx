@@ -126,7 +126,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
               inspection before installing and{" "}
               <code className="font-mono">--overwrite</code> when you want a
               newer registry version. See{" "}
-              <Link href="/docs/cli" className="underline underline-offset-4">
+              <Link prefetch={false} href="/docs/cli" className="underline underline-offset-4">
                 CLI
               </Link>
               .
@@ -138,7 +138,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
               Semantic tokens over hardcoded colors, dark-mode pairs for every
               override, transform-and-opacity motion, and how DavinciUI pieces
               compose with your existing shadcn/ui primitives. See{" "}
-              <Link
+              <Link prefetch={false}
                 href="/docs/theming"
                 className="underline underline-offset-4"
               >
@@ -156,7 +156,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
               <code className="font-mono">framer-motion</code> or{" "}
               <code className="font-mono">lucide-react</code> when the item
               needs it, instead of guessing. See{" "}
-              <Link
+              <Link prefetch={false}
                 href="/docs/registry"
                 className="underline underline-offset-4"
               >
@@ -244,7 +244,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
             </li>
             <li>
               <strong className="font-medium text-foreground">
-                <Link href="/docs/mcp" className="underline underline-offset-4">
+                <Link prefetch={false} href="/docs/mcp" className="underline underline-offset-4">
                   MCP server
                 </Link>
               </strong>{" "}
@@ -287,7 +287,7 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
               — slugs are exact and kebab-cased. Ask the assistant to{" "}
               <code className="font-mono">view</code> the candidate first, or
               copy the slug from the{" "}
-              <Link
+              <Link prefetch={false}
                 href="/experience/components"
                 className="underline underline-offset-4"
               >
@@ -306,13 +306,13 @@ bunx --bun skills add https://github.com/sorkhademanthan/davinciui --skill davin
         </Section>
 
         <div className="flex items-center justify-between gap-2 border-t pt-6">
-          <Link
+          <Link prefetch={false}
             href="/docs/typeset"
             className="text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
             ← Previous: Typeset
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/docs/registry"
             className="text-sm font-medium underline underline-offset-4"
           >

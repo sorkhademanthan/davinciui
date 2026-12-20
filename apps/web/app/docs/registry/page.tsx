@@ -87,7 +87,7 @@ export default function RegistryPage() {
               components.json
             </code>{" "}
             (see{" "}
-            <Link
+            <Link prefetch={false}
               href="/docs/configuration"
               className="underline underline-offset-4"
             >
@@ -108,7 +108,7 @@ export default function RegistryPage() {
         <Section title="Installable source and dependencies" id="source-and-dependencies">
           <p className="text-sm leading-6 text-muted-foreground">
             Pick a component from{" "}
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="underline underline-offset-4"
             >
@@ -129,8 +129,8 @@ export default function RegistryPage() {
             animation- or canvas-heavy pieces.
           </p>
           <p className="text-sm leading-6 text-muted-foreground">
-            See <Link href="/docs/cli" className="underline underline-offset-4">CLI</Link> for
-            npm / yarn / bun variants and <Link href="/docs/installation" className="underline underline-offset-4">Installation</Link> for
+            See <Link prefetch={false} href="/docs/cli" className="underline underline-offset-4">CLI</Link> for
+            npm / yarn / bun variants and <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">Installation</Link> for
             project setup.
           </p>
         </Section>
@@ -159,11 +159,11 @@ export default function RegistryPage() {
               /llms.txt
             </code>
             , install the{" "}
-            <Link href="/docs/skills" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/skills" className="underline underline-offset-4">
               DavinciUI skill
             </Link>
             , or install through the{" "}
-            <Link href="/docs/mcp" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/mcp" className="underline underline-offset-4">
               MCP server
             </Link>
             .
@@ -172,15 +172,15 @@ export default function RegistryPage() {
 
         <Section title="Troubleshooting failed installs" id="troubleshooting">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-            <li><strong className="font-medium text-foreground">404 or unknown registry</strong> — the <code className="font-mono">registries</code> block is missing from <code className="font-mono">components.json</code>. Re-add it per <Link href="/docs/configuration" className="underline underline-offset-4">Configuration</Link>.</li>
+            <li><strong className="font-medium text-foreground">404 or unknown registry</strong> — the <code className="font-mono">registries</code> block is missing from <code className="font-mono">components.json</code>. Re-add it per <Link prefetch={false} href="/docs/configuration" className="underline underline-offset-4">Configuration</Link>.</li>
             <li><strong className="font-medium text-foreground">Wrong slug</strong> — item names are exact and kebab-cased. Copy the slug from the component page or <code className="font-mono">view</code> it first.</li>
             <li><strong className="font-medium text-foreground">Dependency install fails</strong> — finish with your own package manager, then restart the dev server.</li>
-            <li><strong className="font-medium text-foreground">Files in the wrong place</strong> — aliases disagree with <code className="font-mono">tsconfig.json</code> paths; see <Link href="/docs/installation" className="underline underline-offset-4">Installation → Common problems</Link>.</li>
+            <li><strong className="font-medium text-foreground">Files in the wrong place</strong> — aliases disagree with <code className="font-mono">tsconfig.json</code> paths; see <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">Installation → Common problems</Link>.</li>
           </ul>
         </Section>
 
         <div className="flex gap-2 border-t pt-6">
-          <Link
+          <Link prefetch={false}
             href="/docs/changelog"
             className="text-sm font-medium underline underline-offset-4"
           >

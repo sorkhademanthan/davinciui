@@ -282,7 +282,7 @@ export default function TypesetPage() {
         </section>
 
         <div className="flex gap-2 border-t pt-6">
-          <Link
+          <Link prefetch={false}
             href="/docs/skills"
             className="text-sm font-medium underline underline-offset-4"
           >

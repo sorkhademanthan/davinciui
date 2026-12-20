@@ -46,7 +46,7 @@ export default function ScrollAnimationsPage() {
             Click a card to open docs with live preview.
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/experience/components?tab=Scroll"
           className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-white px-3 text-sm hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800"
         >
@@ -58,7 +58,7 @@ export default function ScrollAnimationsPage() {
         {cards.map((c) => {
           const sources = getSources(c.previewVideo);
           return (
-            <Link
+            <Link prefetch={false}
               key={c.slug}
               href={`/experience/components/${c.slug}`}
               className="group relative flex flex-col rounded-2xl border border-border bg-white dark:bg-zinc-900/50 overflow-hidden hover:border-input hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"

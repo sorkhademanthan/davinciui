@@ -36,7 +36,7 @@ export function DocByline({
     >
       <span>
         By{" "}
-        <Link
+        <Link prefetch={false}
           href="/about"
           className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
         >

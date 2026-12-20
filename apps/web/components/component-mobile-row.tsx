@@ -28,7 +28,7 @@ export function ComponentMobileRow({ title }: { title: string }) {
           <FloatingDocsSidebarLazy />
         )}
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
-          <Link
+          <Link prefetch={false}
             href={isExperience ? "/experience/components" : "/docs"}
             className="shrink-0 transition-colors hover:text-foreground"
           >

@@ -40,7 +40,7 @@ export function Builder({ id, section = "colors" }: { id: string; section?: stri
 }
 
 function NotFound() {
-  return <main className="mx-auto max-w-xl px-6 py-24"><CircleAlert className="size-7" /><h1 className="mt-4 text-2xl font-semibold">Design system not found</h1><p className="mt-2 text-muted-foreground">Create a system to start configuring it in this browser.</p><Link href="/design-system/new" className="mt-6 inline-flex rounded-lg bg-foreground px-4 py-2 text-background">Create Design System</Link></main>
+  return <main className="mx-auto max-w-xl px-6 py-24"><CircleAlert className="size-7" /><h1 className="mt-4 text-2xl font-semibold">Design system not found</h1><p className="mt-2 text-muted-foreground">Create a system to start configuring it in this browser.</p><Link prefetch={false} href="/design-system/new" className="mt-6 inline-flex rounded-lg bg-foreground px-4 py-2 text-background">Create Design System</Link></main>
 }
 
 function SectionEditor({ system, section, save }: { system: DesignSystemConfig; section: string; save: (next: DesignSystemConfig) => void }) {

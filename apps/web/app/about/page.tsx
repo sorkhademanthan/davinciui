@@ -237,14 +237,14 @@ export default function AboutPage() {
             Start with a component, or read how the library is put together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               Browse components
               <ArrowRight className="size-4" />
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/docs"
               className="inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium transition-colors hover:bg-muted"
             >

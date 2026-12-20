@@ -30,7 +30,7 @@ function SidebarLink({
   const isNew = comp ? isNewComponent(comp) : false;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
@@ -85,7 +85,7 @@ export function DocsSidebarNav({
                     if (subGroup.items?.length) {
                       return (
                         <div key={sIdx}>
-                          <Link
+                          <Link prefetch={false}
                             href={subGroup.href}
                             onClick={onNavigate}
                             className="mb-1 block px-2 text-sm text-muted-foreground transition-colors hover:text-foreground"

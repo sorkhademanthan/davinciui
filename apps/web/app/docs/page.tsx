@@ -103,13 +103,13 @@ export default function DocsPage() {
         </p>
         <DocByline path="/docs" />
         <div className="flex flex-wrap gap-2">
-          <Link
+          <Link prefetch={false}
             href="/docs/installation"
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
           >
             Get Started <ArrowRight className="size-3.5" />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/experience/components"
             className="inline-flex h-9 items-center rounded-md border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
@@ -146,7 +146,7 @@ export default function DocsPage() {
           </ul>
           <p className="text-sm leading-6 text-muted-foreground">
             If you are new to this model, read{" "}
-            <Link href="/docs/registry" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">
               how the registry works
             </Link>{" "}
             before installing.
@@ -171,11 +171,11 @@ export default function Page() {
           />
           <InfoBox type="tip">
             First time here? Start with{" "}
-            <Link href="/docs/installation" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">
               Installation
             </Link>{" "}
             for prerequisites, and{" "}
-            <Link href="/docs/configuration" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/configuration" className="underline underline-offset-4">
               Configuration
             </Link>{" "}
             for aliases and registry setup.
@@ -212,7 +212,7 @@ export default function Page() {
         <Section title="Choose a path" id="choose-a-path">
           <div className="grid gap-3 sm:grid-cols-2">
             {PATHS.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 className="flex flex-col rounded-lg border p-4 transition-colors hover:bg-muted/50"
@@ -229,23 +229,23 @@ export default function Page() {
         <Section title="Documentation map" id="documentation-map">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             <li>
-              <Link href="/docs/installation" className="underline underline-offset-4">Getting Started</Link>{" "}
+              <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">Getting Started</Link>{" "}
               — install, configure, theme, and drive the CLI.
             </li>
             <li>
-              <Link href="/experience/components" className="underline underline-offset-4">Components</Link>{" "}
+              <Link prefetch={false} href="/experience/components" className="underline underline-offset-4">Components</Link>{" "}
               — the live gallery: previews, install commands, source, and props per component.
             </li>
             <li>
-              <Link href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
+              <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
               — the distribution model: items, namespaces, updates, and troubleshooting.
             </li>
             <li>
-              <Link href="/docs/skills" className="underline underline-offset-4">Skills</Link>{" "}
+              <Link prefetch={false} href="/docs/skills" className="underline underline-offset-4">Skills</Link>{" "}
               — teach your AI assistant DavinciUI so it installs and composes components for you.
             </li>
             <li>
-              <Link href="/docs/mcp" className="underline underline-offset-4">MCP</Link>{" "}
+              <Link prefetch={false} href="/docs/mcp" className="underline underline-offset-4">MCP</Link>{" "}
               — connect the registry to your AI coding assistant.
             </li>
           </ul>
@@ -256,7 +256,7 @@ export default function Page() {
             {CATEGORIES.map((cat) => {
               const count = getCount(cat.title);
               return (
-                <Link
+                <Link prefetch={false}
                   key={cat.title}
                   href={cat.href}
                   className="group rounded-lg border bg-card p-4 transition-colors hover:bg-accent"
@@ -299,7 +299,7 @@ export default function Page() {
                 },
               ] as const
             ).map((guide) => (
-              <Link
+              <Link prefetch={false}
                 key={guide.href}
                 href={guide.href}
                 className="flex flex-col rounded-lg border p-4 transition-colors hover:bg-muted/50"

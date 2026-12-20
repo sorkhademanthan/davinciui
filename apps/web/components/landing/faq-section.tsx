@@ -38,11 +38,11 @@ const faqs: Faq[] = [
     a: (
       <>
         Yes. Every component ships with a Markdown page, there&apos;s an{" "}
-        <Link href="/llms.txt" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
+        <Link prefetch={false} href="/llms.txt" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           llms.txt index
         </Link>{" "}
         and an MCP server. Point your assistant at a component page or follow the{" "}
-        <Link href="/docs/mcp" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
+        <Link prefetch={false} href="/docs/mcp" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           MCP setup
         </Link>{" "}
         and it installs things correctly.
@@ -56,7 +56,7 @@ const faqs: Faq[] = [
     a: (
       <>
         Components handle one focused job — a cursor, a carousel, a text effect.{" "}
-        <Link href="/blocks" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
+        <Link prefetch={false} href="/blocks" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           Blocks
         </Link>{" "}
         combine pieces into full sections like heroes and pricing.
@@ -83,7 +83,7 @@ const faqs: Faq[] = [
       <>
         Yes. DavinciUI is open source and MIT licensed — use it in personal and
         commercial projects. If it earns you money, consider{" "}
-        <Link href="/sponsors" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
+        <Link prefetch={false} href="/sponsors" className="font-medium text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-500 dark:text-white dark:decoration-white/30">
           sponsoring the project
         </Link>{" "}
         to keep it free for everyone.
@@ -239,7 +239,7 @@ export function FaqSection() {
               Install, AI setup, styling and licensing — answered up front so you
               can get back to building.
             </p>
-            <Link
+            <Link prefetch={false}
               href="/docs"
               className="group mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-zinc-900 dark:text-white"
             >

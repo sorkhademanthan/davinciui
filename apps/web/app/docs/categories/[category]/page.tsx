@@ -159,13 +159,13 @@ export default async function CategoryHubPage({
             <span className="rounded-full border px-2.5 py-1 font-mono text-xs text-muted-foreground">
               {items.length} {items.length === 1 ? "component" : "components"}
             </span>
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
             >
               Browse all components
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/docs/installation"
               className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
             >
@@ -183,7 +183,7 @@ export default async function CategoryHubPage({
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((component) => (
-              <Link
+              <Link prefetch={false}
                 key={component.slug}
                 href={`/docs/components/${component.slug}`}
                 className="group flex flex-col rounded-lg border bg-card p-4 transition-colors hover:bg-accent"
@@ -230,7 +230,7 @@ export default async function CategoryHubPage({
             <ul className="mt-4 grid gap-2">
               {related.map((name) => (
                 <li key={name}>
-                  <Link
+                  <Link prefetch={false}
                     href={getCategoryHubPath(name)}
                     className="group flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-colors hover:bg-muted/50"
                   >
@@ -256,7 +256,7 @@ export default async function CategoryHubPage({
 
         <p className="mt-8 text-sm text-muted-foreground">
           Looking for a different kind of component?{" "}
-          <Link
+          <Link prefetch={false}
             href="/experience/components"
             className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
           >

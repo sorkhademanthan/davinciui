@@ -33,7 +33,7 @@ export function ComponentPagination({
       className="inline-flex shrink-0 items-center gap-1.5"
     >
       {previous ? (
-        <Link
+        <Link prefetch={false}
           href={toHref(previous.href)}
           rel="prev"
           aria-label={`Previous component: ${previous.title}`}
@@ -56,7 +56,7 @@ export function ComponentPagination({
       )}
 
       {next ? (
-        <Link
+        <Link prefetch={false}
           href={toHref(next.href)}
           rel="next"
           aria-label={`Next component: ${next.title}`}

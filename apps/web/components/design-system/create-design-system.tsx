@@ -154,7 +154,7 @@ export function CreateDesignSystem() {
           aria-label="Breadcrumb"
           className="flex items-center gap-1 text-sm text-muted-foreground"
         >
-          <Link
+          <Link prefetch={false}
             href="/design-system"
             className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -383,7 +383,7 @@ export function CreateDesignSystem() {
               )}
             </p>
             <div className="order-1 flex flex-col-reverse gap-2 sm:order-2 sm:flex-row sm:items-center">
-              <Link
+              <Link prefetch={false}
                 href="/design-system"
                 className="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >

@@ -158,7 +158,7 @@ export default function McpDocsPage() {
             <p className="text-center text-zinc-500 sm:text-left">
               Now ask your agent for any DavinciUI component.
             </p>
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="group inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-medium text-zinc-800 transition-colors hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-zinc-200 dark:hover:bg-white/[0.06]"
             >

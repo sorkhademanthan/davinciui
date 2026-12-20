@@ -211,7 +211,7 @@ function ReadinessHero({
             <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">{copy}</p>
           </div>
         </div>
-        <Link
+        <Link prefetch={false}
           href={actionHref}
           onClick={() =>
             track("design_system_validated", {
@@ -307,7 +307,7 @@ function FindingCard({ finding }: { finding: ValidationFinding }) {
           </div>
           <p className="mt-1.5 max-w-3xl text-xs leading-5 text-muted-foreground sm:text-[13px] sm:leading-6">{finding.explanation}</p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <Link
+            <Link prefetch={false}
               href={finding.route}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
             >

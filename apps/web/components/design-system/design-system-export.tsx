@@ -124,7 +124,7 @@ export function DesignSystemExport({ system }: { system: DesignSystemConfig }) {
                   footer={
                     <p className="mt-3 text-xs leading-5 text-muted-foreground">
                       Re-import anytime from{" "}
-                      <Link href="/design-system" className="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">
+                      <Link prefetch={false} href="/design-system" className="font-medium text-foreground underline underline-offset-4 hover:text-foreground/80">
                         Design systems → Import
                       </Link>
                       .
@@ -201,7 +201,7 @@ function ReadinessCard({ system, model, errors, warningCount }: { system: Design
             <p className="mt-1 text-sm leading-6 text-muted-foreground">{ready ? (warningCount > 0 && model ? `${warningCount} non-blocking warning${warningCount === 1 ? "" : "s"} remain available in Validate and are excluded from the downloaded handbook.` : "No automated blockers or warnings were found in the saved system.") : `${errors.length} blocker${errors.length === 1 ? "" : "s"} must be resolved before a reliable document can be generated.`}</p>
           </div>
         </div>
-        {!ready && <Link href={`/design-system/${system.id}/validate`} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Fix blockers <ArrowRight className="size-4" aria-hidden="true" /></Link>}
+        {!ready && <Link prefetch={false} href={`/design-system/${system.id}/validate`} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Fix blockers <ArrowRight className="size-4" aria-hidden="true" /></Link>}
       </div>
     </section>
   )
@@ -271,7 +271,7 @@ function LocalOnlyNote() {
 }
 
 function BlockedState({ systemId, errors }: { systemId: string; errors: Array<{ id: string; title: string }> }) {
-  return <section className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-6"><div className="flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive"><AlertTriangle className="size-5" aria-hidden="true" /></div><h2 className="mt-4 text-lg font-semibold">Resolve blockers before exporting</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">This prevents unresolved references or invalid values from becoming an unreliable handoff document.</p><ul className="mt-5 space-y-2">{errors.slice(0, 4).map((error) => <li key={error.id} className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">{error.title}</li>)}</ul><Link href={`/design-system/${systemId}/validate`} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background">Open Validate <ArrowRight className="size-4" aria-hidden="true" /></Link></section>
+  return <section className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-6"><div className="flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive"><AlertTriangle className="size-5" aria-hidden="true" /></div><h2 className="mt-4 text-lg font-semibold">Resolve blockers before exporting</h2><p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">This prevents unresolved references or invalid values from becoming an unreliable handoff document.</p><ul className="mt-5 space-y-2">{errors.slice(0, 4).map((error) => <li key={error.id} className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">{error.title}</li>)}</ul><Link prefetch={false} href={`/design-system/${systemId}/validate`} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background">Open Validate <ArrowRight className="size-4" aria-hidden="true" /></Link></section>
 }
 
 function triggerDownload(blob: Blob, filename: string) {

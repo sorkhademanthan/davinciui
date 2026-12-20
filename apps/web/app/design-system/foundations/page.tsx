@@ -25,7 +25,7 @@ export default function Page(){
       <p className="mt-2 text-sm text-muted-foreground">The visual rules that define the system.</p>
       <div className="mt-8 grid sm:grid-cols-2 gap-3">
         {items.map(([t,s,d])=> (
-          <Link key={s} href={`/design-system/foundations/${s}`} className="rounded-xl border p-4 hover:border-input hover:shadow-sm transition-all">
+          <Link prefetch={false} key={s} href={`/design-system/foundations/${s}`} className="rounded-xl border p-4 hover:border-input hover:shadow-sm transition-all">
             <p className="text-sm font-medium">{t}</p><p className="text-xs text-muted-foreground">{d}</p>
           </Link>
         ))}

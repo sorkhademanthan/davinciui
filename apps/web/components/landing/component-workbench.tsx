@@ -361,7 +361,7 @@ ${usageProps}
                 </dl>
               </div>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/experience/components/cinematic-card-carousel"
               className={styles.docsLink}
               onClick={() => track("component_workbench_docs_opened")}

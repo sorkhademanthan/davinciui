@@ -57,7 +57,7 @@ export default function InstallationPage() {
           </Steps>
           <InfoBox type="tip">
             Already using shadcn? Skip the project setup and go straight to{" "}
-            <Link href="/docs/quickstart" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/quickstart" className="underline underline-offset-4">
               Quickstart
             </Link>.
           </InfoBox>
@@ -105,7 +105,7 @@ export default function InstallationPage() {
             base color, and enable CSS variables. Success looks like: a{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">components.json</code>{" "}
             file at the project root. Every prompt answer is explained in{" "}
-            <Link href="/docs/configuration" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/configuration" className="underline underline-offset-4">
               Configuration
             </Link>.
           </p>
@@ -129,11 +129,11 @@ export default function InstallationPage() {
           <p className="text-sm leading-6 text-muted-foreground">
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">{"{name}"}</code>{" "}
             is a placeholder the CLI fills with the component slug. See{" "}
-            <Link href="/docs/configuration" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/configuration" className="underline underline-offset-4">
               Configuration
             </Link>{" "}
             for the full file and{" "}
-            <Link href="/docs/registry" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">
               Registry
             </Link>{" "}
             for how resolution works.
@@ -143,7 +143,7 @@ export default function InstallationPage() {
         <Section title="Install a first component" id="install-a-first-component">
           <p className="text-sm leading-6 text-muted-foreground">
             Pick any component from{" "}
-            <Link href="/experience/components" className="underline underline-offset-4">
+            <Link prefetch={false} href="/experience/components" className="underline underline-offset-4">
               Components
             </Link>{" "}
             and add it:
@@ -214,9 +214,9 @@ export default function Page() {
           </ul>
           <p className="text-sm leading-6 text-muted-foreground">
             Still stuck? The{" "}
-            <Link href="/docs/cli" className="underline underline-offset-4">CLI reference</Link>{" "}
+            <Link prefetch={false} href="/docs/cli" className="underline underline-offset-4">CLI reference</Link>{" "}
             covers failure recovery, and a representative end-to-end example lives on the{" "}
-            <Link href="/docs/components/text-morph" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/components/text-morph" className="underline underline-offset-4">
               Text Morph page
             </Link>.
           </p>
@@ -231,7 +231,7 @@ export default function Page() {
         </section>
 
         <div className="flex gap-2 border-t pt-6">
-          <Link
+          <Link prefetch={false}
             href="/docs/configuration"
             className="text-sm font-medium underline underline-offset-4"
           >

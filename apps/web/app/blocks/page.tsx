@@ -56,7 +56,7 @@ export default function BlocksPage() {
               and keep the code.
             </p>
 
-            <Link
+            <Link prefetch={false}
               href="#available-blocks"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
@@ -151,7 +151,7 @@ export default function BlocksPage() {
 
             <div className="flex flex-wrap gap-2">
               {activeCategories.map((category) => (
-                <Link
+                <Link prefetch={false}
                   key={category.name}
                   href={`/blocks/${category.name}`}
                   className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:border-black/20 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white"
@@ -167,7 +167,7 @@ export default function BlocksPage() {
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {blocks.map((block) => (
-              <Link
+              <Link prefetch={false}
                 key={block.name}
                 href={getBlockCategoryHref(block)}
                 className="group flex flex-col rounded-2xl border border-black/[0.07] bg-[#fafafa] p-6 transition hover:-translate-y-0.5 hover:border-black/15 hover:shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] dark:border-white/[0.1] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:shadow-[0_20px_50px_-30px_rgba(0,0,0,0.8)]"

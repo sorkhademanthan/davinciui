@@ -59,7 +59,7 @@ export default function CliPage() {
             and wires the CSS variables setup. Then add the{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">@davinciui</code> registry
             block as described in{" "}
-            <Link href="/docs/installation" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">
               Installation
             </Link>.
           </p>
@@ -119,7 +119,7 @@ pnpm dlx shadcn@latest search @davinciui --query "text"`}
 
         <Section title="Common command workflows" id="workflows">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-            <li><strong className="font-medium text-foreground">First install:</strong> <code className="font-mono">init</code> → add the registry block → <code className="font-mono">add @davinciui/…</code> → render and verify (full path in <Link href="/docs/installation" className="underline underline-offset-4">Installation</Link>).</li>
+            <li><strong className="font-medium text-foreground">First install:</strong> <code className="font-mono">init</code> → add the registry block → <code className="font-mono">add @davinciui/…</code> → render and verify (full path in <Link prefetch={false} href="/docs/installation" className="underline underline-offset-4">Installation</Link>).</li>
             <li><strong className="font-medium text-foreground">Evaluate before committing:</strong> <code className="font-mono">search</code> for candidates → <code className="font-mono">view</code> the shortlist → <code className="font-mono">add</code> the winner.</li>
             <li><strong className="font-medium text-foreground">Pick up registry updates:</strong> re-run <code className="font-mono">add</code> with <code className="font-mono">--overwrite</code>. Installed files never update on their own.</li>
           </ul>
@@ -152,7 +152,7 @@ pnpm dlx shadcn@latest search @davinciui --query "text"`}
 
         <Section title="Failure recovery and troubleshooting" id="troubleshooting">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-            <li><strong className="font-medium text-foreground">Unknown registry or 404:</strong> the <code className="font-mono">@davinciui</code> entry in <code className="font-mono">components.json</code> is missing or wrong — compare with <Link href="/docs/configuration" className="underline underline-offset-4">Configuration</Link>.</li>
+            <li><strong className="font-medium text-foreground">Unknown registry or 404:</strong> the <code className="font-mono">@davinciui</code> entry in <code className="font-mono">components.json</code> is missing or wrong — compare with <Link prefetch={false} href="/docs/configuration" className="underline underline-offset-4">Configuration</Link>.</li>
             <li><strong className="font-medium text-foreground">Files land in the wrong folder:</strong> aliases in <code className="font-mono">components.json</code> disagree with <code className="font-mono">tsconfig.json</code> paths. Fix both, or pass <code className="font-mono">-p</code> for a one-off override.</li>
             <li><strong className="font-medium text-foreground">Half-installed component:</strong> delete the partially written files and re-run <code className="font-mono">add</code> — installs are file copies, so retrying is safe.</li>
             <li><strong className="font-medium text-foreground">Local edits lost after --overwrite:</strong> expected — overwrite replaces files. Commit before updating, then re-apply customizations.</li>
@@ -166,9 +166,9 @@ pnpm dlx shadcn@latest search @davinciui --query "text"`}
               ui.shadcn.com/docs/cli
             </a>
             . For the distribution model behind these commands, see{" "}
-            <Link href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
+            <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">Registry</Link>{" "}
             and to browse what to install,{" "}
-            <Link href="/experience/components" className="underline underline-offset-4">Components</Link>.
+            <Link prefetch={false} href="/experience/components" className="underline underline-offset-4">Components</Link>.
           </p>
         </Section>
       </div>

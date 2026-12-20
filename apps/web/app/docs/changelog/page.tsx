@@ -103,7 +103,7 @@ export default function ChangelogPage() {
             <code className="font-mono">@davinciui</code> namespace, install and
             theming rules, and a map of all 80+ components — so you describe the
             outcome in plain words and it installs the right pieces. Read the{" "}
-            <Link href="/docs/skills" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/skills" className="underline underline-offset-4">
               Skills guide
             </Link>
             , then install it:
@@ -124,7 +124,7 @@ export default function ChangelogPage() {
           />
           <p className="text-sm leading-6 text-muted-foreground">
             Browse the full set in{" "}
-            <Link
+            <Link prefetch={false}
               href="/experience/components?tab=Cursor%20Effects"
               className="underline underline-offset-4"
             >
@@ -158,7 +158,7 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
           />
           <p className="text-sm leading-6 text-muted-foreground">
             See them all under{" "}
-            <Link
+            <Link prefetch={false}
               href="/experience/components?tab=Text%20Animations"
               className="underline underline-offset-4"
             >
@@ -185,7 +185,7 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
             hover-transition, and lens-drift-grid —
             establishing the copy-paste distribution model under the{" "}
             <code className="font-mono">@davinciui</code> namespace. See{" "}
-            <Link href="/docs/registry" className="underline underline-offset-4">
+            <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">
               Registry
             </Link>{" "}
             for how installs work.
@@ -217,7 +217,7 @@ pnpm dlx shadcn@latest add @davinciui/ambient-audio-toggle`}
           </div>
           <p className="text-sm leading-6 text-muted-foreground">
             For the current catalog, see{" "}
-            <Link href="/experience/components" className="underline underline-offset-4">
+            <Link prefetch={false} href="/experience/components" className="underline underline-offset-4">
               Components
             </Link>{" "}
             — it is generated from the registry, so it never goes stale.

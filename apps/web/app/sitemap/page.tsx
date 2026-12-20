@@ -205,7 +205,7 @@ export default function SitemapPage() {
                 <ul className="mt-3 space-y-1.5 text-sm">
                   {SITE_SECTIONS.map((item) => (
                     <li key={item.href}>
-                      <Link
+                      <Link prefetch={false}
                         href={item.href}
                         className="text-muted-foreground transition-colors hover:text-foreground"
                       >
@@ -250,7 +250,7 @@ export default function SitemapPage() {
               <ul className="mt-4 space-y-1">
                 {SITE_SECTIONS.map((item) => (
                   <li key={item.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={item.href}
                       className="group inline-flex items-baseline gap-2 text-sm font-medium transition-colors hover:text-foreground"
                     >
@@ -268,7 +268,7 @@ export default function SitemapPage() {
                             key={child.href}
                             className="relative before:absolute before:-left-4 before:top-[0.7em] before:h-px before:w-3 before:bg-border"
                           >
-                            <Link
+                            <Link prefetch={false}
                               href={child.href}
                               className="group inline-flex items-baseline gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                             >
@@ -294,7 +294,7 @@ export default function SitemapPage() {
                 >
                   Components
                 </h2>
-                <Link
+                <Link prefetch={false}
                   href="/experience/components"
                   className="text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
                 >
@@ -329,7 +329,7 @@ export default function SitemapPage() {
                             key={item.slug}
                             className="relative before:absolute before:-left-5 before:top-[0.9em] before:h-px before:w-4 before:bg-border"
                           >
-                            <Link
+                            <Link prefetch={false}
                               href={`/docs/components/${item.slug}`}
                               className="group/link block rounded-sm py-1 pr-2 transition-colors hover:text-foreground"
                             >

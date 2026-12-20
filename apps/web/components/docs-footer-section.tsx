@@ -53,7 +53,7 @@ export function DocsFooterSection() {
             I build bespoke UI components &amp; websites tailored to your brand.
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href="https://x.com/ManthanSorkhade"
           target="_blank"
           rel="noopener noreferrer"

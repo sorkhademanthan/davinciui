@@ -45,14 +45,14 @@ export function ComingSoon({
             {description}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            <Link
+            <Link prefetch={false}
               href={browseHref}
               className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Browse components
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-4 text-sm font-medium text-foreground transition-colors hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800"
             >

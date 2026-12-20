@@ -50,14 +50,14 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:ring-offset-[#080808]"
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
               Back home
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/experience/components"
               className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-5 text-sm font-semibold transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]"
             >
@@ -71,7 +71,7 @@ export default function NotFound() {
 
           <nav aria-label="Popular pages" className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
             {POPULAR_LINKS.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 className="text-zinc-500 underline-offset-4 transition-colors hover:text-foreground hover:underline dark:text-zinc-400"

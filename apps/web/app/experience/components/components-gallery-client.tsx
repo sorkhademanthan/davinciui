@@ -633,7 +633,7 @@ function ComponentsGallery({ q }: { q: string }) {
           </p>
           {activeTop === "Scroll" && (
             <div className="flex justify-center gap-2 text-xs">
-              <Link
+              <Link prefetch={false}
                 href="/experience/components?tab=Scroll"
                 className="px-3 py-1.5 rounded-full border bg-white hover:bg-zinc-50 dark:bg-zinc-900"
               >

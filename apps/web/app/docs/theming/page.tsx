@@ -148,7 +148,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             <li>Keep animations on transform and opacity where possible — they stay smooth regardless of theme.</li>
             <li>Check every overridden token pair (<code className="font-mono">--primary</code> on <code className="font-mono">--primary-foreground</code>, muted text on page background) for readable contrast in <em>both</em> modes.</li>
-            <li>Never use muted text on a muted surface — it fails contrast at small sizes. See <Link href="/docs/typeset" className="underline underline-offset-4">Typeset</Link> for the rule.</li>
+            <li>Never use muted text on a muted surface — it fails contrast at small sizes. See <Link prefetch={false} href="/docs/typeset" className="underline underline-offset-4">Typeset</Link> for the rule.</li>
             <li>Honor <code className="font-mono">prefers-reduced-motion</code>: animated components already gate motion behind it. Custom animation wrappers should do the same.</li>
           </ul>
         </Section>

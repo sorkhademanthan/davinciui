@@ -163,7 +163,7 @@ export function NavigationMenuLinkPreview() {
         <NavigationMenuList>
           <NavigationMenuItem>
             <NavigationMenuLink
-              render={<Link href="/docs" />}
+              render={<Link prefetch={false} href="/docs" />}
               onClick={preventNav}
               className={navigationMenuTriggerStyle()}
             >
@@ -172,7 +172,7 @@ export function NavigationMenuLinkPreview() {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink
-              render={<Link href="/experience/components/navigation-menu" />}
+              render={<Link prefetch={false} href="/experience/components/navigation-menu" />}
               onClick={preventNav}
               className={navigationMenuTriggerStyle()}
             >

@@ -821,7 +821,7 @@ export function DesignSystemWorkbench() {
             <p style={{ margin: "4px 0 12px", fontSize: 12, color: dark ? "#a4a4a1" : "#6f6f6b" }}>Import back into the builder any time.</p>
             <CopyMini value={jsonText} label="design tokens json" dark={dark} />
           </div>
-          <Link
+          <Link prefetch={false}
             href="/design-system"
             onClick={() => track("design_system_specimen_docs_opened")}
             className="ds-export-card"

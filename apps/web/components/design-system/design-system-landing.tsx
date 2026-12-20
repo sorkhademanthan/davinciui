@@ -115,7 +115,7 @@ export function DesignSystemLanding() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1 text-sm text-muted-foreground"
           >
-            <Link
+            <Link prefetch={false}
               href="/"
               className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -144,7 +144,7 @@ export function DesignSystemLanding() {
                   <Upload aria-hidden="true" className="size-4" />
                   {importing ? "Importing…" : "Import"}
                 </button>
-                <Link
+                <Link prefetch={false}
                   href="/design-system/new"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
@@ -250,7 +250,7 @@ function EmptyState({ onImport, importing }: { onImport: () => void; importing: 
           Name a system, choose Blank or Minimal, and begin directly with its
           foundations. Systems stay in this browser.
         </p>
-        <Link
+        <Link prefetch={false}
           href="/design-system/new"
           className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
@@ -345,7 +345,7 @@ function SystemsSection({
                 "A configurable visual language for your product."}
             </p>
             <div className="mt-5 flex items-center justify-between border-t border-border pt-3">
-              <Link
+              <Link prefetch={false}
                 href={`/design-system/${system.id}/colors`}
                 className="inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >

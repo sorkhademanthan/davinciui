@@ -102,7 +102,7 @@ export function Card({
 
   if (href) {
     return (
-      <Link href={href} className="docs-card">
+      <Link prefetch={false} href={href} className="docs-card">
         {content}
       </Link>
     )
@@ -176,7 +176,7 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   if (/^https?:\/\//.test(href)) {
     return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
   }
-  return <Link href={href} {...props} />
+  return <Link prefetch={false} href={href} {...props} />
 }
 
 export const mdxComponents = {

@@ -33,7 +33,7 @@ export function BlocksNav() {
           className="no-scrollbar flex min-h-11 items-center justify-start gap-0.5 overflow-x-auto px-4 py-1.5 md:px-6 lg:justify-center"
         >
           {categories.map((category) => (
-            <Link
+            <Link prefetch={false}
               key={category.name}
               href={`/blocks/${category.name}`}
               aria-current={

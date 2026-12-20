@@ -79,7 +79,7 @@ export default function ConfigurationPage() {
           />
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             <li><code className="font-mono">tailwind.css</code> points at the stylesheet holding your theme tokens.</li>
-            <li><code className="font-mono">tailwind.cssVariables: true</code> keeps components theme-aware (see <Link href="/docs/theming" className="underline underline-offset-4">Theming</Link>).</li>
+            <li><code className="font-mono">tailwind.cssVariables: true</code> keeps components theme-aware (see <Link prefetch={false} href="/docs/theming" className="underline underline-offset-4">Theming</Link>).</li>
             <li><code className="font-mono">rsc / tsx</code> reflect a React Server Components + TypeScript project.</li>
           </ul>
         </Section>
@@ -101,7 +101,7 @@ export default function ConfigurationPage() {
             Why this matters: without it,{" "}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">shadcn add @davinciui/text-morph</code>{" "}
             has nowhere to download from. How resolution works is covered in{" "}
-            <Link href="/docs/registry" className="underline underline-offset-4">Registry</Link>.
+            <Link prefetch={false} href="/docs/registry" className="underline underline-offset-4">Registry</Link>.
           </p>
         </Section>
 
@@ -172,7 +172,7 @@ lib/
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             <li><strong className="font-medium text-foreground">CLI ignores your paths</strong> — you edited <code className="font-mono">tsconfig.json</code> but not <code className="font-mono">components.json</code> aliases (or vice versa). Change both.</li>
             <li><strong className="font-medium text-foreground">Styles missing after install</strong> — <code className="font-mono">tailwind.css</code> points at the wrong file, or the stylesheet is not imported. Verify the path and the import.</li>
-            <li><strong className="font-medium text-foreground">Unthemed components</strong> — <code className="font-mono">cssVariables</code> is false. Set it to true and see <Link href="/docs/theming" className="underline underline-offset-4">Theming</Link>.</li>
+            <li><strong className="font-medium text-foreground">Unthemed components</strong> — <code className="font-mono">cssVariables</code> is false. Set it to true and see <Link prefetch={false} href="/docs/theming" className="underline underline-offset-4">Theming</Link>.</li>
           </ul>
           <p className="text-sm leading-6 text-muted-foreground">
             Full spec at{" "}

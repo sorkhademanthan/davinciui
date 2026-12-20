@@ -63,7 +63,7 @@ function SponsorLink({
   featured?: boolean
 }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={sponsorHref}
       target="_blank"
       rel="noreferrer"
