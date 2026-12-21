@@ -16,25 +16,26 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `039d6e82` — cover images + Contentful preview media sync (2026-12-20); `origin/main` synced at `039d6e82` (pushed).
-- Working tree on `main`: Helix Scroll Gallery removal + share/link preview logo refresh (2026-12-21) uncommitted pending commit; no unrelated tracked changes. Earlier: removed Interactive 3D SVG and wired Contentful preview media, committed/pushed through `039d6e82`. Repo is **public**.
+- HEAD: `a5bb7fde` — Helix Scroll Gallery removal + social share image refresh (2026-12-21), plus this context commit; pushed to `origin/main`.
+- Working tree on `main`: clean (2026-12-21). Earlier: cover images + Contentful preview media sync committed/pushed through `039d6e82`; removed Interactive 3D SVG before that. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
 
-- **Remove Helix Scroll Gallery — 2026-12-21 — DONE locally / verified; uncommitted (pending commit).**
+- **Remove Helix Scroll Gallery — 2026-12-21 — DONE / verified; committed `817b8648`, pushed + deployed.**
   - User asked to remove `helix-scroll-gallery` and keep 3D Flow Gallery untouched.
   - Deleted `packages/ui/src/components/helix-scroll-gallery.tsx`, docs component, playground/demo page, `public/r/helix-scroll-gallery.json`, `preview-stills/helix-scroll-gallery.webp`, and `preview-videos/home/helix-scroll-gallery/`; removed registry/lazy-registry/categories/accessibility/motion/preview-contract/home-preview wiring.
   - Regenerated `docs-slugs.generated.ts`, content dates (`route dates: 25 / component dates: 128`), contentful preview media map (62 entries), and routes (`128 docs + 128 experience`, 6 hidden skipped). `docs-slugs.generated.ts` 139 documented components; registry 163 items / 139 slugs.
   - Verified `pnpm validate:docs`, `pnpm validate:registry`, `generate-contentful-preview-media.mjs --check`, `generate-posters.js --check` (63 components), targeted ESLint `--max-warnings 0`, typecheck, and production build (708 static pages) all green; no remaining helix source/registry refs.
 
-- **Refresh stale share/link preview logo (DavinciUI leaf) — 2026-12-21 — DONE locally / verified; uncommitted (pending commit).**
+- **Refresh stale share/link preview logo (DavinciUI leaf) — 2026-12-21 — DONE / verified; committed `a5bb7fde`, pushed + deployed.**
   - Root causes: stale `apps/web/public/opengraph-image.png` (old Componentry card) still existed; immutable 1-year caches on file-convention OG routes (`next.config.mjs` `ogCache`) and `/api/docs-og`; Next auto-hashed OG URLs on layout-level routes (`/docs/opengraph-image?hash`, `/docs/mcp/...`, `/sponsors/...`) overrode explicit versioned layout images.
   - Removed stale `public/opengraph-image.png` and obsolete `scripts/generate-og-image.mjs` + root `generate:og` script; updated `msapplication-TileImage` to `/images/logo/logo-dark-180.png`.
   - Added `OG_IMAGE_VERSION = "2"` and `versionedOgUrl()` in `apps/web/lib/seo.ts`; applied versioned URLs to home, blocks, experience/components, about, sitemap, MDX docs, category pages, component docs/experience pages, docs/mcp, sponsors, docs layout.
   - Replaced layout-level hashed file-convention OG routes with static `route.tsx` handlers at `app/docs/og-card/route.ts`, `app/docs/mcp/og-card/route.ts`, `app/sponsors/og-card/route.ts` (deleted their `opengraph-image.tsx`), updated `next.config.mjs` cache sources; build lists these as static `○` routes.
   - Verified built HTML: every sampled route (home, docs, standalone docs, docs/mcp, sponsors, blocks, experience/components, component docs + experience, about, sitemap, guides) now has `og:image` + `twitter:image` ending `?v=2` (or `&v=2`), 0 old `/opengraph-image.png` refs. Local `next start`: new `/og-card?v=2` routes return 200 `image/png` (1200×630, ~157 KB) with immutable cache header; old `/opengraph-image.png` and `/docs/opengraph-image` return 404. Typecheck, production build (708 static pages), and targeted ESLint clean.
+  - Deployed to production (Vercel `success`, 2026-12-21): live `www.davinciui.com` metadata uses `?v=2` on home/docs/mcp/sponsors/blocks/component pages; `/opengraph-image?v=2`, `/docs/og-card?v=2`, `/docs/mcp/og-card?v=2`, `/sponsors/og-card?v=2` return 200 `image/png` with immutable cache; old image routes 404; `/docs|experience|demo/components/helix-scroll-gallery` pages 404; normal routes 200.
 
 - **Gallery cover images + Contentful preview video sync — 2026-12-20 — DONE / verified; committed + pushed.**
   - Added `scripts/generate-contentful-preview-media.mjs` (+ root `contentful:media`) to rebuild `apps/web/lib/contentful-preview-media.generated.ts` from Contentful (`--check` verifies up to date); filters to current registry slugs and requires both light/dark published assets.
