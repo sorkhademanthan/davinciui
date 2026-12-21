@@ -125,6 +125,11 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "vertical-image-marquee",
   "voice-recorder",
   "wave-bars-loader",
+  "arcflow-gallery",
+  "ascii-wake",
+  "atomic-globe",
+  "helix-scroll-gallery",
+  "morphing-orb-loader",
 ]);
 
 function absoluteAssetUrl(url: string) {
