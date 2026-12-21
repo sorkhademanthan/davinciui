@@ -57,7 +57,6 @@ export const docsCategoryBySlug: Record<string, string> = {
   "hover-transition": "Premium Components",
   "infinite-image-gallery": "Premium Components",
   "ink-flow": "Hero Backgrounds",
-  "interactive-3d-svg": "Premium Components",
   input: "Forms",
   "input-group": "Forms",
   "input-otp": "Forms",

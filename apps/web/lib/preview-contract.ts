@@ -88,7 +88,6 @@ const TALL_STAGE_SLUGS: ReadonlySet<string> = new Set([
   "masked-arc-preloader",
   "editorial-curtain-preloader",
   "team-slide-reveal",
-  "interactive-3d-svg",
 ]);
 
 /**
@@ -212,11 +211,6 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
   },
   "glitch-liquid-text": {
     height: "tall",
-  },
-  "interactive-3d-svg": {
-    height: "tall",
-    stageBackground: "plain",
-    cardBackground: "bg-[#050506]",
   },
 };
 

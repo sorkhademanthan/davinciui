@@ -266,10 +266,6 @@ const docsImportMap: Record<
     import("@/components/docs/cms-media-bento").then((m) => ({
       default: m.CmsMediaBentoDocs,
     })),
-  "interactive-3d-svg": () =>
-    import("@/components/docs/interactive-3d-svg").then((m) => ({
-      default: m.Interactive3DSVGDocs,
-    })),
   "curved-inline-type": () =>
     import("@/components/docs/curved-inline-type").then((m) => ({
       default: m.CurvedInlineTypeDocs,
