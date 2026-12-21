@@ -15,7 +15,7 @@ import {
   getCategoryMeta,
   getCategoryUpdatedAt,
 } from "@/lib/component-categories";
-import { metaDescription } from "@/lib/seo";
+import { metaDescription, versionedOgUrl } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type Params = { category: string };
@@ -47,11 +47,13 @@ export async function generateMetadata({
   const path = getCategoryHubPath(category);
   const description = metaDescription(`${meta.tagline}. ${meta.intro}`);
   const { heading, metaTitle } = titlesFor(category);
-  const ogUrl = absoluteUrl(
-    `/api/docs-og?${new URLSearchParams({
-      title: heading,
-      eyebrow: "Components",
-    }).toString()}`,
+  const ogUrl = versionedOgUrl(
+    absoluteUrl(
+      `/api/docs-og?${new URLSearchParams({
+        title: heading,
+        eyebrow: "Components",
+      }).toString()}`,
+    ),
   );
 
   return {

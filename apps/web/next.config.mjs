@@ -132,11 +132,11 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {
-        source: "/docs/opengraph-image",
+        source: "/docs/og-card",
         headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {
-        source: "/docs/mcp/opengraph-image",
+        source: "/docs/mcp/og-card",
         headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {
@@ -144,7 +144,7 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {
-        source: "/sponsors/opengraph-image",
+        source: "/sponsors/og-card",
         headers: [{ key: "Cache-Control", value: ogCache }],
       },
       {

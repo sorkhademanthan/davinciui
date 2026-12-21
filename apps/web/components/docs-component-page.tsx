@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getComponent } from "@/registry";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { metaDescription } from "@/lib/seo";
+import { metaDescription, versionedOgUrl } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { getCategoryHubPath } from "@/lib/component-categories";
 import { getComponentUpdatedAt } from "@/lib/content-dates";
@@ -21,7 +21,9 @@ export function docsMetadata(slug: string): Metadata {
     }
 
     const componentUrl = absoluteUrl(`/docs/components/${component.slug}`);
-    const ogImageUrl = absoluteUrl(`/docs/components/${component.slug}/opengraph-image`);
+    const ogImageUrl = versionedOgUrl(
+        absoluteUrl(`/docs/components/${component.slug}/opengraph-image`),
+    );
 
     return {
         title: `${component.title} React Component`,

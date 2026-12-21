@@ -15,7 +15,7 @@ import {
 import { dvDark, dvLight } from "@/lib/code-themes"
 import { getRouteUpdatedAt } from "@/lib/content-dates"
 import { getDoc, getDocSlugs } from "@/lib/docs-mdx"
-import { metaDescription } from "@/lib/seo"
+import { metaDescription, versionedOgUrl } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
 
 type Params = { slug: string[] }
@@ -58,11 +58,13 @@ export async function generateMetadata({
   if (!doc) return {}
 
   const url = absoluteUrl(`/docs/${slug.join("/")}`)
-  const ogUrl = absoluteUrl(
-    `/api/docs-og?${new URLSearchParams({
-      title: doc.frontmatter.title,
-      eyebrow: doc.frontmatter.eyebrow ?? "Documentation",
-    }).toString()}`,
+  const ogUrl = versionedOgUrl(
+    absoluteUrl(
+      `/api/docs-og?${new URLSearchParams({
+        title: doc.frontmatter.title,
+        eyebrow: doc.frontmatter.eyebrow ?? "Documentation",
+      }).toString()}`,
+    ),
   )
   const description = doc.frontmatter.description
     ? metaDescription(doc.frontmatter.description)
@@ -82,6 +84,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: doc.frontmatter.title,
       description,
+      images: [ogUrl],
     },
     robots: { index: true, follow: true },
   }

@@ -15,7 +15,6 @@
     "docs:dates": "node scripts/generate-content-dates.mjs",
     "perf:audit": "node scripts/audit-performance.mjs",
     "check:perf-budgets": "node scripts/check-perf-budgets.mjs",
-    "generate:og": "node scripts/generate-og-image.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "screenshot": "node scripts/screenshot.js",
     "test:focus-carousel": "node scripts/test-focus-carousel.mjs",

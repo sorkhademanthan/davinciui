@@ -2,17 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, LayoutTemplate } from "lucide-react";
 import { absoluteUrl } from "@/lib/site";
+import { versionedOgUrl } from "@/lib/seo";
 import { getAllBlocks, getBlockCategoryHref } from "@/lib/blocks/registry";
 import categories from "@/registry/generated/block-categories.json";
+
+const description =
+  "Production-ready React blocks for DavinciUI — hero sections, pricing tables, and more. Preview each block, copy the source, and keep the code.";
+const ogImageUrl = versionedOgUrl(absoluteUrl("/blocks/opengraph-image"));
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "Blocks",
-  description:
-    "Production-ready React blocks for DavinciUI — hero sections, pricing tables, and more. Preview each block, copy the source, and keep the code.",
+  description,
   alternates: {
     canonical: absoluteUrl("/blocks"),
+  },
+  openGraph: {
+    title: "Blocks",
+    description,
+    url: absoluteUrl("/blocks"),
+    type: "website",
+    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: "DavinciUI Blocks" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blocks",
+    description,
+    images: [ogImageUrl],
   },
 };
 

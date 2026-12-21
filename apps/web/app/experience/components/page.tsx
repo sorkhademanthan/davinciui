@@ -4,14 +4,31 @@ import { HomePreviewMediaProvider } from "@/components/landing/video-preview-med
 import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { canonical, metaDescription } from "@/lib/seo";
+import { canonical, metaDescription, versionedOgUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+
+const description = metaDescription(
+  "Browse 140+ animated React components — text animations, hero backgrounds, visual effects, preloaders, and premium interactions. Live previews and copy-paste code.",
+);
+const ogImageUrl = versionedOgUrl(absoluteUrl("/experience/components/opengraph-image"));
 
 export const metadata: Metadata = {
   title: "Animated React Components Gallery",
-  description: metaDescription(
-    "Browse 140+ animated React components — text animations, hero backgrounds, visual effects, preloaders, and premium interactions. Live previews and copy-paste code.",
-  ),
+  description,
   alternates: canonical("/experience/components"),
+  openGraph: {
+    title: "Animated React Components Gallery",
+    description,
+    url: absoluteUrl("/experience/components"),
+    type: "website",
+    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: "DavinciUI Components Gallery" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Animated React Components Gallery",
+    description,
+    images: [ogImageUrl],
+  },
 };
 
 export default function Page() {

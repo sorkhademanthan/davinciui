@@ -7,14 +7,16 @@ import { SiteHeader } from "@/components/site-header";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 import { DocByline } from "@/components/doc-byline";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { canonical, metaDescription, schemaIds } from "@/lib/seo";
+import { canonical, metaDescription, schemaIds, versionedOgUrl } from "@/lib/seo";
 
 const description = metaDescription(
   "DavinciUI is a free, open-source React component library by Manthan Sorkhade. Animated, accessible components you copy into your project.",
 );
 
-const ogImage = absoluteUrl(
-  `/api/docs-og?${new URLSearchParams({ title: "About DavinciUI", eyebrow: "DavinciUI" }).toString()}`,
+const ogImage = versionedOgUrl(
+  absoluteUrl(
+    `/api/docs-og?${new URLSearchParams({ title: "About DavinciUI", eyebrow: "DavinciUI" }).toString()}`,
+  ),
 );
 
 export const metadata: Metadata = {

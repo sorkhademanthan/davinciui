@@ -9,13 +9,15 @@ import { components } from "@/registry";
 import { docsCategoryBySlug } from "@/lib/docs-content/categories"
 import { docsComponentCategories } from "@/config/docs"
 import { getCategoryHubPath } from "@/lib/component-categories";
-import { metaDescription } from "@/lib/seo";
+import { metaDescription, versionedOgUrl } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const sitemapDescription =
   "Every DavinciUI page and component, grouped by category in one tree.";
-const ogImage = absoluteUrl(
-  `/api/docs-og?${new URLSearchParams({ title: "Sitemap", eyebrow: "DavinciUI" }).toString()}`,
+const ogImage = versionedOgUrl(
+  absoluteUrl(
+    `/api/docs-og?${new URLSearchParams({ title: "Sitemap", eyebrow: "DavinciUI" }).toString()}`,
+  ),
 );
 
 export const metadata: Metadata = {

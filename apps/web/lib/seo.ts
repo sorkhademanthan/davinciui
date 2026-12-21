@@ -9,6 +9,14 @@ export const schemaIds = {
   sourceCode: absoluteUrl("/#software"),
 } as const;
 
+/** Cache-busting version for social share images cached indefinitely by CDNs. */
+export const OG_IMAGE_VERSION = "2";
+
+export function versionedOgUrl(url: string): string {
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${OG_IMAGE_VERSION}`;
+}
+
 /**
  * Self-referencing canonical for an internal path.
  *

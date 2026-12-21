@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { getComponent } from "@/registry";
 import { absoluteUrl } from "@/lib/site";
-import { metaDescription } from "@/lib/seo";
+import { metaDescription, versionedOgUrl } from "@/lib/seo";
 import { DOCS_SLUGS } from "@/lib/docs-slugs.generated";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComponentDetailShell } from "@/components/component-detail-shell";
@@ -32,7 +32,9 @@ export function experienceMetadata(slug: string): Metadata {
 
     const isDocumented = DOCUMENTED_SLUGS.has(slug);
     const docsUrl = absoluteUrl(`/docs/components/${slug}`);
-    const ogImage = absoluteUrl(`/docs/components/${slug}/opengraph-image`);
+    const ogImage = versionedOgUrl(
+        absoluteUrl(`/docs/components/${slug}/opengraph-image`),
+    );
 
     return {
         title: `${component.title} — Experience`,

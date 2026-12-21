@@ -137,7 +137,7 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "UI Component Library",
   other: {
-    "msapplication-TileImage": "/opengraph-image.png",
+    "msapplication-TileImage": "/images/logo/logo-dark-180.png",
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
       "google-site-verification":
         process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
