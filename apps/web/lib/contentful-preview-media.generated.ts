@@ -9,9 +9,21 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/403MntSKk8HkojOXCb5dt3/f01e5d88b3f9c35e0b65054fe5d0586f/Arc_Carousel_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2pEKZ16Tid6Aa8smJPXQ2Y/0e70c02ee0e2f7ebc952fe1e16b39f61/Arc_Carousel_Dark_.mp4"
   },
+  "arcflow-gallery": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4DdQMnKWCu7PecaKjF4tJX/2dc611724e8ae58e936f65f71006594a/Arcflow-gallery.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/7CbtsgSax1JmTZejQAUnG2/4aee5ff18f5d31df4d6c9ce1ae87aac6/Arcflow-gallery.mp4"
+  },
   "arcwave-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3xfyeMdxATqsh3G2OFmBI8/c2f8ac448a23aaaf24397b5b3204756a/Arcwave_Carousel_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5nCoJ6lzHBHdUZcACvhIiM/7762febc60f710ceaac92c9719f2b190/Arcwave_Carousel_Dark_.mp4"
+  },
+  "ascii-wake": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5iJ0DsBLOytLsgksNAQgVS/7652ee6e6386c2ac6abcef9a3c28ee1e/ascii-wake.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/D8482ywJnMiMTm4basdjo/ab2fd21d7f909bcbce5cc7e858b33d6f/ascii-wake.mp4"
+  },
+  "atomic-globe": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1QSLxQu2Z5dPjrPF3gvuUX/f5dd2a54abc61d9064df85da7653aa31/Atomic-globe.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/78khgtR55bi7Szp6IplWgo/fd5502f78bb3fecd84a1f3e55e402bed/Atomic-globe.mp4"
   },
   "character-field": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5Mz6oOsLAmcJaoILV99Trs/ae795899d20bdcc8c929eb384222d9c4/character-field-light.mp4",
@@ -93,6 +105,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4s9JOhDe0wRM8Z1XlzHUxX/55d2e86b6723bed291543f6f8f946e48/hallaway-white-contentful.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2s3okRah0xKkqQyhEgvTU4/16eab008b9e4095d456e06bc9ff2c4aa/hallaway-dark-contentful.mp4"
   },
+  "helix-scroll-gallery": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5nKkbUrPljGjF6AEjx5Vni/db366b7fc61dbe68f9ac5801f8271ad7/spiral-contentful-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4iTRxIwRCKEL0yCLyK95y4/de6ac43745b2069521193236737ee9e8/helix-spiral-contentful-dark.mp4"
+  },
   "hover-cards": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/387nNJojHjdX8w4UQ3vwzD/8007341bf1e9e9ef6be97d68246af679/Hover_Cards_Light_and_dark_contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/632e6JY8E06jA1E9SKCPyc/7a21fe4eec8e63729106baebe48f0821/Hover_Cards_Light_and_dark_contentful_.mp4"
@@ -128,6 +144,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "media-text-hover": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2d09ltB9DaRxWnluBy4ltj/31678eb1ce0b128935cb1260e7bb3532/Media_Text_Hover_Contentful__light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/6yOP1pLRudPmFohVHYJyqn/76314a3b5d5430180ad638c00d393e4f/Media_Text_Hover_Contentful__dark_.mp4"
+  },
+  "morphing-orb-loader": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1l6ZlrdYyGR2euzZhgDtZt/d98acaf54de8471b83548208156c6f38/morphing-orb-loader.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1xxWBzo0BehhaR0oQ1eVXZ/5584cf974a69e9dbe0b9a34bc0c3817a/morphing-orb-loader.mp4"
   },
   "neon-mesh-bg": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5nurhUUX1i6icYBNqKeuw2/2b2b8e8ae006dd2458e1b3636d0d6df7/neon-mesh-bg-contentful.mp4",
@@ -232,5 +252,5 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "wavy-flow-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3uu3nS87ha75wnFlb1yV2P/4d2917a0f1cf4e8b421d6007fe10ae24/wavy_flow_carousel_light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4cedW7GSXPdMLS5IWjHVcg/52aee8bc882c4cc0969d151b1f1749b2/wavy_flow_carousel_dark.mp4"
-  }
+  },
 };
