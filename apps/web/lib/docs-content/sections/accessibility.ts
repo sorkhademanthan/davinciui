@@ -256,8 +256,6 @@ export const accessibility: Record<string, string> = {
   "phone-stack-carousel":
     "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
   "morphing-orb-loader": "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
-  "helix-scroll-gallery":
-    "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
   "arcflow-gallery": "Scroll, drag, or use the left and right arrow keys to browse. Click a card or press Enter to expand the active item. Escape closes the modal viewer.",
   "book-gallery":
     "The gallery is a labelled region and each page is a named button with aria-pressed showing whether it is open. Enter or Space flips the focused page, and a visible focus ring marks keyboard focus. Page faces expose their alt text, and videos carry the same label. The title is decorative and the hint is a non-interactive instruction.",

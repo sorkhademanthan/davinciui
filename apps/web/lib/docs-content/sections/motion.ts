@@ -256,8 +256,6 @@ export const motion: Record<string, string> = {
   "phone-stack-carousel":
     "One continuous spring position drives the stack, so cards grow toward the phone and shrink as they leave with no per-card animations to desync. Drag follows the pointer with velocity-based settling, wheel deltas move the position directly and snap on idle, and the phone screen reveals incoming media with a liquid clip while the outgoing media settles at a smaller scale. Reduced motion swaps the spring and liquid reveal for short fades and stops autoplay.",
   "morphing-orb-loader": "The silhouette and thermal field move at independent rates. Reduced motion and zero speed hold a still frame.",
-  "helix-scroll-gallery":
-    "Page scroll controls both the rotation and the vertical position. The smoothing time sets how quickly the spiral catches up when scrolling stops.",
   "arcflow-gallery": "The entrance reveals upright thumbnails around a rotating ring, draws them into a central stack, then opens the curved ribbon. Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
   "book-gallery":
     "Each turn is a 540ms spine rotation on a 0.72, 0, 0.18, 1 curve. Flipping a page cascades the leaves between it and the cover with an 85ms stagger, and the whole book drifts half a page to centre the open spread. A drag releases with velocity-based direction and a duration matched to the remaining angle. Reduced motion removes durations, delays, drift and auto-flip while keeping every interaction.",

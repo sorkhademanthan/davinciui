@@ -201,7 +201,6 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
     stageBackground: "plain",
   },
   "morphing-orb-loader": { height: "tall", stageBackground: "plain" },
-  "helix-scroll-gallery": { height: "tall", stageBackground: "plain" },
   "arcflow-gallery": { height: "tall", stageBackground: "plain" },
   "book-gallery": { height: "tall", stageBackground: "plain" },
   "atomic-globe": {height: "tall", stageBackground: "plain"},
