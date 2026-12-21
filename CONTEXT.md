@@ -23,6 +23,18 @@
 
 ## Active task
 
+- **Gallery cover images + Contentful preview video sync — 2026-12-20 — DONE / verified; committed + pushed.**
+  - Added `scripts/generate-contentful-preview-media.mjs` (+ root `contentful:media`) to rebuild `apps/web/lib/contentful-preview-media.generated.ts` from Contentful (`--check` verifies up to date); filters to current registry slugs and requires both light/dark published assets.
+  - Map grew 58 → 63 entries, adding `arcflow-gallery`, `ascii-wake`, `atomic-globe`, `helix-scroll-gallery`, `morphing-orb-loader`; all existing URLs unchanged.
+  - Added those 5 slugs to `CONTENTFUL_PREVIEW_SLUGS` in `apps/web/lib/home-preview-media.ts`; removed `arcflow-gallery`, `atomic-globe`, `helix-scroll-gallery` from `STATIC_CARD_SLUGS` (now only `book-gallery`, `cms-media-bento`) so they use Contentful video posters and play videos on hover.
+  - Generated dark/light 480px posters for all 5 via `scripts/generate-posters.js --slug=...` under `apps/web/public/preview-videos/home/<slug>/` (2–14 KB each).
+  - Verified: `generate-posters.js --check` (64 components), `generate-contentful-preview-media.mjs --check` (63 entries), `contentful:check` (74 published), `validate:registry` (164/140), `validate:docs` (140 pages), `pnpm --filter web typecheck` clean; Playwright All tab (61 cards, dark+light) all covers loaded, 0 broken, 0 errors; Basic tab live previews render; hovering all 5 new cards mounts/plays their Contentful `<video>` (readyState 4, time advancing, torn down on leave).
+  - Commit split (5): remove Interactive 3D SVG source/artifacts; remove its wiring/generated files; add Contentful media generator/map; gallery posters + static-slug/home-preview changes; CONTEXT.
+
+- **Remove Interactive 3D SVG from the library — 2026-12-20 — DONE locally / verified; committed in 2 commits.**
+  - Removed `packages/ui/src/components/interactive-3d-svg.tsx`, docs component, playground, `public/r/interactive-3d-svg.json`, preview still, generated docs/experience routes, and all registry/taxonomy/preview-contract/lazy-registry references; regenerated routes (129 docs + 129 experience, 6 hidden skipped) and content dates (25 routes / 129 components). Registry now 164 items / 140 documented slugs.
+  - Verified: `pnpm validate:docs`, `pnpm validate:registry`, `pnpm --filter web typecheck`, targeted ESLint, and `pnpm --filter web build` (713 static pages) pass; no remaining source references (only historical CONTEXT notes). `next-env.d.ts` churn reverted. Committed in 2 commits (source/artifacts + wiring/generated files).
+
 - **Vercel usage + Next.js performance optimization — 2026-12-20 — DONE locally / verified; uncommitted on `perf/vercel-usage-optimization`.**
   - Removed runtime Contentful ISR entirely: `app/page.tsx` and `app/experience/components/page.tsx` now import `CONTENTFUL_PREVIEW_MEDIA` directly; deleted `lib/contentful.ts`. No page has `revalidate = 86400` anymore.
   - Removed edge runtime from all OG routes; top-level OG routes are `dynamic = "force-static"`; `/docs/components/[slug]/opengraph-image` pre-renders all 130 documented slugs; `/api/docs-og` is Node with local Albert Sans TTFs (`apps/web/assets/fonts/`, `outputFileTracingIncludes`).
