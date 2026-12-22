@@ -2,7 +2,7 @@
 // Real last-modified dates from git history; re-run `pnpm docs:dates`
 // after changing documentation content.
 export const ROUTE_UPDATED_AT: Record<string, string> = {
-  "/about": "2026-12-20",
+  "/about": "2026-12-22",
   "/docs": "2026-12-20",
   "/docs/changelog": "2026-12-20",
   "/docs/cli": "2026-12-20",
@@ -30,7 +30,6 @@ export const ROUTE_UPDATED_AT: Record<string, string> = {
 };
 
 export const COMPONENT_UPDATED_AT: Record<string, string> = {
-  "3d-flow-gallery": "2026-12-18",
   "accordion": "2026-09-09",
   "alert": "2026-09-09",
   "alert-dialog": "2026-10-13",

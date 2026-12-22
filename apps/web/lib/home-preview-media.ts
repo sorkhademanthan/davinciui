@@ -77,7 +77,6 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "tilt-flip-polaroid",
   "liquid-reveal-button",
   "team-slide-reveal",
-  "3d-flow-gallery",
   "ambient-audio-toggle",
   "animated-metric",
   "animated-pill-button",

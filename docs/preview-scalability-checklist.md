@@ -51,7 +51,7 @@ _Apply via infra/assets/card-preview wrappers only — no edits to `packages/ui/
   - [ ] Video/media-decode & SVG-anim heavy: `text-video-mask` (remove remote live decode in card), `focus-carousel`, `media-text-hover` (if video), `noiser`
 - [ ] **A3.2 — P1 (frozen/static frame or poster/video; no continuous loop)**
   - [ ] Preloaders: `cinematic-panel-preloader`, `glitch-shred-preloader`, `editorial-card-arc-preloader`, `masked-arc-preloader` (use frozen frame approach where available), `fill-preloader`, `pixel-preloader`, `editorial-wipe-preloader`, `wave-bars-loader`
-  - [ ] Scroll sims, galleries, bento/accordion: `scroll-reveal-image`, `cms-media-bento`, `cms-scroll-gallery`, `interactive-media-accordion`, `scroll-timeline`, `infinite-image-gallery`, `spiral-media-gallery`, `3d-flow-gallery`, `circular-gallery`, `editorial-image-stack`
+  - [ ] Scroll sims, galleries, bento/accordion: `scroll-reveal-image`, `cms-media-bento`, `cms-scroll-gallery`, `interactive-media-accordion`, `scroll-timeline`, `infinite-image-gallery`, `spiral-media-gallery`, `circular-gallery`, `editorial-image-stack`
   - [ ] Auto-motion carousels/marquees/reveals: `vertical-image-marquee`, `cinematic-card-carousel`, `segmented-image-carousel`, `arc-carousel`, `arcwave-carousel`, `streamline-carousel`, `depth-carousel-3d`, `wavy-flow-carousel`, `team-slide-reveal`, `hover-transition`, `radial-fan-deck`, `tilt-flip-polaroid`, `lens-drift-grid`, `services-showcase`
 - [ ] **A3.3 — P2 (play-once or hover/focus-to-play, capped)**
   - [ ] Cursors/effects: `elastic-blob-cursor`, `electric-vijdi-cursor`, `chromatic-cursor`, `geometric-trail-cursor`
@@ -239,7 +239,6 @@ Legend: deps/tech flags are **code-based** (card preview + underlying UI/compone
 | `scroll-timeline` | yes | `.../scroll-timeline-card-preview.tsx`, `packages/ui/src/components/scroll-timeline.tsx` | `RAF/timers`, `canvas/WebGL`, `framer-motion`, `three/WebGL` (code refs) | not uniquely attributable |
 | `infinite-image-gallery` | yes | `.../infinite-image-gallery-card-preview.tsx`, `packages/ui/src/components/infinite-image-gallery.tsx` | `RAF/timers`, `framer-motion` | not uniquely attributable |
 | `spiral-media-gallery` | yes | `.../spiral-media-gallery-card-preview.tsx`, `packages/ui/src/components/spiral-media-gallery.tsx` | `RAF/timers` | not uniquely attributable |
-| `3d-flow-gallery` | yes | `.../3d-flow-gallery-card-preview.tsx`, `packages/ui/src/components/3d-flow-gallery.tsx` | `RAF/timers`, `canvas/WebGL`, `three/WebGL` | not uniquely attributable |
 | `circular-gallery` | yes | `.../circular-gallery-card-preview.tsx`, `packages/ui/src/components/circular-gallery.tsx` | `RAF/timers`, `canvas/WebGL`, `framer-motion`, `three/WebGL` | not uniquely attributable |
 | `editorial-image-stack` | yes | `.../editorial-image-stack-card-preview.tsx`, `packages/ui/src/components/editorial-image-stack.tsx` | `RAF/timers` | not uniquely attributable |
 | `vertical-image-marquee` | yes | `.../vertical-image-marquee-card-preview.tsx`, `packages/ui/src/components/vertical-image-marquee.tsx` | `framer-motion` | not uniquely attributable |

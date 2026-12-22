@@ -92,7 +92,6 @@ export const DOCS_SLUGS = [
   "hallway-gallery",
   "water-reflection-carousel",
   "spiral-media-gallery",
-  "3d-flow-gallery",
   "navigation-menu",
   "motion-hamburger",
   "liquid-chrome-button",

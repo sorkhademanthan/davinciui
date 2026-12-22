@@ -1,10 +1,6 @@
 import type { HomePreviewOverrides } from "@/lib/home-preview-media";
 
 export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
-  "3d-flow-gallery": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/IVs9NyTixb3uO2xD9TkTV/596c1011d2d335f4a5ac1a3647acf088/3d-flow-gallery-contentful.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2FOPo0IcbEFrEO1phXwtGs/43502dc1b451c6d35cc51c3f607faffc/3d-flow-gallery-contentful.mp4"
-  },
   "arc-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/403MntSKk8HkojOXCb5dt3/f01e5d88b3f9c35e0b65054fe5d0586f/Arc_Carousel_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2pEKZ16Tid6Aa8smJPXQ2Y/0e70c02ee0e2f7ebc952fe1e16b39f61/Arc_Carousel_Dark_.mp4"

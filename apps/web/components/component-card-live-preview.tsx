@@ -303,14 +303,6 @@ const CmsMediaBentoCardPreview = dynamic(
   { ssr: false },
 );
 
-const FlowGalleryCardPreview = dynamic(
-  () =>
-    import("@/components/docs/previews/3d-flow-gallery-card-preview").then(
-      (module) => module.FlowGalleryCardPreview,
-    ),
-  { ssr: false },
-);
-
 const WavyFlowCarouselCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/wavy-flow-carousel-card-preview").then(
@@ -617,7 +609,6 @@ type ComponentCardLivePreviewProps = {
     | "infinite-image-gallery"
     | "circular-gallery"
     | "spiral-media-gallery"
-    | "3d-flow-gallery"
     | "wavy-flow-carousel"
     | "liquid-reveal-button"
     | "animated-metric"
@@ -826,8 +817,6 @@ export function ComponentCardLivePreview({
         <CircularGalleryCardPreview />
       ) : slug === "spiral-media-gallery" ? (
         <SpiralMediaGalleryCardPreview />
-      ) : slug === "3d-flow-gallery" ? (
-        <FlowGalleryCardPreview />
       ) : slug === "wavy-flow-carousel" ? (
         <WavyFlowCarouselCardPreview />
       ) : slug === "liquid-reveal-button" ? (

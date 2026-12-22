@@ -267,7 +267,6 @@ function hasLiveCardPreview(
   | "infinite-image-gallery"
   | "circular-gallery"
   | "spiral-media-gallery"
-  | "3d-flow-gallery"
   | "liquid-reveal-button"
   | "animated-metric"
   | "ambient-audio-toggle"
@@ -334,7 +333,6 @@ function hasLiveCardPreview(
     slug === "infinite-image-gallery" ||
     slug === "circular-gallery" ||
     slug === "spiral-media-gallery" ||
-    slug === "3d-flow-gallery" ||
     slug === "liquid-reveal-button" ||
     slug === "animated-metric" ||
     slug === "animated-pill-button" ||
