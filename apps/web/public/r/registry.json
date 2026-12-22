@@ -252,6 +252,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "helix-scroll-gallery",
+      "type": "registry:ui"
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui"
     },

@@ -127,6 +127,7 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "arcflow-gallery",
   "ascii-wake",
   "atomic-globe",
+  "helix-scroll-gallery",
   "morphing-orb-loader",
 ]);
 

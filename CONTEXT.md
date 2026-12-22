@@ -23,6 +23,12 @@
 
 ## Active task
 
+- **Restore Helix Scroll Gallery — 2026-12-22 — DONE / verified locally.**
+  - User asked to verify branch merges (all local + `origin/*` branches 0 commits ahead of `main`; only unrelated `upstream/*` differs) and restore the Helix Scroll Gallery removed in `817b8648`.
+  - `git revert --no-commit 817b8648` auto-merged cleanly: restored `packages/ui/src/components/helix-scroll-gallery.tsx`, docs component, demo page, `public/r/helix-scroll-gallery.json` + registry.json item, registry/lazy-registry entry, categories/accessibility/motion, preview contract, home preview media + Contentful slug, content-dates, docs-slugs, and the 3 posters (`preview-stills/helix-scroll-gallery.webp`, `preview-videos/home/helix-scroll-gallery/{light,dark}.webp`).
+  - Regenerated routes (`128 docs + 128 experience`, 6 hidden skipped), docs slugs (128 entries), content dates (25 routes / 128 components); registry 163 items / 139 documented slugs; Contentful preview map unchanged (62 entries, `--check` OK). Helix date auto-derived as 2026-12-22.
+  - Verified `pnpm validate:docs` (139 pages), `pnpm validate:registry` (163/139), `pnpm --filter web typecheck`, targeted ESLint `--max-warnings 0`, poster check, and production build (helix docs/experience prerendered) all green; `next-env.d.ts` churn reverted. Local prod server: `/docs|experience|demo/components/helix-scroll-gallery` and `/r/helix-scroll-gallery.json` 200, gallery lists the slug, docs H1 "Helix Scroll Gallery".
+
 - **Remove 3D Flow Gallery — 2026-12-22 — DONE / verified; committed `aa8de805`, pushed + deployed.**
   - User asked to remove the 3D Flow Gallery component (`3d-flow-gallery`, “infinite tunnel of image panels and a hairline grid”).
   - Deleted `packages/ui/src/components/3d-flow-gallery.tsx`, docs component, playground/card preview, demo page, `public/r/3d-flow-gallery.json`, and both cover posters under `preview-videos/home/3d-flow-gallery/`; removed wiring from registry, `public/r/registry.json`, lazy registry, preview contract, home preview media, docs categories/accessibility/motion, design-system manifest, gallery client, live card preview, and `docs/preview-scalability-checklist.md`.

@@ -84,6 +84,7 @@ export const COMPONENT_UPDATED_AT: Record<string, string> = {
   "glitch-shred-preloader": "2026-11-19",
   "gsap-text": "2026-12-11",
   "hallway-gallery": "2026-12-09",
+  "helix-scroll-gallery": "2026-12-22",
   "hover-cards": "2026-11-28",
   "hover-trail": "2026-12-12",
   "infinite-image-gallery": "2026-11-02",

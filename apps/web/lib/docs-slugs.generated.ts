@@ -123,6 +123,7 @@ export const DOCS_SLUGS = [
   "masked-arc-preloader",
   "editorial-curtain-preloader",
   "morphing-orb-loader",
+  "helix-scroll-gallery",
   "arcflow-gallery",
   "book-gallery",
   "atomic-globe",
