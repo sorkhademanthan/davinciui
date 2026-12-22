@@ -60,21 +60,10 @@ export async function HelixScrollGalleryDocs() {
             "Scroll speed multiplier and easing time in milliseconds. Defaults to 1 and 95. Set smoothing to 0 for direct tracking.",
         },
         {
-          name: "perspective",
-          type: "number",
-          description: "Camera distance in pixels. Defaults to 1400.",
-        },
-        {
-          name: "theme",
-          type: "HelixTheme",
+          name: "perspective / background",
+          type: "number / string",
           description:
-            'Follows the surrounding page theme ("system" by default) or forces "light" or "dark".',
-        },
-        {
-          name: "background",
-          type: "string",
-          description:
-            "Any CSS background, including transparent. Defaults to the resolved theme background: #eeeae2 in light, #141312 in dark.",
+            "Camera distance in pixels and stage color. Defaults to 1400 and warm ivory.",
         },
       ]}
     />

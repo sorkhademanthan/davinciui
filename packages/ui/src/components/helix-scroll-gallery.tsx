@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 export interface HelixImage {
   src: string;
   alt: string;
 }
-
-export type HelixTheme = "light" | "dark" | "system";
 
 export interface HelixScrollGalleryProps {
   images: readonly HelixImage[];
@@ -20,42 +18,14 @@ export interface HelixScrollGalleryProps {
   rotationSpeed?: number;
   smoothing?: number;
   perspective?: number;
-  /** Follow the surrounding page theme, or force a colour scheme. */
-  theme?: HelixTheme;
-  /** Any CSS background, including transparent. Defaults to the resolved theme background. */
   background?: string;
   className?: string;
-}
-
-const defaultBackgrounds = { light: "#eeeae2", dark: "#141312" } as const;
-const defaultCardBackgrounds = { light: "#373330", dark: "#24211f" } as const;
-
-/** Read the page colour scheme without requiring a theme provider. */
-function resolveHelixTheme(
-  theme: HelixTheme,
-  target: HTMLElement | null,
-): "light" | "dark" {
-  if (theme !== "system") return theme;
-  for (let node: HTMLElement | null = target; node; node = node.parentElement) {
-    const scope = node.dataset.previewTheme ?? node.dataset.theme;
-    if (scope === "light" || scope === "dark") return scope;
-    if (node.classList.contains("light")) return "light";
-    if (node.classList.contains("dark")) return "dark";
-  }
-  if (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-  return "light";
 }
 
 const styles = `
 .dvu-helix { position:relative; background:var(--helix-bg); }
 .dvu-helix-stage { position:sticky; top:0; height:100svh; overflow:hidden; perspective:var(--helix-camera); }
-.dvu-helix-card { position:absolute; top:50%; left:50%; margin:0; overflow:hidden; background:var(--helix-card-bg); }
+.dvu-helix-card { position:absolute; top:50%; left:50%; margin:0; overflow:hidden; background:#373330; }
 .dvu-helix img { display:block; width:100%; height:100%; object-fit:cover; }
 .dvu-helix-stage::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,var(--helix-bg),transparent 12%,transparent 88%,var(--helix-bg)); transform:translateZ(0); z-index:10000; }
 .dvu-helix-list { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -77,15 +47,11 @@ export function HelixScrollGallery({
   rotationSpeed = 1,
   smoothing = 95,
   perspective = 1400,
-  theme = "system",
-  background,
+  background = "#eeeae2",
   className = "",
 }: HelixScrollGalleryProps) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(
-    theme === "light" ? "light" : theme === "dark" ? "dark" : "light",
-  );
   const count = images.length;
   const step = (2 * Math.PI * Math.max(0.05, turns)) / Math.max(1, count);
   const rise = Math.max(1, spacing);
@@ -93,30 +59,6 @@ export function HelixScrollGallery({
   const padding = count > 1 ? Math.min(24, Math.ceil(1000 / rise)) : 0;
   const distance =
     (Math.max(0, count - 1) * 240) / Math.max(0.05, rotationSpeed);
-
-  useEffect(() => {
-    if (theme !== "system") {
-      setResolvedTheme(theme);
-      return;
-    }
-    const target = root.current;
-    if (!target) return;
-    const resolve = () => setResolvedTheme(resolveHelixTheme(theme, target));
-    const observer = new MutationObserver(resolve);
-    for (let node: HTMLElement | null = target; node; node = node.parentElement) {
-      observer.observe(node, {
-        attributes: true,
-        attributeFilter: ["class", "data-theme", "data-preview-theme"],
-      });
-    }
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    resolve();
-    mediaQuery.addEventListener("change", resolve);
-    return () => {
-      observer.disconnect();
-      mediaQuery.removeEventListener("change", resolve);
-    };
-  }, [theme]);
 
   useEffect(() => {
     const section = root.current;
@@ -230,8 +172,7 @@ export function HelixScrollGallery({
       style={
         {
           height: `calc(100svh + ${distance}px)`,
-          "--helix-bg": background ?? defaultBackgrounds[resolvedTheme],
-          "--helix-card-bg": defaultCardBackgrounds[resolvedTheme],
+          "--helix-bg": background,
           "--helix-corner": `${cornerRadius}px`,
           "--helix-camera": `${perspective}px`,
         } as CSSProperties
