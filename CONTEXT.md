@@ -23,7 +23,7 @@
 
 ## Active task
 
-- **Restore Helix Scroll Gallery — 2026-12-22 — DONE / verified locally.**
+- **Restore Helix Scroll Gallery — 2026-12-22 — DONE / verified; committed `bc55cb83`, pushed + deployed.**
   - User asked to verify branch merges (all local + `origin/*` branches 0 commits ahead of `main`; only unrelated `upstream/*` differs) and restore the Helix Scroll Gallery removed in `817b8648`.
   - `git revert --no-commit 817b8648` auto-merged cleanly: restored `packages/ui/src/components/helix-scroll-gallery.tsx`, docs component, demo page, `public/r/helix-scroll-gallery.json` + registry.json item, registry/lazy-registry entry, categories/accessibility/motion, preview contract, home preview media + Contentful slug, content-dates, docs-slugs, and the 3 posters (`preview-stills/helix-scroll-gallery.webp`, `preview-videos/home/helix-scroll-gallery/{light,dark}.webp`).
   - Regenerated routes (`128 docs + 128 experience`, 6 hidden skipped), docs slugs (128 entries), content dates (25 routes / 128 components); registry 163 items / 139 documented slugs; Contentful preview map unchanged (62 entries, `--check` OK). Helix date auto-derived as 2026-12-22.
