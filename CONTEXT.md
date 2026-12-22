@@ -16,12 +16,18 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `a5bb7fde` — Helix Scroll Gallery removal + social share image refresh (2026-12-21), plus this context commit; pushed to `origin/main`.
-- Working tree on `main`: clean (2026-12-21). Earlier: cover images + Contentful preview media sync committed/pushed through `039d6e82`; removed Interactive 3D SVG before that. Repo is **public**.
+- HEAD: `aa8de805` — 3D Flow Gallery removal (2026-12-22), plus this context commit; pushed to `origin/main`; production deployed.
+- Working tree on `main`: clean (2026-12-22). Earlier: Helix removal `817b8648`, OG logo refresh `a5bb7fde`; cover images + Contentful preview media sync through `039d6e82`; removed Interactive 3D SVG before that. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Remove 3D Flow Gallery — 2026-12-22 — DONE / verified; committed `aa8de805`, pushed + deployed.**
+  - User asked to remove the 3D Flow Gallery component (`3d-flow-gallery`, “infinite tunnel of image panels and a hairline grid”).
+  - Deleted `packages/ui/src/components/3d-flow-gallery.tsx`, docs component, playground/card preview, demo page, `public/r/3d-flow-gallery.json`, and both cover posters under `preview-videos/home/3d-flow-gallery/`; removed wiring from registry, `public/r/registry.json`, lazy registry, preview contract, home preview media, docs categories/accessibility/motion, design-system manifest, gallery client, live card preview, and `docs/preview-scalability-checklist.md`.
+  - Regenerated routes (`127 docs + 127 experience`, 6 hidden skipped), docs slugs (138 documented components), content dates (25 routes / 127 components), and Contentful preview map (61 entries); registry now 162 items / 138 documented slugs; poster check 62 components. Contentful CMS entry left untouched.
+  - Verified `pnpm validate:docs` (138 pages), `pnpm validate:registry` (162/138), `pnpm --filter web typecheck`, targeted ESLint `--max-warnings 0`, poster/asset checks, and production build (703 static pages) all green; `next-env.d.ts` churn reverted. Local and production checks: `/docs|experience|demo/components/3d-flow-gallery`, `/r/3d-flow-gallery.json`, and cover posters return 404; gallery has 0 slug refs; normal routes 200.
 
 - **Remove Helix Scroll Gallery — 2026-12-21 — DONE / verified; committed `817b8648`, pushed + deployed.**
   - User asked to remove `helix-scroll-gallery` and keep 3D Flow Gallery untouched.
