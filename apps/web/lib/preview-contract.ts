@@ -203,6 +203,10 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
   "arcflow-gallery": { height: "tall", stageBackground: "plain" },
   "book-gallery": { height: "tall", stageBackground: "plain" },
   "atomic-globe": {height: "tall", stageBackground: "plain"},
+  "stadium-seat-explorer": {
+    height: "tall",
+    stageBackground: "plain",
+  },
   "particle-morph": {
     height: "tall",
     stageBackground: "plain",

@@ -9,6 +9,12 @@
   ],
   "items": [
     {
+      "name": "stadium-seat-explorer",
+      "type": "registry:ui",
+      "title": "Stadium Seat Explorer",
+      "description": "Orbit a three-tier stadium, explore nearby seats and look around from a seated sightline, with adjustable crowds, daylight, sunset and floodlit night scenes."
+    },
+    {
       "name": "accordion",
       "type": "registry:ui"
     },

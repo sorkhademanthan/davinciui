@@ -772,6 +772,16 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/book-gallery-dark.webp",
     addedAt: "2026-12-18",
   },
+  "stadium-seat-explorer": {
+    title: "Stadium Seat Explorer",
+    description:
+      "Orbit a three-tier stadium, explore nearby seats and look around from a seated sightline, with adjustable crowds, daylight, sunset and floodlit night scenes.",
+    slug: "stadium-seat-explorer",
+    category: "Premium Components",
+    extraCategories: ["Interactions"],
+    previewImage: "/preview-stills/stadium-seat-explorer.webp",
+    addedAt: "2026-12-23",
+  },
   "atomic-globe": {
     title: "Atomic Globe",
     description: "A WebGL particle globe with country hover, flight paths, and interactive place markers.",
@@ -1224,6 +1234,7 @@ export const FEATURED_SLUGS = [
   "tubes-cursor",
   "soft-fluid-gradient",
   "scroll-timeline",
+  "ascii-wake",
   "electric-vijdi-cursor",
   "random-text-reveal",
   "scroll-reveal-image",

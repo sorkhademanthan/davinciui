@@ -539,6 +539,10 @@ const docsImportMap: Record<
     import("@/components/docs/book-gallery").then((m) => ({
       default: m.BookGalleryDocs,
     })),
+  "stadium-seat-explorer": () =>
+    import("@/components/docs/stadium-seat-explorer").then((m) => ({
+      default: m.StadiumSeatExplorerDocs,
+    })),
   "atomic-globe": () =>
     import("@/components/docs/atomic-globe").then((m) => ({
       default: m.AtomicGlobeDocs,
