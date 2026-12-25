@@ -257,6 +257,8 @@ export const accessibility: Record<string, string> = {
   "helix-scroll-gallery":
     "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
   "arcflow-gallery": "Scroll, drag, or use the left and right arrow keys to browse. Click a card or press Enter to expand the active item. Escape closes the modal viewer.",
+  "spiral-reveal":
+    "Native page scrolling is the only interaction, so touch, wheel, and keyboard scrolling all drive the collapse. The card layer is decorative and hidden from assistive technology; the headline remains readable text in a named section. Reduced motion shows the final stacked state without a pinned scroll track.",
   "book-gallery":
     "The gallery is a labelled region and each page is a named button with aria-pressed showing whether it is open. Enter or Space flips the focused page, and a visible focus ring marks keyboard focus. Page faces expose their alt text, and videos carry the same label. The title is decorative and the hint is a non-interactive instruction.",
   "atomic-globe":

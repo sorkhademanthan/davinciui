@@ -125,6 +125,7 @@ export const DOCS_SLUGS = [
   "morphing-orb-loader",
   "helix-scroll-gallery",
   "arcflow-gallery",
+  "spiral-reveal",
   "book-gallery",
   "atomic-globe",
   "particle-morph",

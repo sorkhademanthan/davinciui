@@ -535,6 +535,10 @@ const docsImportMap: Record<
     import("@/components/docs/arcflow-gallery").then((m) => ({
       default: m.ArcflowGalleryDocs,
     })),
+  "spiral-reveal": () =>
+    import("@/components/docs/spiral-reveal").then((m) => ({
+      default: m.SpiralRevealDocs,
+    })),
   "book-gallery": () =>
     import("@/components/docs/book-gallery").then((m) => ({
       default: m.BookGalleryDocs,

@@ -257,6 +257,8 @@ export const motion: Record<string, string> = {
   "helix-scroll-gallery":
     "Page scroll controls both the rotation and the vertical position. The smoothing time sets how quickly the spiral catches up when scrolling stops.",
   "arcflow-gallery": "The entrance reveals upright thumbnails around a rotating ring, draws them into a central stack, then opens the curved ribbon. Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
+  "spiral-reveal":
+    "Scroll progress is eased and staggered per card before driving rotation, radius, and the collapse into the final stack. Headline words slide together in the last part of the track. Reduced motion skips the pin and renders the stacked end state immediately.",
   "book-gallery":
     "Each turn is a 540ms spine rotation on a 0.72, 0, 0.18, 1 curve. Flipping a page cascades the leaves between it and the cover with an 85ms stagger, and the whole book drifts half a page to centre the open spread. A drag releases with velocity-based direction and a duration matched to the remaining angle. Reduced motion removes durations, delays, drift and auto-flip while keeping every interaction.",
   "atomic-globe":
