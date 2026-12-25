@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "rig": "davinci-football-v1",
+  "file": "player-rig.glb",
+  "bytes": 410660,
+  "triangles": 8012,
+  "joints": [
+    "Pelvis",
+    "Torso",
+    "Head",
+    "ThighL",
+    "ShinL",
+    "FootL",
+    "UpperArmL",
+    "ForearmL",
+    "HandL",
+    "ThighR",
+    "ShinR",
+    "FootR",
+    "UpperArmR",
+    "ForearmR",
+    "HandR"
+  ],
+  "sha256": "cc33437bcd0e3ee51a4dc758b220225b2ab904a1ac5ba16d757dd2640356eb23",
+  "source": "Original DavinciUI character geometry and weights; no athlete likeness or third-party asset"
+}

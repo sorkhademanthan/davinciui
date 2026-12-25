@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "metres, Y up, X pitch length, pitch centre origin",
+  "description": "Illustrative original assets, not surveyed Camp Nou architecture",
+  "assets": [
+    {
+      "file": "canopy-detail.glb",
+      "slot": "canopy",
+      "bytes": 512932,
+      "triangles": 15678,
+      "sha256": "09e092d92ab53147dce871722618e84cb718c0b7fcb076181f62e9bd373a6914",
+      "source": "Original DavinciUI geometry and generated PBR maps",
+      "rights": "Project-authored; no third-party asset or official stadium model"
+    },
+    {
+      "file": "facade-detail.glb",
+      "slot": "facade",
+      "bytes": 648300,
+      "triangles": 13056,
+      "sha256": "0fd4539fb879e94156ae63c548208a10bab9adf43ace289bf2bcec8a7d9963c5",
+      "source": "Original DavinciUI geometry and generated PBR maps",
+      "rights": "Project-authored; no third-party asset or official stadium model"
+    },
+    {
+      "file": "canopy-fixture.glb",
+      "slot": "canopy",
+      "bytes": 209816,
+      "sha256": "e1b47918beb744a6ede4c49b132a649123669cfdf6c5bec0b72728fdd22df78b",
+      "source": "Original simplified DavinciUI QA fixture",
+      "rights": "Project-authored; no third-party assets"
+    },
+    {
+      "file": "facade-fixture.glb",
+      "slot": "facade",
+      "bytes": 126880,
+      "sha256": "8d82c683251441e914d3ebd0022271e5dbc8a238c6eac14405113995f11a856a",
+      "source": "Original simplified DavinciUI QA fixture",
+      "rights": "Project-authored; no third-party assets"
+    }
+  ]
+}
