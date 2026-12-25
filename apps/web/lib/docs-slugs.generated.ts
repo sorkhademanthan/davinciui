@@ -126,6 +126,7 @@ export const DOCS_SLUGS = [
   "helix-scroll-gallery",
   "arcflow-gallery",
   "book-gallery",
+  "stadium-seat-explorer",
   "atomic-globe",
   "particle-morph",
 ] as const;

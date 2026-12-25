@@ -253,17 +253,22 @@ export const accessibility: Record<string, string> = {
     "The carousel is a labelled, focusable region when interactive. Left and Right move one panel, and Home and End jump to the first and last items. A visually hidden list exposes project titles and links. Reduced motion keeps manual navigation available and disables animated ripples.",
   "phone-stack-carousel":
     "The stage is a labelled, focusable carousel region. Left and Right step one slide, Home and End jump to the ends, and Enter opens the active slide link; only the active slide is exposed to assistive tech, with a polite live summary of its position and alt text. Reduced motion disables autoplay and the liquid reveal while keeping every control available.",
-  "morphing-orb-loader": "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
+  "morphing-orb-loader":
+    "The orb exposes a named status. An empty label makes it decorative. A static gradient remains visible when WebGL is unavailable.",
   "helix-scroll-gallery":
     "Native page scrolling supports touch, wheel and keyboard input. Screen readers encounter each photograph once in source order. Reduced motion displays the photographs in a grid.",
-  "arcflow-gallery": "Scroll, drag, or use the left and right arrow keys to browse. Click a card or press Enter to expand the active item. Escape closes the modal viewer.",
+  "arcflow-gallery":
+    "Scroll, drag, or use the left and right arrow keys to browse. Click a card or press Enter to expand the active item. Escape closes the modal viewer.",
   "book-gallery":
     "The gallery is a labelled region and each page is a named button with aria-pressed showing whether it is open. Enter or Space flips the focused page, and a visible focus ring marks keyboard focus. Page faces expose their alt text, and videos carry the same label. The title is decorative and the hint is a non-interactive instruction.",
+  "stadium-seat-explorer":
+    "The WebGL canvas is hidden from assistive technology. Native tier/stand toggles and section/row/seat selects accompany a labelled nearby-seat map with a single tab stop, arrow and Home/End navigation, and neighboring seat buttons. The Camera disclosure offers keyboard-operable directions, zoom and reset; Escape closes it. Focus moves to the new panel heading on stage changes. A polite live region announces selection, availability and confirmation. Unavailable seats remain inspectable, but confirmation is disabled. A static preview retains the seat controls when WebGL is disabled or unavailable; a rendering failure offers Retry 3D. Optional recorded audio is off by default; Play/Pause, volume and local file selection are keyboard-operable, with status announcements and no autoplay.",
   "atomic-globe":
     "Focus the globe and use the arrow keys to rotate. Visible place markers are named buttons. Escape closes the open place card. Tap land on touchscreens to display its country name.",
   "particle-morph":
     "The stage is a focusable button when click-to-morph is on, named with the current formation and the keyboard instructions, and marked aria-busy while transitioning. Enter, Space, and Right advance, Left goes back, and a polite live region announces the active formation. The status pill, zoom hint, canvas, and starfield are decorative and hidden from assistive tech. Reduced motion keeps every control available.",
-  "ascii-wake": "The canvas sits inside a named button or link. Keyboard activation sends a centered ripple. Reduced motion keeps the dotted print still.",
+  "ascii-wake":
+    "The canvas sits inside a named button or link. Keyboard activation sends a centered ripple. Reduced motion keeps the dotted print still.",
   "wave-bars-loader":
     "The wrapper uses role=status with aria-label, defaulting to Loading, and the bars are aria-hidden, so screen readers get one status announcement. The ariaLabel prop customizes the announced text.",
 };

@@ -259,6 +259,8 @@ export const motion: Record<string, string> = {
   "arcflow-gallery": "The entrance reveals upright thumbnails around a rotating ring, draws them into a central stack, then opens the curved ribbon. Drag velocity decays after release. Hover pauses drift. Reduced motion skips the intro, drift and release momentum.",
   "book-gallery":
     "Each turn is a 540ms spine rotation on a 0.72, 0, 0.18, 1 curve. Flipping a page cascades the leaves between it and the cover with an 85ms stagger, and the whole book drifts half a page to centre the open spread. A drag releases with velocity-based direction and a duration matched to the remaining angle. Reduced motion removes durations, delays, drift and auto-flip while keeping every interaction.",
+  "stadium-seat-explorer":
+    "Camera positions, look targets and lens changes ease with elapsed-time damping; entering or leaving a seat follows an obstruction-aware curved route with quaternion orientation blending. Drag or use Camera controls to orbit or look around; seated zoom adjusts the lens without moving the eye anchor. Optional pitch activity and nearby spectator motion are capped at 24 FPS in high quality or 20 FPS in performance mode after the camera settles. Reduced motion snaps camera changes and freezes ambient motion; inspection views are static. Rendering pauses offscreen and in hidden tabs.",
   "atomic-globe":
     "Reduced motion displays the assembled globe immediately and stops automatic rotation, route travel, and beacon pulsing. Dragging and keyboard rotation remain available.",
   "particle-morph":

@@ -133,6 +133,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "helix-scroll-gallery": "Scroll",
   "arcflow-gallery": "Interactions",
   "book-gallery": "Premium Components",
+  "stadium-seat-explorer": "Premium Components",
   "atomic-globe": "Premium Components",
   "particle-morph": "Premium Components",
   "ascii-wake": "Interactions",
