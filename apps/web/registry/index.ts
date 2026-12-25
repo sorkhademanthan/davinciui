@@ -762,6 +762,16 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/arcflow-gallery.webp",
     addedAt: "2026-12-17",
   },
+  "spiral-reveal": {
+    title: "Spiral Reveal",
+    description:
+      "A scroll-driven hero where a ring of framed photographs spirals inward into a stacked pile, revealing a Davinci UI headline.",
+    category: "Scroll",
+    extraCategories: ["Interactions"],
+    slug: "spiral-reveal",
+    previewImage: "/preview-stills/spiral-reveal.webp",
+    addedAt: "2026-12-25",
+  },
   "book-gallery": {
     title: "Book Gallery",
     description:
