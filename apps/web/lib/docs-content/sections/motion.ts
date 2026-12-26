@@ -131,7 +131,7 @@ export const motion: Record<string, string> = {
     "Drag inertia, wheel panning, hover nudge, keyboard steps, and optional autoDrift animate the WebGL grid; inertia, wheelSensitivity, hoverNudge, autoDrift, and driftResumeMs control response. prefers-reduced-motion stops inertia, hover nudge, and autoDrift, while drag and arrow keys still redraw.",
   link: "Static link primitive with only a CSS color transition and hover underline; no timing props, keyframes, or animation loop exist. prefers-reduced-motion is not detected because there is no transform or continuous motion.",
   "liquid-metal":
-    "A WebGL fragment shader animates liquid-chrome stripes over the source image mask using simplex noise. Speed controls time progression; dispersion, liquify, edge, patternBlur, and patternScale tune the look. No prefers-reduced-motion handling is built in; set speed={0} for a static frame.",
+    "Reflections move automatically with elapsed time, independent of the cursor. Set speed to 0 to hold the current frame. Playback pauses offscreen and in hidden tabs, and resumes from the same point.",
   "liquid-chrome":
     "A continuous WebGL shader runs on requestAnimationFrame; speed scales elapsed time and amplitude controls warp detail, while pointer movement offsets distortion when interactive. There is no prefers-reduced-motion detection, so the shader keeps animating.",
   "liquid-chrome-button":
