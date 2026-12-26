@@ -873,7 +873,7 @@ export const components: Record<string, ComponentMetadata> = {
   },
   "liquid-metal": {
     title: "Liquid Metal",
-    description: "A WebGL shader that turns logos and shapes into animated liquid chrome.",
+    description: "A liquid metal logo with six finishes and continuously flowing WebGL reflections.",
     category: "Hero Backgrounds",
     extraCategories: ["Premium Components", "Visual Effects"],
     slug: "liquid-metal",

@@ -55,7 +55,8 @@ export type PlaygroundField =
 
 export interface PlaygroundPreset<T extends GenericPlaygroundConfig> {
   name: string;
-  config: T;
+  /** Partial configs only override the keys they include when `mergePresets` is set. */
+  config: Partial<T>;
 }
 
 export interface PlaygroundDefinition<T extends GenericPlaygroundConfig> {
@@ -68,6 +69,10 @@ export interface PlaygroundDefinition<T extends GenericPlaygroundConfig> {
   defaults: T;
   fields: PlaygroundField[];
   presets?: PlaygroundPreset<T>[];
+  /** Merge partial preset configs into the live config instead of replacing it. */
+  mergePresets?: boolean;
+  /** Remount the preview when a preset is picked. Defaults to true. */
+  remountOnPreset?: boolean;
   /** Extra props applied to the component but never edited. */
   fixedProps?: Record<string, unknown>;
   /** Props applied only to the rendered component (not the code snippet). */
@@ -128,6 +133,14 @@ function IframePreview({
 function formatPropValue(value: PlaygroundValue): string {
   if (typeof value === "string") return JSON.stringify(value);
   return `{${String(value)}}`;
+}
+function presetMatches<T extends GenericPlaygroundConfig>(
+  config: T,
+  presetConfig: Partial<T>,
+): boolean {
+  return Object.entries(presetConfig).every(
+    ([key, value]) => config[key] === value,
+  );
 }
 
 function buildDefaultCode<T extends GenericPlaygroundConfig>(
@@ -313,7 +326,7 @@ export function createComponentPlayground<T extends GenericPlaygroundConfig>(
       } as T;
       store.updateConfig(slug, { [key]: value });
       const matched = definition.presets?.find((preset) =>
-        configEquals(preset.config, next),
+        presetMatches(next, preset.config),
       );
       store.setActivePreset(slug, matched?.name ?? "Custom");
     }, []);
@@ -322,9 +335,15 @@ export function createComponentPlayground<T extends GenericPlaygroundConfig>(
       const preset = definition.presets?.find((candidate) => candidate.name === name);
       if (!preset) return;
       const store = useGenericPlaygroundStore.getState();
-      store.setConfig(slug, { ...preset.config });
+      const current = store.configs[slug] ?? defaults;
+      store.setConfig(
+        slug,
+        (definition.mergePresets
+          ? { ...current, ...preset.config }
+          : { ...preset.config }) as T,
+      );
       store.setActivePreset(slug, preset.name);
-      store.bumpRenderVersion(slug);
+      if (definition.remountOnPreset !== false) store.bumpRenderVersion(slug);
     };
 
     return (

@@ -404,6 +404,11 @@ const MotionHamburgerCardPreview = dynamic(
   { ssr: false },
 );
 
+const LiquidMetal = dynamic(
+  () => import("@workspace/ui/components/liquid-metal"),
+  { ssr: false },
+);
+
 const LiquidChromeButtonCardPreview = dynamic(
   () =>
     import("@/components/docs/previews/liquid-chrome-button-card-preview").then(
@@ -622,6 +627,7 @@ type ComponentCardLivePreviewProps = {
     | "keyboard-command-sounds"
     | "upload-sound-status"
     | "motion-hamburger"
+    | "liquid-metal"
     | "liquid-chrome-button"
     | "scroll-reveal-image"
     | "cms-media-bento"
@@ -843,6 +849,8 @@ export function ComponentCardLivePreview({
         <UploadSoundStatusCardPreview />
       ) : slug === "motion-hamburger" ? (
         <MotionHamburgerCardPreview />
+      ) : slug === "liquid-metal" ? (
+        <LiquidMetal ariaLabel="" grain />
       ) : slug === "liquid-chrome-button" ? (
         <LiquidChromeButtonCardPreview />
       ) : slug === "scroll-reveal-image" ? (
