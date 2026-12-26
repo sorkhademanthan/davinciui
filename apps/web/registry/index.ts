@@ -871,6 +871,14 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "sunlight-effect",
     addedAt: "2026-09-15",
   },
+  "liquid-metal": {
+    title: "Liquid Metal",
+    description: "A WebGL shader that turns logos and shapes into animated liquid chrome.",
+    category: "Hero Backgrounds",
+    extraCategories: ["Premium Components", "Visual Effects"],
+    slug: "liquid-metal",
+    addedAt: "2026-12-26",
+  },
   "liquid-chrome": {
     title: "Liquid Chrome",
     description: "Premium fluid liquid metal shader background effect.",
