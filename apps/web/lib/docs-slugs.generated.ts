@@ -49,6 +49,7 @@ export const DOCS_SLUGS = [
   "voice-recorder",
   "keyboard-command-sounds",
   "upload-sound-status",
+  "liquid-metal",
   "character-field",
   "phone-stack-carousel",
   "pixel-flow",

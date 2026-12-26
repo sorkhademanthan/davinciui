@@ -218,6 +218,10 @@ const docsImportMap: Record<
     import("@/components/docs/upload-sound-status").then((m) => ({
       default: m.UploadSoundStatusDocs,
     })),
+  "liquid-metal": () =>
+    import("@/components/docs/liquid-metal").then((m) => ({
+      default: m.LiquidMetalDocs,
+    })),
   "liquid-chrome": () =>
     import("@/components/docs/liquid-chrome").then((m) => ({
       default: m.LiquidChromeDocs,

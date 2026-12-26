@@ -66,6 +66,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   label: "Forms",
   "lens-drift-grid": "Premium Components",
   link: "Actions",
+  "liquid-metal": "Hero Backgrounds",
   "liquid-chrome": "Hero Backgrounds",
   "liquid-chrome-button": "Motion",
   "liquid-reveal-button": "Interactions",
