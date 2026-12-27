@@ -146,6 +146,7 @@ export const COMPONENT_UPDATED_AT: Record<string, string> = {
   "sunlight-effect": "2026-11-25",
   "switch": "2026-09-02",
   "tabs": "2026-09-02",
+  "text-carousel": "2026-12-27",
   "text-morph": "2026-12-11",
   "text-video-mask": "2026-12-11",
   "textarea": "2026-10-13",
