@@ -46,6 +46,7 @@ const SCROLL_SLUGS = new Set([
 const STATIC_CARD_SLUGS = new Set([
   "book-gallery",
   "cms-media-bento",
+  "text-carousel",
 ]);
 
 // Fixed design-frame previews that must keep a 16:9 surface so the whole

@@ -153,6 +153,7 @@ const REDUCE_MOTION_SAFE_SLUGS: ReadonlySet<string> = new Set([
   "cinematic-card-carousel",
   "cms-media-bento",
   "curved-inline-type",
+  "text-carousel",
   "wavy-flow-carousel",
   "focus-carousel",
   "hover-cards",
@@ -210,6 +211,10 @@ const PREVIEW_OVERRIDES: Record<string, Partial<PreviewDefinition>> = {
   },
   "glitch-liquid-text": {
     height: "tall",
+  },
+  "text-carousel": {
+    height: "tall",
+    stageBackground: "plain",
   },
 };
 

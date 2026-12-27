@@ -179,6 +179,7 @@ export const CARD_LIVE_SLUGS = [
   "interactive-media-accordion",
   "scroll-timeline",
   "curved-inline-type",
+  "text-carousel",
   "wavy-flow-carousel",
   "fill-preloader",
   "pixel-preloader",

@@ -61,6 +61,7 @@ export const DOCS_SLUGS = [
   "depth-carousel-3d",
   "tilt-flip-polaroid",
   "curved-inline-type",
+  "text-carousel",
   "wavy-flow-carousel",
   "interactive-media-accordion",
   "scroll-reveal-image",

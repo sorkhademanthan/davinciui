@@ -801,6 +801,16 @@ export const components: Record<string, ComponentMetadata> = {
     previewImage: "/preview-stills/particle-morph-light.webp",
     addedAt: "2026-12-12",
   },
+  "text-carousel": {
+    title: "Text Carousel",
+    description:
+      "An editorial marquee of color-blocked word pills and circular portraits. Rows weave past each other at staggered speeds, alternate direction, and ease down or pause on hover.",
+    category: "Text Animations",
+    extraCategories: ["Interactions"],
+    slug: "text-carousel",
+    previewImage: "/preview-stills/text-carousel-light.webp",
+    addedAt: "2026-12-27",
+  },
   "spiral-media-gallery": {
     title: "Spiral Media Gallery",
     description:
@@ -1216,6 +1226,7 @@ export const FEATURED_SLUGS = [
   "depth-carousel-3d",
   "lens-drift-grid",
   "curved-inline-type",
+  "text-carousel",
   "circular-gallery",
   "water-reflection-carousel",
   "phone-stack-carousel",

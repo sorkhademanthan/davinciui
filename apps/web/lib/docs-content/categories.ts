@@ -114,6 +114,7 @@ export const docsCategoryBySlug: Record<string, string> = {
   "spiral-media-gallery": "Premium Components",
   "sunlight-effect": "Hero Backgrounds",
   switch: "Forms",
+  "text-carousel": "Text Animations",
   tabs: "Navigation",
   "team-slide-reveal": "Interactions",
   "text-morph": "Text Animations",

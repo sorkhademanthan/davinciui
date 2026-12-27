@@ -2,6 +2,7 @@ export const TEXT_ANIMATION_ORDER = [
   "gsap-text",
   "text-video-mask",
   "curved-inline-type",
+  "text-carousel",
   "shake-text",
   "rolling-text",
   "media-text-hover",

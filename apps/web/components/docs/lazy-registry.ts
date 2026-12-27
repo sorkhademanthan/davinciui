@@ -274,6 +274,10 @@ const docsImportMap: Record<
     import("@/components/docs/curved-inline-type").then((m) => ({
       default: m.CurvedInlineTypeDocs,
     })),
+  "text-carousel": () =>
+    import("@/components/docs/text-carousel").then((m) => ({
+      default: m.TextCarouselDocs,
+    })),
   "wavy-flow-carousel": () =>
     import("@/components/docs/wavy-flow-carousel").then((m) => ({
       default: m.WavyFlowCarouselDocs,

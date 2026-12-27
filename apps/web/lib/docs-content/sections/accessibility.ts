@@ -227,6 +227,8 @@ export const accessibility: Record<string, string> = {
   switch:
     "A native button with role switch, aria-checked, optional aria-invalid, disabled support, and a focus-visible ring. Space and Enter toggle it, but no label or description is generated, so callers must associate visible text or aria-label.",
   tabs: "Triggers are plain buttons with no tablist, tab, tabpanel, aria-selected, or arrow-key navigation. Keyboard users tab through each trigger, activate with Enter or Space, and only the active TabsContent is rendered.",
+  "text-carousel":
+    "The stage is a labelled region, or decorative when ariaLabel is empty. Word chips with href are native links; only the first repeated copy is exposed and tabbable, while duplicate copies are aria-hidden with links removed from the tab order. There are no marquee playback controls; reduced motion stops the rows on their current frame.",
   "text-morph":
     "Text Morph cycles visible words on a timer and renders plain text with no live-region announcements. Treat the animation as enhancement: keep the surrounding heading meaningful on its own, and don't put the only instance of critical information inside the morph sequence.",
   "text-video-mask":

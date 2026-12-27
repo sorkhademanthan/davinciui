@@ -227,6 +227,8 @@ export const motion: Record<string, string> = {
   switch:
     "The thumb translates horizontally and the track changes color through CSS transitions. No timing or easing props exist and prefers-reduced-motion is not detected, so the thumb movement remains under reduced motion.",
   tabs: "Triggers animate background, text, shadow, and border color through transition-all; TabsContent swaps instantly and there is no panel animation. No timing props or prefers-reduced-motion handling are present.",
+  "text-carousel":
+    "One requestAnimationFrame loop advances each row from a shared exponential velocity curve, with per-row speed factors and alternating directions. Hovering eases velocity toward slow or pause mode; speed 0 stops the rows. An IntersectionObserver and visibility listener gate playback, and reduced motion freezes the current transforms.",
   "text-morph":
     "The fluid morph runs on a per-word timer controlled by the interval and morphDuration props. When the visitor prefers reduced motion, the component swaps words instantly with no blur or morph transition.",
   "text-video-mask":
