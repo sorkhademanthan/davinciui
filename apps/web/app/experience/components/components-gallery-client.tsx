@@ -47,6 +47,7 @@ const STATIC_CARD_SLUGS = new Set([
   "glass-pixel-mosaic",
   "book-gallery",
   "cms-media-bento",
+  "liquid-metal",
   "text-carousel",
 ]);
 
@@ -277,7 +278,6 @@ function hasLiveCardPreview(
   | "keyboard-command-sounds"
   | "upload-sound-status"
   | "motion-hamburger"
-  | "liquid-metal"
   | "liquid-chrome-button"
   | "scroll-reveal-image"
   | "cms-media-bento"
@@ -348,7 +348,6 @@ function hasLiveCardPreview(
     slug === "keyboard-command-sounds" ||
     slug === "upload-sound-status" ||
     slug === "motion-hamburger" ||
-    slug === "liquid-metal" ||
     slug === "liquid-chrome-button" ||
     slug === "scroll-reveal-image" ||
     slug === "cms-media-bento" ||

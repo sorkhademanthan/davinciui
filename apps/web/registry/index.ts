@@ -896,6 +896,7 @@ export const components: Record<string, ComponentMetadata> = {
     category: "Hero Backgrounds",
     extraCategories: ["Premium Components", "Visual Effects"],
     slug: "liquid-metal",
+    previewImage: "/preview-stills/liquid-metal-light.webp",
     addedAt: "2026-12-26",
   },
   "liquid-chrome": {

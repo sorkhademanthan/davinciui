@@ -1,13 +1,21 @@
 import { DocsPageLayout } from "@/components/docs-page-layout";
-import { DemoFrame } from "@/components/docs/previews/demo-frame";
+import {
+  GlassPixelMosaicPersonalizePanel,
+  GlassPixelMosaicPlayground,
+} from "@/components/docs/previews/playgrounds/glass-pixel-mosaic";
 import { readComponentSource } from "@/lib/source-code";
 const usage = `import { GlassPixelMosaic } from "@/components/ui/glass-pixel-mosaic"
 
 export function Showcase() {
-  return <section style={{height:480}}>
-    <GlassPixelMosaic src="/work/silk.webp"
-      tileSize={17} bloom={0.7} alt="Saffron silk in studio light" />
-  </section>
+  return (
+    <div className="h-[520px] w-full">
+      <GlassPixelMosaic
+        src="/images/glass-pixel-mosaic/amber-halo.webp"
+        fit="cover"
+        alt="A shadowed figure with an amber glass halo and silver light"
+      />
+    </div>
+  )
 }`;
 export async function GlassPixelMosaicDocs() {
   return (
@@ -17,13 +25,8 @@ export async function GlassPixelMosaicDocs() {
       fullWidthPreview
       hideDefaultPreviewVariant
       hideExamples
-      preview={
-        <DemoFrame
-          src="/demo/glass-pixel-mosaic"
-          title="Interactive glass mosaic"
-          fill
-        />
-      }
+      preview={<GlassPixelMosaicPlayground />}
+      personalizeContent={<GlassPixelMosaicPersonalizePanel />}
       previewCode={usage}
       usageCode={usage}
       installPackageName="glass-pixel-mosaic"
