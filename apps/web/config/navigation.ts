@@ -1,3 +1,4 @@
+import blockItems from "@/registry/generated/blocks.json"
 import { components, sortByFeatured, type ComponentCategory } from "@/registry"
 
 // ─────────────────────────────────────────────────────────────
@@ -253,7 +254,8 @@ const scrollSection: NavSection = {
 const blocksSection: NavSection = {
   title: "Blocks",
   items: [
-    { title: "Overview", href: "/experience/blocks" },
+    { title: "All blocks", href: "/blocks" },
+    ...blockItems.map(block => ({ title: block.title, href: `/blocks/${block.categories[0]}/${block.name}` })),
   ],
 }
 

@@ -25,8 +25,7 @@ export function isSiteNavItemActive(pathname: string, href: string): boolean {
       );
     case "/experience/components":
       return (
-        pathname.startsWith("/experience") ||
-        pathname.startsWith("/blocks") ||
+        (pathname.startsWith("/experience") && !pathname.startsWith("/experience/blocks")) ||
         pathname.startsWith("/docs/components") ||
         pathname.startsWith("/docs/premium") ||
         pathname.startsWith("/docs/motion") ||
