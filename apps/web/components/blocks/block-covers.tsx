@@ -8,6 +8,52 @@ import { OrbitDashboard } from "@/registry/blocks/product-tour-01/orbit-dashboar
 import { PricingCover } from "./pricing-cover";
 import type { BlockIndexName } from "@/registry/generated/block-index";
 
+function DataflowTableCover() {
+  const rows = [
+    ["Mina Park", "Operations", "Program Manager", "Singapore", "Available", "#16A34A"],
+    ["Leo Martins", "Engineering", "Frontend Engineer", "Berlin", "Available", "#16A34A"],
+    ["Sara El-Amin", "Design", "Product Designer", "Dubai", "In a meeting", "#E7A23B"],
+    ["Jonah Reed", "Sales", "Account Manager", "Toronto", "Out of office", "#E7A23B"],
+    ["Priya Nanda", "Engineering", "Data Engineer", "Bangalore", "Available", "#16A34A"],
+  ]
+  return (
+    <div className="flex size-full items-center justify-center bg-[#ECEDEF] p-[4cqw] text-[#111113] dark:bg-[#0A0A0B] dark:text-[#F4F4F5]">
+      <div className="w-full rounded-[2.4cqw] border border-black/[0.06] bg-white p-[3cqw] shadow-[0_1px_2px_rgba(16,16,20,.05),0_18px_44px_-18px_rgba(16,16,20,.22)] dark:border-white/[0.08] dark:bg-[#171719] dark:shadow-[0_1px_2px_rgba(0,0,0,.45),0_24px_50px_-20px_rgba(0,0,0,.75)]">
+        <div className="mb-[2.4cqw] flex items-start justify-between gap-[2cqw]">
+          <div>
+            <div className="text-[1.2cqw] font-medium text-[#6B6B74] dark:text-[#A1A1AA]">Data directory</div>
+            <div className="mt-[.8cqw] text-[3.1cqw] leading-[1.05] font-normal tracking-[-0.03em]">Turn CSV data into<br />interactive tables</div>
+          </div>
+          <div className="flex gap-[1cqw] pt-[.4cqw]">
+            <div className="h-[3.6cqw] w-[12cqw] rounded-[1cqw] bg-[#111113] dark:bg-[#F4F4F5]" />
+            <div className="h-[3.6cqw] w-[3.6cqw] rounded-[1cqw] border border-[#DEDEE3] bg-white dark:border-[#34343A] dark:bg-[#141416]" />
+          </div>
+        </div>
+        <div className="mb-[2cqw] flex gap-[1cqw]">
+          <div className="h-[4cqw] flex-[1.35] rounded-[1cqw] border border-[#DEDEE3] bg-[#FCFCFC] dark:border-[#34343A] dark:bg-[#141416]" />
+          <div className="h-[4cqw] flex-1 rounded-[1cqw] border border-[#DEDEE3] bg-[#FCFCFC] dark:border-[#34343A] dark:bg-[#141416]" />
+          <div className="h-[4cqw] flex-1 rounded-[1cqw] border border-[#DEDEE3] bg-[#FCFCFC] dark:border-[#34343A] dark:bg-[#141416]" />
+          <div className="h-[4cqw] flex-1 rounded-[1cqw] border border-[#DEDEE3] bg-[#FCFCFC] dark:border-[#34343A] dark:bg-[#141416]" />
+        </div>
+        <div className="overflow-hidden rounded-[1.3cqw] border border-[#ECECEF] dark:border-[#2A2A2E]">
+          <div className="grid grid-cols-[1.25fr_.9fr_1.25fr_.85fr_.95fr] gap-[1cqw] bg-[#F7F7F8] px-[2cqw] py-[1.5cqw] text-[1.15cqw] font-semibold dark:bg-[#1D1D20]">
+            <span>Member</span><span>Department</span><span>Position</span><span>Office</span><span>Availability</span>
+          </div>
+          {rows.map((row, i) => (
+            <div key={row[0]} className="grid grid-cols-[1.25fr_.9fr_1.25fr_.85fr_.95fr] items-center gap-[1cqw] border-t border-[#ECECEF] px-[2cqw] py-[1.45cqw] text-[1.05cqw] dark:border-[#2A2A2E]" style={{ opacity: i === 4 ? 0.45 : 1 }}>
+              <span className="truncate font-medium">{row[0]}</span>
+              <span className="truncate text-[#61616A] dark:text-[#A1A1AA]">{row[1]}</span>
+              <span className="truncate text-[#61616A] dark:text-[#A1A1AA]">{row[2]}</span>
+              <span className="truncate text-[#61616A] dark:text-[#A1A1AA]">{row[3]}</span>
+              <span className="flex items-center gap-[.7cqw] text-[#3F3F46] dark:text-[#D4D4D8]"><span className="size-[.85cqw] rounded-full" style={{ backgroundColor: row[5] }} />{row[4]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Catalog artwork has no interactive elements or independent scroll containers.
 function TourCover() {
   return (
@@ -153,6 +199,7 @@ function WordmarkFooterCover() {
 }
 
 export const covers = {
+  "dataflow-table": DataflowTableCover,
   "alpine-footer": AlpineCover,
   "wordmark-footer": WordmarkFooterCover,
   "product-tour-01": TourCover,

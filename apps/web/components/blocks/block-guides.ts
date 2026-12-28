@@ -11,6 +11,42 @@ type Guide = {
 };
 
 export const guides = {
+  "dataflow-table": {
+    component: "DataflowTable",
+    features: [
+      "Search people, departments, positions, offices and availability from one field.",
+      "Filter by department, position, office and availability with clearable dropdown menus.",
+      "Sort any column, export the current result set as CSV and switch between light and dark surfaces.",
+      "Paginate long lists and collapse rows into labeled cards on small screens.",
+    ],
+    usage:
+      "Use Dataflow Table for team directories, CRM exports or any CSV-shaped dataset that needs quick scanning. The default demo includes 32 sample rows and shows 11 rows per page.",
+    customization:
+      "Pass your own rows and title. Keep row keys as member, team, role, location and status, or rename the columns and data mapping in the component. Replace the CSV filename and hook Download CSV into your own export when data comes from an API.",
+    example: `import DataflowTable from "@/components/dataflow-table"
+
+const rows = [
+  {
+    member: "Mina Park",
+    team: "Operations",
+    role: "Program Manager",
+    location: "Singapore",
+    status: "Available",
+  },
+]
+
+export function TeamDirectory() {
+  return <DataflowTable title="Team directory" data={rows} />
+}`,
+    props: [
+      ["title", "Turn CSV Data Into Interactive Tables", "Heading shown above the table card."],
+      ["data", "Built-in sample rows", "Array of rows with member, team, role, location and status."],
+      ["status", "Available | In a meeting | Out of office | Offline", "Controls the status dot color and label."],
+      ["className", "—", "Add layout classes by wrapping the component in your own section."],
+    ],
+    accessibility:
+      "Search, filters, sort buttons, pagination and theme toggle are keyboard reachable. Dropdowns close on Escape or outside click, and table rows expose labels in the mobile card layout.",
+  },
   "alpine-footer": {
     component: "AlpineFooter",
     features: [

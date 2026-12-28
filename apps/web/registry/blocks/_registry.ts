@@ -77,6 +77,26 @@ export const blockCategories = [
 
 export const blocks = [
   {
+    name: "dataflow-table",
+    title: "Dataflow Table",
+    description:
+      "A searchable directory table with filters, sorting, CSV export and responsive cards.",
+    type: "registry:block",
+    categories: ["dashboards"],
+    files: [
+      {
+        path: "blocks/dataflow-table/dataflow-table.tsx",
+        target: "@components/dataflow-table.tsx",
+        type: "registry:component",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-28",
+      previewClassName: "grid items-center bg-[#ECEDEF] dark:bg-[#0A0A0B]",
+    },
+  },
+  {
     name: "focus-deck",
     title: "Focus Deck",
     description:
