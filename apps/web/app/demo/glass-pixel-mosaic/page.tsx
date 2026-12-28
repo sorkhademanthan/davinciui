@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import {
   GlassPixelMosaic,
-  type GlassMode,
   type GlassPixelMosaicProps,
 } from "@workspace/ui/components/glass-pixel-mosaic";
 
@@ -22,7 +21,6 @@ const controls = [
 ] as const;
 
 export default function GlassPixelDemo() {
-  const [mode, setMode] = useState<GlassMode>("liquid");
   const [options, setOptions] = useState<GlassPixelMosaicProps>({
     fit: "contain",
   });
@@ -38,28 +36,19 @@ export default function GlassPixelDemo() {
     setUrl(src);
     return () => URL.revokeObjectURL(src);
   }, [file]);
-  const source = url || "/images/editorial-studies/saffron-turn.webp";
+  const source = url || "/images/glass-pixel-mosaic/amber-halo.webp";
   return (
     <main className="relative h-svh w-full overflow-hidden bg-[#080c13] text-white">
       <GlassPixelMosaic
         {...options}
-        mode={mode}
         src={source}
         mediaType={file?.type.startsWith("video/") ? "video" : "image"}
-        alt={file?.name ?? "Saffron silk and teal light through beveled glass"}
+        alt={
+          file?.name ??
+          "A shadowed figure with an amber glass halo and silver light"
+        }
       />
       <div className="absolute inset-x-0 bottom-4 mx-auto flex w-fit max-w-full items-center gap-0.5 rounded-full border border-white/20 bg-black/75 p-1 text-xs backdrop-blur-xl">
-        {(["liquid", "kinetic", "pulse", "static"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={mode === m}
-            className="rounded-full px-2.5 py-2 capitalize aria-pressed:bg-white aria-pressed:text-black sm:px-4"
-            onClick={() => setMode(m)}
-          >
-            {m}
-          </button>
-        ))}
         <button
           type="button"
           aria-expanded={open}

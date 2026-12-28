@@ -5,7 +5,7 @@ const usage = `import { GlassPixelMosaic } from "@/components/ui/glass-pixel-mos
 
 export function Showcase() {
   return <section style={{height:480}}>
-    <GlassPixelMosaic src="/work/silk.webp" mode="liquid"
+    <GlassPixelMosaic src="/work/silk.webp"
       tileSize={17} bloom={0.7} alt="Saffron silk in studio light" />
   </section>
 }`;
@@ -43,12 +43,6 @@ export async function GlassPixelMosaicDocs() {
           type: "'cover' | 'contain' / boolean",
           description:
             "Crop to fill or fit the full frame. Disable livePreview to show the source directly.",
-        },
-        {
-          name: "mode",
-          type: "'liquid' | 'kinetic' | 'pulse' | 'static'",
-          description:
-            "Sweep for ripples, tilt tile faces, illuminate concentric waves, or hold the glass still.",
         },
         {
           name: "tileSize / grout / bevel / refraction",

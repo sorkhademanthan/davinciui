@@ -81,11 +81,6 @@ addPropertyControls(GlassPixelMosaic, {
     title: "Live canvas",
     defaultValue: true,
   },
-  mode: {
-    type: ControlType.Enum,
-    options: ["liquid", "kinetic", "pulse", "static"],
-    defaultValue: "liquid",
-  },
   tileSize: number("Tile size", 17, 3, 80, 1),
   grout: number("Grout", 0.85, 0, 8, 0.05),
   bevel: number("Bevel", 0.82, 0, 2, 0.05),

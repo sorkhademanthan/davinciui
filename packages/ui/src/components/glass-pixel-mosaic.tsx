@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-export type GlassMode = "liquid" | "kinetic" | "pulse" | "static";
 export interface GlassPixelMosaicProps {
   src?: string;
   mediaType?: "image" | "video";
   poster?: string;
   fit?: "cover" | "contain";
   livePreview?: boolean;
-  mode?: GlassMode;
   tileSize?: number;
   grout?: number;
   bevel?: number;
@@ -158,7 +156,6 @@ export function GlassPixelMosaic({
   poster,
   fit = "cover",
   livePreview = true,
-  mode = "liquid",
   tileSize = 17,
   grout = 0.85,
   bevel = 0.82,
@@ -181,7 +178,6 @@ export function GlassPixelMosaic({
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
   const refresh = useRef<() => void>(() => {});
   const options = {
-    mode,
     fit,
     tileSize,
     grout,
@@ -350,8 +346,7 @@ export function GlassPixelMosaic({
     function draw(now: number) {
       frame = 0;
       if (!gl || dead || !visible || document.hidden) return;
-      const s = settings.current,
-        m = reduced.matches ? "static" : s.mode;
+      const s = settings.current;
       const mw = video
         ? video.videoWidth
         : (source as HTMLImageElement).naturalWidth;
@@ -370,7 +365,7 @@ export function GlassPixelMosaic({
       vx += (((x - px) * width) / dt - vx) * ease;
       vy += (((y - py) * height) / dt - vy) * ease;
       const speed = Math.hypot(vx, vy);
-      const interactive = m === "liquid" || m === "kinetic";
+      const interactive = !reduced.matches;
       const energy =
         interactive && entered ? Math.min(1, speed / 650) * s.force : 0;
       const angle = (s.trailAngle * Math.PI) / 180;
@@ -449,7 +444,7 @@ export function GlassPixelMosaic({
         force: s.force,
         prism: s.prism,
         clock: time,
-        mode: ["liquid", "kinetic", "pulse", "static"].indexOf(m),
+        mode: reduced.matches ? 3 : 0,
         radius: Math.max(1, s.cursorRadius),
       };
       for (const [name, value] of Object.entries(uniforms))
@@ -458,20 +453,11 @@ export function GlassPixelMosaic({
       node!.style.opacity = "1";
       if (energy > 0.003) tailTime = Math.max(0.18, s.trailLength * 5);
       else tailTime = Math.max(0, tailTime - dt);
-      if (
-        (interactive && tailTime > 0) ||
-        m === "pulse" ||
-        (video && !video.paused)
-      )
-        schedule();
+      if ((interactive && tailTime > 0) || (video && !video.paused)) schedule();
       else last = 0;
     }
     function point(e: PointerEvent) {
-      if (
-        reduced.matches ||
-        !["liquid", "kinetic"].includes(settings.current.mode)
-      )
-        return;
+      if (reduced.matches) return;
       const rect = node!.getBoundingClientRect();
       targetX = (e.clientX - rect.left) / width;
       targetY = 1 - (e.clientY - rect.top) / height;
