@@ -1,5 +1,15 @@
 [
   {
+    "name": "dashboards",
+    "title": "Dashboards",
+    "description": "Interactive workspaces for tracking activity and managing everyday tasks."
+  },
+  {
+    "name": "product-tours",
+    "title": "Product Tours",
+    "description": "Guided walkthroughs that let visitors explore an interface at their own pace."
+  },
+  {
     "name": "header",
     "title": "Header",
     "description": "Navigation headers with branding, links, menus, and focused product actions."

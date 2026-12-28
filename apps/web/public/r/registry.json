@@ -695,7 +695,7 @@
       "type": "registry:ui"
     },
     {
-      "name": "gradient-hero-01",
+      "name": "focus-deck",
       "type": "registry:block"
     },
     {
@@ -704,6 +704,18 @@
     },
     {
       "name": "pricing-02",
+      "type": "registry:block"
+    },
+    {
+      "name": "product-tour-01",
+      "type": "registry:block"
+    },
+    {
+      "name": "alpine-footer",
+      "type": "registry:block"
+    },
+    {
+      "name": "wordmark-footer",
       "type": "registry:block"
     }
   ]

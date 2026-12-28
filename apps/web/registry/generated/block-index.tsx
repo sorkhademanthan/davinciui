@@ -5,12 +5,15 @@ import type * as React from "react"
 
 import blocks from "./blocks.json"
 
-import Block0 from "@/registry/blocks/gradient-hero-01/gradient-hero-01"
+import Block0 from "@/registry/blocks/focus-deck/focus-deck"
 import Block1 from "@/registry/blocks/pricing-01/pricing-01"
 import Block2 from "@/registry/blocks/pricing-02/pricing-02"
+import Block3 from "@/registry/blocks/product-tour-01/product-tour-01"
+import Block4 from "@/registry/blocks/alpine-footer/alpine-footer"
+import Block5 from "@/registry/blocks/wordmark-footer/wordmark-footer"
 
 export const blockIndex = {
-  "gradient-hero-01": {
+  "focus-deck": {
     ...blocks[0]!,
     component: Block0,
   },
@@ -21,6 +24,18 @@ export const blockIndex = {
   "pricing-02": {
     ...blocks[2]!,
     component: Block2,
+  },
+  "product-tour-01": {
+    ...blocks[3]!,
+    component: Block3,
+  },
+  "alpine-footer": {
+    ...blocks[4]!,
+    component: Block4,
+  },
+  "wordmark-footer": {
+    ...blocks[5]!,
+    component: Block5,
   },
 } as const satisfies Record<
   string,

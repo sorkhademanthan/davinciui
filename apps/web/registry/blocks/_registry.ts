@@ -2,6 +2,18 @@ import type { BlockCategoryItem, BlockRegistryItem } from "@/lib/blocks/types";
 
 export const blockCategories = [
   {
+    name: "dashboards",
+    title: "Dashboards",
+    description:
+      "Interactive workspaces for tracking activity and managing everyday tasks.",
+  },
+  {
+    name: "product-tours",
+    title: "Product Tours",
+    description:
+      "Guided walkthroughs that let visitors explore an interface at their own pace.",
+  },
+  {
     name: "header",
     title: "Header",
     description:
@@ -65,30 +77,40 @@ export const blockCategories = [
 
 export const blocks = [
   {
-    name: "gradient-hero-01",
-    title: "Gradient Hero 01",
+    name: "focus-deck",
+    title: "Focus Deck",
     description:
-      "A simple centered hero with a warm cinematic gradient, compact badge, short copy, and two actions.",
+      "A soft, tactile timer with a liquid volume slider, ambient sounds and guided breathing.",
     type: "registry:block",
-    categories: ["hero-section"],
+    categories: ["dashboards"],
     files: [
       {
-        path: "blocks/gradient-hero-01/gradient-hero-01.tsx",
-        target: "@components/gradient-hero-01.tsx",
+        path: "blocks/focus-deck/focus-deck.tsx",
+        target: "@components/focus-deck/focus-deck.tsx",
         type: "registry:component",
       },
+      {
+        path: "blocks/focus-deck/sound.ts",
+        target: "@components/focus-deck/sound.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "blocks/focus-deck/styles.ts",
+        target: "@components/focus-deck/styles.ts",
+        type: "registry:lib",
+      },
     ],
+    dependencies: ["lucide-react"],
     meta: {
-      createdAt: "2026-06-30",
-      iframeHeight: 760,
-      previewClassName: "min-h-screen",
+      createdAt: "2026-12-27",
+      previewClassName: "grid items-center bg-[#e9ebf5] dark:bg-[#222436]",
     },
   },
   {
     name: "pricing-01",
     title: "Pricing 01",
     description:
-      "Three tactile pricing cards with revealed hover notes, clear feature lists, and a highlighted popular plan.",
+      "Three plan cards with hover notes, feature checklists and a popular plan badge.",
     type: "registry:block",
     categories: ["pricing"],
     files: [
@@ -101,15 +123,13 @@ export const blocks = [
     dependencies: ["lucide-react"],
     meta: {
       createdAt: "2026-07-29",
-      iframeHeight: 850,
-      previewClassName: "min-h-[850px]",
     },
   },
   {
     name: "pricing-02",
     title: "Pricing 02",
     description:
-      "A compact pricing table with separated plan summaries, detailed feature lists, and an animated billing-cycle switch.",
+      "Compare monthly and yearly prices with animated totals and tiered feature lists.",
     type: "registry:block",
     categories: ["pricing"],
     files: [
@@ -122,8 +142,77 @@ export const blocks = [
     dependencies: ["lucide-react"],
     meta: {
       createdAt: "2026-07-29",
-      iframeHeight: 1100,
-      previewClassName: "min-h-[1100px]",
+    },
+  },
+  {
+    name: "product-tour-01",
+    title: "Product Tour",
+    description:
+      "A guided walkthrough with animated zoom, interactive hotspots and playback controls.",
+    type: "registry:block",
+    categories: ["product-tours"],
+    files: [
+      {
+        path: "blocks/product-tour-01/product-tour-01.tsx",
+        target: "@components/product-tour-01/product-tour-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/product-tour-01/orbit-dashboard.tsx",
+        target: "@components/product-tour-01/orbit-dashboard.tsx",
+        type: "registry:component",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-27",
+      previewClassName:
+        "grid place-items-center bg-[#f3f1ef] dark:bg-[#101012]",
+    },
+  },
+  {
+    name: "alpine-footer",
+    title: "Alpine Footer",
+    description:
+      "Grow a forest on your wordmark, follow the cable car and turn the alpine skyline from day to night.",
+    type: "registry:block",
+    categories: ["footer"],
+    files: [
+      {
+        path: "blocks/alpine-footer/alpine-footer.tsx",
+        target: "@components/alpine-footer/alpine-footer.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/alpine-footer/alpine-scene.ts",
+        target: "@components/alpine-footer/alpine-scene.ts",
+        type: "registry:lib",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-27",
+      previewClassName: "flex flex-col justify-end",
+    },
+  },
+  {
+    name: "wordmark-footer",
+    title: "Wordmark Footer",
+    description:
+      "A full-bleed footer with contact details, link columns, a newsletter form and an oversized serif wordmark over a faint emblem.",
+    type: "registry:block",
+    categories: ["footer"],
+    files: [
+      {
+        path: "blocks/wordmark-footer/wordmark-footer.tsx",
+        target: "@components/wordmark-footer/wordmark-footer.tsx",
+        type: "registry:component",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-28",
+      previewClassName: "flex flex-col justify-end",
     },
   },
 ] satisfies BlockRegistryItem[];
