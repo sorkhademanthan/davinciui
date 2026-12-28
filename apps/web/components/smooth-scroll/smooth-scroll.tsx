@@ -15,7 +15,7 @@ function RouteScrollReset() {
   const lenis = useLenis()
 
   React.useEffect(() => {
-    if (!lenis) return
+    if (!lenis || (pathname.startsWith("/blocks/") && window.location.hash)) return
     // Reset scroll on client-side navigation. Immediate prevents long animated jumps.
     lenis.scrollTo(0, { immediate: true, force: true })
   }, [lenis, pathname])
@@ -24,6 +24,11 @@ function RouteScrollReset() {
 }
 
 export function SmoothScroll({ children, options }: SmoothScrollProps) {
+  const pathname = usePathname()
+  const nativeWheel =
+    pathname === "/blocks" ||
+    pathname.startsWith("/blocks/") ||
+    pathname.startsWith("/preview/")
   const lenisRef = React.useRef<LenisRef | null>(null)
   const [reducedMotion, setReducedMotion] = React.useState(false)
 
@@ -46,11 +51,11 @@ export function SmoothScroll({ children, options }: SmoothScrollProps) {
     () => ({
       autoRaf: true,
       lerp: 0.1,
-      smoothWheel: true,
+      smoothWheel: !nativeWheel,
       wheelMultiplier: 1,
       touchMultiplier: 1,
       syncTouch: false,
-      anchors: true,
+      anchors: !nativeWheel,
       stopInertiaOnNavigate: true,
       autoResize: true,
       autoToggle: true,
@@ -59,7 +64,7 @@ export function SmoothScroll({ children, options }: SmoothScrollProps) {
       ...(reducedMotion ? { smoothWheel: false, syncTouch: false } : {}),
       ...options,
     }),
-    [options, reducedMotion],
+    [options, reducedMotion, nativeWheel],
   )
 
   return (

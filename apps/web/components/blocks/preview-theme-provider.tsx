@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useSearchParams } from "next/navigation";
+import { useTheme } from "next-themes";
 
 import { getBlockTheme } from "@/lib/blocks/theme";
 
@@ -12,17 +12,27 @@ export function PreviewThemeProvider({
   theme?: string | null;
   children: React.ReactNode;
 }) {
-  const searchParams = useSearchParams();
-  const selectedTheme = getBlockTheme(searchParams.get("theme") ?? theme);
+  const { resolvedTheme } = useTheme();
+  const [override, setOverride] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    setOverride(new URLSearchParams(window.location.search).get("theme"));
+  }, []);
+  const selectedTheme = getBlockTheme(override ?? theme);
 
   React.useEffect(() => {
     if (selectedTheme.name === "system") return;
 
-    document.documentElement.classList.toggle(
-      "dark",
-      selectedTheme.className === "dark",
-    );
-  }, [selectedTheme.className, selectedTheme.name]);
+    const root = document.documentElement;
+    const isDark = selectedTheme.className === "dark";
+    root.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
+    root.style.colorScheme = isDark ? "dark" : "light";
+    return () => {
+      root.classList.toggle("dark", resolvedTheme === "dark");
+      root.classList.toggle("light", resolvedTheme === "light");
+      root.style.colorScheme = resolvedTheme ?? "";
+    };
+  }, [selectedTheme.className, selectedTheme.name, resolvedTheme]);
 
   return (
     <div

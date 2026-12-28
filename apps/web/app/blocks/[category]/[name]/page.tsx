@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import { absoluteUrl } from "@/lib/site";
 
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
+import { BlockGuide } from "@/components/blocks/block-extras";
 import { BlockDisplay } from "@/components/blocks/block-display";
 import {
   getAllBlockStaticParams,
@@ -47,15 +48,20 @@ export default async function BlockDetailPage({
   params: Promise<{ category: string; name: string }>;
 }): Promise<ReactElement> {
   const { category, name } = await params;
-  const block = getAllBlocks().find(
+  const blocks = getAllBlocks();
+  const block = blocks.find(
     (item) => item.name === name && item.categories.includes(category),
   );
   const categoryItem = categories.find((item) => item.name === category);
 
   if (!block || !categoryItem) notFound();
+  const links = blocks.map((item) => ({
+    title: item.title,
+    href: getBlockCategoryHref(item),
+  }));
 
   return (
-    <>
+    <div className="mx-auto max-w-[1360px] pb-16 sm:px-5">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
@@ -64,30 +70,52 @@ export default async function BlockDetailPage({
           { name: block.title, path: `/blocks/${category}/${name}` },
         ]}
       />
-      <section className="screen-line-bottom px-4 py-3">
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">
-          {block.title}
-        </h1>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          {block.description}
-        </p>
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link prefetch={false}
-            href={`/blocks/${category}`}
-            className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" />
+      <header className="py-6 sm:py-8">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-4 flex items-center gap-2 text-sm text-muted-foreground"
+        >
+          <Link href="/blocks" className="hover:text-foreground">
+            Blocks
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <Link href={`/blocks/${category}`} className="hover:text-foreground">
             {categoryItem.title}
           </Link>
-          <Link prefetch={false}
-            href={getBlockCategoryHref(block)}
-            className="text-sm text-muted-foreground transition hover:text-foreground"
-          >
-            #{block.name}
-          </Link>
-        </div>
-      </section>
-      <BlockDisplay name={block.name} />
-    </>
+        </nav>
+        <h1 className="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">
+          {block.title}
+        </h1>
+        <p className="mt-2 text-pretty text-sm text-muted-foreground sm:text-base">
+          {block.description}
+        </p>
+      </header>
+      <BlockDisplay
+        name={block.name}
+        navigation={{ links, current: getBlockCategoryHref(block) }}
+      />
+      <BlockGuide block={block} />
+      <nav
+        aria-label="More blocks"
+        className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center gap-3 border-t border-line pt-6 text-sm"
+      >
+        <Link href="/blocks" className="mr-auto font-medium">
+          All blocks
+        </Link>
+        {links
+          .filter((item) => item.href !== getBlockCategoryHref(block))
+          .slice(0, 3)
+          .map((item) => (
+            <Link
+              key={item.href}
+              prefetch={false}
+              href={item.href}
+              className="rounded-lg border border-line px-3 py-2 hover:bg-muted"
+            >
+              {item.title}
+            </Link>
+          ))}
+      </nav>
+    </div>
   );
 }

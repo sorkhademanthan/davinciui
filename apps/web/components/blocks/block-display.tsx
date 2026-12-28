@@ -4,9 +4,18 @@ import {
   getRegistryItem,
 } from "@/lib/blocks/registry";
 import type { HighlightedBlockFile } from "@/lib/blocks/types";
+import type { BlockNavigationData } from "./block-navigation";
+import { BlockDemo } from "./block-demo";
+import type { BlockIndexName } from "@/registry/generated/block-index";
 import { BlockViewer } from "@/components/blocks/block-viewer";
 
-export async function BlockDisplay({ name }: { name: string }) {
+export async function BlockDisplay({
+  name,
+  navigation,
+}: {
+  name: string;
+  navigation: BlockNavigationData;
+}) {
   const item = await getRegistryItem(name);
 
   if (!item?.files) {
@@ -22,6 +31,13 @@ export async function BlockDisplay({ name }: { name: string }) {
   );
 
   return (
-    <BlockViewer item={item} tree={tree} highlightedFiles={highlightedFiles} />
+    <BlockViewer
+      navigation={navigation}
+      item={item}
+      tree={tree}
+      highlightedFiles={highlightedFiles}
+    >
+      <BlockDemo name={name as BlockIndexName} />
+    </BlockViewer>
   );
 }

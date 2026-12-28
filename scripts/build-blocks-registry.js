@@ -254,6 +254,7 @@ function main() {
   validateRegistry(source);
 
   const blocks = source.blocks.map(buildIndexBlock);
+  writeJson(path.join(REGISTRY_SOURCE_DIR, "blocks/registry.json"), { categories: source.categories, blocks });
   const publicBlocks = source.blocks.map((block) => ({
     ...block,
     files: block.files.map((file) => readInstallFile(block, file)),

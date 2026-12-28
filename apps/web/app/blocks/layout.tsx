@@ -28,7 +28,7 @@ export default function BlocksLayout({
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <LandingGuideLines />
       <SiteHeader />
-      <main className="overflow-x-clip pt-18">
+      <main id="main-content" className="overflow-x-clip pt-18">
         <div
           data-blocks-layout
           className={cn(

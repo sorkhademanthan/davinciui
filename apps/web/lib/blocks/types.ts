@@ -30,7 +30,6 @@ export interface BlockRegistryItem {
   registryDependencies?: string[];
   meta?: {
     createdAt?: string;
-    iframeHeight?: number;
     previewClassName?: string;
   };
 }

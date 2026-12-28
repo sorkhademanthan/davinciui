@@ -21,6 +21,8 @@ import type {
   FileTree,
   HighlightedBlockFile,
 } from "@/lib/blocks/types";
+import { BlockNavigation, type BlockNavigationData } from "./block-navigation";
+import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type View = "preview" | "code";
@@ -43,10 +45,6 @@ const viewerBodyRail = "relative mx-auto w-full max-w-[1360px]";
 
 function copyText(text: string) {
   return navigator.clipboard.writeText(text);
-}
-
-function getRegistryItemNamespace(item: string) {
-  return `@davinciui/${item}`;
 }
 
 function getFileName(path: string) {
@@ -105,7 +103,7 @@ function RefreshIcon(props: React.ComponentProps<"svg">) {
   );
 }
 
-function CopyIconButton({
+export function CopyIconButton({
   text,
   label,
   className,
@@ -138,11 +136,12 @@ function CopyIconButton({
 
 function CopyCommandButton({ command }: { command: string }) {
   const [copied, setCopied] = React.useState(false);
-  const registryItem = command.replace("pnpm dlx shadcn@latest add ", "");
 
   return (
     <button
       type="button"
+      aria-label={copied ? "Copied" : "Copy install command"}
+      title={command}
       className="inline-flex h-8 w-fit items-center gap-1.5 rounded-md border border-line bg-background px-2 font-mono text-[0.8125rem] font-normal text-foreground transition hover:bg-muted"
       onClick={async () => {
         await copyText(command);
@@ -155,27 +154,29 @@ function CopyCommandButton({ command }: { command: string }) {
       ) : (
         <Terminal className="size-4 text-muted-foreground" />
       )}
-      <span className="hidden sm:inline">
-        <span className="text-muted-foreground">pnpm dlx shadcn add</span>{" "}
-        {registryItem}
+      <span className="max-[365px]:sr-only">
+        {copied ? "Copied" : "Install"}
       </span>
-      <span className="sm:hidden">Install</span>
     </button>
   );
 }
 
 export function BlockViewer({
+  navigation,
   item,
   tree,
   highlightedFiles,
+  children,
 }: {
+  navigation: BlockNavigationData;
+  children: React.ReactNode;
   item: BlockRegistryItem;
   tree: FileTree[];
   highlightedFiles: HighlightedBlockFile[];
 }) {
   const [view, setView] = React.useState<View>("preview");
   const [size, setSize] = React.useState<Size>("desktop");
-  const [iframeKey, setIframeKey] = React.useState(0);
+  const [previewKey, setPreviewKey] = React.useState(0);
   const [activeFile, setActiveFile] = React.useState(
     highlightedFiles[0]?.target ?? "",
   );
@@ -185,177 +186,193 @@ export function BlockViewer({
     highlightedFiles[0];
   const activeFileName = file ? getFileName(file.target) : "";
   const activeFileFolder = file ? getFileFolder(file.target) : "";
-  const installCommand = `pnpm dlx shadcn@latest add ${getRegistryItemNamespace(item.name)}`;
+  const installCommand = `pnpm dlx shadcn@latest add ${absoluteUrl(`/r/${item.name}.json`)}`;
   const previewUrl = `/preview/${item.name}`;
 
   return (
-    <section
-      id={item.name}
-      className="scroll-mt-20 overflow-x-clip bg-background"
-    >
-      <div>
-        <div className={viewerToolbarRail}>
-          <div className="flex w-full flex-wrap items-center gap-2 rounded-t-xl border border-b-0 border-line bg-background px-3 py-2">
-            <SegmentedControl
-              value={view}
-              items={[
-                { value: "preview", label: "Preview" },
-                { value: "code", label: "Code" },
-              ]}
-              onValueChange={(value) => setView(value as View)}
-            />
+    <>
+      <BlockNavigation {...navigation} onPreview={() => setView("preview")} />
+      <section
+        id="preview"
+        className="scroll-mt-32 overflow-x-clip bg-background"
+      >
+        <div>
+          <div className={viewerToolbarRail}>
+            <div className="flex w-full flex-wrap items-center gap-1 rounded-t-xl border border-b-0 border-line bg-background px-2 py-2 sm:gap-2 sm:px-3">
+              <SegmentedControl
+                value={view}
+                items={[
+                  { value: "preview", label: "Preview" },
+                  { value: "code", label: "Code" },
+                ]}
+                onValueChange={(value) => setView(value as View)}
+              />
 
-            <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
-              <div className="flex h-8 items-center rounded-md border border-line bg-background p-0.5">
-                {(["mobile", "tablet", "desktop"] as const).map((value) => {
-                  const Icon = sizeIcons[value];
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-label={`${value} preview`}
-                      title={`${value} preview`}
-                      className={cn(
-                        "inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:text-foreground",
-                        size === value && "bg-muted text-foreground",
-                      )}
-                      onClick={() => {
-                        setView("preview");
-                        setSize(value);
-                      }}
-                    >
-                      <Icon className="size-4" />
-                    </button>
-                  );
-                })}
-                <div className="mx-0.5 h-4 w-px bg-line" />
-                <button
-                  type="button"
-                  aria-label="Open preview in new tab"
-                  title="Open preview in new tab"
-                  className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
-                  onClick={() =>
-                    window.open(previewUrl, "_blank", "noopener,noreferrer")
-                  }
-                >
-                  <FullScreenIcon className="size-4" />
-                </button>
-                <div className="mx-0.5 h-4 w-px bg-line" />
-                <button
-                  type="button"
-                  aria-label="Refresh preview"
-                  title="Refresh preview"
-                  className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
-                  onClick={() => {
-                    setView("preview");
-                    setIframeKey((key) => key + 1);
-                  }}
-                >
-                  <RefreshIcon className="size-4" />
-                </button>
+              <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
+                <div className="ml-auto flex h-8 items-center rounded-md border border-line bg-background p-0.5">
+                  {(["mobile", "tablet", "desktop"] as const).map((value) => {
+                    const Icon = sizeIcons[value];
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-label={`${value} preview`}
+                        title={`${value} preview`}
+                        aria-pressed={size === value && view === "preview"}
+                        className={cn(
+                          "hidden size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:text-foreground sm:inline-flex",
+                          size === value && "bg-muted text-foreground",
+                        )}
+                        onClick={() => {
+                          setView("preview");
+                          setSize(value);
+                        }}
+                      >
+                        <Icon className="size-4" />
+                      </button>
+                    );
+                  })}
+                  <div className="mx-0.5 hidden h-4 w-px bg-line sm:block" />
+                  <button
+                    type="button"
+                    aria-label="Open preview in new tab"
+                    title="Open preview in new tab"
+                    className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                    onClick={() =>
+                      window.open(previewUrl, "_blank", "noopener,noreferrer")
+                    }
+                  >
+                    <FullScreenIcon className="size-4" />
+                  </button>
+                  <div className="mx-0.5 h-4 w-px bg-line" />
+                  <button
+                    type="button"
+                    aria-label="Refresh preview"
+                    title="Refresh preview"
+                    className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                    onClick={() => {
+                      setView("preview");
+                      setPreviewKey((key) => key + 1);
+                    }}
+                  >
+                    <RefreshIcon className="size-4" />
+                  </button>
+                </div>
+
+                <div className="mx-1 hidden h-4 w-px bg-line lg:block" />
+
+                <CopyCommandButton command={installCommand} />
               </div>
-
-              <div className="mx-1 hidden h-4 w-px bg-line lg:block" />
-
-              <CopyCommandButton command={installCommand} />
             </div>
           </div>
-        </div>
 
-        {view === "preview" ? (
-          <div className={viewerBodyRail}>
-            <div
-              className={cn(
-                "overflow-hidden rounded-b-xl border border-line bg-muted/20",
-                size !== "desktop" &&
-                  "bg-[radial-gradient(circle,var(--color-line)_1px,transparent_1px)] [background-size:16px_16px]",
-              )}
-            >
+          {view === "preview" ? (
+            <div className={viewerBodyRail}>
               <div
                 className={cn(
-                  "relative mx-auto max-w-full overflow-hidden bg-background transition-[max-width] duration-300",
-                  sizeClass[size],
-                  size !== "desktop" && "my-2 rounded-xl border border-line",
+                  "overflow-hidden rounded-b-xl border border-line bg-muted/20",
+                  size !== "desktop" &&
+                    "bg-[radial-gradient(circle,var(--color-line)_1px,transparent_1px)] [background-size:16px_16px]",
                 )}
               >
-                <iframe
-                  key={iframeKey}
-                  src={previewUrl}
-                  title={`${item.title} preview`}
-                  className="block w-full border-0 bg-background"
-                  style={{ height: item.meta?.iframeHeight ?? 780 }}
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        ) : file ? (
-          <div className={viewerBodyRail}>
-            <div
-              data-block-code-viewer
-              className="grid gap-2 overflow-hidden rounded-b-xl border border-line bg-zinc-100 p-2 dark:bg-[#09090b] lg:h-[720px] lg:grid-cols-[288px_minmax(0,1fr)]"
-            >
-              <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-zinc-50 p-1 dark:border-white/[0.08] dark:bg-[#18181b] max-lg:max-h-64">
-                <div className="flex h-10 shrink-0 items-center gap-2 px-3 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                  <Folder className="size-4" />
-                  Files
-                </div>
-
-                <div className="min-h-0 flex-1 overflow-auto rounded-md border border-black/[0.08] bg-white py-1 dark:border-white/[0.08] dark:bg-[#09090b]">
-                  {tree.map((item) => (
-                    <FileTreeNode
-                      key={item.path ?? item.name}
-                      item={item}
-                      depth={0}
-                      activeFile={file.target}
-                      onSelect={setActiveFile}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <figure className="my-0 flex min-w-0 flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-zinc-50 p-1 text-zinc-800 dark:border-white/[0.08] dark:bg-[#18181b] dark:text-zinc-200 max-lg:h-[560px]">
-                <figcaption className="relative flex h-10 shrink-0 items-center gap-3 px-3 pr-11 font-mono text-sm text-zinc-600 dark:text-zinc-400">
-                  <FileIcon file={file.target} />
-                  <span className="min-w-0 truncate text-zinc-800 dark:text-zinc-300">
-                    {activeFileName}
-                  </span>
-                  <span className="hidden min-w-0 truncate text-xs text-zinc-400 sm:block dark:text-zinc-500">
-                    {activeFileFolder}
-                  </span>
-                  <CopyIconButton
-                    text={file.content ?? ""}
-                    label="Copy file"
-                    className="absolute right-1.5 size-7 text-zinc-500 hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-200"
-                  />
-                </figcaption>
-
                 <div
-                  data-code-block
-                  data-block-code-panel
-                  data-line-numbers="true"
-                  className="min-h-0 flex-1 overflow-hidden rounded-md border border-black/[0.08] bg-white text-sm [--block-code-bg:#fff] [--code-number:rgba(113,113,122,0.55)] dark:border-white/[0.08] dark:bg-[#09090b] dark:[--block-code-bg:#09090b] dark:[--code-number:rgba(161,161,170,0.42)] [&_.shiki]:h-full [&_code]:min-w-full [&_pre]:h-full [&_pre]:overflow-auto [&_pre]:py-4"
+                  className={cn(
+                    "relative mx-auto max-w-full overflow-hidden bg-background transition-[max-width] duration-300",
+                    sizeClass[size],
+                    size !== "desktop" && "my-2 rounded-xl border border-line",
+                  )}
                 >
                   <div
-                    key={file.target}
-                    className="h-full [&_.shiki_[data-line]]:pr-4 [&_.shiki_[data-line]]:pl-4"
-                    dangerouslySetInnerHTML={{
-                      __html: file.highlightedContent,
+                    key={previewKey}
+                    role="region"
+                    aria-label={`${item.title} preview`}
+                    className={cn(
+                      "@container isolate [--hero-height:clamp(480px,68svh,700px)]",
+                      item.meta?.previewClassName,
+                    )}
+                    onClick={(event) => {
+                      if (
+                        !(event.target as Element).closest('a[href="#source"]')
+                      )
+                        return;
+                      event.preventDefault();
+                      setView("code");
+                      document.getElementById("preview")?.scrollIntoView();
                     }}
-                  />
+                  >
+                    {children}
+                  </div>
                 </div>
-              </figure>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className={viewerBodyRail}>
-            <div className="flex min-h-80 items-center justify-center rounded-b-xl border border-line bg-background text-sm text-muted-foreground">
-              No files available.
+          ) : file ? (
+            <div className={viewerBodyRail}>
+              <div
+                data-block-code-viewer
+                className="grid gap-2 overflow-hidden rounded-b-xl border border-line bg-zinc-100 p-2 dark:bg-[#09090b] lg:h-[720px] lg:grid-cols-[288px_minmax(0,1fr)]"
+              >
+                <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-zinc-50 p-1 dark:border-white/[0.08] dark:bg-[#18181b] max-lg:max-h-64">
+                  <div className="flex h-10 shrink-0 items-center gap-2 px-3 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <Folder className="size-4" />
+                    Files
+                  </div>
+
+                  <div className="min-h-0 flex-1 overflow-auto rounded-md border border-black/[0.08] bg-white py-1 dark:border-white/[0.08] dark:bg-[#09090b]">
+                    {tree.map((item) => (
+                      <FileTreeNode
+                        key={item.path ?? item.name}
+                        item={item}
+                        depth={0}
+                        activeFile={file.target}
+                        onSelect={setActiveFile}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <figure className="my-0 flex min-w-0 flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-zinc-50 p-1 text-zinc-800 dark:border-white/[0.08] dark:bg-[#18181b] dark:text-zinc-200 max-lg:h-[560px]">
+                  <figcaption className="relative flex h-10 shrink-0 items-center gap-3 px-3 pr-11 font-mono text-sm text-zinc-600 dark:text-zinc-400">
+                    <FileIcon file={file.target} />
+                    <span className="min-w-0 truncate text-zinc-800 dark:text-zinc-300">
+                      {activeFileName}
+                    </span>
+                    <span className="hidden min-w-0 truncate text-xs text-zinc-400 sm:block dark:text-zinc-500">
+                      {activeFileFolder}
+                    </span>
+                    <CopyIconButton
+                      text={file.content ?? ""}
+                      label="Copy file"
+                      className="absolute right-1.5 size-7 text-zinc-500 hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-200"
+                    />
+                  </figcaption>
+
+                  <div
+                    data-code-block
+                    data-block-code-panel
+                    data-line-numbers="true"
+                    className="min-h-0 flex-1 overflow-hidden rounded-md border border-black/[0.08] bg-white text-sm [--block-code-bg:#fff] [--code-number:rgba(113,113,122,0.55)] dark:border-white/[0.08] dark:bg-[#09090b] dark:[--block-code-bg:#09090b] dark:[--code-number:rgba(161,161,170,0.42)] [&_.shiki]:h-full [&_code]:min-w-full [&_pre]:h-full [&_pre]:overflow-auto [&_pre]:py-4"
+                  >
+                    <div
+                      key={file.target}
+                      className="h-full [&_.shiki_[data-line]]:pr-4 [&_.shiki_[data-line]]:pl-4"
+                      dangerouslySetInnerHTML={{
+                        __html: file.highlightedContent,
+                      }}
+                    />
+                  </div>
+                </figure>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
-    </section>
+          ) : (
+            <div className={viewerBodyRail}>
+              <div className="flex min-h-80 items-center justify-center rounded-b-xl border border-line bg-background text-sm text-muted-foreground">
+                No files available.
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
   );
 }
 

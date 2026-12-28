@@ -5,6 +5,8 @@ export const blockThemes = [
     className: "",
     style: {},
   },
+  { name: "light", label: "Light", className: "light", style: {} },
+  { name: "dark", label: "Dark", className: "dark", style: {} },
   {
     name: "graphite",
     label: "Graphite",
