@@ -9,9 +9,24 @@ import {
 } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
-const plans = [
+export type BillingPlan = {
+  name: string;
+  monthlyPrice: number;
+  yearlyPrice: number;
+  description: string;
+  includesLabel: string;
+  features: readonly string[];
+  cta: string;
+  featured?: boolean;
+  monthlyHref: string;
+  yearlyHref: string;
+};
+
+export const billingPlans: BillingPlan[] = [
   {
     name: "Starter",
+    monthlyHref: "#",
+    yearlyHref: "#",
     monthlyPrice: 0,
     yearlyPrice: 0,
     description: "For personal projects and ideas taking their first shape.",
@@ -28,6 +43,8 @@ const plans = [
   },
   {
     name: "Studio",
+    monthlyHref: "#",
+    yearlyHref: "#",
     monthlyPrice: 32,
     yearlyPrice: 307,
     description: "For small teams building and shipping every week.",
@@ -45,6 +62,8 @@ const plans = [
   },
   {
     name: "Scale",
+    monthlyHref: "#",
+    yearlyHref: "#",
     monthlyPrice: 96,
     yearlyPrice: 922,
     description: "For growing organizations that need control and support.",
@@ -82,8 +101,18 @@ function positionPill(
   pill.style.width = `${tab.offsetWidth}px`;
 }
 
-export default function Pricing02() {
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
+export default function Pricing02({
+  plans = billingPlans,
+  defaultCycle = "monthly",
+  yearlyLabel = "Yearly · save 20%",
+  currencySymbol = "$",
+}: {
+  plans?: readonly BillingPlan[];
+  defaultCycle?: BillingCycle;
+  yearlyLabel?: string;
+  currencySymbol?: string;
+} = {}) {
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>(defaultCycle);
   const pillRef = useRef<HTMLSpanElement>(null);
   const monthlyTabRef = useRef<HTMLButtonElement>(null);
   const yearlyTabRef = useRef<HTMLButtonElement>(null);
@@ -92,7 +121,10 @@ export default function Pricing02() {
 
   useLayoutEffect(() => {
     const pill = pillRef.current;
-    const activeTab = monthlyTabRef.current;
+    const activeTab =
+      yearlyTabRef.current?.getAttribute("aria-selected") === "true"
+        ? yearlyTabRef.current
+        : monthlyTabRef.current;
     if (!pill || !activeTab) return;
 
     positionPill(pill, activeTab, false);
@@ -129,8 +161,9 @@ export default function Pricing02() {
   }, [billingCycle]);
 
   return (
-    <section className="pricing-02 relative min-h-screen overflow-hidden bg-white px-4 py-20 text-[#172033] transition-colors duration-300 dark:bg-[#101010] dark:text-white sm:px-6 lg:px-8 lg:py-28">
-      <style>{`
+    <div className="@container">
+      <section className="pricing-02 relative overflow-hidden bg-white px-4 py-10 text-[#172033] transition-colors duration-300 dark:bg-[#101010] dark:text-white @min-[640px]:px-6 @min-[1024px]:px-8 @min-[1024px]:py-16">
+        <style>{`
         .pricing-02 {
           --digit-dur: 500ms;
           --digit-distance: 8px;
@@ -247,166 +280,196 @@ export default function Pricing02() {
         }
       `}</style>
 
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-400 dark:text-zinc-500">
-              Simple pricing
-            </p>
-            <h2 className="mt-4 max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-5xl">
-              Start small.
-              <br />
-              Keep room to grow.
-            </h2>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-zinc-400">
-              Straightforward monthly plans with every essential included.
-              Upgrade, downgrade, or cancel whenever you like.
-            </p>
-            <div
-              className="t-tabs mt-5 border border-slate-200 text-xs shadow-sm dark:border-zinc-700 dark:shadow-none"
-              role="tablist"
-              aria-label="Billing cycle"
-            >
-              <span ref={pillRef} className="t-tabs-pill" aria-hidden="true" />
-              <button
-                ref={monthlyTabRef}
-                type="button"
-                role="tab"
-                aria-selected={billingCycle === "monthly"}
-                className={`t-tab font-medium ${
-                  billingCycle === "monthly"
-                    ? "text-white dark:text-zinc-950"
-                    : ""
-                }`}
-                onClick={() => setBillingCycle("monthly")}
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-6 @min-[768px]:grid-cols-12 @min-[768px]:items-end">
+            <div className="@min-[768px]:col-span-6">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-zinc-400">
+                Simple pricing
+              </p>
+              <h2 className="mt-4 max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.045em] @min-[640px]:text-5xl">
+                Start small.
+                <br />
+                Keep room to grow.
+              </h2>
+            </div>
+            <div className="@min-[768px]:col-span-4 @min-[768px]:col-start-9">
+              <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-zinc-400">
+                Compare monthly and annual plans. Upgrade, downgrade, or cancel
+                whenever you like.
+              </p>
+              <div
+                className="t-tabs mt-5 border border-slate-200 text-xs shadow-sm dark:border-zinc-700 dark:shadow-none"
+                role="tablist"
+                onKeyDown={(event) => {
+                  if (
+                    !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                      event.key,
+                    )
+                  )
+                    return;
+                  event.preventDefault();
+                  const next =
+                    event.key === "Home" ||
+                    (event.key !== "End" && billingCycle === "yearly")
+                      ? "monthly"
+                      : "yearly";
+                  setBillingCycle(next);
+                  (next === "monthly"
+                    ? monthlyTabRef
+                    : yearlyTabRef
+                  ).current?.focus();
+                }}
+                aria-label="Billing cycle"
               >
-                Monthly
-              </button>
-              <button
-                ref={yearlyTabRef}
-                type="button"
-                role="tab"
-                aria-selected={billingCycle === "yearly"}
-                className={`t-tab font-medium ${
-                  billingCycle === "yearly"
-                    ? "text-white dark:text-zinc-950"
-                    : ""
-                }`}
-                onClick={() => setBillingCycle("yearly")}
-              >
-                Yearly · save 20%
-              </button>
+                <span
+                  ref={pillRef}
+                  className="t-tabs-pill"
+                  aria-hidden="true"
+                />
+                <button
+                  ref={monthlyTabRef}
+                  type="button"
+                  role="tab"
+                  tabIndex={billingCycle === "monthly" ? 0 : -1}
+                  aria-selected={billingCycle === "monthly"}
+                  className={`t-tab font-medium ${
+                    billingCycle === "monthly"
+                      ? "text-white dark:text-zinc-950"
+                      : ""
+                  }`}
+                  onClick={() => setBillingCycle("monthly")}
+                >
+                  Monthly
+                </button>
+                <button
+                  ref={yearlyTabRef}
+                  type="button"
+                  role="tab"
+                  tabIndex={billingCycle === "yearly" ? 0 : -1}
+                  aria-selected={billingCycle === "yearly"}
+                  className={`t-tab font-medium ${
+                    billingCycle === "yearly"
+                      ? "text-white dark:text-zinc-950"
+                      : ""
+                  }`}
+                  onClick={() => setBillingCycle("yearly")}
+                >
+                  {yearlyLabel}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="relative mt-12 grid gap-3 lg:grid-cols-3">
-          {plans.map((plan, planIndex) => (
-            <article
-              key={plan.name}
-              className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-2 shadow-[0_18px_55px_-46px_rgba(15,23,42,0.35)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-slate-300 hover:shadow-[0_24px_70px_-50px_rgba(15,23,42,0.52)] dark:border-white/[0.08] dark:bg-[#151515] dark:shadow-[0_18px_55px_-46px_rgba(0,0,0,0.95)] dark:hover:border-white/[0.15] dark:hover:shadow-[0_24px_70px_-48px_rgba(0,0,0,1)] lg:min-h-[640px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-0 h-72 bg-[radial-gradient(ellipse_at_50%_-20%,rgba(148,163,184,0.16),transparent_66%)] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 dark:bg-[radial-gradient(ellipse_at_50%_-20%,rgba(255,255,255,0.09),transparent_64%)]"
-              />
-
-              <div
-                className={`relative z-10 flex min-h-[248px] flex-col rounded-xl p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),inset_0_8px_18px_-20px_rgba(15,23,42,0.45),inset_0_-8px_18px_-22px_rgba(15,23,42,0.4)] transition-[background-color,box-shadow] duration-500 ease-out group-hover:shadow-[0_0_0_1px_rgba(0,0,0,0.075),inset_0_8px_18px_-20px_rgba(15,23,42,0.45),inset_0_-8px_18px_-22px_rgba(15,23,42,0.4)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.085),inset_0_8px_18px_-20px_rgba(255,255,255,0.45),inset_0_-8px_18px_-22px_rgba(255,255,255,0.4)] dark:group-hover:shadow-[0_0_0_1px_rgba(255,255,255,0.105),inset_0_8px_18px_-20px_rgba(255,255,255,0.45),inset_0_-8px_18px_-22px_rgba(255,255,255,0.4)] ${
-                  plan.featured
-                    ? "bg-[radial-gradient(circle_at_50%_0%,#eef2f7_0%,#ffffff_62%)] dark:bg-[radial-gradient(circle_at_50%_0%,#292929_0%,#1a1a1a_62%)]"
-                    : "bg-white dark:bg-[#1a1a1a]"
-                }`}
+          <div className="relative mt-12 grid gap-3 @min-[1024px]:grid-cols-3">
+            {plans.map((plan, planIndex) => (
+              <article
+                key={plan.name}
+                className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-2 shadow-[0_18px_55px_-46px_rgba(15,23,42,0.35)] transition-[border-color,box-shadow] duration-500 ease-out hover:border-slate-300 hover:shadow-[0_24px_70px_-50px_rgba(15,23,42,0.52)] dark:border-white/[0.08] dark:bg-[#151515] dark:shadow-[0_18px_55px_-46px_rgba(0,0,0,0.95)] dark:hover:border-white/[0.15] dark:hover:shadow-[0_24px_70px_-48px_rgba(0,0,0,1)]"
               >
-                <div>
-                  <p className="text-base font-medium">{plan.name}</p>
-                  <p className="mt-2 min-h-12 max-w-xs text-sm leading-6 text-slate-500 dark:text-zinc-400">
-                    {plan.description}
-                  </p>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-0 h-72 bg-[radial-gradient(ellipse_at_50%_-20%,rgba(148,163,184,0.16),transparent_66%)] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 dark:bg-[radial-gradient(ellipse_at_50%_-20%,rgba(255,255,255,0.09),transparent_64%)]"
+                />
 
-                <div className="mt-4 flex min-h-10 items-end gap-1.5">
-                  <span
-                    ref={(element) => {
-                      priceRefs.current[planIndex] = element;
-                    }}
-                    className="t-digit-group text-4xl font-medium leading-none tracking-[-0.045em]"
-                    style={
-                      {
-                        "--digit-dir-y": billingCycle === "yearly" ? 1 : -1,
-                      } as CSSProperties
-                    }
-                  >
-                    {`$${
-                      billingCycle === "monthly"
-                        ? plan.monthlyPrice
-                        : plan.yearlyPrice
-                    }`
-                      .split("")
-                      .map((character, index, characters) => (
-                        <span
-                          key={`${billingCycle}-${index}-${character}`}
-                          className="t-digit"
-                          data-stagger={
-                            index === characters.length - 2
-                              ? "1"
-                              : index === characters.length - 1
-                                ? "2"
-                                : undefined
-                          }
-                        >
-                          {character}
-                        </span>
-                      ))}
-                  </span>
-                  <span className="pb-1 text-sm text-slate-400 dark:text-zinc-500">
-                    / {billingCycle === "monthly" ? "month" : "year"}
-                  </span>
-                </div>
-
-                <a
-                  href="#"
-                  className={`mt-auto flex h-10 items-center justify-between rounded-lg px-4 text-sm font-medium transition-[background-color,color,transform] duration-300 active:scale-[0.99] ${
+                <div
+                  className={`relative z-10 flex min-h-[248px] flex-col rounded-xl p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),inset_0_8px_18px_-20px_rgba(15,23,42,0.45),inset_0_-8px_18px_-22px_rgba(15,23,42,0.4)] transition-[background-color,box-shadow] duration-500 ease-out group-hover:shadow-[0_0_0_1px_rgba(0,0,0,0.075),inset_0_8px_18px_-20px_rgba(15,23,42,0.45),inset_0_-8px_18px_-22px_rgba(15,23,42,0.4)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.085),inset_0_8px_18px_-20px_rgba(255,255,255,0.45),inset_0_-8px_18px_-22px_rgba(255,255,255,0.4)] dark:group-hover:shadow-[0_0_0_1px_rgba(255,255,255,0.105),inset_0_8px_18px_-20px_rgba(255,255,255,0.45),inset_0_-8px_18px_-22px_rgba(255,255,255,0.4)] ${
                     plan.featured
-                      ? "bg-[#172033] text-white hover:bg-slate-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-                      : "border border-slate-200 bg-white text-[#172033] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.1] dark:bg-transparent dark:text-zinc-100 dark:hover:border-white/[0.16] dark:hover:bg-white/[0.04]"
+                      ? "bg-[radial-gradient(circle_at_50%_0%,#eef2f7_0%,#ffffff_62%)] dark:bg-[radial-gradient(circle_at_50%_0%,#292929_0%,#1a1a1a_62%)]"
+                      : "bg-white dark:bg-[#1a1a1a]"
                   }`}
                 >
-                  {plan.cta}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </a>
-              </div>
+                  <div>
+                    <p className="text-base font-medium">{plan.name}</p>
+                    <p className="mt-2 min-h-12 max-w-xs text-sm leading-6 text-slate-500 dark:text-zinc-400">
+                      {plan.description}
+                    </p>
+                  </div>
 
-              <div className="relative z-10 flex flex-1 flex-col px-4 pb-5 pt-8 sm:px-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-slate-400 dark:text-zinc-500">
-                  {plan.includesLabel}
-                </p>
-
-                <ul className="mt-5 space-y-4">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-zinc-300"
+                  <div className="mt-4 flex min-h-10 items-end gap-1.5">
+                    <span
+                      ref={(element) => {
+                        priceRefs.current[planIndex] = element;
+                      }}
+                      className="t-digit-group text-4xl font-medium leading-none tracking-[-0.045em]"
+                      style={
+                        {
+                          "--digit-dir-y": billingCycle === "yearly" ? 1 : -1,
+                        } as CSSProperties
+                      }
                     >
-                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                        <Check className="size-3" />
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+                      {`${currencySymbol}${
+                        billingCycle === "monthly"
+                          ? plan.monthlyPrice
+                          : plan.yearlyPrice
+                      }`
+                        .split("")
+                        .map((character, index, characters) => (
+                          <span
+                            key={`${billingCycle}-${index}-${character}`}
+                            className="t-digit"
+                            data-stagger={
+                              index === characters.length - 2
+                                ? "1"
+                                : index === characters.length - 1
+                                  ? "2"
+                                  : undefined
+                            }
+                          >
+                            {character}
+                          </span>
+                        ))}
+                    </span>
+                    <span className="pb-1 text-sm text-slate-500 dark:text-zinc-400">
+                      / {billingCycle === "monthly" ? "month" : "year"}
+                    </span>
+                  </div>
 
-        <div className="mt-5 flex flex-col gap-2 text-xs text-slate-400 dark:text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-          <p>No credit card required for Starter.</p>
-          <p>Prices exclude applicable taxes.</p>
+                  <a
+                    href={
+                      billingCycle === "monthly"
+                        ? plan.monthlyHref
+                        : plan.yearlyHref
+                    }
+                    className={`mt-auto flex h-10 items-center justify-between rounded-lg px-4 text-sm font-medium transition-[background-color,color,transform] duration-300 active:scale-[0.99] ${
+                      plan.featured
+                        ? "bg-[#172033] text-white hover:bg-slate-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                        : "border border-slate-200 bg-white text-[#172033] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.1] dark:bg-transparent dark:text-zinc-100 dark:hover:border-white/[0.16] dark:hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    {plan.cta}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+
+                <div className="relative z-10 flex flex-1 flex-col px-4 pb-5 pt-8 @min-[640px]:px-5">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-slate-500 dark:text-zinc-400">
+                    {plan.includesLabel}
+                  </p>
+
+                  <ul className="mt-5 space-y-4">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-zinc-300"
+                      >
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                          <Check className="size-3" />
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-col gap-2 text-xs text-slate-400 dark:text-zinc-400 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between">
+            <p>No credit card required for Starter.</p>
+            <p>Prices exclude applicable taxes.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
