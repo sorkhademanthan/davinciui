@@ -6,6 +6,7 @@ This directory contains internal documentation for maintaining and extending the
 
 | Document | Description |
 |----------|-------------|
+| [Publishing a block](./blocks.md) | Categories, registry files, previews and tour configuration |
 | [CREATING_COMPONENTS.md](./CREATING_COMPONENTS.md) | Complete guide for adding new components |
 
 ## 🏗️ Architecture Overview
