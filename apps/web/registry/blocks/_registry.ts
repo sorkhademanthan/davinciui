@@ -103,7 +103,7 @@ export const blocks = [
     dependencies: ["lucide-react"],
     meta: {
       createdAt: "2026-12-27",
-      previewClassName: "grid items-center bg-[#e9ebf5] dark:bg-[#222436]",
+      previewClassName: "grid items-center bg-[#f4ebe3] dark:bg-[#2b211b]",
     },
   },
   {

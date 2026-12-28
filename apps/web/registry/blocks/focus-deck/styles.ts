@@ -1,14 +1,15 @@
 export const styles = `
 .fd-root{
-  --base:#e9ebf5;--ink:#24263e;--muted:#535a75;--shine:#fffffffa;--shade:#9099bc70;
-  --accent:#7566eb;--hot:#ada3ff;--cool:#8377f3;
+  --base:#f4ebe3;--ink:#35251c;--muted:#756251;--shine:#fffaf4fa;--shade:#a67b5a66;
+  --accent:#f97316;--hot:#ffb16b;--cool:#f26d1d;
   --up:-.66em -.66em 1.38em var(--shine),.8em .86em 1.5em var(--shade);
   --down:inset .35em .38em .8em var(--shade),inset -.32em -.32em .7em var(--shine);
   container:deck / inline-size;width:100%;background:var(--base);color:var(--ink);
   font-family:inherit;font-weight:450;line-height:1.15;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
 }
 .dark .fd-root{
-  --base:#222436;--ink:#f6f5ff;--muted:#bec1de;--shine:#353851cc;--shade:#0b0c19cf;--accent:#a69bff;
+  --base:#2b211b;--ink:#fff6ec;--muted:#ceb8a6;--shine:#433127cc;--shade:#120b07cf;
+  --accent:#ff9550;--hot:#ffb878;--cool:#f5762a;
 }
 .fd-root *{box-sizing:border-box}
 .fd-root button,.fd-root select,.fd-root input{cursor:pointer;margin:0;font:inherit;color:inherit;border:0;padding:0}
@@ -51,15 +52,15 @@ export const styles = `
 .fd-dial{position:relative;width:13.6em;height:13.6em;border-radius:50%;flex:none}
 .fd-dial>svg,.fd-ring>svg{width:100%;height:100%;display:block}
 .fd-pin,.fd-orb{position:absolute;inset:46%;box-shadow:-.16em -.16em .4em var(--shine),.16em .16em .37em var(--shade)}
-.fd-orb{inset:20% 30% 40%;border-radius:50%;background:radial-gradient(at 25% 80%,#dbd9ff,var(--accent) 70%);transition:transform 1s linear}
+.fd-orb{inset:20% 30% 40%;border-radius:50%;background:radial-gradient(at 25% 80%,#ffe0c2,var(--accent) 70%);transition:transform 1s linear}
 .fd-readout{position:absolute;top:61%;left:0;right:0;text-align:center;line-height:1.22}
 .fd-dial[data-breathing=false] .fd-readout{margin:auto;width:4.7em;background:var(--base);border-radius:.5em}
 .fd-readout span{display:block;font-size:1.26em;letter-spacing:-.045em}
 .fd-player{width:9em;display:grid;gap:.56em;justify-items:center}
 .fd-track-name{font-size:.88em;text-align:center}
-.fd-art{--wave-a:#737bff;--wave-b:#d3d5ff;--wave-c:#b78aff;width:9em;height:9em;border-radius:2em;overflow:hidden;position:relative;background:radial-gradient(ellipse at 38% 50%,#383167,#171830 72%);box-shadow:var(--up),inset 0 1px 2px #ffffff42}
-.fd-root[data-scene="1"] .fd-art{--wave-a:#517cff;--wave-b:#abffef;--wave-c:#40b5ff;background:radial-gradient(at center,#134564,#131934 77%)}
-.fd-root[data-scene="2"] .fd-art{--wave-a:#b27dff;--wave-b:#ffe6fa;--wave-c:#fa87b7;background:radial-gradient(at center,#58295f,#1e172c 80%)}
+.fd-art{--wave-a:#ff8a3d;--wave-b:#ffe0b8;--wave-c:#ff6b2c;width:9em;height:9em;border-radius:2em;overflow:hidden;position:relative;background:radial-gradient(ellipse at 38% 50%,#5a2c13,#21130b 72%);box-shadow:var(--up),inset 0 1px 2px #ffffff42}
+.fd-root[data-scene="1"] .fd-art{--wave-a:#ffab4a;--wave-b:#fff0c9;--wave-c:#ff8a1f;background:radial-gradient(at center,#4f3212,#211708 77%)}
+.fd-root[data-scene="2"] .fd-art{--wave-a:#ff7b54;--wave-b:#ffd9c2;--wave-c:#ff5324;background:radial-gradient(at center,#4d2115,#21110c 80%)}
 .fd-art svg{width:100%;height:100%;display:block}
 .fd-dots{position:absolute;bottom:.86em;left:0;right:0;display:flex;justify-content:center;gap:.28em}
 .fd-dots i{width:.3em;height:.3em;background:#ffffff55;border-radius:1em}
@@ -69,7 +70,7 @@ export const styles = `
 .fd-track svg{width:1.15em}
 .fd-track:nth-child(2) svg{width:1em}
 .fd-bar{margin-top:1.65em;border-radius:5em;padding:1.12em;gap:1.5em}
-.fd-root .fd-start{background:linear-gradient(150deg,var(--hot),var(--cool));height:4.45em;flex:1;justify-content:center;gap:.7em;border-radius:4em;color:#131032;font-weight:580;box-shadow:inset .13em .24em .55em #36288940,inset -.22em -.24em .5em #efeaff6b,0 .2em .85em #7160eb32}
+.fd-root .fd-start{background:linear-gradient(150deg,var(--hot),var(--cool));height:4.45em;flex:1;justify-content:center;gap:.7em;border-radius:4em;color:#2a1408;font-weight:580;box-shadow:inset .13em .24em .55em #7c2d1280,inset -.22em -.24em .5em #ffe4c96b,0 .2em .85em #f9731632}
 .fd-start svg{width:1.1em}
 .fd-bar .fd-round{width:4.5em;height:4.5em;position:relative;box-shadow:var(--up);font-weight:550}
 .fd-bar .fd-round:before{content:"";position:absolute;inset:.63em;border-radius:50%;box-shadow:var(--down)}
