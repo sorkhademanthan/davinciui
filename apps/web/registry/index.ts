@@ -881,6 +881,15 @@ export const components: Record<string, ComponentMetadata> = {
     slug: "sunlight-effect",
     addedAt: "2026-09-15",
   },
+  "glass-pixel-mosaic": {
+    title: "Glass Pixel Mosaic",
+    description: "Backlit glass tiles with refracted media, prism highlights and a directional light wake.",
+    category: "Visual Effects",
+    extraCategories: ["Interactions", "Hero Backgrounds"],
+    slug: "glass-pixel-mosaic",
+    previewImage: "/preview-stills/glass-pixel-mosaic.webp",
+    addedAt: "2026-12-28",
+  },
   "liquid-metal": {
     title: "Liquid Metal",
     description: "A liquid metal logo with six finishes and continuously flowing WebGL reflections.",

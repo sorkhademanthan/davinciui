@@ -130,6 +130,7 @@ export const accessibility: Record<string, string> = {
   "lens-drift-grid":
     "The root is a labelled region, focusable when interactive, with arrow-key panning and a screen-reader instruction. The canvas is aria-hidden, so individual images, titles, and alt text are not exposed to assistive technology.",
   link: "A native anchor, so keyboard activation and link semantics come from the browser. focus-visible adds a ring, but meaningful link text and any external-link icon labeling remain the consumer responsibility.",
+  "glass-pixel-mosaic": "Set alt to describe the underlying media. The effect responds to touch or pointer and conveys no essential content through movement.",
   "liquid-metal":
     "Provide a descriptive ariaLabel or use an empty string for a decorative logo. Reduced motion holds a still frame. The playground includes keyboard-accessible material choices and playback controls.",
   "liquid-chrome":

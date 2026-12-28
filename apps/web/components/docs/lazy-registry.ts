@@ -218,6 +218,10 @@ const docsImportMap: Record<
     import("@/components/docs/upload-sound-status").then((m) => ({
       default: m.UploadSoundStatusDocs,
     })),
+  "glass-pixel-mosaic": () =>
+    import("@/components/docs/glass-pixel-mosaic").then((m) => ({
+      default: m.GlassPixelMosaicDocs,
+    })),
   "liquid-metal": () =>
     import("@/components/docs/liquid-metal").then((m) => ({
       default: m.LiquidMetalDocs,

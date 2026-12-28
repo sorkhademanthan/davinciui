@@ -130,6 +130,7 @@ export const motion: Record<string, string> = {
   "lens-drift-grid":
     "Drag inertia, wheel panning, hover nudge, keyboard steps, and optional autoDrift animate the WebGL grid; inertia, wheelSensitivity, hoverNudge, autoDrift, and driftResumeMs control response. prefers-reduced-motion stops inertia, hover nudge, and autoDrift, while drag and arrow keys still redraw.",
   link: "Static link primitive with only a CSS color transition and hover underline; no timing props, keyframes, or animation loop exist. prefers-reduced-motion is not detected because there is no transform or continuous motion.",
+  "glass-pixel-mosaic": "The cursor eases toward input. Moving it writes a directional wake into a decaying history texture. Pulse animates without input. Reduced motion holds the tiles still and pauses video.",
   "liquid-metal":
     "Reflections move automatically with elapsed time, independent of the cursor. Set speed to 0 to hold the current frame. Playback pauses offscreen and in hidden tabs, and resumes from the same point.",
   "liquid-chrome":

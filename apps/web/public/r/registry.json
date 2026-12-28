@@ -235,6 +235,10 @@
       "type": "registry:ui"
     },
     {
+      "name": "glass-pixel-mosaic",
+      "type": "registry:ui"
+    },
+    {
       "name": "glitch-liquid-text",
       "type": "registry:ui"
     },
