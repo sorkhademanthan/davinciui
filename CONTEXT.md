@@ -16,8 +16,8 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `56b61009` — Text Carousel component, docs, static gallery cover (2026-12-27), followed by generated-date/context commit; pushed to `origin/main`; production deploy triggered.
-- Working tree on `main`: clean after Text Carousel commit + generated docs date (2026-12-27); pushed and deployed. Earlier commits include Liquid Metal `d70b903f`/`56cf2906`/`a48be18d`, 3D Flow removal `aa8de805`, Helix restore `bc55cb83`/`6c65fd23`, OG logo refresh `a5bb7fde`. Repo is **public**.
+- HEAD: `e3a13d5c` — Focus Deck orange palette (`dd4e3aaa`) + context notes; branch cleanup completed and `main` pushed to `origin/main`; production deploy pending/verifying.
+- Working tree on `main`: clean except untracked `generated_images/exec-90606ae5-60bf-4402-ab02-a3b77f45feab.png`. Recent commits include blocks redesign `b9ebe79c..1efa1e1e`, es-toolkit override `1c383864`, Focus Deck orange `dd4e3aaa`; earlier commits include Liquid Metal `d70b903f`/`56cf2906`/`a48be18d`, 3D Flow removal `aa8de805`, Helix restore `bc55cb83`/`6c65fd23`, OG logo refresh `a5bb7fde`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
