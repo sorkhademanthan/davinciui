@@ -77,6 +77,26 @@ export const blockCategories = [
 
 export const blocks = [
   {
+    name: "csv-data-pro",
+    title: "CSV Data Pro",
+    description:
+      "A customer data table with status tabs, filters, column controls, CSV export and summary footer.",
+    type: "registry:block",
+    categories: ["dashboards"],
+    files: [
+      {
+        path: "blocks/csv-data-pro/csv-data-pro.tsx",
+        target: "@components/csv-data-pro.tsx",
+        type: "registry:component",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-28",
+      previewClassName: "grid items-center bg-[#F3F3F4] dark:bg-[#111113]",
+    },
+  },
+  {
     name: "dataflow-table",
     title: "Dataflow Table",
     description:
