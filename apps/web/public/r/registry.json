@@ -717,6 +717,10 @@
     {
       "name": "wordmark-footer",
       "type": "registry:block"
+    },
+    {
+      "name": "docs-sidebar",
+      "type": "registry:block"
     }
   ]
 }

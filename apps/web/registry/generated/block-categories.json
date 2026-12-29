@@ -58,5 +58,10 @@
     "name": "not-found",
     "title": "Not Found",
     "description": "Polished not-found screens that help visitors recover and continue exploring."
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "description": "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers."
   }
 ]

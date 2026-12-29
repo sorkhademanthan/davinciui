@@ -73,6 +73,12 @@ export const blockCategories = [
     description:
       "Polished not-found screens that help visitors recover and continue exploring.",
   },
+  {
+    name: "sidebar",
+    title: "Sidebar",
+    description:
+      "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers.",
+  },
 ] satisfies BlockCategoryItem[];
 
 export const blocks = [
@@ -213,6 +219,31 @@ export const blocks = [
     meta: {
       createdAt: "2026-12-28",
       previewClassName: "flex flex-col justify-end",
+    },
+  },
+  {
+    name: "docs-sidebar",
+    title: "Docs Sidebar",
+    description:
+      "A documentation sidebar with grouped links, nested pages, scroll fade and command search for a complete docs shell.",
+    type: "registry:block",
+    categories: ["sidebar"],
+    files: [
+      {
+        path: "blocks/docs-sidebar/docs-sidebar.tsx",
+        target: "@components/docs-sidebar/docs-sidebar.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/docs-sidebar/nav-data.ts",
+        target: "@components/docs-sidebar/nav-data.ts",
+        type: "registry:lib",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-29",
+      previewClassName: "flex h-[720px] flex-col",
     },
   },
 ] satisfies BlockRegistryItem[];

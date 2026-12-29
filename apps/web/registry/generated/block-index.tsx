@@ -11,6 +11,7 @@ import Block2 from "@/registry/blocks/pricing-02/pricing-02"
 import Block3 from "@/registry/blocks/product-tour-01/product-tour-01"
 import Block4 from "@/registry/blocks/alpine-footer/alpine-footer"
 import Block5 from "@/registry/blocks/wordmark-footer/wordmark-footer"
+import Block6 from "@/registry/blocks/docs-sidebar/docs-sidebar"
 
 export const blockIndex = {
   "focus-deck": {
@@ -36,6 +37,10 @@ export const blockIndex = {
   "wordmark-footer": {
     ...blocks[5]!,
     component: Block5,
+  },
+  "docs-sidebar": {
+    ...blocks[6]!,
+    component: Block6,
   },
 } as const satisfies Record<
   string,
