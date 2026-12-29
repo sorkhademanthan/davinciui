@@ -13,6 +13,7 @@ import Block4 from "@/registry/blocks/pricing-02/pricing-02"
 import Block5 from "@/registry/blocks/product-tour-01/product-tour-01"
 import Block6 from "@/registry/blocks/alpine-footer/alpine-footer"
 import Block7 from "@/registry/blocks/wordmark-footer/wordmark-footer"
+import Block8 from "@/registry/blocks/faq-01/faq-01"
 
 export const blockIndex = {
   "csv-data-pro": {
@@ -46,6 +47,10 @@ export const blockIndex = {
   "wordmark-footer": {
     ...blocks[7]!,
     component: Block7,
+  },
+  "faq-01": {
+    ...blocks[8]!,
+    component: Block8,
   },
 } as const satisfies Record<
   string,

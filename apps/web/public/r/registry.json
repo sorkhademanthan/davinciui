@@ -725,6 +725,10 @@
     {
       "name": "wordmark-footer",
       "type": "registry:block"
+    },
+    {
+      "name": "faq-01",
+      "type": "registry:block"
     }
   ]
 }

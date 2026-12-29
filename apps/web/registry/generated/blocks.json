@@ -200,5 +200,27 @@
       "createdAt": "2026-12-28",
       "previewClassName": "flex flex-col justify-end"
     }
+  },
+  {
+    "name": "faq-01",
+    "title": "FAQ 01",
+    "description": "A clean accordion of common questions with rotating chevrons, smooth open transitions and multiple answers allowed open.",
+    "type": "registry:block",
+    "categories": [
+      "faq"
+    ],
+    "files": [
+      {
+        "path": "blocks/faq-01/faq-01.tsx",
+        "target": "components/faq-01.tsx",
+        "type": "registry:component"
+      }
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "meta": {
+      "createdAt": "2026-12-29"
+    }
   }
 ]
