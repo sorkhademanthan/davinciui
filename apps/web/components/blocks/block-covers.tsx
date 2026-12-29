@@ -8,6 +8,40 @@ import { OrbitDashboard } from "@/registry/blocks/product-tour-01/orbit-dashboar
 import { PricingCover } from "./pricing-cover";
 import type { BlockIndexName } from "@/registry/generated/block-index";
 
+function CsvDataProCover() {
+  const rows = [
+    ["Rhea Kapoor", "Northpeak", "Scale", "Active", "$620", "88%"],
+    ["Julian Park", "Cinder Labs", "Growth", "Trial", "$190", "71%"],
+    ["Daniel Cho", "Harborlane", "Enterprise", "Active", "$2,840", "79%"],
+    ["Aisha Rahman", "Pavilion Health", "Growth", "Paused", "$240", "42%"],
+  ]
+  const dot: Record<string,string> = { Active: "#15803d", Trial: "#b45309", Paused: "#b91c1c" }
+  return (
+    <div className="flex size-full items-center justify-center bg-[#F3F3F4] p-[3.5cqw] text-[#16161a] dark:bg-[#111113] dark:text-[#f4f4f5]">
+      <div className="w-full rounded-[2cqw] border border-[#e8e8ec] bg-white p-[2.6cqw] shadow-[0_1px_2px_rgba(20,20,30,.05),0_14px_30px_-14px_rgba(20,20,30,.2)] dark:border-[#2d2d32] dark:bg-[#141416]">
+        <div className="mb-[1.8cqw] flex items-center justify-between">
+          <div className="flex items-center gap-[1cqw]"><div className="text-[2.5cqw] font-semibold tracking-[-0.02em]">Customers</div><div className="rounded-full border border-[#e8e8ec] px-[1cqw] py-[.2cqw] text-[1cqw] text-[#686874] dark:border-[#2d2d32] dark:text-[#a1a1aa]">72 records</div></div>
+          <div className="flex gap-[.8cqw]"><div className="h-[3.2cqw] w-[9cqw] rounded-[.9cqw] border border-[#e8e8ec] dark:border-[#2d2d32]" /><div className="h-[3.2cqw] w-[9cqw] rounded-[.9cqw] bg-[rgb(91,91,214)]" /></div>
+        </div>
+        <div className="mb-[1.8cqw] flex gap-[1.4cqw] text-[1.15cqw] text-[#686874] dark:text-[#a1a1aa]"><span className="rounded-full bg-[#f5f5f7] px-[1.2cqw] py-[.5cqw] text-[#16161a] dark:bg-[#1f1f23] dark:text-[#f4f4f5]">All 72</span><span>Active 40</span><span>Trial 10</span><span>Paused 10</span></div>
+        <div className="overflow-hidden rounded-[1.1cqw] border border-[#e8e8ec] dark:border-[#2d2d32]">
+          <div className="grid grid-cols-[1.3fr_1fr_.7fr_.8fr_.6fr_.6fr] gap-[1cqw] bg-[#fafafb] px-[1.8cqw] py-[1.2cqw] text-[1cqw] font-medium text-[#686874] dark:bg-[#1c1c20] dark:text-[#a1a1aa]">
+            <span>Customer</span><span>Company</span><span>Plan</span><span>Status</span><span>MRR</span><span>Health</span>
+          </div>
+          {rows.map((r) => (
+            <div key={r[0]} className="grid grid-cols-[1.3fr_1fr_.7fr_.8fr_.6fr_.6fr] items-center gap-[1cqw] border-t border-[#e8e8ec] px-[1.8cqw] py-[1.25cqw] text-[1cqw] dark:border-[#2d2d32]">
+              <span className="flex items-center gap-[.8cqw] font-medium"><span className="grid size-[2.4cqw] place-items-center rounded-full bg-[rgba(91,91,214,.13)] text-[.8cqw] font-semibold text-[rgb(91,91,214)]">{(r[0] ?? "").split(" ").map((x) => x[0] ?? "").join("")}</span>{r[0]}</span>
+              <span className="text-[#686874] dark:text-[#a1a1aa]">{r[1]}</span><span className="text-[#686874] dark:text-[#a1a1aa]">{r[2]}</span>
+              <span className="flex items-center gap-[.6cqw]"><span className="size-[.7cqw] rounded-full" style={{backgroundColor:dot[r[3] ?? ""] ?? "#71717a"}} />{r[3]}</span>
+              <span className="tabular-nums">{r[4]}</span><span className="tabular-nums text-[#686874] dark:text-[#a1a1aa]">{r[5]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function DataflowTableCover() {
   const rows = [
     ["Mina Park", "Operations", "Program Manager", "Singapore", "Available", "#16A34A"],
@@ -199,6 +233,7 @@ function WordmarkFooterCover() {
 }
 
 export const covers = {
+  "csv-data-pro": CsvDataProCover,
   "dataflow-table": DataflowTableCover,
   "alpine-footer": AlpineCover,
   "wordmark-footer": WordmarkFooterCover,
