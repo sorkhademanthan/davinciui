@@ -1,9 +1,10 @@
 import { docsConfig } from "@/config/docs"
 import { getDoc, getDocSlugs } from "@/lib/docs-mdx"
-import { DOCS_SLUGS } from "@/lib/docs-slugs.generated"
 import { components } from "@/registry"
 
 export const dynamic = "force-static"
+// Unknown Markdown URLs should return 404 without invoking the renderer.
+export const dynamicParams = false
 
 type Params = { slug: string[] }
 
@@ -35,7 +36,8 @@ function navSlugs(): string[][] {
 export function generateStaticParams(): Params[] {
   const all = [
     ...getDocSlugs().map((slug) => ({ slug })),
-    ...DOCS_SLUGS.map((slug) => ({ slug: ["components", slug] })),
+    ...Object.keys(components).map((slug) => ({ slug: ["components", slug] })),
+    ...Object.keys(components).map((slug) => ({ slug: [slug] })),
     ...navSlugs().map((slug) => ({ slug })),
   ]
   const seen = new Set<string>()

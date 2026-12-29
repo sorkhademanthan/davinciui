@@ -2,10 +2,29 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 // Cache for source code - persists across renders
-const sourceCache = new Map<string, string | null>();
+const sourceCache = new Map<string, Promise<string | null>>();
 
 const SOURCE_DIR = path.join(process.cwd(), "public", "r");
 const SOURCE_SLUG = /^[a-z0-9-]+$/i;
+
+let registryNamesPromise: Promise<Set<string>> | undefined;
+
+function registryNames() {
+  if (!registryNamesPromise) {
+    registryNamesPromise = readFile(path.join(SOURCE_DIR, "registry.json"), "utf8")
+      .then((raw) => {
+        const index = JSON.parse(raw) as { items: { name?: unknown }[] };
+        return new Set(index.items.flatMap(({ name }) =>
+          typeof name === "string" && SOURCE_SLUG.test(name) ? [name] : [],
+        ));
+      })
+      .catch((error) => {
+        registryNamesPromise = undefined;
+        throw error;
+      });
+  }
+  return registryNamesPromise;
+}
 
 type RegistryFile = { content?: unknown };
 type RegistryJson = {
@@ -30,32 +49,22 @@ function firstFileContent(registry: RegistryJson): string | null {
 export async function readComponentSource(
   componentName: string,
 ): Promise<string | null> {
-  // Check cache first
+  if (!SOURCE_SLUG.test(componentName)) return null;
+
+  // Only published names can reach the filesystem or enter the source cache.
+  if (!(await registryNames()).has(componentName)) return null;
+
   const cached = sourceCache.get(componentName);
-  if (cached !== undefined) {
-    return cached;
-  }
+  if (cached) return cached;
 
-  if (!SOURCE_SLUG.test(componentName)) {
-    sourceCache.set(componentName, null);
-    return null;
-  }
-
-  try {
-    const raw = await readFile(
-      path.join(SOURCE_DIR, `${componentName}.json`),
-      "utf8",
-    );
-    const content = firstFileContent(JSON.parse(raw) as RegistryJson);
-
-    // Cache the result
-    sourceCache.set(componentName, content);
-    return content;
-  } catch (error) {
-    console.error(`Error loading registry for ${componentName}:`, error);
-    sourceCache.set(componentName, null);
-    return null;
-  }
+  const pending = readFile(path.join(SOURCE_DIR, `${componentName}.json`), "utf8")
+    .then((raw) => firstFileContent(JSON.parse(raw) as RegistryJson))
+    .catch(() => {
+      sourceCache.delete(componentName);
+      return null;
+    });
+  sourceCache.set(componentName, pending);
+  return pending;
 }
 
 /**

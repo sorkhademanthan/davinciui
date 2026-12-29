@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { createHighlighterCore, type HighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import type { BundledLanguage, BundledTheme } from "shiki";
@@ -47,6 +48,23 @@ export async function getHighlighter(): Promise<HighlighterCore> {
  * In production, this works alongside Next.js page caching.
  */
 const htmlCache = new Map<string, string>();
+const pendingHighlights = new Map<string, Promise<string>>();
+const MAX_CACHE_BYTES = 16 * 1024 * 1024;
+const MAX_CACHE_ENTRIES = 256;
+let cacheBytes = 0;
+
+function cacheHtml(key: string, html: string) {
+  const size = (key.length + html.length) * 2;
+  if (size > MAX_CACHE_BYTES) return;
+  while (htmlCache.size >= MAX_CACHE_ENTRIES || cacheBytes + size > MAX_CACHE_BYTES) {
+    const oldest = htmlCache.keys().next().value;
+    if (oldest === undefined) break;
+    cacheBytes -= (oldest.length + htmlCache.get(oldest)!.length) * 2;
+    htmlCache.delete(oldest);
+  }
+  htmlCache.set(key, html);
+  cacheBytes += size;
+}
 
 /**
  * Highlight code with caching.
@@ -62,40 +80,46 @@ export async function highlightCode(
 ): Promise<string> {
   const lightTheme = options.lightTheme ?? dvLight;
   const darkTheme = options.darkTheme ?? dvDark;
-  const cacheKey = `${lang}:${lightTheme}:${darkTheme}:${code}`;
-
+  const normalized = code.trim();
+  const cacheKey = createHash("sha256")
+    .update(JSON.stringify([lang, lightTheme, darkTheme, normalized]))
+    .digest("hex");
   const cached = htmlCache.get(cacheKey);
-  if (cached) {
+  if (cached !== undefined) {
+    htmlCache.delete(cacheKey);
+    htmlCache.set(cacheKey, cached);
     return cached;
   }
+  const inFlight = pendingHighlights.get(cacheKey);
+  if (inFlight) return inFlight;
 
-  const highlighter = await getHighlighter();
-
-  const html = highlighter.codeToHtml(code.trim(), {
-    lang,
-    themes: {
-      light: lightTheme as never,
-      dark: darkTheme as never,
-    },
-    defaultColor: false,
-    transformers: [
-      {
-        name: "line-classes",
-        line(node, line) {
-          this.addClassToHast(node, "line")
-          node.properties["data-line"] = line
-        },
+  const pending = (async () => {
+    const highlighter = await getHighlighter();
+    const html = highlighter.codeToHtml(normalized, {
+      lang,
+      themes: {
+        light: lightTheme as never,
+        dark: darkTheme as never,
       },
-    ],
-  });
+      defaultColor: false,
+      transformers: [
+        {
+          name: "line-classes",
+          line(node, line) {
+            this.addClassToHast(node, "line")
+            node.properties["data-line"] = line
+          },
+        },
+      ],
+    });
 
-  // Cache the result (limit cache size to prevent memory issues)
-  if (htmlCache.size > 500) {
-    // Clear oldest entries (simple LRU approximation)
-    const firstKey = htmlCache.keys().next().value;
-    if (firstKey) htmlCache.delete(firstKey);
+    cacheHtml(cacheKey, html);
+    return html;
+  })();
+  pendingHighlights.set(cacheKey, pending);
+  try {
+    return await pending;
+  } finally {
+    pendingHighlights.delete(cacheKey);
   }
-  htmlCache.set(cacheKey, html);
-
-  return html;
 }

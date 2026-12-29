@@ -45,3 +45,39 @@ test("important routes return 200", async ({ request }) => {
     expect(response.status(), path).toBe(200);
   }
 });
+
+test("highlighting accepts published sources and rejects invalid requests", async ({ request }) => {
+  const source = await request.post("/api/docs/source", { data: { component: "button" } });
+  expect(source.status()).toBe(200);
+  const registry = await (await request.get("/r/button.json")).json();
+  const output = await source.json();
+  expect(output.code).toBe(registry.files[0].content);
+  expect(output.html).toContain("shiki");
+  expect(source.headers()["cache-control"]).toContain("no-store");
+
+  const code = await request.post("/api/docs/source", { data: { code: "const n = 1", lang: "typescript" } });
+  expect(code.status()).toBe(200);
+  expect((await code.json()).html).toContain("shiki");
+
+  for (const [data, status] of [
+    [{ component: "nonexistent-component-for-test" }, 404],
+    [{ component: "../button" }, 400],
+    [{ component: 123 }, 400],
+    [{ code: "a".repeat(200_001) }, 413],
+    [{ code: "é".repeat(300_000) }, 413],
+  ] as const) {
+    expect((await request.post("/api/docs/source", { data })).status()).toBe(status);
+  }
+});
+
+test("published social cards remain available and arbitrary cards are rejected", async ({ request }) => {
+  const legacy = await request.get("/api/docs-og?title=About+DavinciUI&eyebrow=DavinciUI&v=2", { maxRedirects: 0 });
+  expect(legacy.status()).toBe(307);
+  const location = legacy.headers().location;
+  expect(location).toMatch(/^\/api\/docs-og\/[a-f0-9]{32}\?v=/);
+  const card = await request.get(location);
+  expect(card.status()).toBe(200);
+  expect(card.headers()["content-type"]).toContain("image/png");
+  expect((await request.get("/api/docs-og?title=Unknown+Card")).status()).toBe(404);
+  expect((await request.get("/api/docs-og/invalid")).status()).toBe(404);
+});
