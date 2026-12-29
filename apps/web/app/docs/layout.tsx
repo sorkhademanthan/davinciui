@@ -2,7 +2,6 @@ import type React from "react"
 import type { Metadata } from "next"
 import { DocsChrome } from "@/components/docs-chrome/docs-chrome"
 import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media"
-import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated"
 import { metaDescription, versionedOgUrl } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
 
@@ -39,7 +38,7 @@ export default function DocsLayout({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
+    <HomePreviewMediaProvider>
       <DocsChrome>{children}</DocsChrome>
     </HomePreviewMediaProvider>
   )

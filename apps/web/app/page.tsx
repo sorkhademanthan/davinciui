@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import HomePageClient from "@/components/landing/home-page-client";
 import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
-import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { versionedOgUrl } from "@/lib/seo";
 
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
+    <HomePreviewMediaProvider>
       <HomePageClient />
     </HomePreviewMediaProvider>
   );

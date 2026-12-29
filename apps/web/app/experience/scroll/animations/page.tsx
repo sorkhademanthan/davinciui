@@ -5,7 +5,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComponentCardLivePreview } from "@/components/component-card-live-preview";
 import { CmsPreviewVideo, HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
-import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { components } from "@/registry";
 
 // Scroll-driven experiences showcased on this page.
@@ -18,22 +17,13 @@ const LIVE_CARD_SLUGS = new Set<string>([
   "scroll-reveal-image",
 ]);
 
-function getSources(url?: string) {
-  if (!url) return null;
-  const m = url.match(/^(.*)\.(mov|mp4|webm)(\?.*)?$/i);
-  if (!m) return { webm: url, mp4: url };
-  const base = m[1];
-  const q = m[3] || "";
-  return { webm: `${base}.webm${q}`, mp4: `${base}.mp4${q}` };
-}
-
 export default function ScrollAnimationsPage() {
   const cards = SCROLL_ANIMATION_ORDER.map((slug) => components[slug]).filter(
     (c): c is (typeof components)[string] => Boolean(c),
   );
 
   return (
-    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
+    <HomePreviewMediaProvider>
       <div className="w-full max-w-[1280px] px-6 lg:px-8 py-6">
       <Breadcrumbs className="mb-4" />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -56,7 +46,6 @@ export default function ScrollAnimationsPage() {
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {cards.map((c) => {
-          const sources = getSources(c.previewVideo);
           return (
             <Link prefetch={false}
               key={c.slug}
@@ -67,21 +56,10 @@ export default function ScrollAnimationsPage() {
                 <div className="relative h-48 rounded-xl border border-border bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
                   <CmsPreviewVideo
                     slug={c.slug}
+                    previewVideo={c.previewVideo}
                     className="absolute inset-0 h-full w-full object-cover"
                   >
-                    {sources ? (
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        className="absolute inset-0 h-full w-full object-cover"
-                      >
-                        <source src={sources.webm} type="video/webm" />
-                        <source src={sources.mp4} type="video/mp4" />
-                      </video>
-                    ) : c.previewImage ? (
+                    {c.previewImage ? (
                       <img
                         src={c.previewImage}
                         alt={c.title}

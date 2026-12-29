@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ComponentsGalleryPage from "./components-gallery-client";
 import { HomePreviewMediaProvider } from "@/components/landing/video-preview-media";
-import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { canonical, metaDescription, versionedOgUrl } from "@/lib/seo";
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <HomePreviewMediaProvider value={CONTENTFUL_PREVIEW_MEDIA}>
+    <HomePreviewMediaProvider>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },

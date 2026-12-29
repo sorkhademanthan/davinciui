@@ -12,11 +12,9 @@ const ComponentCardLivePreview = dynamic(
     ),
   { ssr: false },
 );
-import {
-  useContentfulPreviewSource,
-  usePreviewMedia,
-} from "@/components/landing/video-preview-media";
-import { homePreviewMedia } from "@/lib/home-preview-media";
+import { usePreviewMedia } from "@/components/landing/video-preview-media";
+import { homePreviewMedia, CONTENTFUL_PREVIEW_SLUGS, registryPreviewSources } from "@/lib/home-preview-media";
+import { PreviewLoopVideo } from "@/components/landing/preview-loop-video";
 import {
   isBasicPreviewSlug,
   type BasicPreviewSlug,
@@ -24,7 +22,7 @@ import {
 import { components, sortByFeatured, getFeaturedRank } from "@/registry";
 import { BASIC_GROUPS, BASIC_SUBS } from "@/lib/component-groups";
 import { TEXT_ANIMATION_ORDER } from "@/lib/text-animation-slugs";
-import { useHydratedReducedMotion } from "@/hooks/use-hydrated-reduced-motion";
+import { usePreviewPlayback } from "@/hooks/use-preview-playback";
 import { useInViewport } from "@/hooks/use-in-viewport";
 import { cn } from "@/lib/utils";
 import { isHiddenComponentSlug } from "@/lib/hidden-components";
@@ -78,19 +76,13 @@ const TEXT_ANIMATION_RANK = new Map<string, number>(
 type TopFilter = (typeof TOP_FILTERS)[number];
 type BasicSub = (typeof BASIC_SUBS)[number];
 
-function getPreviewSources(url?: string) {
-  if (!url) return null;
-  const m = url.match(/^(.*)\.(mov|mp4|webm)(\?.*)?$/i);
-  if (!m) return { webm: url, mp4: url };
-  return { webm: `${m[1]}.webm${m[3] || ""}`, mp4: `${m[1]}.mp4${m[3] || ""}` };
-}
-
 function GalleryCardMedia({
   slug,
   title,
   previewVideo,
   previewImage,
   play,
+  explicitPlay,
   onActivate,
   className,
 }: {
@@ -99,19 +91,24 @@ function GalleryCardMedia({
   previewVideo?: string;
   previewImage?: string;
   play: boolean;
+  explicitPlay: boolean;
   onActivate?: () => void;
   className: string;
 }) {
-  const cms = useContentfulPreviewSource(slug);
-  const { theme, overrides } = usePreviewMedia();
-  const reduceMotion = useHydratedReducedMotion();
-  const sources = getPreviewSources(previewVideo);
-  const { ref, inView } = useInViewport({ rootMargin: "160px 0px" });
-  const hasVideo = Boolean(cms || sources);
-  const poster = hasVideo
-    ? homePreviewMedia(slug, theme, overrides).poster
-    : undefined;
-  const shouldPlay = play && inView && !reduceMotion;
+  const { theme, overrides, mounted } = usePreviewMedia();
+  const mediaConfig = homePreviewMedia(slug, theme, overrides);
+  const sources = CONTENTFUL_PREVIEW_SLUGS.has(slug)
+    ? mediaConfig.sources
+    : registryPreviewSources(slug, previewVideo);
+  const { ref, inView } = useInViewport({ rootMargin: "0px" });
+  const hasVideo = sources.length > 0;
+  const poster = hasVideo ? mediaConfig.poster : undefined;
+  const sourceKey = sources[0]?.src ?? "";
+  const { shouldPlay, motionAllowed } = usePreviewPlayback(
+    mounted && play && inView,
+    sourceKey,
+    explicitPlay,
+  );
   const [posterFailed, setPosterFailed] = useState(false);
   let media: ReactNode = null;
 
@@ -149,29 +146,11 @@ function GalleryCardMedia({
           />
         ) : null}
         {shouldPlay ? (
-          <video
-            key={cms?.src ?? sources?.mp4}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={poster}
-            className="absolute inset-0 size-full object-cover"
-            aria-hidden="true"
-          >
-            {cms ? (
-              <source src={cms.src} type="video/mp4" />
-            ) : (
-              <>
-                <source src={sources!.webm} type="video/webm" />
-                <source src={sources!.mp4} type="video/mp4" />
-              </>
-            )}
-          </video>
+          <PreviewLoopVideo key={sourceKey} sources={sources} />
         ) : null}
-        {!shouldPlay && !reduceMotion && onActivate ? (
+        {!play && motionAllowed && onActivate ? (
           <span
+            data-preview-activate
             role="button"
             aria-hidden="true"
             tabIndex={-1}
@@ -419,6 +398,7 @@ function ComponentsGallery({ q }: { q: string }) {
     () => validSub(searchParams.get("sub")) ?? "All",
   );
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [explicitSlug, setExplicitSlug] = useState<string | null>(null);
 
   // Keep the active tabs in the URL so browser-back, reloads and shared
   // links restore the exact filtered view.
@@ -497,6 +477,8 @@ function ComponentsGallery({ q }: { q: string }) {
   }, [q, activeTop, activeSub, all, HIDDEN_CATEGORIES]);
 
   const handleTopChange = (t: TopFilter) => {
+    setActiveSlug(null);
+    setExplicitSlug(null);
     setActiveTop(t);
     if (t !== "Basic") setActiveSub("All");
   };
@@ -558,7 +540,11 @@ function ComponentsGallery({ q }: { q: string }) {
                     previewVideo={c.previewVideo}
                     previewImage={c.previewImage}
                     play={activeSlug === c.slug}
-                    onActivate={() => setActiveSlug(c.slug)}
+                    explicitPlay={explicitSlug === c.slug}
+                    onActivate={() => {
+                      setExplicitSlug(c.slug);
+                      setActiveSlug(c.slug);
+                    }}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                   {!STATIC_CARD_SLUGS.has(c.slug) && (
@@ -589,7 +575,10 @@ function ComponentsGallery({ q }: { q: string }) {
               prefetch={false}
               className={cardClassName}
               onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setActiveSlug(c.slug);
+                if (event.pointerType === "mouse") {
+                  setExplicitSlug(null);
+                  setActiveSlug(c.slug);
+                }
               }}
               onPointerLeave={(event) => {
                 if (event.pointerType !== "mouse") return;
@@ -599,6 +588,7 @@ function ComponentsGallery({ q }: { q: string }) {
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(":focus-visible")) {
+                  setExplicitSlug(null);
                   setActiveSlug(c.slug);
                 }
               }}

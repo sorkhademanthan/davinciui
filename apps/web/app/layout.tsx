@@ -152,8 +152,8 @@ export default function RootLayout({
 }>): React.JSX.Element {
   // No data fetching here on purpose: a fetch in the root layout sets the
   // `revalidate` floor for every route, which previously made all ~400 pages
-  // regenerate daily. CMS preview media is now scoped to the home/gallery
-  // pages (runtime overrides) and docs chrome (build-time generated map).
+  // regenerate daily. Preview media uses a build-time generated client map
+  // shared across home, gallery, and documentation routes.
   // Vercel injects its analytics endpoints at runtime; loading them locally
   // only produces 404s and console errors. Umami is likewise production-only.
   const productionAnalytics = Boolean(process.env.VERCEL);

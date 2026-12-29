@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { cn } from "@/lib/utils"
-import { docsConfig } from "@/config/docs"
 import { components } from "@/registry"
 import { useDocsSidebar } from "@/components/docs-sidebar-context"
 import { DocsSidebarNav } from "@/components/docs-sidebar-nav"
@@ -50,21 +49,6 @@ export function FloatingDocsSidebarPanel() {
     videoSrc: string
   } | null>(null)
   const [hoverPosition, setHoverPosition] = React.useState<{ x: number; y: number } | null>(null)
-  const warmedPreviewKeys = React.useRef(new Set<string>())
-
-  const warmPreviewAssets = React.useCallback((sources: PreviewSources) => {
-    if (typeof window === "undefined") return
-    const selectedSrc = getPreferredPreviewSrc(sources)
-    if (warmedPreviewKeys.current.has(selectedSrc)) return
-    warmedPreviewKeys.current.add(selectedSrc)
-    const video = document.createElement("video")
-    video.preload = "auto"
-    video.muted = true
-    video.playsInline = true
-    video.src = selectedSrc
-    video.load()
-  }, [])
-
   const getPreviewPosition = React.useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
     const cardWidth = 224
     const cardHeight = 170
@@ -92,11 +76,10 @@ export function FloatingDocsSidebarPanel() {
         setHoverPosition(null)
         return
       }
-      warmPreviewAssets(sources)
       setHoverPosition(getPreviewPosition(event))
       setHoverPreview({ title: item.title, videoSrc: getPreferredPreviewSrc(sources) })
     },
-    [getPreviewPosition, overrides, theme, warmPreviewAssets]
+    [getPreviewPosition, overrides, theme]
   )
 
   const updateHoverPosition = React.useCallback(
@@ -122,27 +105,6 @@ export function FloatingDocsSidebarPanel() {
     setIsHoverVideoReady(false)
   }, [hoverPreview?.videoSrc])
 
-  React.useEffect(() => {
-    if (!isOpen) return
-    const initialSources: PreviewSources[] = []
-    for (const group of docsConfig.nav) {
-      for (const item of group.items) {
-        const candidates: typeof group.items = item.items?.length ? item.items : [item]
-        for (const candidate of candidates) {
-          const slug = candidate.href.split("/").pop()
-          if (!slug) continue
-          const previewVideo = components[slug]?.previewVideo
-          const sources = getPreviewSources(previewVideo)
-          if (!sources) continue
-          initialSources.push(sources)
-          if (initialSources.length >= 5) break
-        }
-        if (initialSources.length >= 5) break
-      }
-      if (initialSources.length >= 5) break
-    }
-    initialSources.forEach((sources) => warmPreviewAssets(sources))
-  }, [isOpen, warmPreviewAssets])
 
   return (
     <AnimatePresence>
@@ -199,7 +161,7 @@ export function FloatingDocsSidebarPanel() {
                         loop
                         muted
                         playsInline
-                        preload="auto"
+                        preload="none"
                         onLoadedData={() => setIsHoverVideoReady(true)}
                         className={cn(
                           "relative h-full w-full object-cover transition-opacity duration-150",

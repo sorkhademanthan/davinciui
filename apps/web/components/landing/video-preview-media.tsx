@@ -2,12 +2,15 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
+import { CONTENTFUL_PREVIEW_MEDIA } from "@/lib/contentful-preview-media.generated";
 import { useInViewport } from "@/hooks/use-in-viewport";
-import { useHydratedReducedMotion } from "@/hooks/use-hydrated-reduced-motion";
+import { usePreviewPlayback } from "@/hooks/use-preview-playback";
+import { PreviewLoopVideo } from "./preview-loop-video";
 import {
   contentfulPreviewSource,
   homePreviewMedia,
-  PREVIEW_MEDIA_VERSION,
+  CONTENTFUL_PREVIEW_SLUGS,
+  registryPreviewSources,
   type HomePreviewOverrides,
   type HomePreviewTheme,
 } from "@/lib/home-preview-media";
@@ -25,10 +28,10 @@ const HomePreviewMediaContext = React.createContext<PreviewMediaContextValue>({
 });
 
 export function HomePreviewMediaProvider({
-  value,
+  value = CONTENTFUL_PREVIEW_MEDIA,
   children,
 }: {
-  value: HomePreviewOverrides;
+  value?: HomePreviewOverrides;
   children: React.ReactNode;
 }) {
   const { resolvedTheme } = useTheme();
@@ -76,39 +79,38 @@ export function useContentfulPreviewSource(slug: string) {
   return contentfulPreviewSource(slug, theme, overrides);
 }
 
-function withMediaVersion(url: string) {
-  return `${url}${url.includes("?") ? "&" : "?"}v=${PREVIEW_MEDIA_VERSION}`;
-}
-
 export function CmsPreviewVideo({
   slug,
+  previewVideo,
   className,
   children,
 }: {
   slug: string;
+  previewVideo?: string;
   className?: string;
   children?: React.ReactNode;
 }) {
-  const source = useContentfulPreviewSource(slug);
-  const { ref, inView } = useInViewport({ rootMargin: "160px 0px" });
-  if (!source) return <>{children}</>;
+  const { overrides, theme, mounted } = usePreviewMedia();
+  const media = homePreviewMedia(slug, theme, overrides);
+  const sources = CONTENTFUL_PREVIEW_SLUGS.has(slug)
+    ? media.sources
+    : registryPreviewSources(slug, previewVideo);
+  const { ref, inView } = useInViewport({ rootMargin: "0px" });
+  const sourceKey = sources[0]?.src ?? "";
+  const { shouldPlay } = usePreviewPlayback(mounted && inView, sourceKey);
+  if (!sources.length && !CONTENTFUL_PREVIEW_SLUGS.has(slug)) return <>{children}</>;
 
   return (
     <div ref={ref} className={className}>
-      {inView ? (
-        <video
-          key={source.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 size-full object-cover"
-          aria-hidden="true"
-        >
-          <source src={withMediaVersion(source.src)} type="video/mp4" />
-        </video>
-      ) : null}
+      <img
+        src={media.poster}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 size-full object-cover"
+      />
+      {shouldPlay ? <PreviewLoopVideo key={sourceKey} sources={sources} /> : null}
     </div>
   );
 }
@@ -133,42 +135,18 @@ export function VideoPreviewMedia({
   priority?: boolean;
   children: React.ReactNode;
 }) {
-  const reduceMotion = useHydratedReducedMotion();
   const { overrides, theme, mounted } = usePreviewMedia();
-  const { ref, inView } = useInViewport({ rootMargin: "300px 0px" });
+  const { ref, inView } = useInViewport({ rootMargin: "0px" });
   const [live, setLive] = React.useState(false);
-  const [failed, setFailed] = React.useState(false);
-  const [playing, setPlaying] = React.useState(false);
   const [hovered, setHovered] = React.useState(false);
-  const videoRef = React.useRef<HTMLVideoElement | null>(null);
 
   const media = homePreviewMedia(slug, theme, overrides);
-  const source = media.sources[0];
+  const sourceKey = media.sources[0]?.src ?? "";
   const poster = media.poster;
-  const showVideo =
-    mounted &&
-    inView &&
-    hovered &&
-    !reduceMotion &&
-    !live &&
-    !failed &&
-    Boolean(source);
-
-  React.useEffect(() => {
-    setFailed(false);
-    setPlaying(false);
-  }, [source?.src]);
-
-  React.useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (inView) {
-      const attempt = video.play();
-      if (attempt) attempt.catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [inView, showVideo]);
+  const { shouldPlay: showVideo } = usePreviewPlayback(
+    mounted && inView && hovered && !live,
+    sourceKey,
+  );
 
   return (
     <div
@@ -203,31 +181,7 @@ export function VideoPreviewMedia({
               className="absolute inset-0 size-full object-cover"
             />
             {showVideo ? (
-              <video
-                key={`${theme}-${source?.src ?? "none"}-v${PREVIEW_MEDIA_VERSION}`}
-                ref={videoRef}
-                className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
-                  playing ? "opacity-100" : "opacity-0"
-                }`}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster={poster}
-                aria-hidden="true"
-                tabIndex={-1}
-                onPlaying={() => setPlaying(true)}
-                onError={() => setFailed(true)}
-              >
-                {media.sources.map((source) => (
-                  <source
-                    key={source.src}
-                    src={withMediaVersion(source.src)}
-                    type={source.type}
-                  />
-                ))}
-              </video>
+              <PreviewLoopVideo key={sourceKey} sources={media.sources} />
             ) : null}
           </div>
         )}
@@ -242,7 +196,6 @@ export function VideoPreviewMedia({
           <button
             type="button"
             onClick={() => {
-              setPlaying(false);
               setLive(false);
             }}
             className="absolute bottom-3 right-3 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/85 px-2.5 py-1 text-[11px] font-semibold tracking-tight text-zinc-700 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:border-white/[0.1] dark:bg-black/55 dark:text-zinc-200 dark:hover:bg-black/70"
