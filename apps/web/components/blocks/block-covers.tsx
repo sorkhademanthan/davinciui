@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { FocusDeckCover } from "@/registry/blocks/focus-deck/focus-deck";
 import { AlpinePanorama } from "@/registry/blocks/alpine-footer/alpine-footer";
 import {
@@ -232,6 +233,44 @@ function WordmarkFooterCover() {
   );
 }
 
+function Faq01Cover() {
+  const rows = [
+    { question: "Do you offer any discounts for annual subscriptions?", open: false },
+    { question: "What is the difference between components and blocks?", open: true, answer: "Components are reusable pieces. Blocks are complete page sections you can drop in." },
+    { question: "Is there a free trial available?", open: false },
+    { question: "How are blocks priced?", open: false },
+  ];
+  return (
+    <div className="flex size-full flex-col justify-center overflow-hidden bg-[#fafafa] px-[7cqw] py-[4cqw] text-[#141416] dark:bg-[#0b0b0c] dark:text-[#f4f4f5]">
+      <div className="mb-[2.4cqw] text-[3.2cqw] font-medium leading-[1.2] tracking-[-0.045em]">
+        Frequently asked questions
+      </div>
+      <div className="space-y-[1.2cqw]">
+        {rows.map((row) => (
+          <div
+            key={row.question}
+            className="rounded-[1.6cqw] border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-white/[0.035]"
+          >
+            <div className="flex items-start gap-[.9cqw] p-[1.6cqw]">
+              <ChevronRight
+                className={`mt-[.25cqw] size-[1.5cqw] shrink-0 ${row.open ? "rotate-90" : ""}`}
+              />
+              <span className="text-[1.3cqw] font-normal leading-[1.35]">
+                {row.question}
+              </span>
+            </div>
+            {row.open && row.answer && (
+              <p className="pb-[1.6cqw] pl-[4cqw] pr-[1.6cqw] text-[1.2cqw] leading-[1.45] text-black/55 dark:text-white/55">
+                {row.answer}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export const covers = {
   "csv-data-pro": CsvDataProCover,
   "dataflow-table": DataflowTableCover,
@@ -241,4 +280,5 @@ export const covers = {
   "pricing-01": PricingCover,
   "pricing-02": () => <PricingCover billing />,
   "focus-deck": FocusDeckCover,
+  "faq-01": Faq01Cover,
 } satisfies Record<BlockIndexName, React.ComponentType>;
