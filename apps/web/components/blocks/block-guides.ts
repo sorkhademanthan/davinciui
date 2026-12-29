@@ -427,4 +427,64 @@ export function SiteFooter() {
     accessibility:
       "The footer is a labelled landmark with each link column grouped as a navigation region and headings for its titles. The email field has a screen-reader label and linked privacy note; errors use an alert role and success messages are announced politely. Focus outlines appear on links, inputs and buttons, and the back-to-top button has a padded hit area. The emblem and giant wordmark are hidden from assistive technology.",
   },
+  "docs-sidebar": {
+    component: "DocsSidebar",
+    features: [
+      "Pages switch in place. Selecting a link updates the breadcrumb, heading, overview copy and related cards without a route change.",
+      "Nested groups expand with a height transition and connect children with a curved guide line. The active page is highlighted in the sidebar and scrolls into view.",
+      "The page list fades at the top and bottom whenever more links sit out of view, and the masks update as the list scrolls or resizes.",
+      "Command K or Control K opens search from anywhere in the block, with arrow-key navigation, highlighted matches and focus restored on close.",
+      "Below 768px the sidebar becomes a drawer under the top bar, with its own search field and the same nested navigation.",
+      "Both themes are supported through CSS variables. The block includes its own reading pane, so it also works as a standalone documentation shell.",
+    ],
+    usage:
+      "Place the block inside a page that gives it a height, such as h-screen or a fixed-height preview. Choosing a page updates the built-in reading pane in place; pass onNavigate if you would rather route to a real URL. Most projects only need to edit nav-data.ts to match their own documentation.",
+    customization:
+      "Edit nav-data.ts to define sections, pages, descriptions, icons and footer links. Add children to an item for nested pages. Override the --sb-* CSS variables on the root to match your palette; every surface, border and text level reads from them. Use className to size the block when it is not in a full-height container. Interface icons come from lucide-react.",
+    example: `import { DocsSidebar } from "@/components/docs-sidebar/docs-sidebar"
+import { sidebarSections } from "@/components/docs-sidebar/nav-data"
+
+export function DocumentationShell() {
+  return (
+    <DocsSidebar
+      title="Docs"
+      sections={sidebarSections}
+      defaultActive="Getting started/Introduction"
+      className="h-screen"
+      onNavigate={(page) => console.log(page.href)}
+    />
+  )
+}`,
+    props: [
+      ["title", "Docs", "Label beside the leaf mark in the sidebar header and mobile top bar."],
+      [
+        "sections",
+        "sidebarSections",
+        "Groups with a title and items. Each item takes a title, description, icon, optional href and optional nested children.",
+      ],
+      [
+        "defaultActive",
+        "Getting started/Introduction",
+        "Page selected on first render, matched as section title followed by page titles separated by slashes.",
+      ],
+      [
+        "footerLinks",
+        "Docs, Components, Blocks, GitHub",
+        "Links pinned to the bottom of the sidebar. Mark one with current: true.",
+      ],
+      [
+        "action",
+        "Install → /docs/installation",
+        "Pill shown in the mobile top bar. Pass null to hide it.",
+      ],
+      [
+        "onNavigate",
+        "—",
+        "Called with the chosen page's section, title, href and optional parent after it opens.",
+      ],
+      ["className", "—", "Extra classes on the outer container, such as a height."],
+    ],
+    accessibility:
+      "The sidebar is a labelled navigation landmark with a separate breadcrumb landmark in the reading pane. The active page uses aria-current, while expandable groups expose aria-expanded and aria-controls and remove collapsed children from the tab order. Search behaves as a modal dialog with a listbox of options, arrow-key selection, Escape to close and focus returned to the trigger. Focus outlines stay visible on every control, and scrolling switches to an instant jump when reduced motion is requested.",
+  },
 } satisfies Record<BlockIndexName, Guide>;
