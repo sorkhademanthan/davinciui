@@ -75,6 +75,45 @@ for (const route of routes) {
   );
 }
 
+// Public catalog content changes at deployment, not on a timer. Prevent a
+// future layout fetch from silently putting the entire site back on ISR.
+const manifest = JSON.parse(fs.readFileSync(path.join(nextDir, "prerender-manifest.json"), "utf8"));
+const staticPaths = ["/", "/experience/components", "/docs/components/button", "/blocks/product-tours/product-tour-01"];
+for (const route of staticPaths) {
+  if (manifest.routes[route]?.initialRevalidateSeconds !== false) {
+    console.error(`[perf-budgets] Expected deploy-time static route: ${route}`);
+    failed = true;
+  }
+}
+const timedCatalogRoutes = Object.entries(manifest.routes).filter(([route, entry]) =>
+  /^\/(docs|experience|blocks)(?:\/|$)/.test(route) && entry.initialRevalidateSeconds !== false
+);
+if (timedCatalogRoutes.length) {
+  console.error("[perf-budgets] Timed catalog revalidation:", timedCatalogRoutes.map(([route]) => route));
+  failed = true;
+}
+for (const route of ["/docs/categories/[category]", "/api/blocks-code/[name]"]) {
+  if (manifest.dynamicRoutes[route]?.fallback !== false) {
+    console.error(`[perf-budgets] Unexpected runtime fallback: ${route}`);
+    failed = true;
+  }
+}
+const blocks = JSON.parse(fs.readFileSync(path.join(root, "apps/web/registry/generated/blocks.json"), "utf8"));
+for (const { name, categories } of blocks) {
+  if (manifest.routes[`/api/blocks-code/${name}`]?.initialRevalidateSeconds !== false) {
+    console.error(`[perf-budgets] Missing prebuilt block source: ${name}`);
+    failed = true;
+  }
+  for (const category of categories) {
+    const rscFile = path.join(nextDir, "server/app/blocks", category, `${name}.rsc`);
+    if (!fs.existsSync(rscFile) || fs.readFileSync(rscFile, "utf8").includes('"highlightedContent"')) {
+      console.error(`[perf-budgets] Block preview must not embed highlighted source: ${category}/${name}`);
+      failed = true;
+    }
+  }
+}
+console.log(`[perf-budgets] Checked static catalog caching and ${blocks.length} block source responses.`);
+
 if (failed) {
   console.error("\n[perf-budgets] Budget exceeded — see the OVER rows above.");
   process.exit(1);
