@@ -1,3 +1,4 @@
+import { docsOgPath } from "@/lib/docs-og-key"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { MDXRemote } from "next-mdx-remote/rsc"
@@ -60,10 +61,7 @@ export async function generateMetadata({
   const url = absoluteUrl(`/docs/${slug.join("/")}`)
   const ogUrl = versionedOgUrl(
     absoluteUrl(
-      `/api/docs-og?${new URLSearchParams({
-        title: doc.frontmatter.title,
-        eyebrow: doc.frontmatter.eyebrow ?? "Documentation",
-      }).toString()}`,
+      docsOgPath(doc.frontmatter.title, doc.frontmatter.eyebrow ?? "Documentation"),
     ),
   )
   const description = doc.frontmatter.description

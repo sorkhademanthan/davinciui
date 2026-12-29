@@ -1,3 +1,4 @@
+import { docsOgPath } from "@/lib/docs-og-key"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -15,7 +16,7 @@ const description = metaDescription(
 
 const ogImage = versionedOgUrl(
   absoluteUrl(
-    `/api/docs-og?${new URLSearchParams({ title: "About DavinciUI", eyebrow: "DavinciUI" }).toString()}`,
+    docsOgPath("About DavinciUI", "DavinciUI"),
   ),
 );
 

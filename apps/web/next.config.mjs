@@ -51,9 +51,9 @@ const nextConfig = {
     // Source panels read registry JSON from disk at request time; trace the
     // files explicitly instead of bundling every JSON into the JS graph.
     "/api/docs/source": ["./public/r/**/*.json"],
-    // Social cards read the local Albert Sans files instead of fetching from
-    // Google Fonts at request time.
-    "/api/docs-og": ["./assets/fonts/**/*.ttf"],
+    // Legacy share URLs validate against published docs; static cards use local fonts.
+    "/api/docs-og": ["./content/docs/**/*.mdx"],
+    "/api/docs-og/[key]": ["./assets/fonts/**/*.ttf", "./content/docs/**/*.mdx"],
   },
   async rewrites() {
     return [

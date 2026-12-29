@@ -1,3 +1,4 @@
+import { docsOgPath } from "@/lib/docs-og-key"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -16,7 +17,7 @@ const sitemapDescription =
   "Every DavinciUI page and component, grouped by category in one tree.";
 const ogImage = versionedOgUrl(
   absoluteUrl(
-    `/api/docs-og?${new URLSearchParams({ title: "Sitemap", eyebrow: "DavinciUI" }).toString()}`,
+    docsOgPath("Sitemap", "DavinciUI"),
   ),
 );
 

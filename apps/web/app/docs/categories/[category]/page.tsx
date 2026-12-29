@@ -1,3 +1,4 @@
+import { docsOgPath } from "@/lib/docs-og-key"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +20,9 @@ import { metaDescription, versionedOgUrl } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type Params = { category: string };
+
+// The category catalog changes only on deployment. Unknown slugs must not render on demand.
+export const dynamicParams = false;
 
 function titlesFor(category: string) {
   const endsWithComponents = /Components$/.test(category);
@@ -49,10 +53,7 @@ export async function generateMetadata({
   const { heading, metaTitle } = titlesFor(category);
   const ogUrl = versionedOgUrl(
     absoluteUrl(
-      `/api/docs-og?${new URLSearchParams({
-        title: heading,
-        eyebrow: "Components",
-      }).toString()}`,
+      docsOgPath(heading, "Components"),
     ),
   );
 
