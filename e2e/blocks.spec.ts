@@ -151,3 +151,37 @@ test("Focus Deck tracks a completed session and keeps breathing separate", async
   await button("Quiet mode").click();
   await expect(button("Quiet mode")).toHaveAttribute("aria-pressed", "true");
 });
+
+test("block code is loaded only when requested and reused across tab switches", async ({ page, request }) => {
+  const url = "/api/blocks-code/product-tour-01";
+  const registry = await (await request.get("/r/product-tour-01.json")).json();
+  const source = await request.get(url);
+  expect(source.ok()).toBeTruthy();
+  const { files } = await source.json();
+  expect(files.map(({ target, content }: { target: string; content: string }) => ({ target, content })))
+    .toEqual(registry.files.map(({ target, content }: { target: string; content: string }) => ({ target, content })));
+  expect(files.every((file: { highlightedContent: string }) => file.highlightedContent.includes("shiki"))).toBeTruthy();
+  expect((await request.get("/api/blocks-code/unknown-block")).status()).toBe(404);
+
+  let loads = 0;
+  await page.route("**/api/blocks-code/product-tour-01", async (route) => {
+    loads++;
+    if (loads === 1) {
+      await route.fulfill({ status: 503 });
+    } else {
+      await route.continue();
+    }
+  });
+  await page.goto("/blocks/product-tours/product-tour-01");
+  await expect(page.getByRole("region", { name: "Product Tour preview" })).toBeVisible();
+  expect(loads).toBe(0);
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  const errorAlert = page.getByRole("alert").filter({ hasText: "Could not load source code" });
+  await expect(errorAlert).toBeVisible();
+  await errorAlert.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator("[data-block-code-panel]")).toBeVisible();
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await expect(page.locator("[data-block-code-panel]")).toBeVisible();
+  expect(loads).toBe(2);
+});

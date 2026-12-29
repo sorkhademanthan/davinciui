@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 import type {
-  BlockRegistryItem,
+  BlockIndexItem,
   FileTree,
   HighlightedBlockFile,
 } from "@/lib/blocks/types";
@@ -165,25 +165,40 @@ export function BlockViewer({
   navigation,
   item,
   tree,
-  highlightedFiles,
   children,
 }: {
   navigation: BlockNavigationData;
   children: React.ReactNode;
-  item: BlockRegistryItem;
+  item: BlockIndexItem;
   tree: FileTree[];
-  highlightedFiles: HighlightedBlockFile[];
 }) {
   const [view, setView] = React.useState<View>("preview");
   const [size, setSize] = React.useState<Size>("desktop");
   const [previewKey, setPreviewKey] = React.useState(0);
-  const [activeFile, setActiveFile] = React.useState(
-    highlightedFiles[0]?.target ?? "",
-  );
+  const [activeFile, setActiveFile] = React.useState(item.files?.[0]?.target ?? "");
+  const [highlightedFiles, setHighlightedFiles] = React.useState<HighlightedBlockFile[] | null>(null);
+  const [codeError, setCodeError] = React.useState(false);
+  const pendingCode = React.useRef(false);
+
+  function openCode() {
+    setView("code");
+    if (highlightedFiles || pendingCode.current) return;
+    pendingCode.current = true;
+    setCodeError(false);
+    fetch(`/api/blocks-code/${encodeURIComponent(item.name)}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load source");
+        const data = await response.json() as { files: HighlightedBlockFile[] };
+        if (!Array.isArray(data.files)) throw new Error("Invalid source");
+        setHighlightedFiles(data.files);
+      })
+      .catch(() => setCodeError(true))
+      .finally(() => { pendingCode.current = false; });
+  }
 
   const file =
-    highlightedFiles.find((candidate) => candidate.target === activeFile) ??
-    highlightedFiles[0];
+    highlightedFiles?.find((candidate) => candidate.target === activeFile) ??
+    highlightedFiles?.[0];
   const activeFileName = file ? getFileName(file.target) : "";
   const activeFileFolder = file ? getFileFolder(file.target) : "";
   const installCommand = `pnpm dlx shadcn@latest add ${absoluteUrl(`/r/${item.name}.json`)}`;
@@ -205,7 +220,7 @@ export function BlockViewer({
                   { value: "preview", label: "Preview" },
                   { value: "code", label: "Code" },
                 ]}
-                onValueChange={(value) => setView(value as View)}
+                onValueChange={(value) => value === "code" ? openCode() : setView("preview")}
               />
 
               <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
@@ -296,7 +311,7 @@ export function BlockViewer({
                       )
                         return;
                       event.preventDefault();
-                      setView("code");
+                      openCode();
                       document.getElementById("preview")?.scrollIntoView();
                     }}
                   >
@@ -366,7 +381,16 @@ export function BlockViewer({
           ) : (
             <div className={viewerBodyRail}>
               <div className="flex min-h-80 items-center justify-center rounded-b-xl border border-line bg-background text-sm text-muted-foreground">
-                No files available.
+                {codeError ? (
+                  <div role="alert" className="flex flex-col items-center gap-3">
+                    Could not load source code.
+                    <button type="button" onClick={openCode} className="rounded-md border border-line px-3 py-1.5 hover:bg-muted">Retry</button>
+                  </div>
+                ) : highlightedFiles ? (
+                  "No files available."
+                ) : (
+                  <span role="status">Loading source code…</span>
+                )}
               </div>
             </div>
           )}
