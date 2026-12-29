@@ -56,6 +56,9 @@ jobs:
       - name: Check asset budget
         run: pnpm check:assets
 
+      - name: Verify preview poster coverage
+        run: pnpm contentful:audit-media --local-only
+
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
 
@@ -64,6 +67,9 @@ jobs:
 
       - name: Check performance budgets
         run: pnpm check:perf-budgets
+
+      - name: Report deployment footprint and cache baseline
+        run: pnpm perf:footprint
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
