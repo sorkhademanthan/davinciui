@@ -15,7 +15,7 @@ const BASE = (
  * served with a 7-day max-age, so bump this whenever poster bytes change to
  * force browsers and the CDN to fetch the new image.
  */
-export const PREVIEW_MEDIA_VERSION = "13";
+export const PREVIEW_MEDIA_VERSION = "14";
 
 export type HomePreviewTheme = "light" | "dark";
 
@@ -129,6 +129,11 @@ export const CONTENTFUL_PREVIEW_SLUGS = new Set([
   "atomic-globe",
   "helix-scroll-gallery",
   "morphing-orb-loader",
+  "book-gallery",
+  "glass-pixel-mosaic",
+  "liquid-metal",
+  "spiral-reveal",
+  "text-carousel",
 ]);
 
 function absoluteAssetUrl(url: string) {

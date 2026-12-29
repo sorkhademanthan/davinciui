@@ -16,12 +16,21 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `main` — Docs Sidebar block (`docs-sidebar`) added in 5 commits (2026-12-29), pushed to `origin/main` with `[vercel skip]`; deploy intentionally held pending a user follow-up change.
-- Working tree on `main`: clean except untracked `generated_images/exec-90606ae5-60bf-4402-ab02-a3b77f45feab.png`. Recent commits include Docs Sidebar block (`sidebar` category), Focus Deck orange palette (`dd4e3aaa`) + context notes, blocks redesign `b9ebe79c..1efa1e1e`, es-toolkit override `1c383864`; earlier commits include Liquid Metal `d70b903f`/`56cf2906`/`a48be18d`, 3D Flow removal `aa8de805`, Helix restore `bc55cb83`/`6c65fd23`, OG logo refresh `a5bb7fde`. Repo is **public**.
+- HEAD: `main` — Docs Sidebar block (`docs-sidebar`, 5 commits, `[vercel skip]`) plus Contentful preview-video wiring for `book-gallery`, `glass-pixel-mosaic`, `liquid-metal`, `spiral-reveal`, `text-carousel` (2026-12-29); deploy triggered by the Contentful wiring commit (no skip).
+- Working tree on `main`: clean. Recent commits include Contentful video wiring + posters, Docs Sidebar block (`sidebar` category), Focus Deck orange palette (`dd4e3aaa`) + context notes, blocks redesign `b9ebe79c..1efa1e1e`, es-toolkit override `1c383864`; earlier commits include Liquid Metal `d70b903f`/`56cf2906`/`a48be18d`, 3D Flow removal `aa8de805`, Helix restore `bc55cb83`/`6c65fd23`, OG logo refresh `a5bb7fde`. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Contentful preview videos for 5 components + deploy Docs Sidebar — 2026-12-29 — DONE / verified; deploying.**
+  - User added published light/dark videos in Contentful for five components (`book-gallery`, `glass-pixel-mosaic`, `liquid-metal`, `spiral-reveal`, `text-carousel`).
+  - Regenerated `apps/web/lib/contentful-preview-media.generated.ts` via `pnpm contentful:media` (63 → 67 entries; added those 5 slugs).
+  - `apps/web/lib/home-preview-media.ts`: added the 5 slugs to `CONTENTFUL_PREVIEW_SLUGS`; bumped `PREVIEW_MEDIA_VERSION` 13 → 14.
+  - `apps/web/app/experience/components/components-gallery-client.tsx`: removed `glass-pixel-mosaic`, `book-gallery`, `liquid-metal`, `text-carousel` from `STATIC_CARD_SLUGS` (now only `cms-media-bento`) so gallery cards are poster-first and play the Contentful video on hover/tap.
+  - Generated posters from the Contentful videos: `apps/web/public/preview-videos/home/{book-gallery,glass-pixel-mosaic,liquid-metal,spiral-reveal,text-carousel}/<slug>-{light,dark}.webp` (480px).
+  - Verified: `pnpm contentful:media -- --check` (67 entries up to date), `node scripts/generate-posters.js --check` (68 components), `pnpm validate:registry` (171/143), `pnpm validate:docs`, web typecheck, targeted ESLint `--max-warnings 0`, `pnpm --filter web build`, and Playwright against local `next start` (posters `/preview-videos/home/<slug>/<slug>-dark.webp?v=14` load 480px; hovering each card mounts its `videos.ctfassets.net` mp4 and plays: readyState 4, time advancing; 0 page errors).
+  - Committed without `[vercel skip]` and pushed to trigger Vercel production deploy (covers the Docs Sidebar block commits that were skipped earlier + Contentful wiring).
 
 - **Docs Sidebar block (`docs-sidebar`, Linear-style docs shell) — 2026-12-29 — DONE / verified; committed in 5 commits on `main` and pushed; deploy held (`[vercel skip]`).**
   - New block `apps/web/registry/blocks/docs-sidebar/`: `docs-sidebar.tsx` (default export `DocsSidebar` + `LeafMark`, `SidebarNav`, `SidebarFooter`; re-exports nav types; self-contained) and `nav-data.ts` (types, `DEFAULT_TITLE`, `DEFAULT_ACTIVE_KEY`, `DEFAULT_ACTION`, `DEFAULT_FOOTER_LINKS`, `sidebarSections` — Getting started / Components / Blocks / Resources with nested children — `pageKey`).

@@ -21,6 +21,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1QSLxQu2Z5dPjrPF3gvuUX/f5dd2a54abc61d9064df85da7653aa31/Atomic-globe.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/78khgtR55bi7Szp6IplWgo/fd5502f78bb3fecd84a1f3e55e402bed/Atomic-globe.mp4"
   },
+  "book-gallery": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/upAnyLKFltNbKhLr7SdOO/58759539542b54217ab5c738f9de6e8e/book-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2p0As9Uo6oPh1inN2Xrz7v/de95b9f500a8606519b48f58c403716f/book-dark.mp4"
+  },
   "character-field": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5Mz6oOsLAmcJaoILV99Trs/ae795899d20bdcc8c929eb384222d9c4/character-field-light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/7uJcZ7iyZjl5ubLhFTxOK0/c17478ba0947ac5d0567aba50e3d786a/character-field-dark.mp4"
@@ -85,6 +89,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/5cE4bGanWWj3u16bfDbqUW/a0eb3e834c39d89822bbba1c940dfea3/geometric-trail-cursor-light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/3oihbT4PmnJwK1Oh4pCM9t/2f4bcf31e98af6181140206d8cc090fc/geometric-trail-cursor-dark.mp4"
   },
+  "glass-pixel-mosaic": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/GTXoM3Ss3moRMbCJ2rK2E/c5669aca10031725374624c0b670294e/image-mosaic.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/k4QRjzsn7teXuUIVXnqXf/894ea9facd0556feee815c682815d6cd/image-mosaic.mp4"
+  },
   "glitch-liquid-text": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/4hBYUl0Am0WZEsbGM4vk3t/ee815b2ecd561336b612dc13e5d39725/Glitch-Liquid-Text-Contentful-Light.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4yBaGG4rgGU8qqK5K5RMUM/cceddb4fb68d289bdb5191234c25d52d/Glitch-Liquid-Text-Contentful-Dark.mp4"
@@ -128,6 +136,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "lens-drift-grid": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/48v6N7rQCm0isTtFAmIzpV/2ec6471129fda4d45ad8304b06d16cb5/Lens_Drift_Grid_Light__Contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/1V8R3eA2dcrNtVWh5Xfrtm/9bcac33070454bcdd1544f5226b96de3/Lens_Drift_Grid_Dark__COntentful_.mp4"
+  },
+  "liquid-metal": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/wVLDeGVCfez5UGF1aRye0/e514f11d790966cce8abcddc665e690b/liquid-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/FaqOm332P4yOAeTQSiJ8j/d983476f0859747b0485497cbaf5e60b/liquid-dark.mp4"
   },
   "liquid-reveal-button": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/2TcGuPBD4l3Tvg3vwEaU5R/da90c9fbec45ab3ec24ffeede666216a/Liquid_Reveal_Button_Light_.mp4",
@@ -209,6 +221,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/1v00791KNd1apCAmpvslOR/dc2c74e3e5408239c22ce9cd2c2d13e0/Spiral_Media_Gallery_Light__Contentful_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/G0CgOH1o9VILMzThZVtp1/2999a38bb39a13d087ce74c95730f7d0/Spiral_Media_Gallery_Dark__Contentful_.mp4"
   },
+  "spiral-reveal": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/71eZbk3O68TxOXwf42xevy/68e04ac13ffc5f54567d2e5dde72de12/spiral-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4UzhDDE5H0KLNlRjLcWdqL/611e2340ecb58cc1168c01295ecc3294/spiral-dark.mp4"
+  },
   "streamline-carousel": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/40Ss05N6cfcW1ZS2Y6pDNY/2942b6070a6b839be528b3bb31022c71/Streamline_Carousel_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2sAZtr3f5SnccnLwA2VagL/4837f9c105a912f2cf05931b4ba7f991/Streamline_Carousel_Dark_.mp4"
@@ -220,6 +236,10 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
   "team-slide-reveal": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/47ldriyZQWEtHIoTQnZCsa/b97bcb0378bf2d2ae3864f5eb90e59af/Team_Slide_Reveal_Light_.mp4",
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/7wmFCWaQISfYgngoXAqEUY/20842bfed9f434ee2377475271c4a538/Team_Slide_Reveal_Dark_.mp4"
+  },
+  "text-carousel": {
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3Ng4Ov7KIJyYZGN1FS7Qee/8a74d42fed7d982320d84f29bfd2b344/text-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/7BQrwJnZ8s2RPUwpSrArfr/9fbd1751faf92754af2c1b309d51e1a0/text-dark.mp4"
   },
   "text-morph": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/28K7jsjlljLvd61TG8BXad/bab9febdfa367efc19fb8a27f8eaa8bc/Text_Morph__Light___contentful__.mp4",

@@ -43,13 +43,7 @@ const SCROLL_SLUGS = new Set([
 // Cards whose grid preview is a still image only: the live component is never
 // mounted here, no video/timer/RAF runs, and the preview area ignores pointer
 // events. The card itself still links to the component page.
-const STATIC_CARD_SLUGS = new Set([
-  "glass-pixel-mosaic",
-  "book-gallery",
-  "cms-media-bento",
-  "liquid-metal",
-  "text-carousel",
-]);
+const STATIC_CARD_SLUGS = new Set(["cms-media-bento"]);
 
 // Fixed design-frame previews that must keep a 16:9 surface so the whole
 // composition (label, strip, counter, bar) is visible at every card width.
