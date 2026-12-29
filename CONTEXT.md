@@ -16,13 +16,17 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `main` — Docs Sidebar block (`docs-sidebar`, 5 commits, `[vercel skip]`) plus Contentful preview-video wiring for `book-gallery`, `glass-pixel-mosaic`, `liquid-metal`, `spiral-reveal`, `text-carousel` (2026-12-29); deploy triggered by the Contentful wiring commit (no skip).
-- Working tree on `main`: clean. Recent commits include Contentful video wiring + posters, Docs Sidebar block (`sidebar` category), Focus Deck orange palette (`dd4e3aaa`) + context notes, blocks redesign `b9ebe79c..1efa1e1e`, es-toolkit override `1c383864`; earlier commits include Liquid Metal `d70b903f`/`56cf2906`/`a48be18d`, 3D Flow removal `aa8de805`, Helix restore `bc55cb83`/`6c65fd23`, OG logo refresh `a5bb7fde`. Repo is **public**.
+- HEAD: `main` — csv-data merge `eeae06e1` (adds `csv-data-pro` + `dataflow-table` blocks; 9 blocks total) plus 8 follow-up performance/release commits (2026-12-30, pushed).
+- Working tree on `main`: clean. Recent commits include the 8 perf commits (preview playback gating, static docs OG cards, lazy block code, cached highlighting, preview/footprint audits and cache budgets), the csv-data merge, Docs Sidebar block, Contentful preview-video wiring, Focus Deck palette, blocks redesign, and Liquid Metal/Helix/OG work. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
 
+- **Commit csv-data merge follow-up + 8 performance commits — 2026-12-30 — DONE; pushed.**
+  - Merged `csv-data` (bringing `csv-data-pro` and `dataflow-table` blocks) in `eeae06e1`; regenerated `block-index.tsx` via `pnpm registry:blocks` and verified `validate:registry`, `validate:docs`, web typecheck.
+  - Committed the dirty release/performance work in 8 commits: optimized Contentful preview map; demand-driven preview playback (`PreviewLoopVideo`, `usePreviewPlayback`, tests); prebuilt static docs OG cards with restricted legacy endpoint; lazy block source API; cached/hardened source highlighting APIs; preview-media + deployment-footprint CI audits; cache/perf-budget checks; docs audit note + cleanup (deleted two one-off Contentful compression/publish scripts and unused tracked `generated_images/exec-*.png` reference renders).
+  - Pushed `main` to `origin` (user's GitHub). `pnpm validate:registry` / `validate:docs` / web typecheck passed with this working tree prior to commit.
 - **Contentful preview videos for 5 components + deploy Docs Sidebar — 2026-12-29 — DONE / verified; deploying.**
   - User added published light/dark videos in Contentful for five components (`book-gallery`, `glass-pixel-mosaic`, `liquid-metal`, `spiral-reveal`, `text-carousel`).
   - Regenerated `apps/web/lib/contentful-preview-media.generated.ts` via `pnpm contentful:media` (63 → 67 entries; added those 5 slugs).

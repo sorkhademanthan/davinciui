@@ -341,3 +341,85 @@ Dependencies:
 - `apps/web/package.json`, `pnpm-lock.yaml` (`@shikijs/langs@3.20.0`)
 
 No component visuals, public URLs, install commands, or SEO metadata were changed.
+
+---
+
+## 9. Follow-up audit and preview release checkpoint (2026-12-30)
+
+This is a follow-up to the measurements above, not a new live Vercel audit.
+The latest changes are still local; the two reviewed Contentful components
+have already been published and their new URLs are in the generated map.
+
+### Implemented scope
+
+| Workstream | Status |
+| --- | --- |
+| Phase 1: bound OG generation, source highlighting and registry lookups | Implemented; production build passes |
+| Phase 2: deploy-time catalog rendering and lazy block source | Implemented; cache and payload budgets pass |
+| Phase 3: demand-driven preview playback, posters and theme-specific media | Implemented; poster coverage passes |
+| Two-component Contentful pilot | Four compressed files uploaded and CDN byte verification reported by the upload script |
+| Release readiness: static build, storage baseline, regression checks | Build passes; browser checks await a network/loopback-enabled terminal |
+| Preview deployment and production comparison | Pending; Vercel API DNS inaccessible in current session |
+| Existing deployment/asset deletion | Deferred; no deletion authorized |
+
+No new bulk compression, deletion, production promotion, or account/region/firewall
+change was made. Asset names and public registry/install URLs are preserved.
+
+### Local release baseline
+
+- Production build: 930/930 pages generated, exit 0.
+- Prerender manifest: 925 routes, 925 with deploy-time static caching,
+  zero timed revalidation entries. These counts are not request-level
+  Vercel cache hit rates; dynamic APIs still exist.
+- Initial gzip JS/CSS: home 356/68 KiB; docs button 378/71 KiB;
+  experience spiral gallery 374/68 KiB. All configured budgets passed.
+- 173 registry items and 143 documented slugs validated; docs and asset checks passed.
+- All 67 Contentful-mapped components (134 theme URLs) have local posters.
+- Local file footprint: public 13.64 MiB, static build 10.56 MiB,
+  generated server output 227.08 MiB. These are uncompressed local bytes,
+  **not** Vercel billed storage.
+- 22 focused browser/API tests discovered; execution blocked by the
+  sandbox's loopback listen EPERM. Includes four new tests checking
+  optimized preview URL selection for both themes using a mocked CDN.
+- Changed-source ESLint (errors only) and production TypeScript compilation passed.
+
+### Before preview deployment
+
+From the repository root, using the authenticated DaVinciUI Vercel account:
+
+```bash
+pnpm --filter web build
+pnpm check:perf-budgets
+pnpm perf:footprint
+PLAYWRIGHT_CHANNEL=chrome pnpm exec playwright test e2e/preview-media.spec.ts e2e/registry.spec.ts e2e/blocks.spec.ts --workers=2
+vercel whoami
+vercel deploy --scope manthan-sorkhades-projects
+```
+
+The final command requests a preview, not production. Confirm the linked project
+is davinciui (root directory apps/web); do not deploy to the Aadas account.
+Do not push the existing main branch or promote the preview until approved.
+
+### Preview acceptance and production monitoring
+
+- Browse gallery and search for Silk Aurora and Wavy Flow Carousel; test
+  both themes, hover and leave, mobile touch playback, poster fallback.
+  In browser Network verify only the appropriate optimized URL loads after
+  intent, and visually compare with retained originals. The mocked local
+  tests do not validate actual CDN playback or subjective quality.
+- Test public registry, install/copy commands, docs Markdown, OG images,
+  and block code tabs. Check console errors and mobile layout.
+- Track production only after promotion: compare matched complete 7-day
+  periods and, when available, equivalent 30-day windows. Record visits,
+  CDN requests, Fluid Active CPU, Fast Origin Transfer, ISR read/write
+  units, deployment storage and Speed Insights. Normalize resource metrics
+  by CDN requests (e.g. per 1,000 requests) and compare the same
+  environment/project. Do not interpret ISR units as visitor counts.
+- Screenshot baseline (last 30 days, rounded): 310 visitors, 1,551 page
+  views, 216K CDN requests, about 3h active CPU, 6.58 GB origin transfer,
+  541,445 ISR read units, 77,566 write units, 5.9 GB deployment storage.
+  A rolling 30-day total includes earlier deployments and will not drop
+  immediately. Production effects remain unmeasured.
+- Reassess retained deployments and assets only after confirming the
+  preview/production build and rollback requirements. Do not block regions
+  based on compute geography; it does not identify visitor origin.
