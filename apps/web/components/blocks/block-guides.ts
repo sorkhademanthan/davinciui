@@ -505,4 +505,60 @@ export function SiteFooter() {
     accessibility:
       "The footer is a labelled landmark with each link column grouped as a navigation region and headings for its titles. The email field has a screen-reader label and linked privacy note; errors use an alert role and success messages are announced politely. Focus outlines appear on links, inputs and buttons, and the back-to-top button has a padded hit area. The emblem and giant wordmark are hidden from assistive technology.",
   },
+  "faq-01": {
+    component: "Faq01",
+    features: [
+      "A clean single-column FAQ with rounded, bordered rows that open smoothly and keep multiple answers expanded.",
+      "The chevron rotates as each section opens, with height and opacity transitions that respect reduced-motion settings.",
+      "Questions are real buttons with aria-expanded and labelled regions, so keyboard and screen reader navigation work out of the box.",
+      "Uses your theme's background, foreground, border and muted tokens, so light, dark and custom themes match automatically.",
+    ],
+    usage:
+      "Use FAQ 01 for pricing questions, product objections or onboarding details. It renders 7 default DavinciUI questions and adapts to its container width, so it works in a full page section or a narrow column.",
+    customization:
+      "Pass your own `items` array of questions and answers, and override `title`. Set `allowMultiple={false}` to keep one answer open at a time, or `defaultOpen` to expand specific rows on load. The component is a client component; wrap it in your own section to control outer spacing.",
+    example: `"use client"
+
+import { Faq01 } from "@/components/faq-01"
+
+export function BillingFaq() {
+  return (
+    <Faq01
+      title="Billing questions"
+      allowMultiple={false}
+      items={[
+        {
+          question: "Can I cancel at any time?",
+          answer: "Yes. Cancel from your account settings and you keep access until the end of the period.",
+        },
+        {
+          question: "Do you offer team discounts?",
+          answer: "Teams of five or more can contact us for a custom quote.",
+        },
+      ]}
+    />
+  )
+}`,
+    props: [
+      [
+        "items",
+        "Built-in 7 questions",
+        "Array of `{ question, answer }` objects. Replaces the default DavinciUI FAQ content.",
+      ],
+      ["title", "Frequently asked questions", "Heading shown above the list."],
+      [
+        "defaultOpen",
+        "[]",
+        "Indexes of the items expanded on first render.",
+      ],
+      [
+        "allowMultiple",
+        "true",
+        "Keep several answers open at once. Set to false so opening one closes the rest.",
+      ],
+      ["className", "—", "Extra classes on the outer container."],
+    ],
+    accessibility:
+      "Each question is a native button with aria-expanded and aria-controls, and its answer is a labelled region. Focus rings appear on keyboard focus, transitions are disabled under prefers-reduced-motion, and closed answers are hidden from assistive technology.",
+  },
 } satisfies Record<BlockIndexName, Guide>;
