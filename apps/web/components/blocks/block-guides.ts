@@ -11,6 +11,84 @@ type Guide = {
 };
 
 export const guides = {
+  "csv-data-pro": {
+    component: "CsvDataPro",
+    features: [
+      "Browse customers with status tabs, search, plan/country filters, and clearable filter chips.",
+      "Sort columns, select rows, toggle density and visible columns, and export the full or filtered CSV.",
+      "Sticky header/footer with MRR, seats and average health summaries plus pagination controls.",
+      "Responsive horizontal table layout with sticky customer column and theme-aware light/dark styling.",
+    ],
+    usage:
+      "Use CsvDataPro for customer, subscriber or CRM datasets where operators need quick filtering and export. The demo ships with 72 sample rows and 13 rows per page.",
+    customization:
+      "Pass your own rows and title. Keep row fields (name, email, company, plan, status, mrr, seats, health, joined, country) or remap columns in the component. Wire Import/Export to your backend when data is not local.",
+    example: `import CsvDataPro from "@/components/csv-data-pro"
+
+const customers = [
+  {
+    id: "cus_1",
+    name: "Rhea Kapoor",
+    email: "rhea@northpeak.io",
+    company: "Northpeak",
+    plan: "Scale",
+    status: "Active",
+    mrr: 620,
+    seats: 18,
+    health: 88,
+    joined: "2025-02-14",
+    country: "India",
+  },
+]
+
+export function CustomersBlock() {
+  return <CsvDataPro title="Customers" data={customers} />
+}`,
+    props: [
+      ["title", "Customers", "Heading shown above the table."],
+      ["data", "Built-in 72 sample customers", "Array of customer rows used by tabs, filters, totals and export."],
+      ["status", "Active | Trial | Paused | Churned", "Status value used for tabs, badges and row coloring."],
+      ["className", "—", "Wrap the block in your own section to control outer spacing/width."],
+    ],
+    accessibility:
+      "Tabs, search, filters, view controls, export menu, sort headers, row checkboxes and pagination are keyboard reachable. Controls include labels and visible focus/hover states.",
+  },
+  "dataflow-table": {
+    component: "DataflowTable",
+    features: [
+      "Search people, departments, positions, offices and availability from one field.",
+      "Filter by department, position, office and availability with clearable dropdown menus.",
+      "Sort any column, export the current result set as CSV and switch between light and dark surfaces.",
+      "Paginate long lists and collapse rows into labeled cards on small screens.",
+    ],
+    usage:
+      "Use Dataflow Table for team directories, CRM exports or any CSV-shaped dataset that needs quick scanning. The default demo includes 32 sample rows and shows 11 rows per page.",
+    customization:
+      "Pass your own rows and title. Keep row keys as member, team, role, location and status, or rename the columns and data mapping in the component. Replace the CSV filename and hook Download CSV into your own export when data comes from an API.",
+    example: `import DataflowTable from "@/components/dataflow-table"
+
+const rows = [
+  {
+    member: "Mina Park",
+    team: "Operations",
+    role: "Program Manager",
+    location: "Singapore",
+    status: "Available",
+  },
+]
+
+export function TeamDirectory() {
+  return <DataflowTable title="Team directory" data={rows} />
+}`,
+    props: [
+      ["title", "Turn CSV Data Into Interactive Tables", "Heading shown above the table card."],
+      ["data", "Built-in sample rows", "Array of rows with member, team, role, location and status."],
+      ["status", "Available | In a meeting | Out of office | Offline", "Controls the status dot color and label."],
+      ["className", "—", "Add layout classes by wrapping the component in your own section."],
+    ],
+    accessibility:
+      "Search, filters, sort buttons, pagination and theme toggle are keyboard reachable. Dropdowns close on Escape or outside click, and table rows expose labels in the mobile card layout.",
+  },
   "alpine-footer": {
     component: "AlpineFooter",
     features: [

@@ -695,6 +695,14 @@
       "type": "registry:ui"
     },
     {
+      "name": "csv-data-pro",
+      "type": "registry:block"
+    },
+    {
+      "name": "dataflow-table",
+      "type": "registry:block"
+    },
+    {
       "name": "focus-deck",
       "type": "registry:block"
     },
