@@ -196,3 +196,22 @@ export function homePreviewMedia(
     sources: [localWebm, localMp4],
   };
 }
+
+// Contentful asset URLs already include a content hash. Reuse that exact URL
+// across every surface to avoid creating separate browser/CDN cache keys.
+export function previewVideoUrl(url: string): string {
+  if (!url.startsWith("/preview-videos/")) return url;
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${PREVIEW_MEDIA_VERSION}`;
+}
+
+/** Preserve legacy registry video sources for non-CMS components only. */
+export function registryPreviewSources(slug: string, previewVideo?: string): HomePreviewMedia["sources"] {
+  if (CONTENTFUL_PREVIEW_SLUGS.has(slug) || !previewVideo) return [];
+  const match = previewVideo.match(/^(.*)\.(mov|mp4|webm)(\?.*)?$/i);
+  if (!match) return [{ src: previewVideo, type: "video/mp4" }];
+  return [
+    { src: `${match[1]}.webm${match[3] ?? ""}`, type: "video/webm" },
+    { src: `${match[1]}.mp4${match[3] ?? ""}`, type: "video/mp4" },
+  ];
+}

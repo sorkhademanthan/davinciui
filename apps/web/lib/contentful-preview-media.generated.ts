@@ -206,8 +206,8 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2QfFNmTz9jbHirDoybRdYJ/2edda000b3f8cd67ce3a86383e7e62c4/Shake-Text-Contentful-Dark.mp4"
   },
   "silk-aurora": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/27NCPdgdqG3cqrwm1svrJ3/4b6914d6dd6517059e208c72bdd0930b/Silk-Aurora-Contentful.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/2zWSNUGYBp6E0HAOQe7FaA/413400603f5fab9db7c42b7547516fe7/Silk-Aurora-Contentful.mp4"
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/optimized-silk-aurora-light-25c5fc5f7e85/5ed4effaac5284569c745cb6c655e19c/silk-aurora-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/optimized-silk-aurora-dark-25c5fc5f7e85/d58ca62277300eaef5f50d6201900715/silk-aurora-dark.mp4"
   },
   "soft-fluid-gradient": {
     "light": "https://videos.ctfassets.net/70s3wjhkhwgo/7nHUFSJabTJqbPQi1v8PsZ/3f5c2950ef0ac8a1bc5d1245aca33ae0/soft-fluid-gradient-light.mp4",
@@ -266,7 +266,7 @@ export const CONTENTFUL_PREVIEW_MEDIA: HomePreviewOverrides = {
     "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/5Lrgnn2PIv8DIMRhfSjH88/185e5c72e7c885d6c788aa161f3c6f99/3d-refelction-contentful-dark.mp4"
   },
   "wavy-flow-carousel": {
-    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/3uu3nS87ha75wnFlb1yV2P/4d2917a0f1cf4e8b421d6007fe10ae24/wavy_flow_carousel_light.mp4",
-    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/4cedW7GSXPdMLS5IWjHVcg/52aee8bc882c4cc0969d151b1f1749b2/wavy_flow_carousel_dark.mp4"
+    "light": "https://videos.ctfassets.net/70s3wjhkhwgo/optimized-wavy-flow-carousel-light-f50e89731f70/c53276192f03dc8429148145a6c0adb9/wavy-flow-carousel-light.mp4",
+    "dark": "https://videos.ctfassets.net/70s3wjhkhwgo/optimized-wavy-flow-carousel-dark-0a3d54bb93b3/2349d7d71e4f08d593fef515ffe4df91/wavy-flow-carousel-dark.mp4"
   },
 };
