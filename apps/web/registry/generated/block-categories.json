@@ -1,13 +1,28 @@
 [
   {
+    "name": "product-tours",
+    "title": "Product Tours",
+    "description": "Guided walkthroughs that let visitors explore an interface at their own pace."
+  },
+  {
+    "name": "pricing",
+    "title": "Pricing",
+    "description": "Pricing layouts for comparing plans, benefits, and purchase options clearly."
+  },
+  {
     "name": "dashboards",
     "title": "Dashboards",
     "description": "Interactive workspaces for tracking activity and managing everyday tasks."
   },
   {
-    "name": "product-tours",
-    "title": "Product Tours",
-    "description": "Guided walkthroughs that let visitors explore an interface at their own pace."
+    "name": "sidebar",
+    "title": "Sidebar",
+    "description": "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers."
+  },
+  {
+    "name": "footer",
+    "title": "Footer",
+    "description": "Structured footers for navigation, product resources, company details, and legal links."
   },
   {
     "name": "header",
@@ -30,11 +45,6 @@
     "description": "Flexible feature sections for explaining product value, workflows, and capabilities."
   },
   {
-    "name": "pricing",
-    "title": "Pricing",
-    "description": "Pricing layouts for comparing plans, benefits, and purchase options clearly."
-  },
-  {
     "name": "faq",
     "title": "FAQ",
     "description": "Question and answer sections that resolve common concerns without adding clutter."
@@ -50,18 +60,8 @@
     "description": "Focused conversion sections that guide visitors toward the next meaningful step."
   },
   {
-    "name": "footer",
-    "title": "Footer",
-    "description": "Structured footers for navigation, product resources, company details, and legal links."
-  },
-  {
     "name": "not-found",
     "title": "Not Found",
     "description": "Polished not-found screens that help visitors recover and continue exploring."
-  },
-  {
-    "name": "sidebar",
-    "title": "Sidebar",
-    "description": "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers."
   }
 ]

@@ -5,50 +5,50 @@ import type * as React from "react"
 
 import blocks from "./blocks.json"
 
-import Block0 from "@/registry/blocks/csv-data-pro/csv-data-pro"
-import Block1 from "@/registry/blocks/dataflow-table/dataflow-table"
-import Block2 from "@/registry/blocks/focus-deck/focus-deck"
-import Block3 from "@/registry/blocks/pricing-01/pricing-01"
-import Block4 from "@/registry/blocks/pricing-02/pricing-02"
-import Block5 from "@/registry/blocks/product-tour-01/product-tour-01"
-import Block6 from "@/registry/blocks/alpine-footer/alpine-footer"
-import Block7 from "@/registry/blocks/wordmark-footer/wordmark-footer"
-import Block8 from "@/registry/blocks/docs-sidebar/docs-sidebar"
+import Block0 from "@/registry/blocks/product-tour-01/product-tour-01"
+import Block1 from "@/registry/blocks/pricing-01/pricing-01"
+import Block2 from "@/registry/blocks/pricing-02/pricing-02"
+import Block3 from "@/registry/blocks/dataflow-table/dataflow-table"
+import Block4 from "@/registry/blocks/csv-data-pro/csv-data-pro"
+import Block5 from "@/registry/blocks/focus-deck/focus-deck"
+import Block6 from "@/registry/blocks/docs-sidebar/docs-sidebar"
+import Block7 from "@/registry/blocks/alpine-footer/alpine-footer"
+import Block8 from "@/registry/blocks/wordmark-footer/wordmark-footer"
 
 export const blockIndex = {
-  "csv-data-pro": {
+  "product-tour-01": {
     ...blocks[0]!,
     component: Block0,
   },
-  "dataflow-table": {
+  "pricing-01": {
     ...blocks[1]!,
     component: Block1,
   },
-  "focus-deck": {
+  "pricing-02": {
     ...blocks[2]!,
     component: Block2,
   },
-  "pricing-01": {
+  "dataflow-table": {
     ...blocks[3]!,
     component: Block3,
   },
-  "pricing-02": {
+  "csv-data-pro": {
     ...blocks[4]!,
     component: Block4,
   },
-  "product-tour-01": {
+  "focus-deck": {
     ...blocks[5]!,
     component: Block5,
   },
-  "alpine-footer": {
+  "docs-sidebar": {
     ...blocks[6]!,
     component: Block6,
   },
-  "wordmark-footer": {
+  "alpine-footer": {
     ...blocks[7]!,
     component: Block7,
   },
-  "docs-sidebar": {
+  "wordmark-footer": {
     ...blocks[8]!,
     component: Block8,
   },

@@ -61,17 +61,11 @@ async function readRegistryFile(
 export function getAllBlocks(categories: string[] = []): BlockIndexItem[] {
   const blocks = blocksIndex as BlockIndexItem[];
 
-  return blocks
-    .filter(
-      (block) =>
-        categories.length === 0 ||
-        block.categories.some((category) => categories.includes(category)),
-    )
-    .sort((a, b) => {
-      const dateA = new Date(a.meta?.createdAt ?? 0).getTime();
-      const dateB = new Date(b.meta?.createdAt ?? 0).getTime();
-      return dateB - dateA;
-    });
+  return blocks.filter(
+    (block) =>
+      categories.length === 0 ||
+      block.categories.some((category) => categories.includes(category)),
+  );
 }
 
 export async function getRegistryItem(

@@ -695,15 +695,7 @@
       "type": "registry:ui"
     },
     {
-      "name": "csv-data-pro",
-      "type": "registry:block"
-    },
-    {
-      "name": "dataflow-table",
-      "type": "registry:block"
-    },
-    {
-      "name": "focus-deck",
+      "name": "product-tour-01",
       "type": "registry:block"
     },
     {
@@ -715,7 +707,19 @@
       "type": "registry:block"
     },
     {
-      "name": "product-tour-01",
+      "name": "dataflow-table",
+      "type": "registry:block"
+    },
+    {
+      "name": "csv-data-pro",
+      "type": "registry:block"
+    },
+    {
+      "name": "focus-deck",
+      "type": "registry:block"
+    },
+    {
+      "name": "docs-sidebar",
       "type": "registry:block"
     },
     {
@@ -724,10 +728,6 @@
     },
     {
       "name": "wordmark-footer",
-      "type": "registry:block"
-    },
-    {
-      "name": "docs-sidebar",
       "type": "registry:block"
     }
   ]

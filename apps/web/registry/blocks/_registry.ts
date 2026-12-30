@@ -2,16 +2,34 @@ import type { BlockCategoryItem, BlockRegistryItem } from "@/lib/blocks/types";
 
 export const blockCategories = [
   {
+    name: "product-tours",
+    title: "Product Tours",
+    description:
+      "Guided walkthroughs that let visitors explore an interface at their own pace.",
+  },
+  {
+    name: "pricing",
+    title: "Pricing",
+    description:
+      "Pricing layouts for comparing plans, benefits, and purchase options clearly.",
+  },
+  {
     name: "dashboards",
     title: "Dashboards",
     description:
       "Interactive workspaces for tracking activity and managing everyday tasks.",
   },
   {
-    name: "product-tours",
-    title: "Product Tours",
+    name: "sidebar",
+    title: "Sidebar",
     description:
-      "Guided walkthroughs that let visitors explore an interface at their own pace.",
+      "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers.",
+  },
+  {
+    name: "footer",
+    title: "Footer",
+    description:
+      "Structured footers for navigation, product resources, company details, and legal links.",
   },
   {
     name: "header",
@@ -38,12 +56,6 @@ export const blockCategories = [
       "Flexible feature sections for explaining product value, workflows, and capabilities.",
   },
   {
-    name: "pricing",
-    title: "Pricing",
-    description:
-      "Pricing layouts for comparing plans, benefits, and purchase options clearly.",
-  },
-  {
     name: "faq",
     title: "FAQ",
     description:
@@ -62,94 +74,38 @@ export const blockCategories = [
       "Focused conversion sections that guide visitors toward the next meaningful step.",
   },
   {
-    name: "footer",
-    title: "Footer",
-    description:
-      "Structured footers for navigation, product resources, company details, and legal links.",
-  },
-  {
     name: "not-found",
     title: "Not Found",
     description:
       "Polished not-found screens that help visitors recover and continue exploring.",
   },
-  {
-    name: "sidebar",
-    title: "Sidebar",
-    description:
-      "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers.",
-  },
 ] satisfies BlockCategoryItem[];
 
 export const blocks = [
   {
-    name: "csv-data-pro",
-    title: "CSV Data Pro",
+    name: "product-tour-01",
+    title: "Product Tour",
     description:
-      "A customer data table with status tabs, filters, column controls, CSV export and summary footer.",
+      "A guided walkthrough with animated zoom, interactive hotspots and playback controls.",
     type: "registry:block",
-    categories: ["dashboards"],
+    categories: ["product-tours"],
     files: [
       {
-        path: "blocks/csv-data-pro/csv-data-pro.tsx",
-        target: "@components/csv-data-pro.tsx",
-        type: "registry:component",
-      },
-    ],
-    dependencies: ["lucide-react"],
-    meta: {
-      createdAt: "2026-12-28",
-      previewClassName: "grid items-center bg-[#F3F3F4] dark:bg-[#111113]",
-    },
-  },
-  {
-    name: "dataflow-table",
-    title: "Dataflow Table",
-    description:
-      "A searchable directory table with filters, sorting, CSV export and responsive cards.",
-    type: "registry:block",
-    categories: ["dashboards"],
-    files: [
-      {
-        path: "blocks/dataflow-table/dataflow-table.tsx",
-        target: "@components/dataflow-table.tsx",
-        type: "registry:component",
-      },
-    ],
-    dependencies: ["lucide-react"],
-    meta: {
-      createdAt: "2026-12-28",
-      previewClassName: "grid items-center bg-[#ECEDEF] dark:bg-[#0A0A0B]",
-    },
-  },
-  {
-    name: "focus-deck",
-    title: "Focus Deck",
-    description:
-      "A soft, tactile timer with a liquid volume slider, ambient sounds and guided breathing.",
-    type: "registry:block",
-    categories: ["dashboards"],
-    files: [
-      {
-        path: "blocks/focus-deck/focus-deck.tsx",
-        target: "@components/focus-deck/focus-deck.tsx",
+        path: "blocks/product-tour-01/product-tour-01.tsx",
+        target: "@components/product-tour-01/product-tour-01.tsx",
         type: "registry:component",
       },
       {
-        path: "blocks/focus-deck/sound.ts",
-        target: "@components/focus-deck/sound.ts",
-        type: "registry:lib",
-      },
-      {
-        path: "blocks/focus-deck/styles.ts",
-        target: "@components/focus-deck/styles.ts",
-        type: "registry:lib",
+        path: "blocks/product-tour-01/orbit-dashboard.tsx",
+        target: "@components/product-tour-01/orbit-dashboard.tsx",
+        type: "registry:component",
       },
     ],
     dependencies: ["lucide-react"],
     meta: {
       createdAt: "2026-12-27",
-      previewClassName: "grid items-center bg-[#f4ebe3] dark:bg-[#2b211b]",
+      previewClassName:
+        "grid place-items-center bg-[#f3f1ef] dark:bg-[#101012]",
     },
   },
   {
@@ -191,29 +147,98 @@ export const blocks = [
     },
   },
   {
-    name: "product-tour-01",
-    title: "Product Tour",
+    name: "dataflow-table",
+    title: "Dataflow Table",
     description:
-      "A guided walkthrough with animated zoom, interactive hotspots and playback controls.",
+      "A searchable directory table with filters, sorting, CSV export and responsive cards.",
     type: "registry:block",
-    categories: ["product-tours"],
+    categories: ["dashboards"],
     files: [
       {
-        path: "blocks/product-tour-01/product-tour-01.tsx",
-        target: "@components/product-tour-01/product-tour-01.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "blocks/product-tour-01/orbit-dashboard.tsx",
-        target: "@components/product-tour-01/orbit-dashboard.tsx",
+        path: "blocks/dataflow-table/dataflow-table.tsx",
+        target: "@components/dataflow-table.tsx",
         type: "registry:component",
       },
     ],
     dependencies: ["lucide-react"],
     meta: {
+      createdAt: "2026-12-28",
+      previewClassName: "grid items-center bg-[#ECEDEF] dark:bg-[#0A0A0B]",
+    },
+  },
+  {
+    name: "csv-data-pro",
+    title: "CSV Data Pro",
+    description:
+      "A customer data table with status tabs, filters, column controls, CSV export and summary footer.",
+    type: "registry:block",
+    categories: ["dashboards"],
+    files: [
+      {
+        path: "blocks/csv-data-pro/csv-data-pro.tsx",
+        target: "@components/csv-data-pro.tsx",
+        type: "registry:component",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-28",
+      previewClassName: "grid items-center bg-[#F3F3F4] dark:bg-[#111113]",
+    },
+  },
+  {
+    name: "focus-deck",
+    title: "Focus Deck",
+    description:
+      "A soft, tactile timer with a liquid volume slider, ambient sounds and guided breathing.",
+    type: "registry:block",
+    categories: ["dashboards"],
+    files: [
+      {
+        path: "blocks/focus-deck/focus-deck.tsx",
+        target: "@components/focus-deck/focus-deck.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/focus-deck/sound.ts",
+        target: "@components/focus-deck/sound.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "blocks/focus-deck/styles.ts",
+        target: "@components/focus-deck/styles.ts",
+        type: "registry:lib",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
       createdAt: "2026-12-27",
-      previewClassName:
-        "grid place-items-center bg-[#f3f1ef] dark:bg-[#101012]",
+      previewClassName: "grid items-center bg-[#f4ebe3] dark:bg-[#2b211b]",
+    },
+  },
+  {
+    name: "docs-sidebar",
+    title: "Docs Sidebar",
+    description:
+      "A documentation sidebar with grouped links, nested pages, scroll fade and command search for a complete docs shell.",
+    type: "registry:block",
+    categories: ["sidebar"],
+    files: [
+      {
+        path: "blocks/docs-sidebar/docs-sidebar.tsx",
+        target: "@components/docs-sidebar/docs-sidebar.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/docs-sidebar/nav-data.ts",
+        target: "@components/docs-sidebar/nav-data.ts",
+        type: "registry:lib",
+      },
+    ],
+    dependencies: ["lucide-react"],
+    meta: {
+      createdAt: "2026-12-29",
+      previewClassName: "flex h-[720px] flex-col",
     },
   },
   {
@@ -259,31 +284,6 @@ export const blocks = [
     meta: {
       createdAt: "2026-12-28",
       previewClassName: "flex flex-col justify-end",
-    },
-  },
-  {
-    name: "docs-sidebar",
-    title: "Docs Sidebar",
-    description:
-      "A documentation sidebar with grouped links, nested pages, scroll fade and command search for a complete docs shell.",
-    type: "registry:block",
-    categories: ["sidebar"],
-    files: [
-      {
-        path: "blocks/docs-sidebar/docs-sidebar.tsx",
-        target: "@components/docs-sidebar/docs-sidebar.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "blocks/docs-sidebar/nav-data.ts",
-        target: "@components/docs-sidebar/nav-data.ts",
-        type: "registry:lib",
-      },
-    ],
-    dependencies: ["lucide-react"],
-    meta: {
-      createdAt: "2026-12-29",
-      previewClassName: "flex h-[720px] flex-col",
     },
   },
 ] satisfies BlockRegistryItem[];
