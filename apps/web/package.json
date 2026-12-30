@@ -17,10 +17,8 @@
     "test:focus": "node ../../scripts/run-design-system-tests.mjs"
   },
   "dependencies": {
-    "@paper-design/shaders-react": "0.0.80",
     "@react-pdf/renderer": "^4.9.0",
     "@shikijs/langs": "3.20.0",
-    "@tanstack/react-table": "8",
     "@vercel/analytics": "^1.6.1",
     "@vercel/speed-insights": "^1.3.1",
     "@workspace/ui": "workspace:*",

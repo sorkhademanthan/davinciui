@@ -23,7 +23,6 @@
     "test:glitch-shred-preloader": "node scripts/test-glitch-shred-preloader.mjs",
     "test:editorial-card-arc-preloader": "node scripts/test-editorial-card-arc-preloader.mjs",
     "optimize:previews": "./scripts/optimize-preview-videos.sh",
-    "recompress:previews": "scripts/venv/bin/python scripts/recompress-and-reupload-previews.py",
     "test:tilt-flip-polaroid": "node --test scripts/test-tilt-flip-polaroid.mjs",
     "test:editorial-curtain-preloader": "node --test scripts/test-premium-preloader-path.mjs",
     "check:basic-preview": "node scripts/check-basic-preview-runtime.mjs",
@@ -80,7 +79,6 @@
     }
   },
   "dependencies": {
-    "contentful-management": "^12.21.0",
     "dialkit": "^2.2.1",
     "dotenv": "^18.0.10",
     "motion": "^14.14.0"
