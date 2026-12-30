@@ -15,13 +15,20 @@
 ## Repo snapshot
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
-- Branch: `main`
-- HEAD: `main` — `3f8e9816` (non-stadium cleanup committed and pushed, 5 commits `124bc518..3f8e9816`).
-- Working tree on `main`: uncommitted block ordering change (registry/source + generated block registry artifacts only); repo is **public**.
+- Branch: `integration-block`
+- HEAD: `c12082e5` (feat(blocks): refine docs sidebar shell).
+- Working tree: uncommitted Integrations 01 block work (content files, preview wrapper, registry/generated artifacts, integration e2e coverage); repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Integrations 01 block (`integrations-01`, Connected Ecosystem) — 2026-12-30 — DONE locally / verified; uncommitted, do not merge until asked.**
+  - Implemented `apps/web/registry/blocks/integrations-01/{integrations-01.tsx,logos.tsx}`: 12 original/normalized local SVG brand marks (Notion, Figma, Vercel, Stripe, Dropbox, Supabase, Framer, Discord, Google Drive, Webflow, Airtable, Asana) in the specified 4×3 order; responsive 4/3/2-column grid, `default` colored and `monochrome` treatments, optional links/CTA, semantic section/heading and accessible labels. Added `apps/web/components/blocks/integrations-preview.tsx`; `block-viewer.tsx` adds a Default/Monochrome preview variant toggle (with `aria-pressed`) and new-tab `?variant=monochrome`; `/preview/[name]` renders the integrations preview with query support.
+  - Registered category `integrations` and block `integrations-01` in `apps/web/registry/blocks/_registry.ts` (main file first, no dependencies); added `IntegrationsCover` in `components/blocks/block-covers.tsx`, guide in `components/blocks/block-guides.ts`, generated `public/r/integrations-01.json` + updated registry artifacts, and `e2e/blocks.spec.ts` coverage (guide/card plus monochrome preview and direct query).
+  - Fixed visual QA findings: Figma wordmark paths now explicit `fill="currentColor"`; Notion's white logo plate hides in dark mode via `dark:[&_.logo-plate]:hidden`, so the icon remains visible in dark/monochrome.
+  - Verified with `tmp/qa-integrations.mjs` Playwright screenshots at 1440 (light/dark, default/monochrome), 768, 375 and 320: zero horizontal overflow, correct 4/3/2-column layouts, Figma wordmark visible, Notion dark/monochrome correct; screenshots in `/tmp/integrations-preview-*.png` and `/tmp/integrations-block-*.png`.
+  - Final checks after latest edits: `pnpm registry:blocks` (10 blocks), `pnpm validate:registry` (174/143), `pnpm validate:docs` (143 pages), `pnpm --filter web exec tsc --noEmit --pretty false`, targeted ESLint `--max-warnings 0`, `git diff --check`, `pnpm --filter web build` (934 static pages), and `PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e e2e/blocks.spec.ts --workers=1 --max-failures=1` (12/12 passed). `apps/web/next-env.d.ts` build churn reverted; local dev server stopped. No commit, push, or merge.
 
 - **Docs Sidebar visual design pass — 2026-12-30 — DONE locally, uncommitted.**
   - Reviewed Linear, USWDS, Fumadocs, Resend and WAI navigation guidance. Updated docs-sidebar.tsx, nav-data.ts, block metadata, catalogue cover, guide, generated registry and e2e/docs-sidebar.spec.ts. Central search header, 228/246px desktop navigation, drawer below 620px, optional CSS component-stack illustration, package-manager selector and scroll tracking for sections that share the bottom position.

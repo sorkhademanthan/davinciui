@@ -6,6 +6,7 @@ const blocks = [
   ["product-tours", "product-tour-01", "Product Tour"],
   ["pricing", "pricing-01", "Pricing 01"],
   ["pricing", "pricing-02", "Pricing 02"],
+  ["integrations", "integrations-01", "Connected Ecosystem"],
 ] as const;
 
 for (const [category, slug, title] of blocks) {
@@ -43,6 +44,46 @@ for (const [category, slug, title] of blocks) {
     await expect(page.getByRole("figure")).toContainText(slug + ".tsx");
   });
 }
+
+test("Connected Ecosystem switches to the monochrome logo treatment", async ({
+  page,
+}) => {
+  await page.goto("/blocks/integrations/integrations-01");
+  const preview = page.getByRole("region", {
+    name: "Connected Ecosystem preview",
+  });
+  await expect(
+    preview.getByRole("heading", { name: "Better together.", exact: true }),
+  ).toBeVisible();
+  for (const name of [
+    "Notion",
+    "Figma",
+    "Vercel",
+    "Stripe",
+    "Dropbox",
+    "Supabase",
+    "Framer",
+    "Discord",
+    "Google Drive",
+    "Webflow",
+    "Airtable",
+    "Asana",
+  ]) {
+    await expect(preview.getByText(name, { exact: true })).toHaveCount(1);
+  }
+  const logo = preview.locator(".grid > div svg").first();
+  await expect(logo).toHaveCSS("filter", "none");
+  await page.getByRole("button", { name: "Monochrome", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Monochrome", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(logo).toHaveCSS("filter", /brightness\(0\)/);
+  await page.goto("/preview/integrations-01?variant=monochrome");
+  await expect(page.locator("main .grid > div svg").first()).toHaveCSS(
+    "filter",
+    /brightness\(0\)/,
+  );
+});
 
 test("mobile guide allows direct jumps between sections and blocks", async ({
   page,
