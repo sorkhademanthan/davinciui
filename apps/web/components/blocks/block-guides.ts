@@ -508,18 +508,22 @@ export function SiteFooter() {
   "docs-sidebar": {
     component: "DocsSidebar",
     features: [
-      "Pages switch in place. Selecting a link updates the breadcrumb, heading, overview copy and related cards without a route change.",
-      "Nested groups expand with a height transition and connect children with a curved guide line. The active page is highlighted in the sidebar and scrolls into view.",
-      "The page list fades at the top and bottom whenever more links sit out of view, and the masks update as the list scrolls or resizes.",
-      "Command K or Control K opens search from anywhere in the block, with arrow-key navigation, highlighted matches and focus restored on close.",
-      "Below 768px the sidebar becomes a drawer under the top bar, with its own search field and the same nested navigation.",
+      "Pages switch in place. Selecting a link updates the breadcrumb, heading, overview copy and related links without a route change.",
+      "Nested groups use independent, labelled disclosure buttons, compact child links and a clear selected-page surface. The active page scrolls into view.",
+      "Search and the install link stay in the top bar. The collapsible sidebar and article scroll independently.",
+      "A visible search field opens a ranked command palette with Command K or Control K, keyboard navigation, highlighted matches and focus restored on close.",
+      "When the block is narrower than 620px, the sidebar opens as a drawer below the header.",
+      "Readers can switch between pnpm, npm, Yarn and Bun for shadcn commands, copy the selected command and follow related links or step through pages in order.",
+      "The sticky table of contents tracks the current section. On smaller screens a collapsible page section menu provides the same jump links.",
       "Both themes are supported through CSS variables. The block includes its own reading pane, so it also works as a standalone documentation shell.",
     ],
     usage:
       "Place the block inside a page that gives it a height, such as h-screen or a fixed-height preview. Choosing a page updates the built-in reading pane in place; pass onNavigate if you would rather route to a real URL. Most projects only need to edit nav-data.ts to match their own documentation.",
     customization:
-      "Edit nav-data.ts to define sections, pages, descriptions, icons and footer links. Add children to an item for nested pages. Override the --sb-* CSS variables on the root to match your palette; every surface, border and text level reads from them. Use className to size the block when it is not in a full-height container. Interface icons come from lucide-react.",
-    example: `import { DocsSidebar } from "@/components/docs-sidebar/docs-sidebar"
+      "Edit nav-data.ts to define sections, pages, descriptions, icons and footer links. Add children to an item for nested pages. Set content on a page or child to provide its overview, optional notes, terminal command and related page keys. Set content.illustration to true to show the component stack. Commands beginning with pnpm dlx shadcn@ include a package manager selector. Override the --sb-* CSS variables on the root to customize the interface palette. Use className to size the block when it is not in a full-height container. Interface icons come from lucide-react.",
+    example: `"use client"
+
+import { DocsSidebar } from "@/components/docs-sidebar/docs-sidebar"
 import { sidebarSections } from "@/components/docs-sidebar/nav-data"
 
 export function DocumentationShell() {
@@ -534,11 +538,12 @@ export function DocumentationShell() {
   )
 }`,
     props: [
-      ["title", "Docs", "Label beside the leaf mark in the sidebar header and mobile top bar."],
+      ["title", "Docs", "Documentation label next to the brand when space allows."],
+      ["brandName", "DaVinciUI", "Product or organization name in the header."],
       [
         "sections",
         "sidebarSections",
-        "Groups with a title and items. Each item takes a title, description, icon, optional href and optional nested children.",
+        "Groups with a title and items. Each item takes a title, description, icon, optional href, optional content (SidebarArticle) and optional nested children.",
       ],
       [
         "defaultActive",
@@ -553,7 +558,7 @@ export function DocumentationShell() {
       [
         "action",
         "Install → /docs/installation",
-        "Pill shown in the mobile top bar. Pass null to hide it.",
+        "Action link in the header. Pass null to hide it.",
       ],
       [
         "onNavigate",

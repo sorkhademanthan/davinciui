@@ -23,6 +23,23 @@
 
 ## Active task
 
+- **Docs Sidebar visual design pass — 2026-12-30 — DONE locally, uncommitted.**
+  - Reviewed Linear, USWDS, Fumadocs, Resend and WAI navigation guidance. Updated docs-sidebar.tsx, nav-data.ts, block metadata, catalogue cover, guide, generated registry and e2e/docs-sidebar.spec.ts. Central search header, 228/246px desktop navigation, drawer below 620px, optional CSS component-stack illustration, package-manager selector and scroll tracking for sections that share the bottom position.
+  - Verified light/dark layouts, nested pages, keyboard search and focus return, collapse, npm command copy feedback, section jumps, page navigation and thumbnail via browser at 1280, 638 and 390px plus embedded block. Fixed compact label clipping and fractional scroll drift.
+  - Passed `pnpm registry:blocks`, `pnpm validate:registry`, `pnpm validate:docs`, `pnpm --filter web exec eslint registry/blocks/docs-sidebar/docs-sidebar.tsx registry/blocks/docs-sidebar/nav-data.ts components/blocks/block-covers.tsx components/blocks/block-guides.ts registry/blocks/_registry.ts --max-warnings 0`, `pnpm --filter web exec tsc --noEmit` and `git diff --check`.
+  - Next verification outside sandbox: `PLAYWRIGHT_BASE_URL=http://localhost:3000 pnpm exec playwright test e2e/docs-sidebar.spec.ts --workers=1 --max-failures=1`. Both bundled browser and PLAYWRIGHT_CHANNEL=chrome failed to launch before test execution (macOS permission restriction). No open design questions, commit, push or deploy.
+
+- **Docs Sidebar overall documentation layout — 2026-12-30 — DONE locally; uncommitted.**
+  - Redesigned reading pane with a clearer editorial header, content-specific overview, optional notes and copyable terminal snippets, related-page cards, sequential page navigation, and sticky desktop TOC with Back to top. Added a collapsible inline TOC for mobile/tablet. Retained monochrome rail, search, disclosure and existing callbacks.
+  - Added optional `SidebarArticle` content to nav-data item/child types and meaningful demo content for default pages. Updated block cover, guide, registry metadata, generated JSON and E2E regression spec.
+  - Verified in browser at 1280×800 light/dark and 390×844 mobile: copy command success, related-section active marker, next-page navigation, mobile section menu and related card navigation, no horizontal overflow. `pnpm registry:blocks`, registry (173/143), docs (143 pages), targeted ESLint, TypeScript and diff check passed. New automated tests not run due terminal loopback restriction observed earlier; core paths checked via browser UI. No commit/push/deploy.
+
+- **Docs Sidebar redesign — 2026-12-30 — DONE locally; uncommitted.**
+  - Benchmarked documentation navigation patterns in Vercel, shadcn/ui, Mintlify, Stripe, React, Framer Docs Kit/MokuDocs, Webflow Notate, and NN/g vertical navigation/breadcrumb guidelines. Chose an original monochrome inset reading panel with a compact 248px rail.
+  - Updated `registry/blocks/docs-sidebar/docs-sidebar.tsx`: visible command search with ranked title matches, independent disclosure buttons, selected page states, compact pinned links, desktop collapse, mobile header search/drawer, scroll-synced sticky TOC, search focus handling and reduced-motion support. Existing nav data and callbacks preserved; added optional `brandName` and fixed named export used by guide.
+  - Synced catalog cover, block guide, registry metadata, and generated registry with `pnpm registry:blocks`. Added `e2e/docs-sidebar.spec.ts`.
+  - Verified in the local browser on port 3000: light and dark desktop previews, nested navigation, keyboard search selection, desktop collapse, block guide preview, mobile drawer selection at 390px (no horizontal overflow). Validated registry (173 items/143 docs), docs (143 pages), targeted ESLint, TypeScript, and diff whitespace. Shell loopback is restricted, so the newly added Playwright CLI spec was not executed; browser UI checks covered core paths. No commit, push, or deployment performed.
+
 - **Reorder blocks catalog — 2026-12-30 — DONE locally / validated; uncommitted.**
   - User asked for Product Tour at the top, then pricing, Dataflow Table, CSV Data Pro, Docs Sidebar, and Alpine/Wordmark Footers at the bottom. Focus Deck was not named; placed it with the other Dashboards blocks after CSV Data Pro and before Docs Sidebar.
   - `apps/web/registry/blocks/_registry.ts`: reordered `blocks` explicitly to `product-tour-01`, `pricing-01`, `pricing-02`, `dataflow-table`, `csv-data-pro`, `focus-deck`, `docs-sidebar`, `alpine-footer`, `wordmark-footer`; reordered active `blockCategories` to `product-tours`, `pricing`, `dashboards`, `sidebar`, `footer` (unused categories retained after them).

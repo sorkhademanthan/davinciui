@@ -220,7 +220,7 @@ export const blocks = [
     name: "docs-sidebar",
     title: "Docs Sidebar",
     description:
-      "A documentation sidebar with grouped links, nested pages, scroll fade and command search for a complete docs shell.",
+      "A monochrome documentation shell with collapsible navigation, ranked command search, a responsive reading pane, copyable commands and a scroll-synced table of contents.",
     type: "registry:block",
     categories: ["sidebar"],
     files: [
@@ -238,7 +238,7 @@ export const blocks = [
     dependencies: ["lucide-react"],
     meta: {
       createdAt: "2026-12-29",
-      previewClassName: "flex h-[720px] flex-col",
+      previewClassName: "flex h-[min(720px,100dvh)] flex-col",
     },
   },
   {

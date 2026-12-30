@@ -6,12 +6,11 @@ import {
 } from "@/registry/blocks/wordmark-footer/wordmark-footer";
 import { OrbitDashboard } from "@/registry/blocks/product-tour-01/orbit-dashboard";
 import { PricingCover } from "./pricing-cover";
-import { LeafMark } from "@/registry/blocks/docs-sidebar/docs-sidebar";
+import { ComponentStack, LeafMark } from "@/registry/blocks/docs-sidebar/docs-sidebar";
 import {
-  DEFAULT_FOOTER_LINKS,
   sidebarSections,
 } from "@/registry/blocks/docs-sidebar/nav-data";
-import { ArrowUpRight, ChevronDown, Info, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import type { BlockIndexName } from "@/registry/generated/block-index";
 
 function CsvDataProCover() {
@@ -239,172 +238,100 @@ function WordmarkFooterCover() {
 }
 
 function DocsSidebarCover() {
+  const intro = sidebarSections[0]!.items[0]!;
   return (
-    <div className="flex size-full overflow-hidden bg-[#f5f5f6] text-[#111111] dark:bg-[#141415] dark:text-[#f5f5f6]">
-      <div className="flex w-[30%] shrink-0 flex-col border-r border-black/[.08] bg-white dark:border-white/10 dark:bg-[#212122]">
-        <div className="flex h-[9.4cqw] shrink-0 items-center gap-[1.2cqw] border-b border-black/[.08] px-[2.3cqw] dark:border-white/10">
-          <LeafMark className="size-[2.5cqw] shrink-0" />
-          <span
-            aria-hidden="true"
-            className="h-[2.2cqw] w-px rounded-full bg-black/15 dark:bg-white/15"
-          />
-          <span className="text-[1.95cqw] leading-none tracking-[-0.014em] [font-weight:510]">
-            Docs
+    <div className="size-full overflow-hidden bg-white text-[1.25cqw] leading-normal text-zinc-900 dark:bg-[#101010] dark:text-zinc-100">
+      <div className="flex h-[6cqw] items-center justify-between border-b border-zinc-200 px-[2cqw] dark:border-zinc-800">
+        <div className="flex w-1/4 items-center gap-[.8cqw]">
+          <span className="grid size-[3cqw] place-items-center rounded-[.85cqw] bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
+            <LeafMark className="size-[2.5cqw]" />
           </span>
-          <span className="ml-auto flex h-[3.2cqw] items-center gap-[0.65cqw] rounded-[0.8cqw] border border-black/[.08] bg-[#f5f5f6] px-[0.85cqw] text-[1.1cqw] leading-none text-black/45 dark:border-white/10 dark:bg-[#141415] dark:text-white/45">
-            <Search className="size-[1.5cqw]" strokeWidth={1.75} aria-hidden="true" />
-            <span className="tracking-[0.02em]">⌘K</span>
+          <span className="text-[1.55cqw] font-semibold tracking-tight">DaVinciUI</span>
+          <span className="opacity-50">/</span> Docs
+        </div>
+        <div className="flex h-[3.35cqw] w-1/3 items-center gap-[.8cqw] rounded-[.8cqw] border border-zinc-200 bg-zinc-50 px-[1cqw] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          <Search className="size-[1.55cqw]" />
+          <span className="flex-1">Search docs</span>
+          <span>⌘ K</span>
+        </div>
+        <div className="flex w-1/4 justify-end">
+          <span className="flex items-center gap-[.5cqw] rounded-[.9cqw] bg-zinc-900 px-[1.2cqw] py-[.6cqw] text-white dark:bg-white dark:text-zinc-900">
+            Install <ArrowUpRight className="size-[1.3cqw]" />
           </span>
-        </div>
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <div className="flex flex-col gap-[1.7cqw] px-[1.9cqw] pt-[2.2cqw]">
-            {sidebarSections.map((section, sectionIndex) => (
-              <div key={section.title} className="flex flex-col gap-[0.5cqw]">
-                <div className="px-[0.8cqw] text-[1.2cqw] leading-none tracking-[-0.004em] [font-weight:510] text-black/40 dark:text-white/40">
-                  {section.title}
-                </div>
-                {section.items
-                  .slice(0, sectionIndex === 0 ? 4 : 1)
-                  .map((item, itemIndex) => {
-                    const active = sectionIndex === 0 && itemIndex === 0;
-                    const expanded = itemIndex === 0;
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title}>
-                        <div
-                          className={`flex h-[3.5cqw] items-center gap-[1.25cqw] rounded-[0.8cqw] px-[0.9cqw] text-[1.58cqw] leading-none tracking-[-0.01em] [font-weight:510] ${
-                            active
-                              ? "bg-[#111111] text-[#f5f5f6] shadow-sm dark:bg-[#f5f5f6] dark:text-[#141415]"
-                              : "text-black/55 dark:text-white/55"
-                          }`}
-                        >
-                          <Icon
-                            className={`size-[1.75cqw] shrink-0 ${
-                              active ? "opacity-95" : "opacity-60"
-                            }`}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                          <span className="truncate">{item.title}</span>
-                          {active ? (
-                            <ChevronDown
-                              className="ml-auto size-[1.5cqw] shrink-0 opacity-70"
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                        </div>
-                        {expanded && item.children?.length ? (
-                          <div className="relative mt-[0.4cqw] flex flex-col gap-[0.35cqw] pl-[3.5cqw]">
-                            <span
-                              aria-hidden="true"
-                              className="absolute bottom-[1.3cqw] left-[1.7cqw] top-[0.1cqw] w-px bg-black/10 dark:bg-white/10"
-                            />
-                            {item.children.map((child) => (
-                              <div
-                                key={child.title}
-                                className="relative flex h-[2.6cqw] items-center pr-[0.8cqw] text-[1.48cqw] leading-none text-black/45 dark:text-white/45"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute left-[-1.8cqw] top-1/2 h-px w-[1.25cqw] bg-black/10 dark:bg-white/10"
-                                />
-                                <span className="truncate">{child.title}</span>
-                              </div>
-                            ))}
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-              </div>
-            ))}
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[6cqw] bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#212122] dark:via-[#212122]/85"
-          />
-        </div>
-        <div className="flex h-[6.6cqw] shrink-0 items-center justify-between gap-[0.8cqw] border-t border-black/[.08] px-[1.7cqw] text-[1.08cqw] leading-none tracking-[-0.01em] [font-weight:510] text-black/50 dark:border-white/10 dark:text-white/50">
-          {DEFAULT_FOOTER_LINKS.map((link) => {
-            const Icon = link.icon;
-            return (
-              <span
-                key={link.label}
-                className={`flex items-center gap-[0.45cqw] ${
-                  link.current ? "text-[#111111] dark:text-[#f5f5f6]" : ""
-                }`}
-              >
-                <Icon
-                  className="size-[1.3cqw] shrink-0"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                {link.label}
-              </span>
-            );
-          })}
         </div>
       </div>
-      <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="flex h-[9.4cqw] shrink-0 items-center gap-[0.9cqw] border-b border-black/[.08] px-[3cqw] text-[1.3cqw] leading-none text-black/45 dark:border-white/10 dark:text-white/45">
-          <span>Getting started</span>
-          <span className="text-black/25 dark:text-white/25">/</span>
-          <span className="[font-weight:510] text-[#111111] dark:text-[#f5f5f6]">
-            Introduction
-          </span>
-          <span className="ml-auto flex h-[3.4cqw] items-center gap-[0.6cqw] rounded-full border border-black/[.08] bg-white px-[1.4cqw] text-[1.22cqw] [font-weight:510] text-[#111111] shadow-sm dark:border-white/10 dark:bg-[#212122] dark:text-[#f5f5f6]">
-            Open page
-            <ArrowUpRight
-              className="size-[1.5cqw]"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </span>
+      <div className="flex h-full">
+        <div className="w-[24%] shrink-0 border-r border-zinc-200 bg-zinc-50 px-[1.2cqw] dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mt-[1.6cqw] min-h-0 flex-1 space-y-[1.6cqw] overflow-hidden">
+          {sidebarSections.slice(0, 2).map((section, index) => (
+            <div key={section.title}>
+              <div className="mb-[.35cqw] px-[.7cqw] text-[1.27cqw] font-semibold">
+                {section.title}
+              </div>
+              {section.items
+                .slice(0, index === 0 ? 4 : 2)
+                .map((item, itemIndex) => {
+                  const active = index === 0 && itemIndex === 0;
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title}>
+                      <div
+                        className={`flex h-[3.6cqw] items-center gap-[.85cqw] rounded-[.8cqw] border px-[.7cqw] text-[1.35cqw] ${active ? "border-transparent bg-zinc-200/70 font-semibold dark:bg-zinc-800" : "border-transparent text-[#414141] dark:text-[#d4d4d4]"}`}
+                      >
+                        <Icon
+                          className="size-[1.65cqw] shrink-0"
+                          strokeWidth={1.75}
+                        />
+                        <span className="truncate">{item.title}</span>
+                        {item.children?.length ? (
+                          <ChevronDown
+                            className={`ml-auto size-[1.4cqw] shrink-0 text-[#626262] dark:text-[#a3a3a3] ${active ? "" : "-rotate-90"}`}
+                          />
+                        ) : null}
+                      </div>
+                      {active ? (
+                        <div className="my-[.3cqw] ml-[1.65cqw] border-l border-[#d2d2d2] pl-[1cqw] dark:border-[#454545]">
+                          {item.children?.map((child) => (
+                            <div
+                              key={child.title}
+                              className="py-[.55cqw] pl-[.6cqw] text-[1.32cqw] leading-none text-[#626262] dark:text-[#a3a3a3]"
+                            >
+                              {child.title}
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+            </div>
+          ))}
         </div>
-        <div className="flex min-h-0 flex-1 gap-[3.6cqw] overflow-hidden px-[3.4cqw] pt-[3.3cqw]">
-          <div className="min-w-0 flex-1">
-            <div className="text-[4.6cqw] leading-[1.02] tracking-[-0.04em] [font-weight:560]">
-              Docs Sidebar
-            </div>
-            <p className="mt-[1.7cqw] max-w-[41cqw] text-[1.46cqw] leading-[1.55] tracking-[-0.005em] text-black/50 dark:text-white/50">
-              Grouped navigation, command search and a reading pane in one
-              self-contained block.
-            </p>
-            <div className="mt-[3.1cqw] text-[2.4cqw] leading-none tracking-[-0.025em] [font-weight:560]">
-              Overview
-            </div>
-            <p className="mt-[1.4cqw] max-w-[42cqw] text-[1.42cqw] leading-[1.62] tracking-[-0.004em] text-black/50 dark:text-white/50">
-              Every page is defined once in nav-data.ts. The sidebar,
-              breadcrumb and search all read from the same list.
-            </p>
-            <div className="mt-[2.4cqw] flex max-w-[43cqw] items-center gap-[1.1cqw] rounded-[1.1cqw] border border-black/[.08] bg-white px-[1.3cqw] py-[1.15cqw] shadow-sm dark:border-white/10 dark:bg-[#212122]">
-              <Info
-                className="size-[1.6cqw] shrink-0 text-black/45 dark:text-white/45"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span className="text-[1.28cqw] leading-[1.45] tracking-[-0.004em] text-black/50 dark:text-white/50">
-                Nested groups expand in place and connect with a guide line.
-              </span>
-            </div>
+      </div>
+        <div className="min-w-0 flex-1 px-[4cqw] pt-[2.5cqw]">
+          <div className="flex items-center gap-[.8cqw] text-[1.15cqw] opacity-70">
+            Getting started <span>›</span> {intro.title}
+            <span className="ml-auto">Open page</span><ArrowUpRight className="size-[1.2cqw]" />
           </div>
-          <div className="hidden w-[19%] shrink-0 flex-col gap-[1.05cqw] border-l border-black/[.08] pl-[1.7cqw] pt-[0.5cqw] text-[1.28cqw] leading-none dark:border-white/10 @min-[420px]:flex">
-            <span className="relative [font-weight:510] text-[#111111] dark:text-[#f5f5f6]">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[1.73cqw] top-1/2 h-[1.8cqw] w-px -translate-y-1/2 bg-[#111111] dark:bg-[#f5f5f6]"
-              />
-              Overview
-            </span>
-            <span className="text-black/45 dark:text-white/45">Good to know</span>
-            <span className="text-black/45 dark:text-white/45">Related pages</span>
+          <div className="mt-[2cqw] text-[3.8cqw] font-semibold tracking-[-.045em]">{intro.title}</div>
+          <div className="mb-[2cqw] text-[1.45cqw] opacity-70">{intro.description}</div>
+          <div className="rounded-[1.3cqw]"><ComponentStack /></div>
+          <div className="mt-[1.75cqw] text-[1.35cqw] leading-[1.7] opacity-80">{intro.content?.overview}</div>
+          <div className="mt-[2cqw] text-[2cqw] font-semibold tracking-tight">{intro.content?.command?.label}</div>
+        </div>
+        <div className="w-[16%] shrink-0 pt-[7cqw]">
+          <div className="mb-[1cqw] font-semibold">On this page</div>
+          <div className="border-l border-current py-[.6cqw] pl-[1.2cqw]">Overview</div>
+          <div className="space-y-[1cqw] border-l border-zinc-300 py-[.6cqw] pl-[1.2cqw] opacity-60 dark:border-zinc-700">
+            <div>Install a component</div>
+            <div>Related pages</div>
           </div>
         </div>
       </div>
     </div>
   );
 }
+
 
 export const covers = {
   "csv-data-pro": CsvDataProCover,
