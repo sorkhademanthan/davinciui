@@ -17,11 +17,19 @@
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
 - HEAD: `main` — csv-data merge `eeae06e1` (adds `csv-data-pro` + `dataflow-table` blocks; 9 blocks total) plus 8 follow-up performance/release commits (2026-12-30, pushed).
-- Working tree on `main`: clean. Recent commits include the 8 perf commits (preview playback gating, static docs OG cards, lazy block code, cached highlighting, preview/footprint audits and cache budgets), the csv-data merge, Docs Sidebar block, Contentful preview-video wiring, Focus Deck palette, blocks redesign, and Liquid Metal/Helix/OG work. Repo is **public**.
+- Working tree on `main`: uncommitted non-stadium cleanup (dead source/assets/legacy scripts, unused dependencies, stale env/ignore lines); recent commits include the 8 perf commits (preview playback gating, static docs OG cards, lazy block code, cached highlighting, preview/footprint audits and cache budgets), the csv-data merge, Docs Sidebar block, Contentful preview-video wiring, Focus Deck palette, blocks redesign, and Liquid Metal/Helix/OG work. Repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
+
+- **Non-stadium cleanup — 2026-12-30 — DONE / validated; uncommitted.**
+  - User authorized deleting all non-useful files except anything stadium-related. Preserved branches `feat/stadium-seat-explorer`, `stadium-component`, `stadium-seat-explorer` (`73b82656`), `tmp/stadium-seat-explorer/`, and all 33 `tmp/stadium-*` entries.
+  - Deleted 61 tracked files: 38 unreferenced source files, 12 orphan public assets (3 water-reflection images, `logo/davinci-logo.svg`, 8 unused preview stills), 8 obsolete upload/record/check scripts, `temporary/` (`HOW_TO_UPLOAD.md`, `.gitkeep`), and `output/pdf/davinciui-design-system-industry-standard-preview.pdf`.
+  - Removed unused dependencies (`contentful-management`; `@paper-design/shaders-react`; `@tanstack/react-table`; `@tanstack/react-virtual`; `@react-three/drei`; `@react-three/fiber`; `opentype.js`; `@types/opentype.js`; `@turbo/gen`), dropped `recompress:previews` and R2 env/ignore leftovers, refreshed `pnpm-lock.yaml`.
+  - Deleted ignored local junk: all non-stadium `tmp/*`, `.turbo`, `apps/web/.next`, `.vercel/output` (kept `.vercel/project.json`/README), `.DS_Store`, `library-read-*`.
+  - Preserved intentionally hidden components/docs/previews, active local demo/e2e videos, registry/JSON assets, `framer/`, docs, Fonts/OFL, and all stadium work.
+  - Validated: `pnpm --filter web typecheck` (132 docs + 132 experience routes), `pnpm validate:registry` (173/143), `pnpm validate:docs` (143 pages), `pnpm --filter web build` (930 static pages), `git diff --check`. Reverted build churn in `apps/web/next-env.d.ts`; removed `.next`/`.turbo` again after build.
 
 - **Commit csv-data merge follow-up + 8 performance commits — 2026-12-30 — DONE; pushed.**
   - Merged `csv-data` (bringing `csv-data-pro` and `dataflow-table` blocks) in `eeae06e1`; regenerated `block-index.tsx` via `pnpm registry:blocks` and verified `validate:registry`, `validate:docs`, web typecheck.
