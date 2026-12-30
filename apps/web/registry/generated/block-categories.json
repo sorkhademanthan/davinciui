@@ -20,6 +20,11 @@
     "description": "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers."
   },
   {
+    "name": "integrations",
+    "title": "Integrations",
+    "description": "Connected ecosystem sections that present the tools and services a product works with."
+  },
+  {
     "name": "footer",
     "title": "Footer",
     "description": "Structured footers for navigation, product resources, company details, and legal links."

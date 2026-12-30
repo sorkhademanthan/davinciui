@@ -5,6 +5,20 @@ import {
   FooterWordmark,
 } from "@/registry/blocks/wordmark-footer/wordmark-footer";
 import { OrbitDashboard } from "@/registry/blocks/product-tour-01/orbit-dashboard";
+import {
+  AirtableLogo,
+  AsanaLogo,
+  DiscordLogo,
+  DropboxLogo,
+  FigmaLogo,
+  FramerLogo,
+  GoogleDriveLogo,
+  NotionLogo,
+  StripeLogo,
+  SupabaseLogo,
+  VercelLogo,
+  WebflowLogo,
+} from "@/registry/blocks/integrations-01/logos";
 import { PricingCover } from "./pricing-cover";
 import { ComponentStack, LeafMark } from "@/registry/blocks/docs-sidebar/docs-sidebar";
 import {
@@ -237,6 +251,58 @@ function WordmarkFooterCover() {
   );
 }
 
+const integrationCoverLogos = [
+  NotionLogo,
+  FigmaLogo,
+  VercelLogo,
+  StripeLogo,
+  DropboxLogo,
+  SupabaseLogo,
+  FramerLogo,
+  DiscordLogo,
+  GoogleDriveLogo,
+  WebflowLogo,
+  AirtableLogo,
+  AsanaLogo,
+] as const;
+
+function IntegrationsCover() {
+  return (
+    <div className="size-full overflow-hidden bg-[#f6f6f7] p-[3.4cqw] text-[#171717] dark:bg-[#101011] dark:text-[#f5f5f5]">
+      <div className="flex items-start justify-between gap-[3cqw]">
+        <div className="min-w-0">
+          <div className="inline-flex rounded-[.35cqw] bg-black/[0.055] px-[.8cqw] py-[.45cqw] font-mono text-[.85cqw] leading-none font-medium tracking-[.12em] text-black/55 dark:bg-white/[0.08] dark:text-white/60">
+            CONNECTED ECOSYSTEM
+          </div>
+          <div className="mt-[1.1cqw] text-[4.2cqw] leading-[1.08] font-medium tracking-[-.035em]">
+            Better together.
+          </div>
+        </div>
+        <p className="max-w-[26cqw] text-right text-[1.12cqw] leading-[1.65] text-black/55 dark:text-white/55">
+          Connect the tools you love. Build the workflow that works for you.
+        </p>
+      </div>
+      <div className="mt-[2.8cqw] grid grid-cols-4 gap-[.9cqw]">
+        {integrationCoverLogos.map((Logo, index) => (
+          <div
+            key={index}
+            className="flex h-[7.2cqw] items-center justify-center rounded-[.8cqw] border border-black/[0.08] bg-white px-[1.3cqw] dark:border-white/[0.1] dark:bg-[#151517]"
+          >
+            <span className="flex h-[2.5cqw] w-full items-center justify-center [&_.logo-plate]:hidden [&_svg]:h-full [&_svg]:w-full">
+              <Logo />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-[2.8cqw] flex justify-center">
+        <span className="inline-flex h-[2.9cqw] items-center rounded-[.6cqw] border border-black/20 px-[1.5cqw] font-mono text-[.85cqw] tracking-[.08em] uppercase dark:border-white/25">
+          View all integrations
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function DocsSidebarCover() {
   const intro = sidebarSections[0]!.items[0]!;
   return (
@@ -343,4 +409,5 @@ export const covers = {
   "pricing-02": () => <PricingCover billing />,
   "focus-deck": FocusDeckCover,
   "docs-sidebar": DocsSidebarCover,
+  "integrations-01": IntegrationsCover,
 } satisfies Record<BlockIndexName, React.ComponentType>;

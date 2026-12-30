@@ -723,6 +723,10 @@
       "type": "registry:block"
     },
     {
+      "name": "integrations-01",
+      "type": "registry:block"
+    },
+    {
       "name": "alpine-footer",
       "type": "registry:block"
     },

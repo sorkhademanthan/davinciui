@@ -26,6 +26,12 @@ export const blockCategories = [
       "Documentation sidebars with grouped navigation, nested pages, search and responsive drawers.",
   },
   {
+    name: "integrations",
+    title: "Integrations",
+    description:
+      "Connected ecosystem sections that present the tools and services a product works with.",
+  },
+  {
     name: "footer",
     title: "Footer",
     description:
@@ -239,6 +245,30 @@ export const blocks = [
     meta: {
       createdAt: "2026-12-29",
       previewClassName: "flex h-[min(720px,100dvh)] flex-col",
+    },
+  },
+  {
+    name: "integrations-01",
+    title: "Connected Ecosystem",
+    description:
+      "A calm integrations section with an editorial header, a twelve-logo grid and a centered call to action.",
+    type: "registry:block",
+    categories: ["integrations"],
+    files: [
+      {
+        path: "blocks/integrations-01/integrations-01.tsx",
+        target: "@components/integrations-01/integrations-01.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/integrations-01/logos.tsx",
+        target: "@components/integrations-01/logos.tsx",
+        type: "registry:lib",
+      },
+    ],
+    dependencies: [],
+    meta: {
+      createdAt: "2026-12-30",
     },
   },
   {

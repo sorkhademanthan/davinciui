@@ -570,4 +570,59 @@ export function DocumentationShell() {
     accessibility:
       "The sidebar is a labelled navigation landmark with a separate breadcrumb landmark in the reading pane. The active page uses aria-current, while expandable groups expose aria-expanded and aria-controls and remove collapsed children from the tab order. Search behaves as a modal dialog with a listbox of options, arrow-key selection, Escape to close and focus returned to the trigger. Focus outlines stay visible on every control, and scrolling switches to an instant jump when reduced motion is requested.",
   },
+  "integrations-01": {
+    component: "Integrations01",
+    features: [
+      "A compact integrations section with an eyebrow, balanced two-column header, twelve logo cards and one centered call to action.",
+      "Every brand is an inline SVG with its own accessible name, so the grid stays sharp without remote image requests or layout shift.",
+      "Switch the whole grid to a restrained monochrome treatment with variant set to monochrome. Brand colors remain the default.",
+      "Cards become links only when an item includes an href. Pass onCtaClick for a button or set showCta to false to remove the footer action.",
+      "The layout moves from four columns to three on tablets and two on phones, with comfortable spacing down to narrow screens.",
+      "Both themes use semantic background, foreground and border tokens. Caption text and borders adapt without changing the structure.",
+    ],
+    usage:
+      "Drop Integrations01 into a full-width page section. The default arrangement ships with twelve ready-to-use brand marks and neutral copy that you can replace in one pass. Import defaultIntegrations when you want to extend the list with your own tools.",
+    customization:
+      "Pass integrations to choose names, logos, optional darkLogo artwork and optional href destinations. Each item needs a stable id, a name for assistive technology and a logo element. Set variant to monochrome when brand color would compete with the surrounding page, or edit title, description, eyebrow, ctaLabel, ctaHref and onCtaClick for your own message. The section uses bg-background, text-foreground, border-line and muted utilities, so theme tokens or className overrides restyle it without touching the grid.",
+    example: `import {
+  Integrations01,
+  defaultIntegrations,
+} from "@/components/integrations-01/integrations-01"
+
+export function IntegrationsSection() {
+  return (
+    <Integrations01
+      eyebrow="CONNECTED ECOSYSTEM"
+      title="Better together."
+      description="Connect the tools you love. Build the workflow that works for you."
+      integrations={defaultIntegrations}
+      ctaLabel="View all integrations"
+      ctaHref="/integrations"
+      variant="default"
+    />
+  )
+}`,
+    props: [
+      ["eyebrow", "CONNECTED ECOSYSTEM", "Short uppercase label shown above the heading."],
+      ["title", "Better together.", "Section heading and accessible name of the region."],
+      [
+        "description",
+        "Connect the tools you love. Build the workflow that works for you.",
+        "Supporting sentence shown beside the title on desktop and below it on smaller screens.",
+      ],
+      [
+        "integrations",
+        "defaultIntegrations",
+        "Array of { id, name, logo, darkLogo?, href? }. Supply darkLogo when the light logo loses contrast in dark mode.",
+      ],
+      ["ctaLabel", "View all integrations", "Label for the centered footer action."],
+      ["ctaHref", "#integrations", "Destination for the footer action. Set to an empty string to render a button or static label instead."],
+      ["onCtaClick", "—", "Called when the footer action is activated. Also enables a button when ctaHref is empty."],
+      ["showCta", "true", "Show or hide the centered footer action."],
+      ["variant", "default", "Use default for official brand colors or monochrome for a neutral single-color grid."],
+      ["className", "—", "Additional classes for the outer section, such as custom spacing."],
+    ],
+    accessibility:
+      "The section is labelled by its visible heading. Brand marks are decorative SVGs paired with screen-reader-only names, and every card carrying an href is a keyboard-accessible link with a visible focus ring. Static cards are not focusable. The footer action is a real link or button, and color is never the only way to identify an integration.",
+  },
 } satisfies Record<BlockIndexName, Guide>;

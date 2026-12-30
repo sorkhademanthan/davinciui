@@ -4,6 +4,7 @@ import { PreviewThemeProvider } from "@/components/blocks/preview-theme-provider
 import type { BlockRegistryItem } from "@/lib/blocks/types"
 import { cn } from "@/lib/utils"
 import { BlockDemo } from "@/components/blocks/block-demo"
+import { IntegrationsPreview } from "@/components/blocks/integrations-preview"
 import { getBlockCategoryHref } from "@/lib/blocks/registry"
 import { blockIndex, type BlockIndexName } from "@/registry/generated/block-index"
 
@@ -35,7 +36,11 @@ export default async function BlockPreviewPage({
           item.meta?.previewClassName
         )}
       >
-        <BlockDemo name={name as BlockIndexName} detailPath={getBlockCategoryHref(item)} />
+        {name === "integrations-01" ? (
+          <IntegrationsPreview readQuery />
+        ) : (
+          <BlockDemo name={name as BlockIndexName} detailPath={getBlockCategoryHref(item)} />
+        )}
       </main>
     </PreviewThemeProvider>
   )

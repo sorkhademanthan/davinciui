@@ -43,6 +43,14 @@ const sizeIcons = {
 const viewerToolbarRail = "relative mx-auto w-full max-w-[1360px]";
 const viewerBodyRail = "relative mx-auto w-full max-w-[1360px]";
 
+const IntegrationsPreview = React.lazy(() =>
+  import("./integrations-preview").then((module) => ({
+    default: module.IntegrationsPreview,
+  })),
+);
+
+type BlockVariant = "default" | "monochrome";
+
 function copyText(text: string) {
   return navigator.clipboard.writeText(text);
 }
@@ -174,6 +182,7 @@ export function BlockViewer({
 }) {
   const [view, setView] = React.useState<View>("preview");
   const [size, setSize] = React.useState<Size>("desktop");
+  const [variant, setVariant] = React.useState<BlockVariant>("default");
   const [previewKey, setPreviewKey] = React.useState(0);
   const [activeFile, setActiveFile] = React.useState(item.files?.[0]?.target ?? "");
   const [highlightedFiles, setHighlightedFiles] = React.useState<HighlightedBlockFile[] | null>(null);
@@ -202,7 +211,9 @@ export function BlockViewer({
   const activeFileName = file ? getFileName(file.target) : "";
   const activeFileFolder = file ? getFileFolder(file.target) : "";
   const installCommand = `pnpm dlx shadcn@latest add ${absoluteUrl(`/r/${item.name}.json`)}`;
-  const previewUrl = `/preview/${item.name}`;
+  const hasVariants = item.name === "integrations-01";
+  const monochrome = hasVariants && variant === "monochrome";
+  const previewUrl = `/preview/${item.name}${monochrome ? "?variant=monochrome" : ""}`;
 
   return (
     <>
@@ -222,6 +233,21 @@ export function BlockViewer({
                 ]}
                 onValueChange={(value) => value === "code" ? openCode() : setView("preview")}
               />
+
+              {hasVariants ? (
+                <SegmentedControl
+                  ariaLabel="Preview variant"
+                  value={variant}
+                  items={[
+                    { value: "default", label: "Default" },
+                    { value: "monochrome", label: "Monochrome" },
+                  ]}
+                  onValueChange={(value) => {
+                    setView("preview");
+                    setVariant(value as BlockVariant);
+                  }}
+                />
+              ) : null}
 
               <div className="ml-auto flex min-w-0 flex-wrap items-center gap-2">
                 <div className="ml-auto flex h-8 items-center rounded-md border border-line bg-background p-0.5">
@@ -315,7 +341,13 @@ export function BlockViewer({
                       document.getElementById("preview")?.scrollIntoView();
                     }}
                   >
-                    {children}
+                    {monochrome ? (
+                      <React.Suspense fallback={<div className="min-h-[520px]" />}>
+                        <IntegrationsPreview variant="monochrome" />
+                      </React.Suspense>
+                    ) : (
+                      children
+                    )}
                   </div>
                 </div>
               </div>
@@ -470,21 +502,28 @@ function FileTreeNode({
 }
 
 function SegmentedControl({
+  ariaLabel,
   value,
   items,
   onValueChange,
 }: {
+  ariaLabel?: string;
   value: string;
   items: Array<{ value: string; label: string }>;
   onValueChange: (value: string) => void;
 }) {
   return (
-    <div className="flex h-8 items-center gap-0.5 rounded-md border border-line bg-muted/35 p-0.5">
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="flex h-8 items-center gap-0.5 rounded-md border border-line bg-muted/35 p-0.5"
+    >
       {items.map((item) => {
         return (
           <button
             key={item.value}
             type="button"
+            aria-pressed={value === item.value}
             className={cn(
               "inline-flex h-6 items-center justify-center rounded-sm px-2.5 text-sm font-medium text-muted-foreground transition-[color,background-color,box-shadow] hover:text-foreground",
               value === item.value &&

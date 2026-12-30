@@ -12,8 +12,9 @@ import Block3 from "@/registry/blocks/dataflow-table/dataflow-table"
 import Block4 from "@/registry/blocks/csv-data-pro/csv-data-pro"
 import Block5 from "@/registry/blocks/focus-deck/focus-deck"
 import Block6 from "@/registry/blocks/docs-sidebar/docs-sidebar"
-import Block7 from "@/registry/blocks/alpine-footer/alpine-footer"
-import Block8 from "@/registry/blocks/wordmark-footer/wordmark-footer"
+import Block7 from "@/registry/blocks/integrations-01/integrations-01"
+import Block8 from "@/registry/blocks/alpine-footer/alpine-footer"
+import Block9 from "@/registry/blocks/wordmark-footer/wordmark-footer"
 
 export const blockIndex = {
   "product-tour-01": {
@@ -44,13 +45,17 @@ export const blockIndex = {
     ...blocks[6]!,
     component: Block6,
   },
-  "alpine-footer": {
+  "integrations-01": {
     ...blocks[7]!,
     component: Block7,
   },
-  "wordmark-footer": {
+  "alpine-footer": {
     ...blocks[8]!,
     component: Block8,
+  },
+  "wordmark-footer": {
+    ...blocks[9]!,
+    component: Block9,
   },
 } as const satisfies Record<
   string,
