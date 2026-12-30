@@ -16,14 +16,21 @@
 
 - Project: DavinciUI monorepo (Next.js app `apps/web`, component lib `packages/ui`, registry in `apps/web/registry/index.ts` + `apps/web/public/r/*`).
 - Branch: `main`
-- HEAD: `main` — csv-data merge `eeae06e1` (adds `csv-data-pro` + `dataflow-table` blocks; 9 blocks total) plus 8 follow-up performance/release commits (2026-12-30, pushed).
-- Working tree on `main`: uncommitted non-stadium cleanup (dead source/assets/legacy scripts, unused dependencies, stale env/ignore lines); recent commits include the 8 perf commits (preview playback gating, static docs OG cards, lazy block code, cached highlighting, preview/footprint audits and cache budgets), the csv-data merge, Docs Sidebar block, Contentful preview-video wiring, Focus Deck palette, blocks redesign, and Liquid Metal/Helix/OG work. Repo is **public**.
+- HEAD: `main` — `3f8e9816` (non-stadium cleanup committed and pushed, 5 commits `124bc518..3f8e9816`).
+- Working tree on `main`: uncommitted block ordering change (registry/source + generated block registry artifacts only); repo is **public**.
 - Package manager: pnpm (`packageManager: pnpm@10.4.1`); stale `bun.lock` was removed in Day 1.
 - Local artifacts: `tmp/` is gitignored (preview screenshots/logs); `.next/` gitignored.
 
 ## Active task
 
-- **Non-stadium cleanup — 2026-12-30 — DONE / validated; uncommitted.**
+- **Reorder blocks catalog — 2026-12-30 — DONE locally / validated; uncommitted.**
+  - User asked for Product Tour at the top, then pricing, Dataflow Table, CSV Data Pro, Docs Sidebar, and Alpine/Wordmark Footers at the bottom. Focus Deck was not named; placed it with the other Dashboards blocks after CSV Data Pro and before Docs Sidebar.
+  - `apps/web/registry/blocks/_registry.ts`: reordered `blocks` explicitly to `product-tour-01`, `pricing-01`, `pricing-02`, `dataflow-table`, `csv-data-pro`, `focus-deck`, `docs-sidebar`, `alpine-footer`, `wordmark-footer`; reordered active `blockCategories` to `product-tours`, `pricing`, `dashboards`, `sidebar`, `footer` (unused categories retained after them).
+  - `apps/web/lib/blocks/registry.ts`: `getAllBlocks()` now preserves registry order instead of sorting by `meta.createdAt` descending.
+  - Ran `pnpm registry:blocks`; regenerated `apps/web/registry/generated/{blocks.json,block-categories.json,block-index.tsx}`, `apps/web/registry/blocks/registry.json`, `apps/web/public/r/registry.json`.
+  - Verified: `/blocks` server HTML card order is Product Tour, Pricing 01, Pricing 02, Dataflow Table, CSV Data Pro, Focus Deck, Docs Sidebar, Alpine Footer, Wordmark Footer; category nav order is All blocks, Product Tours, Pricing, Dashboards, Sidebar, Footer. `pnpm --filter web typecheck`, `pnpm validate:registry` (173/143), `pnpm validate:docs` (143 pages), targeted ESLint, and `git diff --check` pass. Not committed or pushed.
+
+- **Non-stadium cleanup — 2026-12-30 — DONE / committed and pushed (`124bc518..3f8e9816`).**
   - User authorized deleting all non-useful files except anything stadium-related. Preserved branches `feat/stadium-seat-explorer`, `stadium-component`, `stadium-seat-explorer` (`73b82656`), `tmp/stadium-seat-explorer/`, and all 33 `tmp/stadium-*` entries.
   - Deleted 61 tracked files: 38 unreferenced source files, 12 orphan public assets (3 water-reflection images, `logo/davinci-logo.svg`, 8 unused preview stills), 8 obsolete upload/record/check scripts, `temporary/` (`HOW_TO_UPLOAD.md`, `.gitkeep`), and `output/pdf/davinciui-design-system-industry-standard-preview.pdf`.
   - Removed unused dependencies (`contentful-management`; `@paper-design/shaders-react`; `@tanstack/react-table`; `@tanstack/react-virtual`; `@react-three/drei`; `@react-three/fiber`; `opentype.js`; `@types/opentype.js`; `@turbo/gen`), dropped `recompress:previews` and R2 env/ignore leftovers, refreshed `pnpm-lock.yaml`.
