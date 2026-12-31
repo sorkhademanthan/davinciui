@@ -67,3 +67,21 @@ On each actual device open the benchmark route on a reachable test deployment (o
 Verified live 90% → 50% → zero crowd occupancy, zero occupied batches when empty, night → daylight shadow size 1,024 and all 22 players retained. Pure tests exercise all 89,664 shuffled ranks at every occupancy level, compact seat ray picking from both sides, HDR radiance and half-float textures, percentile and mocked GPU query lifecycle. Expanded headless harness has new regression cases; targeted scenarios were exercised directly in the live browser. Audio untouched and silent.
 
 Final verification: web TypeScript, targeted UI/web ESLint, pure regression tests, docs/registry validators (164 items / 140 documented slugs), public asset budget (1.5 MB), exact registry-source parity, and full Next.js webpack production build (713 static pages) passed. Default night demo restored with sound off. No commit, merge, push or deployment.
+
+## Supplied-recording soundscape — 30 December 2026
+
+Four recordings supplied by the project owner are in the ignored `tmp/audio/` directory. `python3 scripts/prepare-stadium-audio.py` reproduces the derived files in `tmp/audio/optimized/` using FFmpeg and FFprobe; originals are unchanged. No recording is fetched from a third party or shipped in the registry/public assets.
+
+| Layer | Source | Original bytes | Optimized bytes | Duration |
+|---|---|---:|---:|---:|
+| Crowd | itmightgetloud / Philipp Feit, Sound of Sankt Pauli, Freesound 829453 | 18,164,920 | 460,635 | 57.50s |
+| Drums | Felix Blume, soccer fans in a small stadium in Chile, Freesound 500250 | 63,855,748 | 348,621 | 43.50s |
+| Goal | jordiroquer, Barça goal 04 2006, Freesound 148153 | 595,208 | 184,573 | 23.00s |
+| Anthem | User-provided Cant del Barça crowd recording (Camp Nou, 2022) | 729,693 | 462,674 | 46.18s |
+| Total | | 83,345,569 | 1,456,503 | |
+
+98.25% byte reduction, stereo MP3 at 64kbps (anthem 80kbps). Crowd and drums are trimmed and wrap-crossfaded over 1.5 seconds; goal fades out over 1.5 seconds, anthem keeps its full supplied duration. Normalization targets -22 LUFS for beds, -18 for goal and -19 for anthem, with -2 dB true-peak target prior to encoding. Sources: [crowd](https://freesound.org/people/itmightgetloud/sounds/829453/), [drums](https://freesound.org/people/felix.blume/sounds/500250/), [goal (CC BY 4.0 attribution)](https://freesound.org/people/jordiroquer/sounds/148153/) ([license](https://creativecommons.org/licenses/by/4.0/)). Crowd/drums are illustrative recordings from other venues. No redistribution clearance is assumed for incidental songs or the anthem; preserve attribution and obtain the relevant rights before public inclusion.
+
+Development-only endpoint resolves the four exact track names with a loopback-host check, a per-file size cap, range responses and no-store caching. For private preview bind the dev server to localhost: `WATCHPACK_POLLING=true pnpm --filter web dev --hostname 127.0.0.1`. In production the endpoint returns 404 and the default demo has no bundled recordings. The component accepts an optional same-origin `audioSoundscape` prop for licensed assets and retains `audioSrc` and local-file upload. Explicit Play starts crowd/drums and a one-shot anthem. Cues duck beds; goal ducks anthem; occupancy affects level; sound pauses when hidden. Replay anthem/goal manually, or change `goalEventId` from actual host goal events. The existing illustrative passing animation does not emit a scored-goal event.
+
+Verification: all architecture and mocked audio tests passed (including no autoplay, headroom, repeat, cue ducking, occupancy, same-origin validation, teardown); targeted ESLint, docs/registry validation, public asset budget and exact installable-source parity passed. Local HTTP: 200, valid range 206 and unknown track 404. Live browser: default Sound off with all four recordings available, deliberate Play reached Matchday sound on, Replay anthem enabled, goal reaction reached Replay goal, drums toggled, Pause restored sound off. Subjective listening/mix approval and true mobile-browser playback remain pending. No production build, commit, push or deployment in this pass.

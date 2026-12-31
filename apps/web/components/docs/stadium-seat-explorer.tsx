@@ -83,6 +83,18 @@ export async function StadiumSeatExplorerDocs() {
             "Optional authorized same-origin recording URL and display label. No audio is bundled or loaded before Play. External origins are rejected.",
         },
         {
+          name: "audioSoundscape",
+          type: "{ crowd: string; drums?: string; goal?: string; anthem?: string }",
+          description:
+            "Optional authorized same-origin layered recordings. Explicit Play starts crowd/drums and an optional one-shot anthem; cues can be replayed independently. Crowd occupancy scales volume and cues duck the beds. audioSrc or a user upload takes precedence. No recordings are bundled.",
+        },
+        {
+          name: "goalEventId",
+          type: "string | number",
+          description:
+            "Change this ID when the host reports a goal to trigger the goal reaction while the soundscape is playing. The built-in passing animation does not generate goals.",
+        },
+        {
           name: "allowAudioUpload",
           type: "boolean",
           description:
@@ -92,7 +104,7 @@ export async function StadiumSeatExplorerDocs() {
           name: "playerAsset / onPlayerAssetStatusChange",
           type: "string / (status) => void",
           description:
-            "Optional same-origin skinned GLB implementing the published Davinci football v1 rig. Existing match paths drive all 22 characters; invalid assets retain the procedural players. See the character=rig demo.",
+            "Optional same-origin skinned GLB implementing the published Davinci football v1 rig. Existing match paths drive all 22 characters; the original v2 asset uses distance-based skinned/instanced LOD, while custom compatible rigs retain their authored appearance. Invalid assets retain the procedural players. See the character=rig demo and player-portrait inspection.",
         },
         {
           name: "audioSpatial",
@@ -104,7 +116,7 @@ export async function StadiumSeatExplorerDocs() {
           name: "architectureAssets",
           type: "{ canopy?: string; facade?: string }",
           description:
-            "Optional same-origin, self-contained static GLBs aligned to the existing pitch-centred metre coordinates (+Y up, +X along pitch length). Canopy replaces cladding surfaces; façade replaces external glazing/frames. The seat map, camera, fixtures, terraces and lighting stay procedural. Meshopt or uncompressed GLBs are supported; each invalid or failed model retains the procedural shell. Omit for the default venue. See model=detail for original PBR shells, or model=sample for small QA assets.",
+            "Optional same-origin, self-contained static GLBs aligned to the existing pitch-centred metre coordinates (+Y up, +X along pitch length). Canopy replaces the shaped membrane and rigid cladding skins (including their soffits), not the permanent cable net, compression/tension rings, support columns or anchor hardware; façade replaces external glazing/frames. The seat map, camera, tier nosings, recessed hospitality bays, aisle reveals, open terrace railings, fixtures and lighting remain procedural. The original detailed façade uses the same sloped upper glazing as the fallback. Meshopt or uncompressed GLBs are supported; each invalid or failed model retains the procedural shell. Omit for the default venue. See model=detail for original PBR shells, or model=sample for small QA assets.",
         },
         {
           name: "onArchitectureStatusChange",
@@ -116,13 +128,13 @@ export async function StadiumSeatExplorerDocs() {
           name: "appearance",
           type: '"daylight" | "clay"',
           description:
-            "Daylight (default) uses procedural turf, colored seats, glazing and sunlight shadows. Clay exposes the same calibrated geometry in a neutral palette.",
+            "Daylight (default) uses original PBR fabric, concrete, steel, glazing and turf textures with HDR lighting and approximate diffuse fabric light transmission. Clay exposes the same calibrated geometry in a neutral palette. This is illustrative real-time shading, not measured venue photometry.",
         },
         {
           name: "initialEnvironment",
           type: '"daylight" | "sunset" | "night"',
           description:
-            "Initial lighting preset (daylight by default). The Atmosphere menu switches presets without changing seat selection.",
+            "Initial lighting preset (daylight by default). The Atmosphere menu switches sun, sky, membrane transmission, floodlights and window radiance without changing seat selection.",
         },
         {
           name: "initialCrowdDensity",
@@ -138,9 +150,9 @@ export async function StadiumSeatExplorerDocs() {
         },
         {
           name: "inspectionView",
-          type: '"plan" | "exterior" | "middle-tribuna" | "lower-goal" | "upper-corner" | "upper-goal" | "player-detail" | "crowd-detail"',
+          type: '"plan" | "exterior" | "middle-tribuna" | "lower-goal" | "upper-corner" | "upper-goal" | "roof-underside" | "roof-structure" | "player-detail" | "crowd-detail" | "player-portrait" | "crowd-portrait"',
           description:
-            "Optional fixed review camera. Player-detail frames a generic footballer at pitch level; omit for normal interactive mode.",
+            "Optional fixed review camera. Roof-underside looks up from the stands; roof-structure hides only canopy skins to expose the cable net and fittings, even with an optional GLB. Player-detail frames a generic footballer at pitch level; player-portrait and crowd-portrait review close-up human materials, hair and face detail. Omit for normal interactive mode.",
         },
         {
           name: "maxPixelRatio",
@@ -171,6 +183,18 @@ export async function StadiumSeatExplorerDocs() {
           type: "boolean",
           description:
             "Skip WebGL entirely with a schematic static view while retaining seat selection and local confirmation. Defaults to false.",
+        },
+        {
+          name: "pitchside",
+          type: "boolean",
+          description:
+            "Enable first-person navigation on the modeled touchlines with movement controls and dugout viewpoints. Defaults to false. This is an illustrative walkable apron, not an official venue access map.",
+        },
+        {
+          name: "experienceLink",
+          type: "{ href: string; label: string }",
+          description:
+            "Optional host-provided navigation link to switch experience routes.",
         },
         {
           name: "initialSeat / initialStage",
