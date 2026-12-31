@@ -15,8 +15,8 @@ const source =
   readFileSync(sourcePath, "utf8") +
   `
 export { ARCHITECTURE, TIER_LIST, SECTORS, TAU, bowlPoint, roofPoint, roofSurface,
-  roofRing, seatPoint, seatTheta, outwardNormal, tierBack, decodeSeatInstance,
-  createDeckGeometry, standIndexForSection, createSeatShellGeometry, createSolarGeometry, seatInstanceId, spectatorOrder, normalizeCrowdDensity, EXTERIOR_GLASS_BANDS, joinSpectatorParts, sampleMatchFrame, MATCH_SEQUENCE, MATCH_SEGMENT_SECONDS, clampCameraOffsets, offsetDirection, cameraSelectionChanged, nearbyRows, nearbySeatKey, qualityProfile, seatEyePoint, makeSeatTravel, travelDuration, sectionDistance, validSeat, initialSelection, unavailableSeatIds, mergeAisleGeometry, slowFrameSample, playerProfile, playerMotion, playerLegPose, recordingUrl, normalizeAudioVolume, createRecordingPlayer, architectureAssetUrl, validateArchitectureGlb, validateArchitectureModel, disposeArchitectureModel, createBandGeometry, supporterGesture, supporterArmPose, playerArmPose, footballRigBindPose, footballRigPose, stadiumAcousticPerspective, createCompactSeatGeometry, partitionSpectatorRanks, occupiedChunkCount, STADIUM_LIGHTING, stadiumSkyRadiance, createStadiumEnvironment, percentile, createStadiumPerformanceMonitor };
+  roofRing, ROOF_BAYS, ROOF_DETAIL, roofBayPoint, createRoofPanelGeometry, roofChordProfile, roofCompressionProfile, createRoofSectionGeometry, roofCablePoint, createRoofMembers, seatPoint, seatTheta, outwardNormal, tierBack, decodeSeatInstance,
+  createDeckGeometry, standIndexForSection, createSeatShellGeometry, createSolarGeometry, seatInstanceId, spectatorOrder, normalizeCrowdDensity, EXTERIOR_GLASS_BANDS, EXTERIOR_TERRACES, HOSPITALITY_LEVELS, glassDepthAt, createGlazingBandGeometry, createProfileSweepGeometry, tierLipProfile, terraceEdgeProfile, createInsetBayGeometry, portalOpening, createPortalRevealGeometry, joinSpectatorParts, sampleMatchFrame, MATCH_SEQUENCE, MATCH_SEGMENT_SECONDS, clampCameraOffsets, offsetDirection, cameraSelectionChanged, nearbyRows, nearbySeatKey, qualityProfile, seatEyePoint, makeSeatTravel, travelDuration, sectionDistance, validSeat, initialSelection, unavailableSeatIds, mergeAisleGeometry, slowFrameSample, playerProfile, playerMotion, playerLegPose, recordingUrl, normalizeAudioVolume, createRecordingPlayer, createStadiumSoundscape, stadiumSoundscapeLevels, architectureAssetUrl, validateArchitectureGlb, validateArchitectureModel, disposeArchitectureModel, createBandGeometry, supporterGesture, supporterArmPose, playerArmPose, footballRigBindPose, footballRigPose, stadiumAcousticPerspective, createCompactSeatGeometry, partitionSpectatorRanks, occupiedChunkCount, STADIUM_LIGHTING, createStadiumSurfacePixels, createHumanHeadGeometry, createHumanFaceGeometry, createHumanHairGeometry, createHumanEarGeometry, createCrowdHead, createCrowdSilhouette, createRelaxedHandGeometry, createHumanShoeGeometry, supporterAppearance, shouldRenderDetailedFootballer, stadiumMembraneMask, FABRIC_TRANSMISSION, stadiumSkyRadiance, createStadiumEnvironment, percentile, createStadiumPerformanceMonitor, createStadiumAssetCache, embeddedImageDimensions, stadiumMatchEnergy };
 `;
 const output = ts.transpileModule(source, {
   compilerOptions: {
@@ -39,6 +39,8 @@ const byRing = [];
 let seatId = 0;
 let minimumClearance = Infinity;
 let minimumRoofMargin = Infinity;
+let minimumM112Clearance = Infinity;
+const seatCoordinateHash = createHash("sha256");
 for (const tier of tiers) {
   let minSpacing = Infinity,
     maxSpacing = -Infinity;
@@ -48,7 +50,7 @@ for (const tier of tiers) {
     for (const band of g.EXTERIOR_GLASS_BANDS) {
       if (y <= band.top && y + A.eyeHeight >= band.bottom) {
         assert.ok(
-          band.depth > depth + 0.45,
+          g.glassDepthAt(band, Math.max(y, band.bottom)) > depth + 0.45,
           "exterior glazing must stay behind seating and eye envelope",
         );
       }
@@ -68,6 +70,18 @@ for (const tier of tiers) {
           seat,
         });
         const point = g.seatPoint(tier.ring, section, row, seat);
+        const id = { ring: tier.ring, section, row, seat };
+        // Frozen against the pre-M11.1 geometry, including every eye point.
+        seatCoordinateHash.update(
+          [
+            g.seatInstanceId(id),
+            ...point.toArray().map((v) => v.toFixed(5)),
+            ...g
+              .seatEyePoint(id)
+              .toArray()
+              .map((v) => v.toFixed(5)),
+          ].join(",") + "\n",
+        );
         assert.ok(point.toArray().every(Number.isFinite));
         const theta = g.seatTheta(section, seat, tier.cols);
         const normal = g.outwardNormal(
@@ -103,6 +117,25 @@ for (const tier of tiers) {
           lowerCable - point.y - A.eyeHeight > 1.5,
           "clearance above seated eye",
         );
+        // Conservative vertical lower-envelope check for the new cable net,
+        // allowing for the cable radius and local hardware. Beyond the
+        // compression ring, the eave is above the seating envelope.
+        const s = T.MathUtils.clamp(
+          (t - g.ROOF_DETAIL.innerRingT) /
+            (A.roof.compressionT - g.ROOF_DETAIL.innerRingT),
+          0,
+          1,
+        );
+        const revisedCable = g.roofCablePoint(ray, s, true).y - 0.35;
+        const revisedSkin =
+          g.roofBayPoint(ray, T.MathUtils.clamp(t, 0, 1), -0.13).y - 0.2;
+        const revisedClearance =
+          Math.min(revisedCable, revisedSkin) - point.y - A.eyeHeight;
+        minimumM112Clearance = Math.min(minimumM112Clearance, revisedClearance);
+        assert.ok(
+          revisedClearance > 1.5,
+          "revised roof lower envelope above seated eye",
+        );
         if (seat > 1) {
           const prev = g.seatPoint(tier.ring, section, row, seat - 1);
           const spacing = point.distanceTo(prev);
@@ -133,6 +166,11 @@ for (const tier of tiers) {
   });
 }
 assert.equal(seatId, 89664);
+assert.equal(
+  seatCoordinateHash.digest("hex"),
+  "2b14a16f7debdae161db085d899acccabd8cdd2ad1993f6f5cd1575563d347a2",
+  "M11 must not move any seat or eye coordinates",
+);
 const order = g.spectatorOrder(seatId);
 assert.equal(order.length, seatId);
 assert.equal(new Set(order).size, seatId);
@@ -727,18 +765,29 @@ for (const file of fixtures) {
   new DataView(invalid).setUint32(0, 0, true);
   assert.throws(() => g.validateArchitectureGlb(invalid), /glTF 2.0/);
 }
-function binaryJson(json) {
+function binaryJson(
+  json,
+  binary = json.buffers?.[0]?.byteLength
+    ? Buffer.alloc(json.buffers[0].byteLength)
+    : null,
+) {
   const bytes = Buffer.from(JSON.stringify(json));
   const padded = Math.ceil(bytes.length / 4) * 4;
-  const buffer = new ArrayBuffer(20 + padded);
+  const binSize = binary ? Math.ceil(binary.length / 4) * 4 : 0;
+  const buffer = new ArrayBuffer(20 + padded + (binary ? 8 + binSize : 0));
   const view = new DataView(buffer);
   view.setUint32(0, 0x46546c67, true);
   view.setUint32(4, 2, true);
   view.setUint32(8, buffer.byteLength, true);
   view.setUint32(12, padded, true);
   view.setUint32(16, 0x4e4f534a, true);
-  new Uint8Array(buffer, 20).fill(32);
-  new Uint8Array(buffer, 20).set(bytes);
+  new Uint8Array(buffer, 20, padded).fill(32);
+  new Uint8Array(buffer, 20, padded).set(bytes);
+  if (binary) {
+    view.setUint32(20 + padded, binSize, true);
+    view.setUint32(24 + padded, 0x004e4942, true);
+    new Uint8Array(buffer, 28 + padded).set(binary);
+  }
   return buffer;
 }
 const validJson = {
@@ -765,6 +814,90 @@ for (const invalid of [
 ]) {
   assert.throws(() =>
     g.validateArchitectureGlb(binaryJson({ ...validJson, ...invalid })),
+  );
+}
+// M11.5: validate real BIN bytes and image headers before browser decode.
+{
+  const png = Buffer.alloc(33);
+  Buffer.from("89504e470d0a1a0a", "hex").copy(png);
+  png.writeUInt32BE(13, 8);
+  png.write("IHDR", 12);
+  png.writeUInt32BE(1024, 16);
+  png.writeUInt32BE(1024, 20);
+  const embedded = {
+    ...validJson,
+    buffers: [{ byteLength: png.length }],
+    bufferViews: [{ buffer: 0, byteLength: png.length }],
+    images: [{ bufferView: 0, mimeType: "image/png" }],
+  };
+  assert.doesNotThrow(() =>
+    g.validateArchitectureGlb(binaryJson(embedded, png)),
+  );
+  assert.throws(
+    () => g.validateArchitectureGlb(binaryJson(embedded, Buffer.alloc(4))),
+    /binary chunk/,
+  );
+  assert.throws(
+    () => g.validateArchitectureGlb(binaryJson(embedded, Buffer.alloc(33))),
+    /image header/,
+  );
+  png.writeUInt32BE(16000, 16);
+  assert.throws(
+    () => g.validateArchitectureGlb(binaryJson(embedded, png)),
+    /texture budget/,
+  );
+  const jpeg = Buffer.from("ffd8ffc00008080200010000", "hex");
+  assert.deepEqual(g.embeddedImageDimensions(jpeg, "image/jpeg"), [256, 512]);
+  const webp = Buffer.alloc(30);
+  webp.write("RIFF", 0);
+  webp.writeUInt32LE(22, 4);
+  webp.write("WEBPVP8X", 8);
+  webp.writeUInt32LE(10, 16);
+  webp[24] = 127;
+  webp[27] = 63;
+  assert.deepEqual(g.embeddedImageDimensions(webp, "image/webp"), [128, 64]);
+  webp[20] = 2;
+  assert.throws(
+    () => g.embeddedImageDimensions(webp, "image/webp"),
+    /image header/,
+  );
+  const cache = g.createStadiumAssetCache(16);
+  const a = new ArrayBuffer(6),
+    b = new ArrayBuffer(6),
+    c = new ArrayBuffer(6);
+  cache.put("a", a);
+  cache.put("b", b);
+  assert.equal(cache.get("a"), a);
+  cache.put("c", c);
+  assert.equal(cache.get("b"), undefined);
+  assert.equal(cache.get("a"), a);
+  cache.put("oversized", new ArrayBuffer(17));
+  assert.deepEqual(cache.stats(), { bytes: 12, hits: 2, misses: 1 });
+  cache.forget("a");
+  assert.equal(cache.stats().bytes, 6);
+  cache.clear();
+  assert.equal(cache.stats().bytes, 0);
+  let min = 1,
+    max = 0,
+    previous;
+  for (let t = 0; t < 120; t += 0.02) {
+    const frame = g.sampleMatchFrame(t);
+    const energy = g.stadiumMatchEnergy(frame);
+    assert.ok(energy >= 0 && energy <= 1);
+    if (previous !== undefined) assert.ok(Math.abs(energy - previous) < 0.12);
+    previous = energy;
+    min = Math.min(min, energy);
+    max = Math.max(max, energy);
+  }
+  assert.ok(max - min > 0.2);
+  for (let id = 0; id < 128; id++)
+    for (let side of [-1, 1]) {
+      const pose = g.supporterArmPose(id, side, 3.2, true, 1);
+      assert.ok(Math.abs(pose.shoulder.distanceTo(pose.elbow) - 0.22) < 1e-6);
+      assert.ok(Math.abs(pose.elbow.distanceTo(pose.wrist) - 0.205) < 1e-6);
+    }
+  console.log(
+    "M11.5 embedded binary and image preflight, bounded LRU and match-driven crowd checks passed.",
   );
 }
 const roofFixture = new T.Mesh(
@@ -811,6 +944,74 @@ console.log(
   "GLB URL, fixture, asset budget, calibration, pitch opening and disposal checks passed.",
 );
 
+// Shared PBR tiles and approximate optical transmission regressions.
+for (const kind of [
+  "concrete",
+  "membrane",
+  "steel",
+  "cladding",
+  "soffit",
+  "glass",
+  "solar",
+  "turf",
+  "skin",
+  "kit",
+  "hair",
+  "leather",
+  "knit",
+]) {
+  const maps = g.createStadiumSurfacePixels(kind, 64);
+  assert.deepEqual(maps, g.createStadiumSurfacePixels(kind, 64));
+  assert.equal(Boolean(maps.emissive), kind === "glass");
+  for (const data of Object.values(maps).filter(Boolean)) {
+    assert.equal(data.length, 64 * 64 * 4);
+    for (let i = 3; i < data.length; i += 4) assert.equal(data[i], 255);
+  }
+  assert.ok(new Set(maps.baseColor.filter((_, i) => i % 4 === 0)).size > 2);
+  for (let i = 0; i < maps.normal.length; i += 4) {
+    const n = Array.from(maps.normal.slice(i, i + 3), (v) => (v / 255) * 2 - 1);
+    assert.ok(Math.abs(Math.hypot(...n) - 1) < 0.012);
+    assert.ok(maps.metallicRoughness[i + 1] > 20);
+    if (
+      [
+        "concrete",
+        "membrane",
+        "turf",
+        "skin",
+        "kit",
+        "hair",
+        "leather",
+        "knit",
+      ].includes(kind)
+    )
+      assert.equal(maps.metallicRoughness[i + 2], 0);
+  }
+  if (kind === "glass") {
+    assert.equal(maps.metallicRoughness[(32 * 64 + 32) * 4 + 2], 0);
+    assert.ok(maps.metallicRoughness[(32 * 64 + 32) * 4 + 1] < 64);
+  }
+}
+assert.ok(g.FABRIC_TRANSMISSION >= 0.1 && g.FABRIC_TRANSMISSION <= 0.21);
+const sunUp = new T.Vector3(0, 1, 0);
+assert.equal(g.stadiumMembraneMask(new T.Vector3(0, 0, 0), sunUp), 0);
+assert.equal(g.stadiumMembraneMask(new T.Vector3(75, 0, 0), sunUp), 1);
+assert.equal(g.stadiumMembraneMask(new T.Vector3(110, 0, 0), sunUp), 0);
+assert.equal(g.stadiumMembraneMask(new T.Vector3(75, 60, 0), sunUp), 0);
+assert.equal(
+  g.stadiumMembraneMask(new T.Vector3(75, 0, 0), new T.Vector3(0, -1, 0)),
+  0,
+);
+for (let x = -135; x <= 135; x += 5)
+  for (let z = -120; z <= 120; z += 5) {
+    const mask = g.stadiumMembraneMask(
+      new T.Vector3(x, 2, z),
+      new T.Vector3(-1, 2, 1).normalize(),
+    );
+    assert.ok(Number.isFinite(mask) && mask >= 0 && mask <= 1);
+  }
+console.log(
+  "M11.3/M11.4: thirteen deterministic PBR surfaces; bounded membrane light mask",
+);
 const manifest = JSON.parse(
   readFileSync(resolve("apps/web/public/stadium-assets/manifest.json"), "utf8"),
 );
@@ -832,6 +1033,14 @@ for (const asset of manifest.assets) {
             Number.isInteger(image.bufferView),
         ),
     );
+    for (const material of modelJson.materials) {
+      assert.ok(material.normalTexture);
+      const role = { Membrane: "fabric", Soffit: "soffit", Glazing: "glazing" }[
+        material.name
+      ];
+      if (role) assert.equal(material.extras?.stadiumSurfaceRole, role);
+      if (role === "glazing") assert.ok(material.emissiveTexture);
+    }
     assert.ok(
       modelJson.materials.some(
         (material) => material.pbrMetallicRoughness?.baseColorTexture,
@@ -918,6 +1127,99 @@ console.log(
   `Detailed GLB manifests, PBR maps, decoded budgets; ${supporterPoses} supporter poses and ${armPoses} football arm poses passed.`,
 );
 
+// M11.4: finite original human meshes, scalp/face bounds, deterministic
+// styles and distance hysteresis (the same occupied seat IDs are unchanged).
+for (const geometry of [
+  g.createHumanHeadGeometry(40, 34),
+  g.createHumanHeadGeometry(14, 12),
+  g.createHumanFaceGeometry(16),
+  g.createHumanEarGeometry(-1),
+  g.createHumanEarGeometry(1),
+  ...Array.from({ length: 6 }, (_, style) =>
+    g.createHumanHairGeometry(style, 22, 11),
+  ),
+]) {
+  const p = geometry.getAttribute("position"),
+    n = geometry.getAttribute("normal");
+  assert.ok(p.array.every(Number.isFinite) && n.array.every(Number.isFinite));
+  assert.ok(geometry.index.count / 3 > 0 && geometry.index.count / 3 < 4000);
+  geometry.computeBoundingBox();
+  assert.ok(
+    geometry.boundingBox.min.y > 1.44 && geometry.boundingBox.max.y < 1.85,
+  );
+  assert.ok(
+    geometry.boundingBox.min.x > -0.14 && geometry.boundingBox.max.x < 0.14,
+  );
+  for (let i = 0; i < n.count; i++) {
+    const length = Math.hypot(n.getX(i), n.getY(i), n.getZ(i));
+    assert.ok(length > 0.9 && length < 1.1);
+  }
+  geometry.dispose();
+}
+// Revised crowd silhouette and shared staff anatomy remain within bounded
+// geometry budgets and provide finite normals / per-vertex colors.
+for (const [geometry, budget, colors] of [
+  [g.createCrowdSilhouette(4), 32, true],
+  [g.createCrowdSilhouette(6), 48, true],
+  [g.createCrowdHead(false), 20, true],
+  [g.createCrowdHead(true), 80, true],
+  [g.createRelaxedHandGeometry(7), 850, false],
+  [g.createHumanShoeGeometry(), 450, true],
+]) {
+  const position = geometry.getAttribute("position");
+  const normal = geometry.getAttribute("normal");
+  assert.ok(position.array.every(Number.isFinite));
+  assert.ok(normal.array.every(Number.isFinite));
+  const triangles = (geometry.index?.count ?? position.count) / 3;
+  assert.ok(
+    triangles > 0 && triangles <= budget,
+    `geometry budget: ${triangles} > ${budget}`,
+  );
+  if (colors) {
+    const color = geometry.getAttribute("color");
+    assert.equal(color.count, position.count);
+    assert.ok(color.array.every(Number.isFinite));
+  }
+  geometry.dispose();
+}
+const styles = new Set(),
+  garments = new Set();
+for (let id = 0; id < 89664; id++) {
+  const look = g.supporterAppearance(id);
+  assert.deepEqual(look, g.supporterAppearance(id));
+  assert.ok(
+    look.width >= 0.87 &&
+      look.width <= 1.11 + 1e-9 &&
+      look.height >= 0.92 &&
+      look.height <= 1.08 + 1e-9,
+  );
+  styles.add(look.hairStyle);
+  garments.add(look.garment);
+}
+assert.equal(styles.size, 6);
+assert.equal(garments.size, 6);
+for (const quality of ["high", "performance"]) {
+  const radius = quality === "high" ? 44 : 30;
+  assert.equal(
+    g.shouldRenderDetailedFootballer(radius - 0.1, quality, false),
+    true,
+  );
+  assert.equal(
+    g.shouldRenderDetailedFootballer(radius + 0.1, quality, false),
+    false,
+  );
+  assert.equal(
+    g.shouldRenderDetailedFootballer(radius + 4.9, quality, true),
+    true,
+  );
+  assert.equal(
+    g.shouldRenderDetailedFootballer(radius + 5.1, quality, true),
+    false,
+  );
+}
+console.log(
+  "M11.4: sculpted human mesh bounds/normals, six hairstyles and garments, deterministic identity, player LOD hysteresis passed.",
+);
 // Original skinned asset contract and pose lengths, including no media playback.
 const rigManifest = JSON.parse(
   readFileSync("apps/web/public/stadium-assets/player-manifest.json", "utf8"),
@@ -936,10 +1238,29 @@ const rigBinary = rigFile.buffer.slice(
 );
 g.validateArchitectureGlb(rigBinary, true);
 assert.throws(() => g.validateArchitectureGlb(rigBinary));
+const coachFile = readFileSync(
+  "apps/web/public/stadium-assets/coach-human.glb",
+);
+const coachBinary = coachFile.buffer.slice(
+  coachFile.byteOffset,
+  coachFile.byteOffset + coachFile.byteLength,
+);
+g.validateArchitectureGlb(coachBinary, "coach");
+assert.throws(() => g.validateArchitectureGlb(coachBinary));
+assert.throws(() => g.validateArchitectureGlb(coachBinary, true));
+assert.throws(() => g.validateArchitectureGlb(rigBinary, "coach"));
+
 const rigJson = JSON.parse(
   rigFile.subarray(20, 20 + rigFile.readUInt32LE(12)).toString(),
 );
 assert.equal(rigJson.skins.length, 1);
+assert.equal(rigManifest.revision, "h31-human-v4");
+assert.ok(rigManifest.triangles > 8012 && rigManifest.triangles <= 18000);
+assert.ok(
+  rigJson.nodes.some(
+    (n) => n.extras?.stadiumCharacterRevision === rigManifest.revision,
+  ),
+);
 assert.deepEqual(
   rigJson.skins[0].joints.map((i) => rigJson.nodes[i].name),
   rigManifest.joints,
@@ -1220,10 +1541,13 @@ const fakeGl = {
 };
 const fakeCanvas = { dataset: {} };
 const monitor = g.createStadiumPerformanceMonitor(
-  { getContext: () => fakeGl },
+  {
+    getContext: () => fakeGl,
+    info: { memory: { geometries: 4, textures: 7 }, programs: [1, 2] },
+  },
   fakeCanvas,
 );
-for (let i = 0; i < 200; i++) {
+for (let i = 0; i < 2000; i++) {
   const now = (i * 1000) / 30;
   monitor.before("night-high", now);
   monitor.after(now + 4, 4);
@@ -1232,11 +1556,525 @@ assert.equal(fakeCanvas.dataset.benchmarkStatus, "sampling");
 assert.equal(fakeCanvas.dataset.benchmarkFps, "30.0");
 assert.equal(fakeCanvas.dataset.benchmarkGpuP95, "12.0");
 assert.equal(fakeCanvas.dataset.benchmarkCpuP95, "4.0");
+assert.equal(fakeCanvas.dataset.benchmarkSamples, "240");
+assert.ok(Number(fakeCanvas.dataset.benchmarkTotalSamples) > 1700);
+assert.ok(Number(fakeCanvas.dataset.benchmarkElapsedSeconds) > 60);
+assert.equal(fakeCanvas.dataset.benchmarkSlowPercent, "0.0");
+assert.equal(fakeCanvas.dataset.benchmarkGeometriesBaseline, "4");
+assert.equal(fakeCanvas.dataset.benchmarkTexturesPeak, "7");
+assert.equal(fakeCanvas.dataset.benchmarkProgramsPeak, "2");
 monitor.pause();
 assert.equal(fakeCanvas.dataset.benchmarkSamples, "0");
 assert.equal(fakeCanvas.dataset.benchmarkGpuP95, undefined);
+assert.equal(fakeCanvas.dataset.benchmarkTotalSamples, undefined);
 monitor.dispose();
 assert.equal(queryId, deleted);
 console.log(
   "M10 compact seat picking, all occupancy ranks, HDR sky and GPU monitor lifecycle checks passed.",
+);
+
+// Layered soundscape contract: no requests until a gesture; beds, cues,
+// independent control, ducking, source cleanup and same-origin validation.
+const beds = g.stadiumSoundscapeLevels(1, 1, true, false, false);
+const singing = g.stadiumSoundscapeLevels(1, 1, true, true, false);
+const scoring = g.stadiumSoundscapeLevels(1, 1, true, true, true);
+assert.ok(singing.crowd < beds.crowd && scoring.drums < beds.drums);
+assert.ok(scoring.anthem < singing.anthem);
+for (const levels of [beds, singing, scoring])
+  assert.ok(Object.values(levels).reduce((a, b) => a + b, 0) <= 1);
+assert.equal(g.stadiumSoundscapeLevels(1, 0, true, true, true).goal, 0);
+assert.equal(g.stadiumSoundscapeLevels(1, 1, false, false, false).drums, 0);
+
+const mediaElements = [];
+globalThis.window = {
+  location: { href: "http://localhost:3000/demo/stadium" },
+  setTimeout,
+  clearTimeout,
+};
+globalThis.Audio = class {
+  constructor() {
+    mediaElements.push(this);
+  }
+  paused = true;
+  playCalls = 0;
+  src = "";
+  currentTime = 0;
+  volume = 0;
+  handlers = new Map();
+  addEventListener(name, handler) {
+    this.handlers.set(name, handler);
+  }
+  removeEventListener(name) {
+    this.handlers.delete(name);
+  }
+  play() {
+    this.paused = false;
+    this.playCalls++;
+    return Promise.resolve();
+  }
+  pause() {
+    this.paused = true;
+  }
+  removeAttribute() {
+    this.src = "";
+  }
+  load() {}
+};
+const statuses = [],
+  cues = [];
+assert.equal(
+  g.createStadiumSoundscape(
+    { crowd: "https://external.example/crowd.mp3" },
+    () => {},
+    () => {},
+    false,
+  ),
+  null,
+);
+const matchday = g.createStadiumSoundscape(
+  {
+    crowd: "/local/crowd.mp3",
+    drums: "/local/drums.mp3",
+    anthem: "/local/anthem.mp3",
+    goal: "/local/goal.mp3",
+  },
+  (status) => statuses.push(status),
+  (cue, status) => cues.push([cue, status]),
+  false,
+);
+assert.ok(matchday);
+assert.ok(mediaElements.every((m) => m.playCalls === 0 && m.src === ""));
+matchday.setLoop(true);
+matchday.start(0.75);
+await Promise.resolve();
+const active = mediaElements.filter((m) => m.src);
+const crowdBed = active.find((m) => m.src.endsWith("/crowd.mp3"));
+const drumBed = active.find((m) => m.src.endsWith("/drums.mp3"));
+const anthemCue = active.find((m) => m.src.endsWith("/anthem.mp3"));
+assert.equal(active.length, 3);
+assert.ok(crowdBed.loop && drumBed.loop && !anthemCue.loop);
+assert.equal(statuses.at(-1), "on");
+assert.deepEqual(cues.at(-1), ["anthem", "on"]);
+const ducked = crowdBed.volume;
+anthemCue.handlers.get("ended")();
+assert.ok(crowdBed.volume > ducked);
+matchday.playCue("goal");
+await Promise.resolve();
+const goalCue = mediaElements.find((m) => m.src.endsWith("/goal.mp3"));
+assert.ok(goalCue && !goalCue.loop);
+assert.deepEqual(cues.at(-1), ["goal", "on"]);
+matchday.setDrums(false);
+assert.ok(drumBed.paused);
+matchday.stop(true);
+assert.ok(mediaElements.every((m) => m.paused));
+assert.equal(statuses.at(-1), "off");
+matchday.dispose();
+assert.ok(mediaElements.every((m) => !m.src && m.handlers.size === 0));
+delete globalThis.Audio;
+delete globalThis.window;
+console.log(
+  "Layered audio no-autoplay, headroom, ducking, cue, occupancy, repeat, and teardown checks passed.",
+);
+
+// M11.1 architectural regression: closed bevel profiles, independent
+// panes, aperture confines, actual upper concourse recess and ray visibility.
+function checkGeometry(geometry, expectedTriangles) {
+  const pos = geometry.getAttribute("position");
+  const normals = geometry.getAttribute("normal");
+  const idx = geometry.index;
+  assert.ok(pos.array.every(Number.isFinite));
+  assert.ok(normals.array.every(Number.isFinite));
+  const n = (idx?.count ?? pos.count) / 3;
+  if (expectedTriangles !== undefined) assert.equal(n, expectedTriangles);
+  const a = new T.Vector3(),
+    b = new T.Vector3(),
+    c = new T.Vector3();
+  for (let i = 0; i < n * 3; i += 3) {
+    a.fromBufferAttribute(pos, idx ? idx.getX(i) : i);
+    b.fromBufferAttribute(pos, idx ? idx.getX(i + 1) : i + 1);
+    c.fromBufferAttribute(pos, idx ? idx.getX(i + 2) : i + 2);
+    assert.ok(
+      b.sub(a).cross(c.sub(a)).lengthSq() > 1e-12,
+      "non-degenerate architecture triangles",
+    );
+  }
+  return n;
+}
+const m11Material = new T.MeshBasicMaterial({ side: T.DoubleSide });
+const m11SightlineMeshes = [];
+let m11Triangles = 0;
+for (const t of tiers) {
+  const lip = g.tierLipProfile(t);
+  assert.ok(lip.every(([d, y]) => d < t.depth && y < t.height));
+  const mesh = new T.Mesh(g.createProfileSweepGeometry(lip), m11Material);
+  m11Triangles += checkGeometry(mesh.geometry, lip.length * 384 * 2);
+  m11SightlineMeshes.push(mesh);
+  for (let boundary = 0; boundary < SECTORS; boundary += 3) {
+    const aperture = g.portalOpening(t, boundary);
+    const reveal = g.createPortalRevealGeometry(t, boundary);
+    m11Triangles += checkGeometry(reveal, 12);
+    // Reveal vertices must follow the two inset side curves at their
+    // designated depth stations and stay within the vertical aperture.
+    const planVertices = [-1, 1].flatMap((side) =>
+      [0, 0.55, 0.82, 1].map((t) =>
+        g.bowlPoint(
+          aperture.theta + side * aperture.halfAngle * 0.96,
+          T.MathUtils.lerp(aperture.startDepth, aperture.endDepth, t),
+          0,
+        ),
+      ),
+    );
+    const pos = reveal.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      const v = new T.Vector3().fromBufferAttribute(pos, i);
+      assert.ok(
+        v.y >= aperture.floor - 1e-4 &&
+          v.y <= aperture.floor + aperture.height + 1e-4,
+      );
+      assert.ok(
+        planVertices.some((p) => Math.hypot(p.x - v.x, p.z - v.z) < 1e-4),
+        "reveal must remain at an inset aisle depth station",
+      );
+    }
+    reveal.dispose();
+  }
+}
+assert.equal(g.HOSPITALITY_LEVELS.length, 2);
+for (const level of g.HOSPITALITY_LEVELS) {
+  const g1 = g.createInsetBayGeometry(
+    level.front + 0.68,
+    level.floor + 0.61,
+    level.ceiling - 0.29,
+  );
+  m11Triangles += checkGeometry(g1, 144 * 3 * 2);
+  g1.dispose();
+}
+assert.equal(g.EXTERIOR_TERRACES.filter((t) => t.open).length, 3);
+for (const terrace of g.EXTERIOR_TERRACES) {
+  const profile = g.terraceEdgeProfile(terrace);
+  assert.ok(
+    profile.every(
+      ([d, y]) =>
+        d >= terrace.inner &&
+        d <= terrace.outer &&
+        y <= terrace.y &&
+        y >= terrace.y - 0.85,
+    ),
+  );
+  const edge = g.createProfileSweepGeometry(profile);
+  m11Triangles += checkGeometry(edge, profile.length * 384 * 2);
+  edge.dispose();
+}
+for (const band of g.EXTERIOR_GLASS_BANDS) {
+  const glazing = g.createGlazingBandGeometry(band);
+  m11Triangles += checkGeometry(glazing, 384);
+  m11SightlineMeshes.push(new T.Mesh(glazing, m11Material));
+}
+const upperBand = g.EXTERIOR_GLASS_BANDS.at(-1);
+const viewingTerrace = g.EXTERIOR_TERRACES.filter((t) => t.open).at(-1);
+assert.ok(viewingTerrace.outer - upperBand.bottomDepth > 5);
+assert.equal(upperBand.topDepth, 63.45);
+const sightlineRay = new T.Raycaster();
+let visibleRays = 0;
+for (const tier of tiers)
+  for (let section = 0; section < SECTORS; section += 4)
+    for (const row of [1, Math.ceil(tier.rows / 2), tier.rows]) {
+      const eye = g.seatEyePoint({
+        ring: tier.ring,
+        section,
+        row,
+        seat: Math.ceil(tier.cols / 2),
+      });
+      const target = new T.Vector3(0, 0.3, 0);
+      const distance = eye.distanceTo(target);
+      sightlineRay.set(eye, target.sub(eye).normalize());
+      sightlineRay.far = distance;
+      assert.equal(
+        sightlineRay.intersectObjects(m11SightlineMeshes, false).length,
+        0,
+        "new lip/glazing must not block a representative center-pitch ray",
+      );
+      visibleRays++;
+    }
+m11SightlineMeshes.forEach((m) => m.geometry.dispose());
+m11Material.dispose();
+console.log(
+  `M11.1: 89,664 exact seat + eye coordinate fingerprints, 48 portal reveals, 3 open terraces, 288 recessed bays, ${visibleRays} seat sightlines and ${m11Triangles} checked detail triangles passed.`,
+);
+
+// M11.2: panel boundaries, actual scalloped surface, structural member
+// endpoints, node attachments, geometry-only visibility and draw budget.
+const roofDetail = g.ROOF_DETAIL;
+const bayCount = g.ROOF_BAYS;
+assert.equal(bayCount, 92);
+const edge = A.roof.membraneEnd;
+const azimuth = (bay, fraction = 0) =>
+  ((bay + 0.5 + fraction) / bayCount) * TAU;
+const near = (a, b) => a.distanceTo(b) < 1e-5;
+for (let bay = 0; bay < bayCount; bay++) {
+  for (const t of [0, 0.1, edge / 2, edge, 0.71, 1]) {
+    const theta = azimuth(bay);
+    assert.ok(
+      near(g.roofPoint(theta, t), g.roofBayPoint(theta, t)),
+      "panel seams follow envelope",
+    );
+  }
+  const mid = azimuth(bay, 0.5);
+  assert.ok(
+    Math.abs(
+      g.roofPoint(mid, edge / 2).y -
+        g.roofBayPoint(mid, edge / 2).y -
+        roofDetail.membraneSag,
+    ) < 1e-8,
+    "membrane has actual transverse curvature",
+  );
+  for (const t of [0, edge, 1])
+    assert.ok(
+      near(g.roofPoint(mid, t), g.roofBayPoint(mid, t)),
+      "cladding boundaries meet at original shape",
+    );
+}
+const newRoofMeshes = [];
+let panelTriangles = 0,
+  newRoofArea = 0;
+const roofTestMaterial = new T.MeshBasicMaterial({ side: T.DoubleSide });
+for (const [zone, radialSteps, thickness] of [
+  ["membrane", roofDetail.membraneSteps, 0.085],
+  ["cladding", roofDetail.claddingSteps, 0.13],
+]) {
+  const n =
+      zone === "membrane"
+        ? roofDetail.membraneAngularSteps
+        : roofDetail.angularSteps,
+    m = radialSteps;
+  const top = g.createRoofPanelGeometry(zone);
+  const bottom = g.createRoofPanelGeometry(zone, -thickness, true);
+  panelTriangles += checkGeometry(top, bayCount * n * m * 2);
+  panelTriangles += checkGeometry(bottom, bayCount * n * m * 2);
+  const a = top.getAttribute("position"),
+    b = bottom.getAttribute("position");
+  const normals = top.getAttribute("normal"),
+    undersideNormals = bottom.getAttribute("normal");
+  for (let i = 0; i < a.count; i++) {
+    assert.ok(Math.abs(a.getY(i) - b.getY(i) - thickness) < 1e-4);
+    assert.equal(a.getX(i), b.getX(i));
+    assert.equal(a.getZ(i), b.getZ(i));
+    assert.ok(normals.getY(i) > 0.5 && undersideNormals.getY(i) < -0.5);
+  }
+  const perBay = (n + 1) * (m + 1);
+  for (let bay = 0; bay < bayCount; bay++)
+    for (let row = 0; row <= m; row++) {
+      const right = new T.Vector3().fromBufferAttribute(
+        a,
+        bay * perBay + row * (n + 1) + n,
+      );
+      const left = new T.Vector3().fromBufferAttribute(
+        a,
+        ((bay + 1) % bayCount) * perBay + row * (n + 1),
+      );
+      assert.ok(
+        near(right, left),
+        "adjacent panels have no gaps, including closing seam",
+      );
+    }
+  newRoofArea += area(top.clone());
+  newRoofMeshes.push(
+    new T.Mesh(top, roofTestMaterial),
+    new T.Mesh(bottom, roofTestMaterial),
+  );
+}
+assert.ok(
+  Math.abs(newRoofArea - A.roof.targetSurfaceArea) / A.roof.targetSurfaceArea <
+    0.025,
+  "shaped roof remains area-calibrated",
+);
+const sections = [
+  g.roofCompressionProfile(),
+  g.roofChordProfile(
+    roofDetail.innerRingT,
+    roofDetail.upperChordY,
+    0.004,
+    0.26,
+  ),
+  g.roofChordProfile(
+    roofDetail.innerRingT,
+    roofDetail.lowerChordY,
+    0.0048,
+    0.29,
+  ),
+  g.roofChordProfile(
+    roofDetail.rearChordT,
+    roofDetail.lowerChordY,
+    0.0034,
+    0.2,
+  ),
+];
+let ringTriangles = 0;
+for (const profile of sections) {
+  const mesh = new T.Mesh(
+    g.createRoofSectionGeometry(profile),
+    roofTestMaterial,
+  );
+  ringTriangles += checkGeometry(
+    mesh.geometry,
+    profile.length * bayCount * 4 * 2,
+  );
+  // Closed sweep with outward faces: signed volume must be positive.
+  const pos = mesh.geometry.getAttribute("position"),
+    ix = mesh.geometry.index;
+  let volume = 0;
+  for (let i = 0; i < ix.count; i += 3) {
+    const a = new T.Vector3().fromBufferAttribute(pos, ix.getX(i));
+    const b = new T.Vector3().fromBufferAttribute(pos, ix.getX(i + 1));
+    const c = new T.Vector3().fromBufferAttribute(pos, ix.getX(i + 2));
+    volume += a.dot(b.cross(c)) / 6;
+  }
+  assert.ok(volume > 0, "closed ring has outward winding");
+  newRoofMeshes.push(mesh);
+}
+const groups = g.createRoofMembers();
+assert.equal(groups.columns.length, A.roof.supportCount);
+assert.equal(groups.bearings.length, A.roof.supportCount);
+assert.equal(groups.columnFeet.length, A.roof.supportCount);
+assert.equal(groups.upperCables.length, bayCount * roofDetail.cableSteps);
+assert.equal(groups.lowerCables.length, bayCount * roofDetail.cableSteps);
+assert.equal(groups.hangers.length, 4 * bayCount);
+assert.equal(groups.sockets.length, 12 * bayCount);
+assert.equal(groups.pins.length, 4 * bayCount);
+assert.equal(groups.ringSplices.length, 2 * roofDetail.compressionSegments);
+assert.equal(groups.serviceDeck.length, 4 * bayCount);
+let memberCount = 0;
+for (const [name, members] of Object.entries(groups)) {
+  for (const { from, to, width, depth } of members) {
+    assert.ok(
+      [...from.toArray(), ...to.toArray(), width, depth ?? width].every(
+        Number.isFinite,
+      ),
+    );
+    assert.ok(
+      from.distanceTo(to) > 0.001 && width > 0 && (depth ?? width) > 0,
+      name + " nondegenerate member",
+    );
+    memberCount++;
+  }
+}
+assert.ok(memberCount < 11000, "bounded repeated roof detail");
+for (const lower of [false, true]) {
+  const cables = lower ? groups.lowerCables : groups.upperCables;
+  for (let bay = 0; bay < bayCount; bay++) {
+    const theta = azimuth(bay),
+      j = bay * roofDetail.cableSteps;
+    const first = cables[j],
+      last = cables[j + roofDetail.cableSteps - 1];
+    assert.ok(
+      near(
+        first.from,
+        g.roofPoint(
+          theta,
+          roofDetail.innerRingT,
+          lower ? roofDetail.lowerChordY : roofDetail.upperChordY,
+        ),
+      ),
+    );
+    assert.ok(
+      near(
+        last.to,
+        g.roofPoint(
+          theta,
+          A.roof.compressionT,
+          lower ? roofDetail.outerLowerY : roofDetail.outerUpperY,
+        ),
+      ),
+    );
+    for (let k = 1; k < roofDetail.cableSteps; k++)
+      assert.ok(
+        near(cables[j + k - 1].to, cables[j + k].from),
+        "cable path has no disconnected segment",
+      );
+    assert.ok(groups.sockets.some((m) => near(m.from, first.from)));
+    assert.ok(groups.sockets.some((m) => near(m.from, last.to)));
+    if (lower)
+      assert.ok(
+        g.roofCablePoint(theta, 0.5, true).y <
+          g.roofCablePoint(theta, 0.5, false).y - 2.4,
+      );
+  }
+}
+// Oriented bounds of every repeated structural element, using the same
+// transform as the instanced renderer. Local boxes are exact for box
+// members and conservative for cylindrical cables/fittings.
+const unitBox = new T.Box3(
+  new T.Vector3(-0.5, -0.5, -0.5),
+  new T.Vector3(0.5, 0.5, 0.5),
+);
+const roofMemberBounds = Object.entries(groups).flatMap(([name, members]) =>
+  members.map(({ from, to, width, depth }) => {
+    const v = to.clone().sub(from);
+    const matrix = new T.Matrix4().compose(
+      from.clone().lerp(to, 0.5),
+      new T.Quaternion().setFromUnitVectors(
+        new T.Vector3(0, 1, 0),
+        v.clone().normalize(),
+      ),
+      new T.Vector3(width, v.length(), depth ?? width),
+    );
+    return {
+      name,
+      matrix,
+      inverse: matrix.clone().invert(),
+      bounds: unitBox.clone().applyMatrix4(matrix),
+    };
+  }),
+);
+const rayHit = new T.Vector3(),
+  localRay = new T.Ray();
+const roofRay = new T.Raycaster();
+let roofRays = 0;
+for (const x of [-52, -26, 0, 26, 52])
+  for (const z of [-33, 0, 33]) {
+    roofRay.set(new T.Vector3(x, 80, z), new T.Vector3(0, -1, 0));
+    assert.equal(
+      roofRay.intersectObjects(newRoofMeshes, false).length,
+      0,
+      "new skin and inner ring leave pitch open",
+    );
+  }
+for (const tier of tiers)
+  for (let section = 0; section < SECTORS; section += 4)
+    for (const row of [1, Math.ceil(tier.rows / 2), tier.rows]) {
+      const eye = g.seatEyePoint({
+        ring: tier.ring,
+        section,
+        row,
+        seat: Math.ceil(tier.cols / 2),
+      });
+      for (const target of [
+        new T.Vector3(0, 0.3, 0),
+        new T.Vector3(-52, 0.3, -33),
+        new T.Vector3(52, 0.3, 33),
+      ]) {
+        roofRay.set(eye, target.clone().sub(eye).normalize());
+        roofRay.far = eye.distanceTo(target);
+        assert.equal(
+          roofRay.intersectObjects(newRoofMeshes, false).length,
+          0,
+          "sampled pitch ray unobstructed by new roof skin/chords",
+        );
+        for (const member of roofMemberBounds) {
+          if (!roofRay.ray.intersectsBox(member.bounds)) continue;
+          localRay.copy(roofRay.ray).applyMatrix4(member.inverse);
+          const hit = localRay.intersectBox(unitBox, rayHit);
+          assert.ok(
+            hit === null ||
+              hit.applyMatrix4(member.matrix).distanceTo(eye) > roofRay.far,
+            `sampled pitch ray avoids structural member ${member.name}: tier ${tier.ring}, section ${section}, row ${row}`,
+          );
+        }
+        roofRays++;
+      }
+    }
+newRoofMeshes.forEach((m) => m.geometry.dispose());
+roofTestMaterial.dispose();
+console.log(
+  `M11.2: ${bayCount} matched curved bays; ${Math.round(newRoofArea)} m² actual shaped skin; ${panelTriangles} panel + ${ringTriangles} chord triangles; ${memberCount} structural members; ${roofRays} roof skin/chord and member-bound sightlines; ${minimumM112Clearance.toFixed(2)}m conservative cable/skin clearance across all seats.`,
 );

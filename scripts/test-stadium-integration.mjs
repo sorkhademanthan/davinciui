@@ -1,10 +1,11 @@
 /**
- * Focused M5/M6/M8/M9/M10 browser QA. Run against the local dev server with Chrome:
+ * Focused M5/M6/M8/M9/M10/M11 browser QA. Run against the local dev server with Chrome:
  * node scripts/test-stadium-integration.mjs
  * Optional STADIUM_BASE_URL and STADIUM_CHROME_CHANNEL=chromium overrides.
  * Device emulation is not a physical-device GPU benchmark.
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 const route =
   (process.env.STADIUM_BASE_URL ?? "http://localhost:3000") +
@@ -169,7 +170,7 @@ try {
     );
   await shellState("ready", "ready").waitFor({ timeout: 45000 });
   const modelCanvas = page.locator(firstFrame);
-  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "11904");
+  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "19264");
   const position = await modelCanvas.getAttribute("data-camera-position");
   const selectedSeat = await page
     .locator("[data-integration-selection]")
@@ -196,7 +197,7 @@ try {
   );
   await page.goto(route + "?model=partial&motion=reduce&crowd=0");
   await shellState("ready", "fallback").waitFor({ timeout: 45000 });
-  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "8832");
+  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "16192");
   await page.getByRole("button", { name: "Retry models" }).click();
   await shellState("ready", "fallback").waitFor({ timeout: 45000 });
   await page.goto(route + "?model=missing&motion=reduce&crowd=0");
@@ -216,7 +217,47 @@ try {
     route + "?model=detail&inspection=exterior&environment=night&crowd=0",
   );
   await shellState("ready", "ready").waitFor({ timeout: 45000 });
-  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "28734");
+  assert.equal(await modelCanvas.getAttribute("data-asset-triangles"), "47870");
+  // M11.2: permanent skeleton stays while either shell is visible/hidden.
+  for (const [name, value] of [
+    ["geometry-revision", "m11.2-cable-roof"],
+    ["roof-bays", "92"],
+    ["roof-supports", "46"],
+    ["roof-cable-runs", "184"],
+    ["roof-members", "10274"],
+    ["roof-skin", "visible"],
+  ])
+    assert.equal(await modelCanvas.getAttribute("data-" + name), value);
+  await page.goto(
+    route + "?model=detail&inspection=roof-structure&appearance=daylight",
+  );
+  await shellState("ready", "ready").waitFor({ timeout: 45000 });
+  assert.equal(await modelCanvas.getAttribute("data-roof-skin"), "hidden");
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-light-active"),
+    "false",
+  );
+  assert.equal(await modelCanvas.getAttribute("data-roof-members"), "10274");
+  await page.goto(
+    route + "?model=missing&inspection=roof-structure&appearance=daylight",
+  );
+  await shellState("fallback", "ready").waitFor({ timeout: 45000 });
+  assert.equal(await modelCanvas.getAttribute("data-roof-skin"), "hidden");
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-light-active"),
+    "false",
+  );
+  await page.goto(route + "?inspection=roof-underside&appearance=daylight");
+  await modelCanvas.waitFor({ timeout: 45000 });
+  assert.equal(
+    await modelCanvas.getAttribute("data-canopy-asset"),
+    "procedural",
+  );
+  assert.equal(await modelCanvas.getAttribute("data-roof-skin"), "visible");
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-light-active"),
+    "true",
+  );
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(
     route +
@@ -267,7 +308,41 @@ try {
   );
   assert.equal(
     await modelCanvas.getAttribute("data-player-asset-triangles"),
-    "8012",
+    String(
+      JSON.parse(
+        readFileSync(
+          new URL(
+            "../apps/web/public/stadium-assets/player-manifest.json",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ).triangles,
+    ),
+  );
+  assert.equal(
+    await modelCanvas.getAttribute("data-character-revision"),
+    "h31-human-v4",
+  );
+  assert.equal(
+    Number(await modelCanvas.getAttribute("data-visible-rigged-players")) +
+      Number(await modelCanvas.getAttribute("data-compact-players")),
+    22,
+  );
+  await page.goto(
+    route +
+      "?model=detail&inspection=crowd-portrait&appearance=daylight&crowd=90",
+  );
+  await page
+    .locator('canvas[data-hero-spectators="64"][data-crowd-hair-styles="6"]')
+    .waitFor({ timeout: 45000 });
+  assert.equal(await modelCanvas.getAttribute("data-spectators"), "80697");
+  await page.goto(route + "?inspection=player-portrait&character=rig");
+  await page
+    .locator('canvas[data-player-asset="ready"]')
+    .waitFor({ timeout: 45000 });
+  assert.ok(
+    Number(await modelCanvas.getAttribute("data-visible-rigged-players")) > 0,
   );
   await page.goto(
     route + "?character=invalid&inspection=player-detail&crowd=0",
@@ -297,7 +372,8 @@ try {
     .click();
   assert.equal(
     await page.getByRole("button", { name: "Play sound" }).isDisabled(),
-    true,
+    (await page.locator(".dv-stadium").getAttribute("data-audio-mode")) !==
+      "soundscape",
   );
   await page.getByLabel("Stadium acoustics").uncheck();
   assert.equal(
@@ -344,10 +420,61 @@ try {
   assert.equal(await modelCanvas.getAttribute("data-spectators"), "80697");
   assert.equal(
     await modelCanvas.getAttribute("data-lighting-model"),
-    "linear-hdr-v1",
+    "linear-hdr-v2-transmission",
   );
+  assert.equal(
+    await modelCanvas.getAttribute("data-material-revision"),
+    "pbr-v3",
+  );
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-transmission"),
+    "0.14",
+  );
+
   assert.equal(await modelCanvas.getAttribute("data-shadow-map-size"), "0");
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-light-active"),
+    "false",
+  );
   await page.getByText("Atmosphere", { exact: true }).click();
+  // M11.5: asset lifecycle reuses validated bytes, not decoded GPU objects.
+  const originalCamera = await modelCanvas.getAttribute("data-camera-position");
+  assert.equal(
+    await modelCanvas.getAttribute("data-asset-cache-bytes"),
+    "2501312",
+  );
+  const misses = await modelCanvas.getAttribute("data-asset-cache-misses");
+  await page.getByLabel("On-pitch activity").uncheck();
+  await page
+    .locator('canvas[data-players="0"][data-player-asset="procedural"]')
+    .waitFor();
+  assert.equal(await modelCanvas.getAttribute("data-match-energy"), "0.000");
+  await page.getByLabel("On-pitch activity").check();
+  await page
+    .locator('canvas[data-rigged-players="22"][data-asset-cache-hits="1"]')
+    .waitFor({ timeout: 45000 });
+  assert.equal(
+    await modelCanvas.getAttribute("data-asset-cache-misses"),
+    misses,
+  );
+  assert.equal(
+    await modelCanvas.getAttribute("data-camera-position"),
+    originalCamera,
+  );
+  await page
+    .locator('canvas[data-benchmark-status="sampling"]')
+    .waitFor({ timeout: 45000 });
+  assert.ok(
+    Number(await modelCanvas.getAttribute("data-benchmark-total-samples")) >=
+      30,
+  );
+  assert.ok(
+    Number(await modelCanvas.getAttribute("data-benchmark-textures-peak")) >=
+      Number(
+        await modelCanvas.getAttribute("data-benchmark-textures-baseline"),
+      ),
+  );
+  assert.ok(Number(await modelCanvas.getAttribute("data-first-frame-ms")) > 0);
   await page.getByLabel("Crowd occupancy").selectOption("0");
   await page.locator('canvas[data-spectators="0"]').waitFor();
   assert.equal(
@@ -357,9 +484,13 @@ try {
   await page.getByLabel("Lighting").selectOption("daylight");
   await page.locator('canvas[data-lighting-preset="daylight"]').waitFor();
   assert.equal(await modelCanvas.getAttribute("data-shadow-map-size"), "1024");
+  assert.equal(
+    await modelCanvas.getAttribute("data-fabric-light-active"),
+    "true",
+  );
   assert.equal(await modelCanvas.getAttribute("data-rigged-players"), "22");
   assert.deepEqual(errors, []);
-  console.log("M5/M6/M8/M9/M10 browser integration checks passed.");
+  console.log("M5/M6/M8/M9/M10/M11.5 browser integration checks passed.");
 } finally {
   await browser.close();
 }
