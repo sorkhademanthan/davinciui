@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Stands — Experience wireframes</title>
+<style>
+:root{color-scheme:light;--ink:#20242b;--muted:#676d76;--line:#cbd0d7;--rule:#e4e7eb;--paper:#fff;--canvas:#f4f5f6;--accent:#505b70;--shade:#e8ebef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--canvas);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:#303f65;text-decoration:underline}
+a:focus-visible{outline:2px solid #505b70;outline-offset:4px}
+.wrap{max-width:1220px;margin:auto;padding:32px clamp(16px,4vw,52px) 70px}
+.intro{padding:20px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,54px);font-weight:600;line-height:1.07;margin:14px 0 12px;letter-spacing:-.045em}
+h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.025em;margin:0 0 5px;line-height:1.2}
+h3{font-size:16px;line-height:1.3;margin:0 0 6px}
+h4{font-size:12px;margin:0 0 5px;line-height:1.3}
+p{margin:0 0 10px}
+.lede{max-width:760px;color:var(--muted);font-size:15px}
+.index{display:flex;gap:9px 18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.index a{font-size:12px;font-weight:600}
+section{scroll-margin-top:18px;margin:42px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.section-head p{color:var(--muted);margin:0;max-width:740px}
+.label{font:500 11px ui-monospace,SFMono-Regular,monospace;color:var(--muted)}
+.frame{background:#fff;border:1px solid #bfc4cb;border-radius:12px;overflow:hidden;min-width:0}
+.framebar{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font:10px ui-monospace,SFMono-Regular,monospace;background:#fafafa}
+.screen{position:relative;min-width:0;background:#fff}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;padding:14px 19px;border-bottom:1px solid var(--rule);font-size:11px}
+.nav .wordmark{font-weight:750;font-size:12px;letter-spacing:-.03em}
+.navlinks{display:flex;flex-wrap:wrap;gap:13px;margin:auto;color:#404852}
+.navlinks .current{font-weight:700;color:#161c26;border-bottom:1px solid}
+.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.25;font-weight:600;color:#fff;background:#374150;border:1px solid #374150;padding:9px 12px;border-radius:4px;min-height:30px}
+.button.secondary{background:transparent;color:#374150;border-color:#a9b1bc}
+.button.small{padding:6px 8px;min-height:24px;font-size:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.placeholder{background:linear-gradient(135deg,#e9edf1,#dfe4e9);border:1px dashed #b6bec8;display:flex;justify-content:center;align-items:center;text-align:center;min-height:86px;color:#666f7b;font:10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.015em;padding:10px}
+.hero{min-height:290px;display:grid;place-items:center;text-align:center;padding:30px 14px;background:linear-gradient(140deg,#dee3e9,#f0f2f4);border-bottom:1px dashed #bec5cd;position:relative}
+.hero .caption{position:absolute;right:10px;bottom:8px;font:9px ui-monospace,SFMono-Regular,monospace;color:#67707b;max-width:46%;text-align:right}
+.hero-content{max-width:455px;position:relative;z-index:1}
+.hero h3{font-size:36px;line-height:1.05;letter-spacing:-.045em;margin:0 0 12px;font-weight:600}
+.hero .actions{justify-content:center}
+.hero p{font-size:11px;max-width:300px;margin:0 auto 13px;color:#47505d}
+.inner{padding:22px}
+.inner + .inner{border-top:1px solid var(--rule)}
+.block-title{display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:10px}
+.block-title a,.textlink{font-size:10px;font-weight:600;color:#4b5667;text-decoration:underline}
+.block-title h3{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile{display:block;border:1px solid var(--line);min-width:0;background:#fff}
+.tile .placeholder{min-height:86px;border-width:0 0 1px}
+.tile p{font-size:9px;color:var(--muted);margin:0}
+.tile .desc{padding:7px 8px}
+.smalltext{font-size:10px;line-height:1.45;color:#515861}
+.tiny{font-size:9px;line-height:1.45;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border-top:1px solid #a7b0bb;margin-top:15px}
+.timeline div{padding-top:9px;border-top:3px solid #5c6777}
+.timeline strong{display:block;font-size:11px}
+.timeline span{font-size:9px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}
+.portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.portraits .placeholder{min-height:125px}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 19px;font-size:9px;color:var(--muted);border-top:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:20px;align-items:start}
+.note{padding:12px 15px;margin-top:10px;background:#fff;border-left:3px solid #7e899b;font-size:12px;color:#424a56}
+.note p:last-child{margin-bottom:0}
+.mobile .nav{padding:10px;justify-content:space-between;gap:6px}
+.mobile .nav .wordmark{font-size:11px}
+.mobile .hero{min-height:220px;padding:20px 12px}
+.mobile .hero h3{font-size:28px}
+.mobile .hero .caption{display:none}
+.mobile .inner{padding:14px}
+.mobile .tiles,.mobile .split{grid-template-columns:1fr}
+.mobile .placeholder{min-height:88px}
+.mobile .footer{padding:10px}
+.mobile .actions .button{min-height:36px}
+.mobile .hero .actions{flex-direction:column;align-items:stretch}
+.map-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
+.map-box{background:#f0f2f5;position:relative;height:300px;border:1px dashed #a9b2bc;overflow:hidden}
+.map-node{position:absolute;font-size:10px;line-height:1.1;padding:6px;border:1px solid #929eac;border-radius:4px;background:white;max-width:92px;text-align:center;font-weight:600}
+.map-node.n1{top:8%;left:8%}.map-node.n2{top:32%;left:27%}.map-node.n3{top:60%;left:20%}.map-node.n4{top:38%;right:20%}.map-node.n5{bottom:9%;right:7%}
+.map-center{position:absolute;border:2px solid #b8c0ca;background:#e5e8ec;border-radius:36% 36% 30% 30%;inset:15% 25% 20% 22%;display:grid;place-items:center;color:#657182;font-size:10px;text-align:center}
+.location-list{display:grid;gap:6px}
+.location-list a{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);padding:9px;font-size:10px}
+.location-list a strong{font-size:11px}
+.location-list a span{color:#758090}
+.crumb{font-size:10px;color:#68717e;margin-bottom:10px}
+.title-block h3{font-size:27px;letter-spacing:-.035em;margin:0 0 7px}
+.article{max-width:600px;margin:0 auto;padding:18px 28px}
+.article .placeholder{min-height:175px}
+.paragraph-bars{display:grid;gap:5px;margin:12px 0}
+.paragraph-bars i{height:5px;background:#e1e5eb;display:block}
+.paragraph-bars i:last-child{width:63%}
+.archive-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.control{border:1px solid #aab2bd;border-radius:4px;padding:8px 12px;min-height:34px;background:#fff;color:#596374;font-size:11px;flex:1}
+.control.search{flex:2;min-width:160px}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.catalog .placeholder{min-height:95px}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+.detail .placeholder{min-height:200px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.route{display:grid;gap:6px}
+.route div{border-left:2px solid #8b96a5;padding:6px 10px;background:#f4f5f6;font-size:11px}
+.route b{margin-right:6px;color:#5d6978}
+.tour-viewport{position:relative;min-height:350px;background:#d6dce3;display:grid;place-items:center;padding:20px}
+.tour-viewport:before{content:"";position:absolute;inset:15px;border:1px dashed #a4aebc;pointer-events:none}
+.scene-label{font:11px ui-monospace,SFMono-Regular,monospace;color:#697586;text-align:center;max-width:180px}
+.tourbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fafafa;padding:10px 12px;border-bottom:1px solid var(--line);font-size:11px;min-width:0}
+.tourbar .tools{display:flex;gap:7px;align-items:center;font-size:10px}
+.scenecontext{position:absolute;left:16px;bottom:16px;background:white;border:1px solid #afb9c4;border-radius:5px;max-width:190px;padding:11px}
+.scenecontext h4{font-size:13px}
+.scenecontrols{position:absolute;bottom:16px;right:16px;display:grid;gap:7px}
+.tournav{padding:10px;display:flex;align-items:center;justify-content:space-between;gap:9px;border-top:1px solid var(--line)}
+.steps{display:flex;gap:4px;align-items:center}
+.steps span{height:5px;width:5px;border:1px solid #9ba4b0;border-radius:50%}
+.steps .complete,.steps .active{background:#7a879a}
+.steps .active{outline:1px solid #465467;outline-offset:2px}
+.mobile .tour-viewport{min-height:280px}
+.mobile .scenecontext{border-radius:0;max-width:none;position:static;border-width:1px 0 0;padding:12px}
+.mobile .tour-viewport .scenecontrols{bottom:10px;right:10px}
+.mobile .tourbar{font-size:10px}
+.mobile .steps{gap:3px}
+.mobile .tournav .button{padding:8px;font-size:10px}
+.ia{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.ia div{background:white;border:1px solid var(--line);padding:13px 10px;min-width:0}
+.ia h3{font-size:14px}
+.ia ul{padding-left:14px;margin:6px 0 0;font-size:11px;color:#515a67}
+.ia-home{border:1px solid var(--line);background:#fff;text-align:center;padding:12px;width:min(230px,100%);margin:0 auto;font-weight:700}
+.ia-bridge{text-align:center;color:var(--muted);padding-top:6px}
+.ia-experience{margin-top:12px;padding:12px;background:#e7ebf0;border:1px solid #b3bdc9;text-align:center;font-size:12px}
+.route-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.route-flow div{background:white;border:1px solid var(--line);padding:10px;text-align:center;font-size:11px}
+.route-flow b{color:var(--muted);display:block;font-size:10px}
+.checks{background:white;border:1px solid var(--line);padding:15px;display:grid;gap:7px;font-size:12px}
+.end{border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}
+@media(max-width:880px){.duo,.stage{grid-template-columns:1fr}.mobile{max-width:320px;margin:auto}.ia{grid-template-columns:repeat(3,minmax(0,1fr))}.route-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.nav{gap:8px;padding:10px}.navlinks{margin:0;gap:8px}.navlinks a{font-size:10px}.hero h3{font-size:28px}.inner{padding:14px}.split,.map-layout,.detail{grid-template-columns:1fr}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.ia{grid-template-columns:repeat(2,minmax(0,1fr))}.article{padding:12px}.scenecontext{max-width:145px;left:9px;bottom:9px}.scenecontrols{right:9px;bottom:9px}.tournav{gap:5px}.tournav .button{padding:7px 8px}.section-head{align-items:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white}.wrap{max-width:none;padding:12px}.index{display:none}section{break-inside:auto}.frame,.note,.ia{break-inside:avoid}.intro{padding-top:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="intro">
+<div class="eyebrow">Independent fan experience · Milestone 01 · 31 December 2026</div>
+<h1>Beyond the Stands<br>Experience architecture</h1>
+<p class="lede">Low-fidelity wireframes for a standalone digital tribute to FC Barcelona. The website tells the story; the immersive layer lets visitors step inside it. These are navigation and hierarchy proposals, not final art direction or surveyed architectural layouts.</p>
+</header>
+<nav aria-label="Wireframe board" class="index"><a href="#sitemap">Sitemap</a><a href="#home">Home</a><a href="#explore">Explore</a><a href="#location">Location</a><a href="#legacy">Legacy</a><a href="#archive">Archive</a><a href="#exhibit">Exhibit</a><a href="#matchday">Matchday</a><a href="#tour">Tour</a><a href="#experience">Immersive</a><a href="#states">States</a></nav>
+<section id="sitemap">
+<div class="section-head"><div><div class="eyebrow">01 · Information architecture</div><h2>One home. Five clear entry points.</h2><p>Four editorial destinations plus a direct guided tour. Every physical location and archive object uses a canonical data ID.</p></div><span class="label">Detailed routes → SITEMAP.md</span></div>
+<div class="ia-home">Home /</div><div class="ia-bridge">↓</div>
+<div class="ia">
+<div><h3><a href="#explore">Explore</a></h3><ul><li>Location map</li><li>Stadium &amp; stands</li><li>Behind the scenes</li><li>Virtual museum</li></ul></div>
+<div><h3><a href="#legacy">Legacy</a></h3><ul><li>Eras &amp; history</li><li>Honours</li><li>Legends / managers</li><li>La Masia &amp; teams</li><li>Barça Femení</li><li>Future</li></ul></div>
+<div><h3><a href="#matchday">Matchday</a></h3><ul><li>Pre-match story</li><li>Tunnel to pitch</li><li>Supporters</li><li>Iconic match stories</li></ul></div>
+<div><h3><a href="#archive">Archive</a></h3><ul><li>Search / filters</li><li>Trophies &amp; kits</li><li>Objects &amp; documents</li><li>Exhibit details</li></ul></div>
+<div><h3><a href="#tour">Start tour</a></h3><ul><li>Full journey</li><li>Stadium</li><li>Behind the scenes</li><li>Museum</li><li>Resume / free explore</li></ul></div>
+</div>
+<div class="ia-bridge">↓ Selected editorial entries open a scene only when the visitor chooses.</div>
+<div class="ia-experience"><strong><a href="#experience">Shared immersive renderer /experience/[location]</a></strong> · guided or free · map · progress · exit · static fallback</div>
+</section>
+<section id="home">
+<div class="section-head"><div><div class="eyebrow">02 · Website entry</div><h2>Homepage</h2><p>A cinematic, accessible editorial entrance, not an automatically loaded stadium renderer.</p></div><span class="label">Desktop + mobile</span></div>
+<div class="duo">
+<div class="frame"><div class="framebar"><span>DESKTOP · 1440 conceptual</span><span>/</span></div><div class="screen">
+<div class="nav"><a class="wordmark" href="#home">BEYOND THE STANDS</a><div class="navlinks"><a href="#explore">Explore</a><a href="#legacy">Legacy</a><a href="#matchday">Matchday</a><a href="#archive">Archive</a></div><a class="button small" href="#tour">Start tour</a></div>
+<div class="hero"><div class="hero-content"><div class="eyebrow">An independent fan experience</div><h3>More than a stadium.</h3><p>Explore the home, history and heritage of Barcelona.</p><div class="actions"><a class="button" href="#tour">Begin guided tour</a><a class="button secondary" href="#explore">Explore independently</a></div></div><span class="caption">Cinematic poster / optional video · silent</span></div>
+<div class="inner"><div class="block-title"><h3>Choose your experience</h3><a href="#explore">All locations →</a></div><div class="tiles">
+<a class="tile" href="#location"><div class="placeholder">Stadium architectural still</div><div class="desc"><h4>The Stadium</h4><p>Exterior, stands and pitchside</p></div></a>
+<a class="tile" href="#location"><div class="placeholder">Dressing room / tunnel</div><div class="desc"><h4>Behind the Scenes</h4><p>Enter the players’ world</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Museum exhibition</div><div class="desc"><h4>The Museum</h4><p>Discover the collection</p></div></a>
+<a class="tile" href="#matchday"><div class="placeholder">Floodlit stadium</div><div class="desc"><h4>Matchday</h4><p>From tunnel to stands</p></div></a>
+</div></div>
+<div class="inner"><div class="block-title"><h3>Generations of glory</h3><a href="#legacy">Explore history →</a></div><div class="split"><div class="placeholder">Curated historical visual</div><div><h4>Explore the eras</h4><div class="timeline"><div><strong>1899</strong><span>Founding</span></div><div><strong>1957</strong><span>Camp Nou</span></div><div><strong>1992</strong><span>Dream Team</span></div><div><strong>2009</strong><span>New heights</span></div></div></div></div></div>
+<div class="inner"><div class="block-title"><h3>Hall of Legends</h3><a href="#legacy">All legends →</a></div><div class="portraits"><a href="#legacy"><div class="placeholder">Portrait</div><h4>Featured player</h4></a><a href="#legacy"><div class="placeholder">Portrait</div><h4>Featured player</h4></a><a href="#legacy"><div class="placeholder">Portrait</div><h4>Featured player</h4></a></div></div>
+<div class="inner split"><div class="placeholder">Featured object<br>Optional inspectable 3D after activation</div><div><h3>Inside the museum</h3><p class="smalltext">Discover one exhibit and its verified story.</p><a class="button" href="#exhibit">Inspect exhibit</a></div></div>
+<div class="inner split"><div><h3>From tunnel to pitch</h3><p class="smalltext">The signature cinematic matchday journey.</p><a class="button" href="#matchday">Explore matchday</a></div><div class="placeholder">Matchday cinematic preview</div></div>
+<div class="inner split"><div class="placeholder">Historical / proposed future stadium</div><div><h3>Camp Nou through time</h3><p class="smalltext">Clearly labelled eras and documented interpretations.</p><a class="textlink" href="#legacy">Discover the evolution →</a></div></div>
+<div class="footer"><a href="#tour">Begin the complete tour →</a><span>Independent fan project · Sources / credits · Accessibility</span></div>
+</div></div>
+<div class="frame mobile"><div class="framebar"><span>MOBILE · 390 conceptual</span><span>/</span></div><div class="screen">
+<div class="nav"><a class="wordmark" href="#home">BEYOND THE STANDS</a><a href="#sitemap" class="button secondary small">Menu</a></div>
+<div class="hero"><div class="hero-content"><div class="eyebrow">Independent experience</div><h3>More than a stadium.</h3><p>The home, history and heritage of Barcelona.</p><div class="actions"><a class="button" href="#tour">Begin guided tour</a><a class="button secondary" href="#explore">Explore independently</a></div></div></div>
+<div class="inner"><h3>Choose your experience</h3><div class="tiles"><a class="tile" href="#location"><div class="placeholder">Stadium</div><div class="desc"><h4>The Stadium →</h4></div></a><a class="tile" href="#location"><div class="placeholder">Dressing room</div><div class="desc"><h4>Behind the Scenes →</h4></div></a><a class="tile" href="#exhibit"><div class="placeholder">Trophy gallery</div><div class="desc"><h4>The Museum →</h4></div></a><a class="tile" href="#matchday"><div class="placeholder">Matchday</div><div class="desc"><h4>Matchday →</h4></div></a></div></div>
+<div class="inner"><h3>Generations of glory</h3><div class="placeholder">Featured era</div><a class="textlink" href="#legacy">Explore history →</a></div>
+<div class="inner"><h3>Hall of Legends</h3><div class="portraits"><div class="placeholder">Portrait</div><div class="placeholder">Portrait</div><div class="placeholder">Portrait</div></div><a class="textlink" href="#legacy">All legends →</a></div>
+<div class="inner"><h3>Inside the museum</h3><div class="placeholder">Featured object</div><a class="textlink" href="#exhibit">Inspect exhibit →</a></div>
+<div class="inner"><h3>Matchday</h3><div class="placeholder">Cinematic poster</div><a class="textlink" href="#matchday">Explore matchday →</a></div>
+<div class="inner"><h3>Camp Nou through time</h3><a class="textlink" href="#legacy">Explore the evolution →</a></div>
+<div class="footer"><a href="#tour">Start tour</a><span>Credits · Accessibility</span></div>
+</div></div>
+</div>
+<div class="note"><strong>Interaction:</strong> start tour takes the visitor to the route picker; Explore opens a location map/list. No WebGL or audio on initial home paint. Nav adapts to a real accessible mobile menu; this board uses anchor links as a low-fi navigation prototype.</div>
+</section>
+<section id="explore">
+<div class="section-head"><div><div class="eyebrow">03 · Discover locations</div><h2>Explore map + equivalent list</h2><p>A discoverable location directory; no need to enter 3D to learn what is available.</p></div><span class="label">/explore</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Location directory</div><div class="nav"><a class="wordmark" href="#home">BEYOND THE STANDS</a><div class="navlinks"><a class="current" href="#explore">Explore</a><a href="#legacy">Legacy</a><a href="#matchday">Matchday</a><a href="#archive">Archive</a></div><a class="button small" href="#tour">Start tour</a></div><div class="inner"><div class="title-block"><h3>Explore Camp Nou</h3><p class="smalltext">Choose a space to discover. The map is a conceptual digital route.</p></div><div class="actions" style="margin-bottom:10px"><span class="button secondary small">All locations</span><span class="button secondary small">Stadium</span><span class="button secondary small">Behind the scenes</span><span class="button secondary small">Museum</span></div><div class="map-layout"><div class="map-box"><div class="map-center">Conceptual bowl<br>not a floor plan</div><a class="map-node n1" href="#location">Exterior</a><a class="map-node n2" href="#location">Stands</a><a class="map-node n3" href="#location">Tunnel</a><a class="map-node n4" href="#location">Pitchside</a><a class="map-node n5" href="#exhibit">Museum</a></div><div class="location-list"><a href="#location"><strong>Exterior</strong><span>Details →</span></a><a href="#location"><strong>Concourse</strong><span>Details →</span></a><a href="#location"><strong>Stands / seat view</strong><span>Details →</span></a><a href="#location"><strong>Dressing room</strong><span>Details →</span></a><a href="#location"><strong>Players' tunnel</strong><span>Details →</span></a><a href="#location"><strong>Pitchside</strong><span>Details →</span></a><a href="#location"><strong>Press room</strong><span>Details →</span></a><a href="#exhibit"><strong>Virtual museum</strong><span>Details →</span></a></div></div></div></div>
+<div class="note"><strong>Mobile:</strong> accessible list comes first; map is optional. Selecting a marker or list item opens the same editorial location detail. Only available environments receive a working entry action.</div>
+</section>
+<section id="location">
+<div class="section-head"><div><div class="eyebrow">04 · Location context</div><h2>Location detail</h2><p>Every location previews the space, identifies its fidelity, and offers an explicit entry into the experience.</p></div><span class="label">/explore/tunnel</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Location detail</div><div class="inner"><div class="crumb"><a href="#home">Home</a> / <a href="#explore">Explore</a> / Behind the scenes / Tunnel</div><div class="title-block"><h3>The players’ tunnel</h3><p class="smalltext">A digital interpretation of the approach to the pitch. Reference and era information belong here.</p></div><div class="detail"><div class="placeholder">Tunnel still / gallery<br>alt text and fidelity label</div><div><h4>What you will experience</h4><p class="smalltext">Walk or use guided camera points to explore the scene. No automatic sound. Choose a static alternative at any time.</p><p class="smalltext"><strong>Depiction:</strong> illustrative, reference-led.</p><div class="actions"><a class="button" href="#experience">Enter experience</a><a class="button secondary" href="#explore">Back to map</a></div></div></div></div><div class="inner"><div class="block-title"><h3>Continue exploring</h3><a href="#tour">Full tour →</a></div><div class="tiles"><a class="tile" href="#location"><div class="placeholder">Dressing room</div><div class="desc">Previous location</div></a><a class="tile" href="#location"><div class="placeholder">Pitchside</div><div class="desc">Next location</div></a></div></div></div>
+<div class="note">On mobile, the hero and facts stack above the enter action. Loader is cancellable, with fallback poster and an accessible HTML version if rendering fails.</div>
+</section>
+<section id="legacy">
+<div class="section-head"><div><div class="eyebrow">05 · Editorial content</div><h2>Legacy hub + story template</h2><p>Fact-checked independent editorial storytelling with connected people, events and exhibits.</p></div><span class="label">/legacy · /legacy/history/[era]</span></div>
+<div class="stage">
+<div class="frame"><div class="framebar">LEGACY HUB</div><div class="inner"><div class="title-block"><h3>The legacy</h3><p class="smalltext">A story told across generations.</p></div><div class="placeholder" style="min-height:160px">Featured historical image</div><div class="timeline"><div><strong>1899</strong><span>Founding</span></div><div><strong>1957</strong><span>Stadium</span></div><div><strong>1992</strong><span>Dream Team</span></div><div><strong>2009</strong><span>Sextuple</span></div></div></div><div class="inner tiles"><a class="tile" href="#legacy"><div class="placeholder">Legends</div><div class="desc">Players / managers</div></a><a class="tile" href="#archive"><div class="placeholder">Honours</div><div class="desc">Achievements</div></a><a class="tile" href="#legacy"><div class="placeholder">La Masia</div><div class="desc">Football philosophy</div></a><a class="tile" href="#legacy"><div class="placeholder">Barça Femení</div><div class="desc">Women's football</div></a></div></div>
+<div class="frame"><div class="framebar">STORY / PLAYER PROFILE</div><div class="article"><div class="crumb"><a href="#legacy">Legacy</a> / Era or person</div><div class="eyebrow">Era · Verified dates</div><div class="title-block"><h3>A generation of glory</h3></div><div class="placeholder">Authorized image / original illustration</div><p class="smalltext" style="margin-top:10px">The story begins here, in original editorial copy backed by reliable sources.</p><div class="paragraph-bars" aria-label="Story text placeholder"><i></i><i></i><i></i></div><h4>Verified achievements and milestones</h4><div class="timeline"><div><strong>Date</strong><span>Event</span></div><div><strong>Date</strong><span>Event</span></div><div><strong>Date</strong><span>Event</span></div><div><strong>Date</strong><span>Event</span></div></div><div class="inner" style="padding-left:0;padding-right:0;margin-top:14px"><h4>Related exhibit</h4><a class="textlink" href="#exhibit">Discover the story behind the object →</a></div></div></div>
+</div>
+<div class="note">Use a shared person/era/season schema for biographies, stories, archive relationships and verified figures. Keep the reading experience usable without animations.</div>
+</section>
+<section id="archive">
+<div class="section-head"><div><div class="eyebrow">06 · Collection discovery</div><h2>Archive search and filters</h2><p>One canonical collection for historical objects, trophies, kits, documents and match records.</p></div><span class="label">/archive?type=trophy</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Archive index</div><div class="inner"><div class="title-block"><h3>The Archive</h3><p class="smalltext">Discover the objects and stories that shaped the club.</p></div><div class="archive-controls"><div class="control search">Search exhibits, people or seasons</div><div class="control">Type ▾</div><div class="control">Era ▾</div><div class="control">Sort ▾</div></div><div class="block-title"><span class="smalltext">Collection results</span><a href="#archive">Clear filters</a></div><div class="catalog">
+<a class="tile" href="#exhibit"><div class="placeholder">Trophy image</div><div class="desc"><h4>Trophy exhibit</h4><p>Competition · Season</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Kit image</div><div class="desc"><h4>Historical jersey</h4><p>Era · Item type</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Memorabilia</div><div class="desc"><h4>Featured object</h4><p>Provenance · Era</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Document</div><div class="desc"><h4>Historical document</h4><p>Date · Type</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Photo</div><div class="desc"><h4>Historical photograph</h4><p>Date · Source</p></div></a>
+<a class="tile" href="#exhibit"><div class="placeholder">Match record</div><div class="desc"><h4>Match story</h4><p>Competition · Date</p></div></a></div><div class="actions" style="justify-content:center;margin-top:12px"><span class="button secondary">Load more</span></div></div></div>
+<div class="note">Filters share the URL, keyboard labels and a clear empty-state/reset. On mobile, responsive filter sheet and two-column or single-column collection. Board controls are illustrative, not connected to a database.</div>
+</section>
+<section id="exhibit">
+<div class="section-head"><div><div class="eyebrow">07 · Object detail</div><h2>Exhibit and museum connection</h2><p>A single detail page works from the archive, a historical story or an interactive virtual museum.</p></div><span class="label">/archive/[exhibit]</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Exhibit detail</div><div class="inner"><div class="crumb"><a href="#archive">Archive</a> / Trophies / Featured exhibit</div><div class="detail"><div><div class="placeholder" style="min-height:260px">Object still<br>Optional inspectable 3D after activation</div><div class="actions" style="margin-top:8px"><span class="button secondary">Inspect in 3D</span><span class="textlink">View alternate image</span></div></div><div><div class="eyebrow">Competition · Season</div><div class="title-block"><h3>Featured trophy</h3></div><p class="smalltext">Verified object description, context and provenance. No fabricated museum holding or unapproved imagery.</p><hr style="border:0;border-top:1px solid #ddd"><h4>Connected story</h4><a class="textlink" href="#legacy">Read the era's history →</a><p class="smalltext" style="margin-top:14px">Source and rights information</p><a class="button" href="#experience">Explore virtual museum</a></div></div></div></div>
+<div class="note">The object viewer loads only on activation and can be closed. If the object model is missing, use the verified editorial still or text; do not invent an exact model or counterfeit archive content.</div>
+</section>
+<section id="matchday">
+<div class="section-head"><div><div class="eyebrow">08 · Signature narrative</div><h2>Matchday</h2><p>The cinematic journey is optional and has a nonanimated editorial equivalent.</p></div><span class="label">/matchday</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Signature chapter</div><div class="hero" style="min-height:230px"><div class="hero-content"><h3>From silence to the stands.</h3><p>Discover a fictional matchday interpretation inspired by the atmosphere of Barcelona.</p><div class="actions"><a class="button" href="#experience">Enter matchday</a><a class="button secondary" href="#tour">Choose guided route</a></div></div><span class="caption">Original / licensed cinematic visual</span></div><div class="inner"><h3>The journey</h3><div class="route-flow"><div><b>01</b>Dressing room</div><div><b>02</b>Players' tunnel</div><div><b>03</b>Pitch opening</div><div><b>04</b>Supporters and stands</div></div><p class="smalltext">Read the story at your own pace. Playback and movement settings remain under visitor control.</p></div></div>
+</section>
+<section id="tour">
+<div class="section-head"><div><div class="eyebrow">09 · Route selection</div><h2>Begin a guided tour</h2><p>Choose a full journey or themed tour. Progress is local and optional.</p></div><span class="label">/tour · /tour/full</span></div>
+<div class="frame"><div class="framebar">DESKTOP · Guided tour picker</div><div class="inner"><div class="title-block"><h3>Choose your journey</h3><p class="smalltext">Take a curated route or explore the locations in any order.</p></div><div class="stage"><div><div class="tiles"><a class="tile" href="#tour"><div class="placeholder">Full route</div><div class="desc"><h4>Full Experience</h4><p>8 proposed chapters</p></div></a><a class="tile" href="#tour"><div class="placeholder">Stadium</div><div class="desc"><h4>Stadium Tour</h4></div></a><a class="tile" href="#tour"><div class="placeholder">Tunnel</div><div class="desc"><h4>Behind the Scenes</h4></div></a><a class="tile" href="#tour"><div class="placeholder">Museum</div><div class="desc"><h4>Museum Tour</h4></div></a></div><div class="actions" style="margin-top:14px"><a href="#explore" class="button secondary">Explore freely instead</a></div></div><div><h4>Full route · Proposed sequence</h4><div class="route"><div><b>01</b> Arrival</div><div><b>02</b> Concourse</div><div><b>03</b> Dressing room</div><div><b>04</b> Tunnel</div><div><b>05</b> Pitchside</div><div><b>06</b> Stands / Seat Explorer</div><div><b>07</b> Museum</div><div><b>08</b> Complete / Legacy</div></div><p class="tiny" style="margin-top:10px">Always allow skipping and exit/resume. Comfort and optional sound settings before entry.</p><div class="actions"><a class="button" href="#experience">Start full tour</a><a class="button secondary" href="#experience">Resume if saved</a></div></div></div></div></div>
+</section>
+<section id="experience">
+<div class="section-head"><div><div class="eyebrow">10 · Immersive shell</div><h2>Shared 3D scene</h2><p>Distraction-free exploration, with clear context, controls, map, exit, previous/next and fallback.</p></div><span class="label">/experience/tunnel?mode=guided&amp;tour=full</span></div>
+<div class="duo">
+<div class="frame"><div class="framebar"><span>DESKTOP · Guided mode</span><span>Full viewport</span></div><div class="tourbar"><a href="#tour">← Exit tour</a><strong>04 / 08 · Players’ tunnel</strong><div class="tools"><span>Sound off</span><span>Comfort</span><a href="#explore">Map</a></div></div><div class="tour-viewport"><div class="scene-label">Full viewport scene<br>WebGL / static fallback<br>Explicitly entered</div><div class="scenecontext"><div class="eyebrow">Behind the scenes</div><h4>The players’ tunnel</h4><p class="tiny">Context and narration can be collapsed. Move with the provided controls.</p><a href="#location" class="textlink">Read location →</a></div><div class="scenecontrols"><a href="#explore" class="button secondary small">Map</a><span class="button secondary small">Controls help</span></div></div><div class="tournav"><a class="button secondary" href="#location">← Dressing room</a><div class="steps" aria-label="Chapter four of eight"><span class="complete"></span><span class="complete"></span><span class="complete"></span><span class="active"></span><span></span><span></span><span></span><span></span></div><a class="button" href="#location">Pitchside →</a></div></div>
+<div class="frame mobile"><div class="framebar">MOBILE · Guided mode</div><div class="tourbar"><a href="#tour">← Exit</a><strong>04 / 08</strong><span>Sound off</span></div><div class="tour-viewport"><div class="scene-label">Scene viewport<br>Tap / accessible movement</div><div class="scenecontrols"><a href="#explore" class="button secondary small">Map</a><span class="button secondary small">Help</span></div></div><div class="scenecontext"><h4>The players’ tunnel</h4><p class="tiny">Collapsible bottom sheet; accessible HTML equivalent.</p><div class="actions"><a href="#location" class="textlink">Read location</a><a href="#states" class="textlink">Comfort / settings</a></div></div><div class="tournav"><a class="button secondary" href="#location">← Previous</a><a class="button" href="#location">Next →</a></div></div>
+</div>
+<div class="note"><strong>Free explore:</strong> hide guided chapter navigation; use location title, map, camera controls and nearby location choices. Same scene system and fallback. The map also provides a keyboard and touch destination list. The current user can leave at any moment without losing control.</div>
+</section>
+<section id="states">
+<div class="section-head"><div><div class="eyebrow">11 · Runtime UX</div><h2>Loading, fallback and return</h2><p>Premium also means handling uncertainty gracefully.</p></div></div>
+<div class="stage">
+<div class="frame"><div class="framebar">LOADING / CANCEL</div><div class="inner"><div class="placeholder" style="min-height:120px">Location poster</div><h3 style="margin-top:10px">Preparing the tunnel</h3><p class="smalltext">Progress only if known; static content remains reachable.</p><div style="height:6px;background:#e6eaf0;border-radius:4px;margin:10px 0"><div style="width:45%;height:6px;background:#78869b;border-radius:4px"></div></div><a class="button secondary" href="#location">Cancel and return</a></div></div>
+<div class="frame"><div class="framebar">NO WEBGL / ERROR / REDUCED</div><div class="inner"><div class="placeholder" style="min-height:120px">Verified scene still</div><h3 style="margin-top:10px">Explore without 3D</h3><p class="smalltext">Read about the space, choose another location or retry the renderer when available.</p><div class="actions"><a class="button" href="#location">Continue with stills</a><a class="button secondary" href="#experience">Retry 3D</a></div></div></div>
+</div>
+<div class="checks" style="margin-top:12px"><strong>Design acceptance checks</strong><div>✓ Each core destination is reachable in one primary navigation selection.</div><div>✓ Visitors can bypass guided mode, skip any location and exit/resume.</div><div>✓ All essential content works without WebGL or sound.</div><div>✓ Small screens use an accessible menu, readable sheets and no hover-only controls.</div><div>✓ Each item/scene has a canonical ID, source/fidelity label and valid links.</div><div>✓ Creative direction, asset rights, content and layout still require sign-off.</div></div>
+</section>
+<p class="end">Companion documents: MASTER-BRIEF.md (copyable next-chat prompt) · SITEMAP.md (canonical route plan). The displayed wireframe links jump between representative layouts on this board; they are not actual implemented application routes.</p>
+</main>
+</body>
+</html>
