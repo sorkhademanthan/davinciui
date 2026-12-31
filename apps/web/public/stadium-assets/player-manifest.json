@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "rig": "davinci-football-v1",
   "file": "player-rig.glb",
-  "bytes": 410660,
-  "triangles": 8012,
+  "bytes": 843480,
+  "triangles": 17314,
   "joints": [
     "Pelvis",
     "Torso",
@@ -21,6 +21,7 @@
     "ForearmR",
     "HandR"
   ],
-  "sha256": "cc33437bcd0e3ee51a4dc758b220225b2ab904a1ac5ba16d757dd2640356eb23",
-  "source": "Original DavinciUI character geometry and weights; no athlete likeness or third-party asset"
+  "sha256": "59f34fe5889ae46db68b3084395d8d92a7195fe022534610b73d6e52a21bd52a",
+  "revision": "h31-human-v4",
+  "source": "Original sculpted DavinciUI fictional athletic adult, detailed face, fitted clothing, anatomically shaped feet/hands and weights; no athlete likeness or third-party asset"
 }

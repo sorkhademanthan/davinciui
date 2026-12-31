@@ -1,0 +1,15 @@
+{
+  "file": "coach-human.glb",
+  "bytes": 1995140,
+  "sha256": "276f314820aa82f552af64adf8d9912e3cfc977ad446b7a744bba653bfaa4541",
+  "source": "Innerscene Corp, Sam idle standing (CC0-1.0), adapted from MakeHuman/MPFB",
+  "sourceUrl": "https://www.innerscene.com/tools/library/3d-parts/idle-standing-sam-3d-person-animated-1f9f1217",
+  "license": "CC0-1.0",
+  "sourceSha256": "bbce6e51c8f46ed9e0ed6312ed89ba7e4b03a8bf5374d4f307ca24325a2c7822",
+  "sourceBytes": 21109960,
+  "triangles": 28534,
+  "vertices": 23691,
+  "joints": 56,
+  "animation": "Idle_Standing",
+  "delivery": "pitchside-only"
+}
