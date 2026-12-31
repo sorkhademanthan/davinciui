@@ -15,7 +15,7 @@ const { GLTFExporter } = await import(
 );
 const source =
   readFileSync(sourcePath, "utf8") +
-  "\nexport { ARCHITECTURE, EXTERIOR_GLASS_BANDS, roofSurface, createBandGeometry, validateArchitectureGlb, validateArchitectureModel };";
+  "\nexport { ARCHITECTURE, EXTERIOR_GLASS_BANDS, createRoofPanelGeometry, createGlazingBandGeometry, validateArchitectureGlb, validateArchitectureModel };";
 const output = ts.transpileModule(source, {
   compilerOptions: {
     module: ts.ModuleKind.CommonJS,
@@ -52,15 +52,14 @@ const surface = (parent, name, geometry, properties) => {
 };
 const roof = new T.Group();
 roof.name = "Original calibrated canopy fixture";
-const { membraneEnd } = g.ARCHITECTURE.roof;
-surface(roof, "Tensile membrane", g.roofSurface(0, membraneEnd), {
+surface(roof, "Tensile membrane", g.createRoofPanelGeometry("membrane"), {
   color: "#d7ceb8",
   roughness: 0.83,
   metalness: 0.08,
   emissive: "#bda481",
   emissiveIntensity: 0.14,
 });
-surface(roof, "Outer metal cladding", g.roofSurface(membraneEnd, 1), {
+surface(roof, "Outer metal cladding", g.createRoofPanelGeometry("cladding"), {
   color: "#72859e",
   roughness: 0.38,
   metalness: 0.58,
@@ -71,7 +70,7 @@ for (const [i, band] of g.EXTERIOR_GLASS_BANDS.entries()) {
   surface(
     facade,
     "Glazing level " + (i + 1),
-    g.createBandGeometry(band.depth, band.bottom, band.top, 192, 1),
+    g.createGlazingBandGeometry(band),
     {
       color: ["#617889", "#526883", "#435673", "#35475e"][i],
       roughness: 0.31,
@@ -84,7 +83,7 @@ for (const [i, band] of g.EXTERIOR_GLASS_BANDS.entries()) {
   surface(
     facade,
     "Floor rail " + (i + 1),
-    g.createBandGeometry(band.depth + 0.12, y - 0.17, y + 0.17, 192),
+    g.createGlazingBandGeometry(band, y - 0.17, y + 0.17, 0.12),
     { color: "#9da5ad", roughness: 0.42, metalness: 0.64 },
   );
 }

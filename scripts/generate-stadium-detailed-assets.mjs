@@ -18,7 +18,7 @@ const { GLTFExporter } = await import(
 );
 const source =
   readFileSync(sourcePath, "utf8") +
-  "\nexport { ARCHITECTURE, EXTERIOR_GLASS_BANDS, roofSurface, createBandGeometry, createSolarGeometry, bowlPoint, joinSpectatorParts, validateArchitectureGlb, validateArchitectureModel };";
+  "\nexport { ARCHITECTURE, EXTERIOR_GLASS_BANDS, createRoofPanelGeometry, createGlazingBandGeometry, createSolarGeometry, bowlPoint, joinSpectatorParts, validateArchitectureGlb, validateArchitectureModel, createStadiumSurfacePixels };";
 const loaded = { exports: {} };
 new Function(
   "require",
@@ -85,67 +85,31 @@ function png(sample) {
   ]);
 }
 const tau = Math.PI * 2;
-const noise = (x, y) =>
-  (((Math.imul(x + 11, 374761393) ^ Math.imul(y + 19, 668265263)) >>> 9) & 63) /
-    63 -
-  0.5;
-const weave = (x, y) => Math.sin((x * tau) / 8) * Math.cos((y * tau) / 8);
-const seam = (x, y) => Math.min(x, S - 1 - x, y, S - 1 - y) < 2;
-const glassFrame = (x, y) =>
-  x < 4 || x >= S - 4 || y < 4 || y >= S - 4 || Math.abs(y - 70) <= 1;
-const maps = {
-  Membrane: {
-    baseColorTexture: png((x, y) => {
-      const n = noise(x, y) * 9 + weave(x, y) * 5 - (seam(x, y) ? 24 : 0);
-      return [220 + n, 213 + n, 196 + n];
-    }),
-    normalTexture: png((x, y) => [
-      128 + Math.sin((x * tau) / 8) * 7,
-      128 + Math.sin((y * tau) / 8) * 7,
-      254,
-    ]),
-    metallicRoughnessTexture: png((x, y) => [255, 215 + weave(x, y) * 9, 8]),
-  },
-  Cladding: {
-    baseColorTexture: png((x, y) => {
-      const n =
-        noise(x, y) * 7 + Math.sin((x * tau) / 8) * 6 - (seam(x, y) ? 24 : 0);
-      return [140 + n, 151 + n, 165 + n];
-    }),
-    normalTexture: png((x, y) => [
-      128 + Math.sin((x * tau) / 16) * 12,
-      128,
-      253,
-    ]),
-    metallicRoughnessTexture: png((x, y) => [
-      255,
-      111 + Math.sin((x * tau) / 16) * 7,
-      160,
-    ]),
-  },
-  Glazing: {
-    baseColorTexture: png((x, y) => {
-      if (glassFrame(x, y)) return [94, 101, 108];
-      const p = 16 * Math.sin((y * tau) / S) + noise(x, y) * 5;
-      return [67 + p, 89 + p, 109 + p];
-    }),
-    metallicRoughnessTexture: png((x, y) =>
-      glassFrame(x, y) ? [255, 130, 166] : [255, 58, 115],
-    ),
-    emissiveTexture: png((x, y) => {
-      if (glassFrame(x, y)) return [0, 0, 0];
-      const level = y > 72 && x > 13 && x < 114 ? 1 : 0.17;
-      return [106 * level, 78 * level, 48 * level];
-    }),
-  },
-  Solar: {
-    baseColorTexture: png((x, y) => {
-      const cell = x % 16 < 1 || y % 16 < 1;
-      return cell ? [113, 127, 141] : [25 + noise(x, y) * 5, 43, 67];
-    }),
-    metallicRoughnessTexture: png(() => [255, 85, 100]),
-  },
-};
+const maps = Object.fromEntries(
+  Object.entries({
+    Membrane: "membrane",
+    Cladding: "cladding",
+    Soffit: "soffit",
+    Glazing: "glass",
+    Solar: "solar",
+    Frame: "steel",
+  }).map(([name, kind]) => {
+    const pixels = g.createStadiumSurfacePixels(kind, S);
+    const encode = (data) =>
+      png((x, y) => data.subarray((y * S + x) * 4, (y * S + x) * 4 + 3));
+    return [
+      name,
+      {
+        baseColorTexture: encode(pixels.baseColor),
+        normalTexture: encode(pixels.normal),
+        metallicRoughnessTexture: encode(pixels.metallicRoughness),
+        ...(pixels.emissive
+          ? { emissiveTexture: encode(pixels.emissive) }
+          : {}),
+      },
+    ];
+  }),
+);
 
 // Add embedded PNG bufferViews to the exporter-produced GLB. All offsets and
 // chunk sizes are padded to the glTF 4-byte alignment. PBR texture semantics
@@ -164,30 +128,36 @@ function embedTextures(bytes) {
   json.samplers = [
     { magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 },
   ];
+  const embedded = new Map();
   for (const material of json.materials) {
     const textures = maps[material.name];
     if (!textures) continue;
     for (const [slot, data] of Object.entries(textures)) {
-      const view = json.bufferViews.length;
-      json.bufferViews.push({
-        buffer: 0,
-        byteOffset: length,
-        byteLength: data.length,
-      });
-      const padded = Buffer.concat([
-        data,
-        Buffer.alloc((4 - (data.length % 4)) % 4),
-      ]);
-      chunks.push(padded);
-      length += padded.length;
-      const image = json.images.length;
-      json.images.push({
-        bufferView: view,
-        mimeType: "image/png",
-        name: material.name + " " + slot,
-      });
-      const index = json.textures.length;
-      json.textures.push({ sampler: 0, source: image });
+      const key = material.name + ":" + slot;
+      let index = embedded.get(key);
+      if (index === undefined) {
+        const view = json.bufferViews.length;
+        json.bufferViews.push({
+          buffer: 0,
+          byteOffset: length,
+          byteLength: data.length,
+        });
+        const padded = Buffer.concat([
+          data,
+          Buffer.alloc((4 - (data.length % 4)) % 4),
+        ]);
+        chunks.push(padded);
+        length += padded.length;
+        const image = json.images.length;
+        json.images.push({
+          bufferView: view,
+          mimeType: "image/png",
+          name: material.name + " " + slot,
+        });
+        index = json.textures.length;
+        json.textures.push({ sampler: 0, source: image });
+        embedded.set(key, index);
+      }
       const pbr =
         slot === "baseColorTexture" || slot === "metallicRoughnessTexture";
       (pbr ? material.pbrMetallicRoughness : material)[slot] = { index };
@@ -233,25 +203,28 @@ function mesh(parent, name, geo, color, props = {}, repeats) {
     ...props,
   });
   mat.name = name;
+  const role = { Membrane: "fabric", Soffit: "soffit", Glazing: "glazing" }[
+    name
+  ];
+  if (role) mat.userData.stadiumSurfaceRole = role;
   const object = new T.Mesh(geo, mat);
   object.name = name;
   parent.add(object);
 }
 const roof = new T.Group();
 roof.name = "DavinciUI original detailed canopy";
-const edge = g.ARCHITECTURE.roof.membraneEnd;
 mesh(
   roof,
   "Membrane",
-  g.roofSurface(0, edge),
+  g.createRoofPanelGeometry("membrane"),
   "#e7dfcb",
-  { emissive: "#ad9b82", emissiveIntensity: 0.14 },
+  {},
   [92, 5],
 );
 mesh(
   roof,
   "Cladding",
-  g.roofSurface(edge, 1),
+  g.createRoofPanelGeometry("cladding"),
   "#8897ac",
   { emissive: "#000000" },
   [92, 7],
@@ -259,10 +232,18 @@ mesh(
 mesh(
   roof,
   "Membrane",
-  g.roofSurface(0, 1, -0.065),
+  g.createRoofPanelGeometry("membrane", -0.085, true),
   "#e0d7c4",
-  { emissive: "#a6937a", emissiveIntensity: 0.2 },
-  [92, 10],
+  {},
+  [92, 4],
+);
+mesh(
+  roof,
+  "Soffit",
+  g.createRoofPanelGeometry("cladding", -0.13, true),
+  "#aeb9c0",
+  { emissive: "#000000" },
+  [92, 6],
 );
 mesh(roof, "Solar", g.createSolarGeometry(), "#283c58", {}, [1, 1]);
 const facade = new T.Group();
@@ -272,7 +253,7 @@ for (const [i, band] of g.EXTERIOR_GLASS_BANDS.entries()) {
   mesh(
     facade,
     "Glazing",
-    g.createBandGeometry(band.depth, band.bottom, band.top, 192),
+    g.createGlazingBandGeometry(band),
     "#637b92",
     { emissive: "#fff3d7", emissiveIntensity: 0.48 },
     [144, Math.max(2, Math.round((band.top - band.bottom) / 4))],
@@ -285,21 +266,24 @@ for (const [i, band] of g.EXTERIOR_GLASS_BANDS.entries()) {
     mesh(
       facade,
       "Frame",
-      g.createBandGeometry(band.depth + 0.16, y - 0.08, y + 0.08, 192),
+      g.createGlazingBandGeometry(band, y - 0.08, y + 0.08, 0.16),
       "#a3a7aa",
       { metalness: 0.55, roughness: 0.4 },
     );
   for (let bay = 0; bay < 144; bay++) {
     const theta = (bay / 144) * tau;
-    const p = g.bowlPoint(
-      theta,
-      band.depth + 0.16,
-      (band.bottom + band.top) / 2,
+    const bottom = g.bowlPoint(theta, band.bottomDepth + 0.16, band.bottom);
+    const top = g.bowlPoint(theta, band.topDepth + 0.16, band.top);
+    const vector = top.clone().sub(bottom);
+    const center = bottom.clone().lerp(top, 0.5);
+    const q = new T.Quaternion().setFromUnitVectors(
+      new T.Vector3(0, 1, 0),
+      vector.clone().normalize(),
     );
-    const h = band.top - band.bottom;
-    const post = new T.BoxGeometry(0.1, h, 0.16)
+    const post = new T.BoxGeometry(0.1, vector.length(), 0.16)
       .rotateY(theta)
-      .translate(p.x, p.y, p.z);
+      .applyQuaternion(q)
+      .translate(center.x, center.y, center.z);
     posts.push(post);
   }
 }
@@ -330,7 +314,10 @@ for (const [slot, model] of [
     bytes: bytes.length,
     triangles,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    source: "Original DavinciUI geometry and generated PBR maps",
+    source:
+      slot === "facade"
+        ? "Original DavinciUI geometry and generated PBR maps (M11.3 shared material tiles, recessed upper facade)"
+        : "Original DavinciUI scalloped membrane, panelised cladding and PBR maps (M11.3)",
     rights: "Project-authored; no third-party asset or official stadium model",
   });
   console.log(file, bytes.length, "bytes", triangles, "triangles");

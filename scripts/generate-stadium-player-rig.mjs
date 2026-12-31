@@ -19,7 +19,7 @@ new Function(
   "exports",
   ts.transpileModule(
     readFileSync(path, "utf8") +
-      "\nexport { footballRigBindPose, playerProfile, validateArchitectureGlb, validateFootballRig };",
+      "\nexport { footballRigBindPose, playerProfile, validateArchitectureGlb, validateFootballRig, createHumanHeadGeometry, createHumanFaceGeometry, createHumanHairGeometry, createHumanEarGeometry, sculptClothing };",
     {
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
@@ -42,7 +42,8 @@ const sphere = (x, y, z, rx, ry, rz, steps = 18) =>
 function add(role, geo, bone, weightFn, color = "#ffffff") {
   const p = geo.getAttribute("position"),
     normal = geo.getAttribute("normal"),
-    uv = geo.getAttribute("uv");
+    uv = geo.getAttribute("uv"),
+    vertexColor = geo.getAttribute("color");
   const weights = [],
     joints = [],
     colors = [];
@@ -56,21 +57,23 @@ function add(role, geo, bone, weightFn, color = "#ffffff") {
       joints.push(idx(name));
       weights.push(weight);
     }
-    colors.push(tint.r, tint.g, tint.b);
+    colors.push(
+      tint.r * (vertexColor?.getX(i) ?? 1),
+      tint.g * (vertexColor?.getY(i) ?? 1),
+      tint.b * (vertexColor?.getZ(i) ?? 1),
+    );
   }
-  parts
-    .get(role)
-    .push({
-      p: Array.from(p.array),
-      n: Array.from(normal.array),
-      uv: uv ? Array.from(uv.array) : Array(p.count * 2).fill(0),
-      joints,
-      weights,
-      colors,
-      index: geo.index
-        ? Array.from(geo.index.array)
-        : Array.from({ length: p.count }, (_, i) => i),
-    });
+  parts.get(role).push({
+    p: Array.from(p.array),
+    n: Array.from(normal.array),
+    uv: uv ? Array.from(uv.array) : Array(p.count * 2).fill(0),
+    joints,
+    weights,
+    colors,
+    index: geo.index
+      ? Array.from(geo.index.array)
+      : Array.from({ length: p.count }, (_, i) => i),
+  });
   geo.dispose();
 }
 const smooth = (t) => {
@@ -87,6 +90,8 @@ function tube(role, from, to, profile, start, end, previous, next, offset = 0) {
     profile.map(([u, w, d]) => [length * (start + (end - start) * u), w, d]),
     18,
   );
+  if (role === "Jersey" || role === "Shorts" || role === "Socks")
+    g.sculptClothing(geo, role === "Shorts" ? 0.045 : 0.024, 3);
   const rotation = new T.Quaternion().setFromUnitVectors(vec(0, 1, 0), dir);
   geo.applyQuaternion(rotation).translate(a.x, a.y, a.z + offset);
   add(role, geo, from, (v) => {
@@ -100,23 +105,35 @@ function tube(role, from, to, profile, start, end, previous, next, offset = 0) {
     ];
   });
 }
-// Torso profile and generic jersey using the existing woven UV texture.
+// Anatomical chest, waist, shoulder and collar with subtle modeled folds.
 add(
   "Jersey",
-  g.playerProfile(
-    [
-      [0.93, 0.12, 0.09],
-      [0.97, 0.156, 0.099],
-      [1.04, 0.145, 0.105],
-      [1.12, 0.14, 0.11],
-      [1.22, 0.155, 0.116],
-      [1.33, 0.185, 0.117],
-      [1.41, 0.205, 0.105],
-      [1.45, 0.17, 0.09],
-      [1.475, 0.075, 0.065],
-      [1.48, 0.066, 0.058],
-    ],
-    32,
+  g.sculptClothing(
+    g.playerProfile(
+      [
+        [0.925, 0.125, 0.092],
+        [0.947, 0.154, 0.101],
+        [0.974, 0.159, 0.104],
+        [1.004, 0.149, 0.103],
+        [1.05, 0.142, 0.105],
+        [1.095, 0.141, 0.107],
+        [1.135, 0.149, 0.109],
+        [1.175, 0.154, 0.115],
+        [1.215, 0.17, 0.12],
+        [1.255, 0.179, 0.125],
+        [1.295, 0.184, 0.12],
+        [1.335, 0.193, 0.117],
+        [1.37, 0.2, 0.111],
+        [1.4, 0.205, 0.104],
+        [1.429, 0.189, 0.096],
+        [1.455, 0.145, 0.08],
+        [1.473, 0.076, 0.061],
+        [1.48, 0.066, 0.054],
+      ],
+      32,
+    ),
+    0.035,
+    3,
   ),
   "Torso",
   (v) => {
@@ -141,88 +158,36 @@ add(
   ),
   "Pelvis",
 );
+// A continuous trapezius-to-neck transition weighted between head and torso.
 add(
   "Skin",
   g.playerProfile(
     [
-      [1.43, 0.049, 0.045],
-      [1.5, 0.053, 0.05],
-      [1.55, 0.052, 0.047],
+      [1.435, 0.075, 0.061, -0.003],
+      [1.468, 0.056, 0.053, -0.006],
+      [1.499, 0.049, 0.05, -0.008],
+      [1.523, 0.048, 0.049, -0.008],
+      [1.551, 0.048, 0.052, -0.009],
+      [1.576, 0.051, 0.055, -0.005],
+      [1.599, 0.052, 0.05, 0.002],
     ],
-    20,
+    24,
   ),
   "Head",
+  (v) => {
+    const h = smooth((v.y - 1.455) / 0.075);
+    return [
+      ["Torso", 1 - h],
+      ["Head", h],
+    ];
+  },
 );
-add(
-  "Skin",
-  g.playerProfile(
-    [
-      [1.524, 0.019, 0.025, 0.023],
-      [1.548, 0.046, 0.051, 0.022],
-      [1.577, 0.065, 0.067, 0.014],
-      [1.605, 0.079, 0.072, 0.011],
-      [1.634, 0.084, 0.075, 0],
-      [1.662, 0.086, 0.075, -0.004],
-      [1.705, 0.085, 0.077, -0.006],
-      [1.75, 0.065, 0.065, -0.008],
-      [1.782, 0.002, 0.002, -0.006],
-    ],
-    32,
-  ),
-  "Head",
-);
+add("Skin", g.createHumanHeadGeometry(60, 48), "Head");
 for (const side of [-1, 1]) {
-  add("Skin", sphere(side * 0.084, 1.633, -0.001, 0.022, 0.031, 0.017), "Head");
-  add(
-    "Face",
-    sphere(side * 0.034, 1.654, 0.07, 0.013, 0.005, 0.004, 12),
-    "Head",
-    undefined,
-    "#e3ded2",
-  );
-  add(
-    "Face",
-    sphere(side * 0.034, 1.654, 0.074, 0.006, 0.005, 0.003, 10),
-    "Head",
-    undefined,
-    "#322a26",
-  );
-  add(
-    "Face",
-    sphere(side * 0.034, 1.671, 0.071, 0.014, 0.003, 0.003, 10),
-    "Head",
-    undefined,
-    "#352b29",
-  );
+  add("Skin", g.createHumanEarGeometry(side, 18, 5), "Head");
 }
-add("Skin", sphere(0, 1.624, 0.076, 0.019, 0.027, 0.022), "Head");
-add(
-  "Face",
-  sphere(0, 1.585, 0.082, 0.018, 0.004, 0.003, 12),
-  "Head",
-  undefined,
-  "#65453e",
-);
-const hair = new T.SphereGeometry(
-  0.093,
-  32,
-  18,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI * 0.68,
-).scale(0.96, 0.94, 0.94);
-const hp = hair.getAttribute("position");
-for (let i = 0; i < hp.count; i++) {
-  const x = hp.getX(i),
-    y = hp.getY(i),
-    z = hp.getZ(i);
-  const d = 1 + Math.sin(147 * x + 91 * z) * Math.cos(123 * z - 54 * y) * 0.033;
-  hp.setXYZ(i, x * d, y * d, z * d);
-}
-hair.computeVertexNormals();
-hair.translate(0, 1.705, -0.009);
-add("Hair", hair, "Head");
+add("Face", g.createHumanFaceGeometry(22), "Head");
+add("Hair", g.createHumanHairGeometry(0, 36, 19), "Head");
 for (const suffix of ["L", "R"]) {
   const thigh = "Thigh" + suffix,
     shin = "Shin" + suffix,
@@ -290,6 +255,8 @@ for (const suffix of ["L", "R"]) {
     thigh,
     foot,
   );
+  const knee = bind[shin];
+  add("Skin", sphere(knee.x, knee.y, knee.z, 0.052, 0.059, 0.055, 14), shin);
   const ankle = bind[foot];
   add(
     "Boots",
@@ -310,15 +277,25 @@ for (const suffix of ["L", "R"]) {
   );
   add(
     "Face",
-    new T.BoxGeometry(0.096, 0.013, 0.245).translate(
-      ankle.x,
-      ankle.y - 0.067,
-      ankle.z + 0.055,
-    ),
+    sphere(ankle.x, ankle.y - 0.067, ankle.z + 0.055, 0.049, 0.01, 0.122, 20),
     foot,
     undefined,
-    "#ddd9cf",
+    "#5b6062",
   );
+  for (const x of [-0.026, 0.026])
+    for (const z of [-0.035, 0.035, 0.105, 0.143]) {
+      add(
+        "Face",
+        new T.CylinderGeometry(0.008, 0.006, 0.01, 7).translate(
+          ankle.x + x,
+          ankle.y - 0.075,
+          ankle.z + z,
+        ),
+        foot,
+        undefined,
+        "#b2b7b7",
+      );
+    }
   for (let i = 0; i < 4; i++)
     add(
       "Face",
@@ -331,20 +308,33 @@ for (const suffix of ["L", "R"]) {
       undefined,
       "#e0e1dd",
     );
-  tube(
-    "Jersey",
-    upper,
-    fore,
-    [
-      [0, 0.066, 0.065],
-      [0.25, 0.073, 0.069],
-      [1, 0.06, 0.057],
-    ],
-    -0.12,
-    0.62,
-    "Torso",
-    fore,
-  );
+  const shoulder = bind[upper];
+  // One continuous sleeve from the clavicle to the cuff. The top rings
+  // tuck under the jersey and gradually transfer rotation to the upper arm.
+  const axis = bind[fore].clone().sub(shoulder).normalize();
+  const sleeve = g.playerProfile([
+    [-0.158,0.059,0.057],[-0.151,0.061,0.059],[-0.146,0.062,0.060],
+    [-0.105,0.068,0.067],[-0.065,0.073,0.072],[-0.038,0.075,0.074],
+    [-0.013,0.072,0.073],[0.009,0.066,0.069],[0.027,0.057,0.061],
+    [0.043,0.045,0.05],[0.054,0.031,0.039],[0.061,0.014,0.021],
+    [0.063,0.002,0.003],
+  ],24);
+  const sleevePositions=sleeve.getAttribute("position");
+  const side=suffix==="L"?-1:1;
+  for(let i=0;i<sleevePositions.count;i++){
+    const h=sleevePositions.getY(i);
+    const blend=smooth((h+.035)/.098);
+    sleevePositions.setX(i,sleevePositions.getX(i)-side*.042*blend);
+    sleevePositions.setY(i,h+blend*.008);
+  }
+  sleeve.computeVertexNormals();
+  sleeve.applyQuaternion(new T.Quaternion().setFromUnitVectors(vec(0,-1,0),axis))
+    .translate(shoulder.x,shoulder.y,shoulder.z);
+  add("Jersey",sleeve,upper,(v)=>{
+    const along=v.clone().sub(shoulder).dot(axis);
+    const w=smooth((along+.068)/.137);
+    return [["Torso",1-w],[upper,w]];
+  });
   tube(
     "Skin",
     upper,
@@ -374,14 +364,44 @@ for (const suffix of ["L", "R"]) {
     upper,
     hand,
   );
+  const elbow = bind[fore];
+  add(
+    "Skin",
+    sphere(elbow.x, elbow.y, elbow.z, 0.043, 0.043, 0.044, 14),
+    fore,
+    () => [
+      [upper, 0.34],
+      [fore, 0.66],
+    ],
+  );
   const wrist = bind[hand],
     direction = wrist.clone().sub(bind[fore]).normalize();
-  const palm = sphere(0, 0, 0, 0.031, 0.057, 0.024, 16)
-    .applyQuaternion(
-      new T.Quaternion().setFromUnitVectors(vec(0, 1, 0), direction),
-    )
-    .translate(...wrist.clone().addScaledVector(direction, 0.036).toArray());
-  add("Skin", palm, hand);
+  const q = new T.Quaternion().setFromUnitVectors(vec(0, 1, 0), direction);
+  const place = (geo) => geo.applyQuaternion(q).translate(...wrist.toArray());
+  add("Skin", place(sphere(0, 0.032, 0, 0.029, 0.04, 0.019, 14)), hand);
+  // Four relaxed fingers, each slightly different length, plus an opposed thumb.
+  for (let finger = 0; finger < 4; finger++) {
+    const x = (finger - 1.5) * 0.012;
+    const length = [0.036, 0.044, 0.041, 0.031][finger];
+    add(
+      "Skin",
+      place(
+        new T.CapsuleGeometry(0.0065, length - 0.013, 3, 7)
+          .rotateX(0.16 + finger * 0.055)
+          .translate(x, 0.061 + length * 0.25, 0.004),
+      ),
+      hand,
+    );
+  }
+  add(
+    "Skin",
+    place(
+      new T.CapsuleGeometry(0.009, 0.024, 3, 8)
+        .rotateZ(suffix === "L" ? -0.62 : 0.62)
+        .translate(suffix === "L" ? -0.027 : 0.027, 0.035, 0.009),
+    ),
+    hand,
+  );
 }
 const p = [],
   n = [],
@@ -422,7 +442,8 @@ const materials = roles.map((name) => {
   return m;
 });
 const model = new T.Group();
-model.name = "Original Davinci football rig v1";
+model.name = "Original Davinci football human v4";
+model.userData.stadiumCharacterRevision = "h31-human-v4";
 const bones = names.map((name) => {
   const bone = new T.Bone();
   bone.name = name;
@@ -463,8 +484,9 @@ writeFileSync(
       triangles,
       joints: names,
       sha256: createHash("sha256").update(bytes).digest("hex"),
+      revision: "h31-human-v4",
       source:
-        "Original DavinciUI character geometry and weights; no athlete likeness or third-party asset",
+        "Original sculpted DavinciUI fictional athletic adult, detailed face, fitted clothing, anatomically shaped feet/hands and weights; no athlete likeness or third-party asset",
     },
     null,
     2,
