@@ -10,6 +10,16 @@ type Metrics = Record<string, string>;
 const fields = [
   "benchmarkStatus",
   "benchmarkSamples",
+  "benchmarkTotalSamples",
+  "benchmarkElapsedSeconds",
+  "benchmarkSlowPercent",
+  "benchmarkLongestFrame",
+  "benchmarkGeometriesBaseline",
+  "benchmarkGeometriesPeak",
+  "benchmarkTexturesBaseline",
+  "benchmarkTexturesPeak",
+  "benchmarkProgramsBaseline",
+  "benchmarkProgramsPeak",
   "benchmarkFps",
   "benchmarkFrameP50",
   "benchmarkFrameP95",
@@ -33,6 +43,11 @@ const fields = [
   "lightingPreset",
   "shadowMapSize",
   "setupMs",
+  "firstFrameMs",
+  "assetCacheBytes",
+  "assetCacheHits",
+  "assetCacheMisses",
+  "programs",
   "textures",
   "geometries",
   "playerAsset",
@@ -70,11 +85,12 @@ export function StadiumBenchmark({
   function exportReport() {
     const report = {
       recordedAt: new Date().toISOString(),
+      schemaVersion: 2,
       scenario: "stadium-seat-explorer",
       browser: navigator.userAgent,
       measurements: metrics,
       notes:
-        "Rolling up to 240 active draw intervals after 2.5s warmup. Draw cadence is capped at 30fps. GPU time is available only with disjoint timer support. Browser results do not measure battery/thermal endurance.",
+        "Rolling up to 240 active draw intervals after 2.5s warmup. Draw cadence is capped at 30fps. GPU time is available only with disjoint timer support. Session totals and renderer resource counts reset on scenario changes or pause. Resource counts are not memory bytes. Browser results do not measure battery/thermal endurance.",
     };
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
@@ -111,6 +127,8 @@ export function StadiumBenchmark({
           border: "1px solid #374151",
           borderRadius: 12,
           padding: 12,
+          maxHeight: "calc(100dvh - 24px)",
+          overflowY: "auto",
           fontSize: 12,
           boxShadow: "0 8px 30px #0005",
         }}
@@ -151,7 +169,51 @@ export function StadiumBenchmark({
             ],
             ["Draw calls", metrics.drawCalls ?? "—"],
             ["Render resolution", metrics.resolution ?? "—"],
-            ["Active samples", String(count)],
+            [
+              "Rolling / total samples",
+              count + " / " + (metrics.benchmarkTotalSamples ?? "—"),
+            ],
+            [
+              "Session duration",
+              metrics.benchmarkElapsedSeconds
+                ? metrics.benchmarkElapsedSeconds + " s"
+                : "—",
+            ],
+            [
+              "Intervals over 50 ms",
+              metrics.benchmarkSlowPercent
+                ? metrics.benchmarkSlowPercent + "%"
+                : "—",
+            ],
+            [
+              "Geometries (base / peak)",
+              (metrics.benchmarkGeometriesBaseline ?? "—") +
+                " / " +
+                (metrics.benchmarkGeometriesPeak ?? "—"),
+            ],
+            [
+              "Textures (base / peak)",
+              (metrics.benchmarkTexturesBaseline ?? "—") +
+                " / " +
+                (metrics.benchmarkTexturesPeak ?? "—"),
+            ],
+            [
+              "Programs (base / peak)",
+              (metrics.benchmarkProgramsBaseline ?? "—") +
+                " / " +
+                (metrics.benchmarkProgramsPeak ?? "—"),
+            ],
+            [
+              "Asset cache",
+              metrics.assetCacheBytes
+                ? (Number(metrics.assetCacheBytes) / 1048576).toFixed(2) +
+                  " MiB"
+                : "—",
+            ],
+            [
+              "First rendered frame",
+              metrics.firstFrameMs ? metrics.firstFrameMs + " ms" : "—",
+            ],
           ].map(([label, value]) => (
             <div key={label} style={{ display: "contents" }}>
               <dt style={{ color: "#b5c0cf" }}>{label}</dt>
@@ -171,8 +233,9 @@ export function StadiumBenchmark({
           {metrics.benchmarkGpu ?? "GPU details pending"}
         </p>
         <p style={{ fontSize: 11, color: "#b5c0cf", margin: "8px 0" }}>
-          Keep the seated match view visible and still for 15 seconds before
-          exporting. A 30 FPS cap is intentional.
+          Keep the seated match view visible and still for at least 60 seconds
+          before exporting. A 30 FPS cap is intentional. Resource counts are not
+          GPU memory bytes.
         </p>
         <button
           type="button"

@@ -7,6 +7,8 @@ import {
   type StadiumSeatExplorerProps,
 } from "@workspace/ui/components/stadium-seat-explorer";
 
+import { getLocalStadiumSoundscape } from "@/lib/stadium-local-audio";
+
 import { StadiumBenchmark } from "./stadium-benchmark";
 import { IntegrationPreview } from "./integration-preview";
 
@@ -17,8 +19,12 @@ const inspectionViews = [
   "lower-goal",
   "upper-corner",
   "upper-goal",
+  "roof-underside",
+  "roof-structure",
   "player-detail",
   "crowd-detail",
+  "crowd-portrait",
+  "player-portrait",
 ] as const;
 
 export default async function StadiumSeatExplorerDemo({
@@ -26,6 +32,7 @@ export default async function StadiumSeatExplorerDemo({
 }: {
   searchParams: Promise<{
     inspection?: string;
+    experience?: string;
     appearance?: string;
     environment?: string;
     crowd?: string;
@@ -47,6 +54,7 @@ export default async function StadiumSeatExplorerDemo({
 }) {
   const {
     inspection,
+    experience,
     appearance: requestedAppearance,
     environment,
     crowd,
@@ -73,7 +81,9 @@ export default async function StadiumSeatExplorerDemo({
     (!requestedAppearance &&
       inspectionView &&
       inspectionView !== "player-detail" &&
+      inspectionView !== "player-portrait" &&
       inspectionView !== "crowd-detail" &&
+      inspectionView !== "crowd-portrait" &&
       !environment &&
       !crowd &&
       !match &&
@@ -95,7 +105,12 @@ export default async function StadiumSeatExplorerDemo({
       ? requestedQuality
       : "auto";
   const occupancy = Number(
-    crowd ?? (defaultMatchday || inspectionView === "crowd-detail" ? 90 : 0),
+    crowd ??
+      (defaultMatchday ||
+      inspectionView === "crowd-detail" ||
+      inspectionView === "crowd-portrait"
+        ? 90
+        : 0),
   );
   const initialCrowdDensity = Number.isFinite(occupancy)
     ? Math.min(1, Math.max(0, occupancy / 100))
@@ -154,7 +169,26 @@ export default async function StadiumSeatExplorerDemo({
                 facade: "/stadium-assets/facade-fixture.glb",
               }
             : undefined;
+  const pitchside =
+    experience === "pitchside" &&
+    !inspectionView &&
+    integration !== "1" &&
+    benchmark !== "1";
   const options: StadiumSeatExplorerProps = {
+    pitchside,
+    coachAsset:
+      pitchside && character !== "procedural"
+        ? "/stadium-assets/coach-human.glb"
+        : undefined,
+    experienceLink:
+      !inspectionView && integration !== "1" && benchmark !== "1"
+        ? {
+            href: pitchside
+              ? "/demo/stadium-seat-explorer"
+              : "/demo/stadium-seat-explorer?experience=pitchside",
+            label: pitchside ? "← Seat explorer" : "Explore pitchside →",
+          }
+        : undefined,
     architectureAssets,
     playerAsset:
       character === "missing"
@@ -167,7 +201,11 @@ export default async function StadiumSeatExplorerDemo({
     audioSpatial: acoustics !== "off",
     performanceDiagnostics: benchmark === "1",
     audio: !inspectionView,
-    audioLabel: "Cant del Barça · fans & drums",
+    audioLabel: "Stadium recording",
+    audioSoundscape:
+      defaultMatchday && benchmark !== "1" && staticMode !== "1"
+        ? getLocalStadiumSoundscape()
+        : undefined,
     audioLoop: defaultMatchday,
     allowAudioUpload: !inspectionView,
     appearance,
@@ -177,6 +215,7 @@ export default async function StadiumSeatExplorerDemo({
     initialMatchActivity:
       match === "1" ||
       inspectionView === "player-detail" ||
+      inspectionView === "player-portrait" ||
       (match === undefined && defaultMatchday),
     quality,
     reduceMotion: motion === "reduce",
