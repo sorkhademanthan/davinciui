@@ -6,6 +6,7 @@ const blocks = [
   ["product-tours", "product-tour-01", "Product Tour"],
   ["pricing", "pricing-01", "Pricing 01"],
   ["pricing", "pricing-02", "Pricing 02"],
+  ["pricing", "pricing-03", "Feature Comparison"],
 ] as const;
 
 for (const [category, slug, title] of blocks) {

@@ -140,6 +140,33 @@
       }
     },
     {
+      "name": "pricing-03",
+      "title": "Feature Comparison",
+      "description": "Compare plans feature by feature with sticky headers, grouped rows and a differences-only filter.",
+      "type": "registry:block",
+      "categories": [
+        "pricing"
+      ],
+      "files": [
+        {
+          "path": "blocks/pricing-03/pricing-03.tsx",
+          "target": "components/pricing-03.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "blocks/pricing-03/pricing-03-data.ts",
+          "target": "components/pricing-03-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "meta": {
+        "createdAt": "2026-12-31"
+      }
+    },
+    {
       "name": "dataflow-table",
       "title": "Dataflow Table",
       "description": "A searchable directory table with filters, sorting, CSV export and responsive cards.",

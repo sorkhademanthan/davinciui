@@ -5,7 +5,7 @@ import {
   FooterWordmark,
 } from "@/registry/blocks/wordmark-footer/wordmark-footer";
 import { OrbitDashboard } from "@/registry/blocks/product-tour-01/orbit-dashboard";
-import { PricingCover } from "./pricing-cover";
+import { ComparisonCover, PricingCover } from "./pricing-cover";
 import { ComponentStack, LeafMark } from "@/registry/blocks/docs-sidebar/docs-sidebar";
 import {
   sidebarSections,
@@ -341,6 +341,7 @@ export const covers = {
   "product-tour-01": TourCover,
   "pricing-01": PricingCover,
   "pricing-02": () => <PricingCover billing />,
+  "pricing-03": ComparisonCover,
   "focus-deck": FocusDeckCover,
   "docs-sidebar": DocsSidebarCover,
 } satisfies Record<BlockIndexName, React.ComponentType>;

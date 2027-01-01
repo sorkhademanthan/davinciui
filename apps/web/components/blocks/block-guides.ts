@@ -370,6 +370,104 @@ export function Subscriptions() {
     accessibility:
       "Tab to the billing control, then use the arrow keys, Home or End to change the cycle. Reduced motion turns off the digit and selection animations.",
   },
+  "pricing-03": {
+    component: "Pricing03",
+    features: [
+      "Compare every plan side by side with a sticky header row that stays visible as you scroll.",
+      "Filter to only the features that differ between plans, or collapse individual groups to shorten a long list.",
+      "Explain each feature with an info button that opens a tooltip on hover, keyboard focus or tap.",
+      "Switch plans in a native tablist on narrow screens instead of squeezing the table, with sticky plan tabs.",
+      "Use the expanded variant for taglines and group descriptions or the minimal variant for a tighter table.",
+    ],
+    usage:
+      "Use this layout when plans differ across many dimensions and a feature-by-feature table is clearer than cards. The default dataset compares three plans across four groups with 21 features, 18 of which differ. Toggle Show differences only or collapse a group to see how the table adapts; on mobile, the plan tabs replace the columns.",
+    customization:
+      "Pass your own plans and groups to replace the demo data. Each feature's values array maps to plans by position, so keep its length equal to the number of plans. Booleans render as a check or dash with hidden screen-reader labels, while strings render as written. Mark one plan as featured to highlight its column and select it first on mobile. Set variant, defaultDifferencesOnly, defaultCollapsedGroups or footnote to tune the initial state without changing the component.",
+    example: `"use client"
+
+import { Pricing03 } from "@/components/pricing-03"
+import {
+  comparisonPlans,
+  featureGroups,
+} from "@/components/pricing-03-data"
+
+export function FeatureComparison() {
+  const plans = comparisonPlans.map(plan => ({
+    ...plan,
+    href: "/signup?plan=" + encodeURIComponent(plan.name),
+  }))
+
+  return (
+    <Pricing03
+      plans={plans}
+      groups={featureGroups}
+      variant="expanded"
+      defaultDifferencesOnly
+    />
+  )
+}`,
+    props: [
+      [
+        "plans",
+        "comparisonPlans",
+        "Array of plans shown as columns. Each plan accepts name, price, cadence, tagline, cta, href, badge and featured.",
+      ],
+      [
+        "groups",
+        "featureGroups",
+        "Array of feature groups with name, optional id and description, and a features array.",
+      ],
+      [
+        "variant",
+        '"expanded"',
+        'Use "expanded" to show plan taglines and group descriptions, or "minimal" for a tighter table.',
+      ],
+      ["title", "Every feature, side by side.", "Heading above the comparison."],
+      [
+        "description",
+        "Introductory copy",
+        "Short paragraph explaining how to read the comparison.",
+      ],
+      ["eyebrow", "Pricing", "Small label above the heading."],
+      [
+        "defaultDifferencesOnly",
+        "false",
+        "Start with the differences-only switch enabled.",
+      ],
+      [
+        "defaultCollapsedGroups",
+        "[]",
+        "Group ids or names to start collapsed. Groups without an id fall back to their name.",
+      ],
+      [
+        "footnote",
+        "Prices in USD. Switch or cancel at any time.",
+        "Small note below the table. Pass an empty string to hide it.",
+      ],
+      [
+        "plan.href / cta",
+        "#",
+        "Destination and label for the plan's action in each header and mobile panel.",
+      ],
+      [
+        "plan.featured / badge",
+        "Studio only",
+        "Highlight a plan column and show its badge. The featured plan is selected first on mobile.",
+      ],
+      [
+        "feature.values",
+        "Per plan",
+        "Positional array matching plans. true and false render a check or dash with hidden screen-reader text; strings render as written.",
+      ],
+      [
+        "feature.description",
+        "—",
+        "Adds an info button beside the feature name that reveals a tooltip.",
+      ],
+    ],
+    accessibility:
+      "The desktop table uses column and row headers, so each value is announced with its feature and plan. On mobile, Tab reaches the plan tabs and the arrow keys, Home and End switch plans; the switch and group toggles expose their state with aria-checked and aria-expanded. Info buttons open on focus and close on Escape or blur, with the tooltip linked through aria-describedby. Check and dash cells include hidden Included or Not included text, and state changes are announced politely.",
+  },
   "focus-deck": {
     component: "FocusDeck",
     features: [

@@ -1,8 +1,76 @@
 "use client";
 
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, Minus } from "lucide-react";
 import { cardPlans } from "@/registry/blocks/pricing-01/pricing-01";
 import { billingPlans } from "@/registry/blocks/pricing-02/pricing-02";
+
+export function ComparisonCover() {
+  const rows: [string, string | boolean, string | boolean, string | boolean][] =
+    [
+      ["Active projects", "3 projects", "Unlimited", "Unlimited"],
+      ["Custom domains", false, true, true],
+      ["Funnel reports", false, true, true],
+      ["Data export", "CSV", "CSV & API", "CSV & API"],
+      ["Single sign-on", false, false, true],
+    ];
+  const value = (cell: string | boolean) =>
+    typeof cell === "boolean" ? (
+      cell ? (
+        <Check className="size-[1.4cqw]" strokeWidth={2.4} />
+      ) : (
+        <Minus className="size-[1.4cqw] text-muted-foreground" />
+      )
+    ) : (
+      <span className="whitespace-nowrap">{cell}</span>
+    );
+  return (
+    <div className="flex size-full flex-col justify-center gap-[2cqw] bg-[#f5f5f6] px-[5cqw] text-left text-[1.35cqw] leading-tight tracking-tight dark:bg-[#141415]">
+      <div className="flex items-center justify-between gap-[2cqw]">
+        <span className="text-[3.2cqw] font-semibold tracking-[-.05em]">
+          Every feature, side by side.
+        </span>
+        <span className="flex shrink-0 items-center gap-[.8cqw] rounded-full border border-line bg-background px-[.5cqw] py-[.4cqw] pr-[1.3cqw] text-[1.3cqw]">
+          <span className="size-[1.6cqw] rounded-full bg-foreground" />
+          Differences only
+        </span>
+      </div>
+      <div className="rounded-[1.8cqw] border border-black/[.08] bg-white p-[1.7cqw] shadow-sm dark:border-white/10 dark:bg-[#212122]">
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-[1cqw]"
+          >
+            <span className="col-start-3 rounded-[.9cqw] bg-[color-mix(in_oklab,var(--foreground)_5%,transparent)]" />
+          </div>
+          <div className="relative z-10 grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-[1cqw] pb-[1.1cqw] text-[1.1cqw] font-medium text-muted-foreground">
+            <span>Features</span>
+            <span className="text-center">Starter · $0</span>
+            <span className="flex items-center justify-center gap-[.6cqw] text-foreground">
+              Studio · $32
+              <span className="rounded-full bg-foreground px-[.7cqw] py-[.25cqw] text-[.85cqw] text-background">
+                Popular
+              </span>
+            </span>
+            <span className="text-center">Scale · $96</span>
+          </div>
+          <div className="relative z-10">
+            {rows.map(([label, starter, studio, scale]) => (
+              <div
+                key={label}
+                className="grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center gap-x-[1cqw] border-t border-line py-[.85cqw] text-[1.15cqw]"
+              >
+                <span>{label}</span>
+                <span className="flex justify-center">{value(starter)}</span>
+                <span className="flex justify-center">{value(studio)}</span>
+                <span className="flex justify-center">{value(scale)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function PricingCover({ billing = false }: { billing?: boolean }) {
   const plans = billing
