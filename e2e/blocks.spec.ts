@@ -153,6 +153,79 @@ test("Focus Deck tracks a completed session and keeps breathing separate", async
   await expect(button("Quiet mode")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("fullscreen preview controls theme, device width and block", async ({
+  page,
+}) => {
+  await page.goto("/preview/dataflow-table?theme=light");
+  const nav = page.getByRole("navigation", { name: "Preview controls" });
+  await expect(nav).toBeVisible();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        getComputedStyle(document.querySelector(".dataflow-root")!).getPropertyValue("--df-page").trim(),
+      ),
+    )
+    .toBe("#F3F3F4");
+
+  await nav.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect.poll(() => page.url()).not.toContain("theme=");
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        getComputedStyle(document.querySelector(".dataflow-root")!).getPropertyValue("--df-page").trim(),
+      ),
+    )
+    .toBe("#0F0F11");
+
+  await page.locator('.dataflow-root button[aria-label="Switch to light mode"]').click();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(
+    nav.getByRole("button", { name: "Switch to dark mode" }),
+  ).toBeVisible();
+
+  const frameWidth = () =>
+    page.evaluate(() =>
+      Math.round(document.querySelector("main")!.parentElement!.getBoundingClientRect().width),
+    );
+  await nav.getByRole("button", { name: "Mobile preview" }).click();
+  await expect.poll(frameWidth).toBeLessThanOrEqual(390);
+  expect(page.url()).toContain("device=mobile");
+  await nav.getByRole("button", { name: "Tablet preview" }).click();
+  await expect.poll(frameWidth).toBeLessThanOrEqual(768);
+  await nav.getByRole("button", { name: "Desktop preview" }).click();
+  await expect
+    .poll(frameWidth)
+    .toBe(await page.evaluate(() => document.documentElement.clientWidth));
+  expect(page.url()).not.toContain("device=");
+
+  const switcher = nav.getByRole("combobox", { name: "Switch block" });
+  await expect(switcher).toHaveValue("dataflow-table");
+  await switcher.selectOption({ label: "Feature Comparison" });
+  await expect(page).toHaveURL(/\/preview\/pricing-03$/);
+  await expect(
+    nav.getByRole("link", { name: /Back to Feature Comparison/ }),
+  ).toHaveAttribute("href", "/blocks/pricing/pricing-03");
+});
+
+test("fullscreen preview toolbar fits on a phone screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto("/preview/dataflow-table");
+  const nav = page.getByRole("navigation", { name: "Preview controls" });
+  for (const name of ["Mobile preview", "Tablet preview", "Desktop preview"])
+    await expect(nav.getByRole("button", { name })).toBeVisible();
+  await expect(
+    nav.getByRole("button", { name: /Switch to (light|dark) mode/ }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => ({
+      nav: document.querySelector('nav[aria-label="Preview controls"]')!.scrollWidth - document.querySelector('nav[aria-label="Preview controls"]')!.clientWidth,
+      doc: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    })),
+  ).toEqual({ nav: 0, doc: 0 });
+});
+
 test("block code is loaded only when requested and reused across tab switches", async ({ page, request }) => {
   const url = "/api/blocks-code/product-tour-01";
   const registry = await (await request.get("/r/product-tour-01.json")).json();

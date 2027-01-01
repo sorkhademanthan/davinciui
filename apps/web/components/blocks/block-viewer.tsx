@@ -202,7 +202,10 @@ export function BlockViewer({
   const activeFileName = file ? getFileName(file.target) : "";
   const activeFileFolder = file ? getFileFolder(file.target) : "";
   const installCommand = `pnpm dlx shadcn@latest add ${absoluteUrl(`/r/${item.name}.json`)}`;
-  const previewUrl = `/preview/${item.name}`;
+  const previewUrl =
+    size === "desktop"
+      ? `/preview/${item.name}`
+      : `/preview/${item.name}?device=${size}`;
 
   return (
     <>

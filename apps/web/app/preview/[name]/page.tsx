@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation"
 
-import { PreviewThemeProvider } from "@/components/blocks/preview-theme-provider"
+import { PreviewShell } from "@/components/blocks/preview-shell"
 import type { BlockRegistryItem } from "@/lib/blocks/types"
-import { cn } from "@/lib/utils"
 import { BlockDemo } from "@/components/blocks/block-demo"
-import { getBlockCategoryHref } from "@/lib/blocks/registry"
+import { getAllBlocks, getBlockCategoryHref } from "@/lib/blocks/registry"
 import { blockIndex, type BlockIndexName } from "@/registry/generated/block-index"
 
 export const dynamic = "force-static"
@@ -26,17 +25,21 @@ export default async function BlockPreviewPage({
 
   if (!item?.component) notFound()
 
+  const detailHref = getBlockCategoryHref(item)
+  const blocks = getAllBlocks().map((block) => ({
+    name: block.name,
+    title: block.title,
+  }))
+
   return (
-    <PreviewThemeProvider>
-      <main
-        id="main-content"
-        className={cn(
-          "min-h-screen bg-background text-foreground",
-          item.meta?.previewClassName
-        )}
-      >
-        <BlockDemo name={name as BlockIndexName} detailPath={getBlockCategoryHref(item)} />
-      </main>
-    </PreviewThemeProvider>
+    <PreviewShell
+      name={name}
+      title={item.title}
+      detailHref={detailHref}
+      blocks={blocks}
+      previewClassName={item.meta?.previewClassName}
+    >
+      <BlockDemo name={name as BlockIndexName} detailPath={detailHref} />
+    </PreviewShell>
   )
 }

@@ -259,20 +259,43 @@ function SortIcon({ active, dir }: { active: boolean; dir: "asc" | "desc" }) {
   )
 }
 
+function readThemeDark() {
+  const root = document.documentElement
+  if (root.classList.contains("dark") || root.dataset.theme === "dark") return true
+  if (root.classList.contains("light") || root.dataset.theme === "light") return false
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+}
+
+function applyDocumentTheme(dark: boolean) {
+  const root = document.documentElement
+  root.classList.toggle("dark", dark)
+  root.classList.toggle("light", !dark)
+  root.style.colorScheme = dark ? "dark" : "light"
+  try {
+    window.localStorage.setItem("theme", dark ? "dark" : "light")
+  } catch {
+    // localStorage can be unavailable in private or sandboxed contexts.
+  }
+  window.dispatchEvent(
+    new CustomEvent("davinciui:theme-change", {
+      detail: { theme: dark ? "dark" : "light" },
+    }),
+  )
+}
+
 function useThemeDark() {
   const [dark, setDark] = useState(false)
 
   useEffect(() => {
     const root = document.documentElement
     const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const sync = () => {
-      if (root.classList.contains("dark")) return setDark(true)
-      if (root.classList.contains("light")) return setDark(false)
-      setDark(media.matches)
-    }
+    const sync = () => setDark(readThemeDark())
     sync()
     const observer = new MutationObserver(sync)
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme"],
+    })
     media.addEventListener("change", sync)
     return () => {
       observer.disconnect()
@@ -280,7 +303,13 @@ function useThemeDark() {
     }
   }, [])
 
-  return [dark, setDark] as const
+  const toggle = () => {
+    const next = !readThemeDark()
+    setDark(next)
+    applyDocumentTheme(next)
+  }
+
+  return [dark, toggle] as const
 }
 
 export default function DataflowTable({
@@ -297,7 +326,7 @@ export default function DataflowTable({
   const [status, setStatus] = useState("all")
   const [sort, setSort] = useState<SortState | null>(null)
   const [page, setPage] = useState(1)
-  const [dark, setDark] = useThemeDark()
+  const [dark, toggleDark] = useThemeDark()
 
   const teams = useMemo(() => unique(data.map((row) => row.team)).sort(), [data])
   const roles = useMemo(() => unique(data.map((row) => row.role)).sort(), [data])
@@ -424,7 +453,7 @@ export default function DataflowTable({
             type="button"
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={dark}
-            onClick={() => setDark((value) => !value)}
+            onClick={toggleDark}
             className="inline-flex size-[42px] shrink-0 items-center justify-center rounded-[10px] border border-[var(--df-edge)] bg-[var(--df-field)] text-[var(--df-text)] transition-colors hover:bg-[var(--df-hover)] hover:border-[color-mix(in_srgb,var(--df-edge)_55%,var(--df-text))] focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--df-accent)_20%,transparent)]"
           >
             {dark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
